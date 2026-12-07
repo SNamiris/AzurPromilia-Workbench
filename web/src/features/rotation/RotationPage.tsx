@@ -1,29 +1,19 @@
-import { AudioLines, ListChecks, Play, Radar } from 'lucide-react'
+import { AudioLines, FolderOpen, ListChecks, Play, Radar, Save } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { RotationPass1Panel } from './RotationPass1Panel'
 import { RotationPass2Panel } from './RotationPass2Panel'
 import { RotationTargetCard } from './RotationTargetCard'
+import { DEFAULT_ROTATION, SCRIPT_LIMIT, scriptInitialSlot, setScriptInitialSlot } from './rotationConfig'
 import { api, messageOf } from '../../api/client'
 import { findHero, named } from '../team/defaults'
 import { ELEMENT_COLORS, formatStat } from '../../shared/combat/theme'
 import { useTeam } from '../team/teamStore'
 import type {
-  PreprocessReport, RotationConfig, RotationFactorComparison, RotationReport, RotationRequest, RotationResult,
+  PreprocessReport, RotationFactorComparison, RotationReport, RotationRequest, RotationResult,
 } from '../../api/types'
 import { accentStyle, Badge, Button, Card, SelectField } from '../../shared/ui'
 
-const DEFAULT_ROTATION: RotationConfig = {
-  script: 'e q r a a a z2', initial_slot: 1,
-  enemy: {
-    enemy_id: null, level: 100, difficulty_group: 1001, enemy_type: 1, pack_id: null,
-    stage_atk_mult: 1, stage_hp_mult: 1, stage_poise_mult: 1, coop_players: 1, coop_tier: 'main',
-    def_ratio_override: null, elements_override: null, cancel_level_pressure: false, enable_dynamic_toughness: null,
-  },
-  timing_mode: 'timed', kibo_auto_skill_mode: 'AUTO_CD', ai_gap_sec: 0.5, include_kibo_damage: true,
-  crit_mode: 'expected', combo_insertions: [], kibo_passive_overrides: {},
-}
-const SHORTCUTS = ['1', '2', '3', 'a', 'z', 'e', 'r', 'q', 'qs1', 'qs2', 'f', 'w(1.0)']
-const SCRIPT_LIMIT = 16_000
+const SHORTCUTS = ['1', '2', '3', 'a', 'z', 'e', 'r', 'q', 'f', 'w(1.0)']
 
 function exampleScript(heroes: (number | undefined)[]) {
   switch (heroes.join(',')) {
@@ -86,15 +76,15 @@ function BattleSummary() {
 }
 
 export function RotationPage() {
-  const { config: team, catalog, snapshot, snapshotConfig, error: teamError } = useTeam()
-  const [rotation, setRotation] = useState(DEFAULT_ROTATION)
+  const { config: team, catalog, rotation, setRotation, openPresets, error: teamError } = useTeam()
   const [validation, setValidation] = useState<{ key: string; report?: RotationReport; error?: string }>()
+  const [editorIssue, setEditorIssue] = useState('')
   const pass1 = useRotationRun<PreprocessReport>()
   const pass2 = useRotationRun<RotationResult | RotationFactorComparison>()
   const editor = useRef<HTMLTextAreaElement>(null)
   const { script, combo_insertions: insertions } = rotation
   const count = team?.slots.length ?? 1
-  const initialSlot = Math.min(rotation.initial_slot, count)
+  const initialSlot = scriptInitialSlot(script, rotation.initial_slot)
   const key = JSON.stringify([script, initialSlot, count])
   const current = validation?.key === key ? validation : undefined
   const report = current?.report
@@ -116,19 +106,29 @@ export function RotationPage() {
 
   const body: RotationRequest = {
     team,
-    config: {
-      ...rotation, initial_slot: initialSlot,
-      kibo_passive_overrides: rotation.kibo_auto_skill_mode === 'MANUAL' ?
-        Object.fromEntries(Object.entries(rotation.kibo_passive_overrides).filter(([slot]) => Number(slot) <= count)) : {},
-    },
+    config: { ...rotation, initial_slot: report?.initial_slot ?? initialSlot },
   }
   const requestKey = JSON.stringify(body)
-  const canRun = !!report?.engine_ready && report.valid && report.summary.step_count > 0 && !teamError
+  const wrongCount = rotation.slot_count !== null && rotation.slot_count !== count
+  const canRun = !!report?.engine_ready && report.valid && report.summary.step_count > 0 && !teamError && !wrongCount
   const canSettle = canRun && !pass2.busy
   const plannedEnemy = pass1.result && named(catalog.enemies, pass1.result.body.config.enemy.enemy_id)
 
-  function editScript(next: string) {
-    setRotation(value => ({ ...value, script: next, combo_insertions: [] }))
+  function editScript(next: string, fallback?: number) {
+    setEditorIssue('')
+    setRotation(value => ({ ...value, script: next, combo_insertions: [],
+      initial_slot: scriptInitialSlot(next, fallback ?? value.initial_slot),
+      slot_count: wrongCount ? null : value.slot_count,
+    }))
+  }
+
+  function changeInitialSlot(slot: number) {
+    const next = setScriptInitialSlot(script, slot)
+    if (next.length > SCRIPT_LIMIT) {
+      setEditorIssue(`添加初始站场前缀后超过 ${SCRIPT_LIMIT} 字上限，请先缩短脚本。`)
+      return
+    }
+    editScript(next, slot)
   }
 
   function updateInsertions(steps: number[]) {
@@ -168,15 +168,15 @@ export function RotationPage() {
           <span role="status">{!current ? '校验中' : report?.valid ? '语法通过' : current.error ? '校验失败' : '发现语法错误'}</span>
         </Badge>}>
         <div className="editor-options">
-          <SelectField label="初始站场" value={initialSlot} onChange={value => setRotation(current => ({
-            ...current, initial_slot: Number(value),
-          }))} options={team.slots.map((slot, index) => ({
+          <SelectField label="初始站场" value={body.config.initial_slot} onChange={value => changeInitialSlot(Number(value))}
+            options={[...team.slots.map((slot, index) => ({
             value: index + 1, label: `${index + 1} 号位 · ${findHero(catalog, slot.hero.hero_id)?.name ?? slot.hero.hero_id}`,
-          }))}/>
-          <Button onClick={() => setRotation(value => ({
-            ...value, initial_slot: 1, combo_insertions: [],
-            script: exampleScript(team.slots.map(slot => findHero(catalog, slot.hero.hero_id)?.hero_id)),
-          }))}>加载示例轴</Button>
+          })), ...(body.config.initial_slot > count ? [{ value: body.config.initial_slot, label: `${body.config.initial_slot} 号位（超出编队）` }] : [])]}/>
+          <Button onClick={() => editScript(exampleScript(team.slots.map(slot => findHero(catalog, slot.hero.hero_id)?.hero_id)), 1)}>
+            加载示例轴
+          </Button>
+          <Button onClick={() => openPresets('rotations', 'save')}><Save size={15}/>保存轴预设</Button>
+          <Button onClick={() => openPresets('rotations')}><FolderOpen size={15}/>载入轴预设</Button>
         </div>
         <div className="token-shortcuts" aria-label="快捷指令">{SHORTCUTS.map(token =>
           <Button key={token} disabled={/^[1-3]$/.test(token) && Number(token) > count} onClick={() => insert(token)}
@@ -185,13 +185,11 @@ export function RotationPage() {
         <label className="field"><span>排轴脚本</span><textarea ref={editor} aria-invalid={report ? !report.valid : undefined}
           value={script} maxLength={SCRIPT_LIMIT} rows={5} className="script-input" spellCheck={false}
           onChange={event => editScript(event.target.value)}/></label>
-        {current?.error && <p className="notice error" role="alert">{current.error}</p>}
-        {!!report?.errors.length && <div className="rotation-errors" role="alert">{report.errors.map((error, index) => {
-          const token = report.tokens[error.step - 1]
-          return <button key={index} type="button" onClick={() => token && selectToken(token.start, token.end)}>
-            {error.step ? `第 ${error.step} 步（${error.line}:${error.column}）` : '初始槽位'} · {error.message}
-          </button>
-        })}</div>}
+        {(editorIssue || current?.error) && <p className="notice error" role="alert">{editorIssue || current?.error}</p>}
+        {!!report?.errors.length && <div className="rotation-errors" role="alert">{report.errors.map((error, index) =>
+          <button key={index} type="button" onClick={() => selectToken(error.start, error.end)}>
+            {error.step ? `第 ${error.step} 步` : '初始站场'}（{error.line}:{error.column}） · {error.message}
+          </button>)}</div>}
         {!!report?.tokens.length && <div className="parsed-tokens" aria-label="解析后的指令">
           {report.tokens.map(token => {
             const actor = team.slots[token.active_slot - 1]
@@ -202,7 +200,6 @@ export function RotationPage() {
               onClick={() => selectToken(token.start, token.end)}>
               <small>{token.step}</small><strong>{token.text}</strong>
               {token.kind === 'kibo' && token.valid && <small>0.01s 并行</small>}
-              {token.kind === 'kibo_small' && <small>伴战小技</small>}
               {token.kind === 'combo' && <small>合击</small>}
               {appended && <small className="combo-marker">后插 f</small>}
               {token.cancel_intro && <small>截断入场</small>}
@@ -212,14 +209,14 @@ export function RotationPage() {
         {report && <p className="hint">{report.summary.step_count} 步 · {report.summary.swap_count} 次切人 ·
           {' '}{report.summary.q_count} 次奇波主动技 · {report.summary.combo_count} 次合击</p>}
         <details className="fold"><summary>指令速查</summary><p className="long-text hint">
-          1～3 切人，! 截断入场。a 普攻（a1～a6、a1-6、a*N），z 重击（z2、z*N），e 星鸣，r 星决，
-          q 当前前台奇波主动技，qs1 / qs2 手动伴战小技，f / F 合击，w(t) 等待。以 # 开始行内注释。
+          @1～@3 指定初始站场。1～3 切人，! 截断入场。a 普攻（a1～a6、a1-6、a*N），z 重击（z2、z*N），e 星鸣，r 星决，
+          q 当前前台奇波主动技，f / F 合击，w(t) 等待。以 # 开始行内注释。
         </p></details>
       </Card>
-      <RotationTargetCard catalog={catalog} config={rotation} onChange={setRotation}
-        snapshot={snapshotConfig === team ? snapshot ?? null : null}/>
+      <RotationTargetCard catalog={catalog} config={rotation} onChange={fields => setRotation(value => ({ ...value, ...fields }))}/>
     </div>
     {teamError && <p className="notice error" role="alert">{teamError}</p>}
+    {wrongCount && <p className="notice error" role="alert">该轴为 {rotation.slot_count} 人轴，不能用于 {count} 人编队。编辑脚本可按当前编队重新排轴。</p>}
     {report && !report.engine_ready && <p className="notice warning" role="status">战斗数据未就绪，当前仅可校验语法。</p>}
     <div className="pass-grid">
       <Card title="Pass 1 · 合击规划" icon={<ListChecks size={18}/>}>

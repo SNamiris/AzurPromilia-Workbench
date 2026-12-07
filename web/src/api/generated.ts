@@ -139,6 +139,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/rotation/enemy-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rotation Enemy */
+        post: operations["rotation_enemy_api_rotation_enemy_profile_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/rotation/preprocess": {
         parameters: {
             query?: never;
@@ -316,6 +333,8 @@ export interface components {
             combo_insertions: number[];
             /** First Break Sec */
             first_break_sec: number | null;
+            /** Skipped Combos */
+            skipped_combos: components["schemas"]["SkippedCombo"][];
             /** Windows */
             windows: [
                 number,
@@ -508,7 +527,7 @@ export interface components {
         /** ConfigPresetInput */
         ConfigPresetInput: {
             /** Config */
-            config: components["schemas"]["TeamBuildConfig-Input"] | components["schemas"]["HeroPresetConfig-Input"] | components["schemas"]["KiboBuildConfig-Input"] | components["schemas"]["GlobalBonusConfig-Input"];
+            config: components["schemas"]["TeamBuildConfig-Input"] | components["schemas"]["HeroPresetConfig-Input"] | components["schemas"]["KiboBuildConfig-Input"] | components["schemas"]["GlobalBonusConfig-Input"] | components["schemas"]["RotationConfig-Input"];
             /** Yaml Text */
             yaml_text?: null;
         };
@@ -802,7 +821,7 @@ export interface components {
             };
         };
         /** EnemyBuildConfig */
-        EnemyBuildConfig: {
+        "EnemyBuildConfig-Input": {
             /**
              * Cancel Level Pressure
              * @default false
@@ -861,6 +880,86 @@ export interface components {
              * @default 1
              */
             stage_poise_mult?: number;
+        };
+        /** EnemyBuildConfig */
+        "EnemyBuildConfig-Output": {
+            /**
+             * Cancel Level Pressure
+             * @default false
+             */
+            cancel_level_pressure: boolean;
+            /**
+             * Coop Players
+             * @default 1
+             * @enum {integer}
+             */
+            coop_players: 1 | 2 | 3;
+            /**
+             * Coop Tier
+             * @default main
+             * @enum {string}
+             */
+            coop_tier: "main" | "sub1" | "sub2";
+            /** Def Ratio Override */
+            def_ratio_override: number | null;
+            /**
+             * Difficulty Group
+             * @default 1001
+             */
+            difficulty_group: number;
+            /** Elements Override */
+            elements_override: components["schemas"]["Element"][] | null;
+            /** Enable Dynamic Toughness */
+            enable_dynamic_toughness: boolean | null;
+            /** Enemy Id */
+            enemy_id: number | string | null;
+            /**
+             * Enemy Type
+             * @default 1
+             * @enum {integer}
+             */
+            enemy_type: 1 | 2 | 3;
+            /**
+             * Level
+             * @default 100
+             */
+            level: number;
+            /** Pack Id */
+            pack_id: number | null;
+            /**
+             * Stage Atk Mult
+             * @default 1
+             */
+            stage_atk_mult: number;
+            /**
+             * Stage Hp Mult
+             * @default 1
+             */
+            stage_hp_mult: number;
+            /**
+             * Stage Poise Mult
+             * @default 1
+             */
+            stage_poise_mult: number;
+        };
+        /** EnemyPoiseProfile */
+        EnemyPoiseProfile: {
+            /** Base Max Poise */
+            base_max_poise: number;
+            /** Break Duration Sec */
+            break_duration_sec: number;
+            /** Critical Break Ratio */
+            critical_break_ratio: number;
+            /** Diminishing Returns */
+            diminishing_returns: boolean;
+            /** Enable Dynamic Toughness */
+            enable_dynamic_toughness: boolean;
+            /** Has Poise */
+            has_poise: boolean;
+            /** Poise Taken Mult */
+            poise_taken_mult: number;
+            /** Stage1 Combo Ratio */
+            stage1_combo_ratio: number | null;
         };
         /** EnemyRecord */
         EnemyRecord: {
@@ -1886,7 +1985,7 @@ export interface components {
              * Auto Skill Mode
              * @enum {string}
              */
-            auto_skill_mode: "AUTO_CD" | "OFF" | "MANUAL";
+            auto_skill_mode: "AUTO_CD" | "OFF";
             /** Passive Stacks */
             passive_stacks: {
                 [key: string]: number;
@@ -2339,7 +2438,7 @@ export interface components {
             value: number;
         };
         /** RotationConfig */
-        RotationConfig: {
+        "RotationConfig-Input": {
             /**
              * Ai Gap Sec
              * @default 0.5
@@ -2353,7 +2452,7 @@ export interface components {
              * @enum {string}
              */
             crit_mode?: "expected" | "crit" | "non_crit" | "random";
-            enemy?: components["schemas"]["EnemyBuildConfig"];
+            enemy?: components["schemas"]["EnemyBuildConfig-Input"];
             /**
              * Include Kibo Damage
              * @default true
@@ -2369,21 +2468,73 @@ export interface components {
              * @default AUTO_CD
              * @enum {string}
              */
-            kibo_auto_skill_mode?: "AUTO_CD" | "OFF" | "MANUAL";
-            /** Kibo Passive Overrides */
-            kibo_passive_overrides?: {
-                [key: string]: {
-                    [key: string]: number;
-                };
-            };
+            kibo_auto_skill_mode?: "AUTO_CD" | "OFF";
             /** Script */
             script: string;
+            /** Slot Count */
+            slot_count?: (1 | 2 | 3) | null;
             /**
              * Timing Mode
              * @default timed
              * @enum {string}
              */
             timing_mode?: "timed" | "step";
+        };
+        /** RotationConfig */
+        "RotationConfig-Output": {
+            /**
+             * Ai Gap Sec
+             * @default 0.5
+             */
+            ai_gap_sec: number;
+            /** Combo Insertions */
+            combo_insertions: number[];
+            /**
+             * Crit Mode
+             * @default expected
+             * @enum {string}
+             */
+            crit_mode: "expected" | "crit" | "non_crit" | "random";
+            enemy: components["schemas"]["EnemyBuildConfig-Output"];
+            /**
+             * Include Kibo Damage
+             * @default true
+             */
+            include_kibo_damage: boolean;
+            /**
+             * Initial Slot
+             * @default 1
+             */
+            initial_slot: number;
+            /**
+             * Kibo Auto Skill Mode
+             * @default AUTO_CD
+             * @enum {string}
+             */
+            kibo_auto_skill_mode: "AUTO_CD" | "OFF";
+            /** Script */
+            script: string;
+            /** Slot Count */
+            slot_count: (1 | 2 | 3) | null;
+            /**
+             * Timing Mode
+             * @default timed
+             * @enum {string}
+             */
+            timing_mode: "timed" | "step";
+        };
+        /** RotationEnemyResponse */
+        RotationEnemyResponse: {
+            enemy_poise_profile: components["schemas"]["EnemyPoiseProfile"];
+            /**
+             * Enemy Type
+             * @enum {integer}
+             */
+            enemy_type: 1 | 2 | 3;
+            /** Level */
+            level: number;
+            /** Name */
+            name: string;
         };
         /** RotationFactorComparison */
         RotationFactorComparison: {
@@ -2413,18 +2564,94 @@ export interface components {
         RotationIssue: {
             /** Column */
             column: number;
+            /** End */
+            end: number;
             /** Line */
             line: number;
             /** Message */
             message: string;
+            /** Start */
+            start: number;
             /** Step */
             step: number;
             /** Text */
             text: string;
         };
+        /** RotationPresetDocument */
+        RotationPresetDocument: {
+            config: components["schemas"]["RotationConfig-Output"];
+            /** Name */
+            name: string;
+            summary: components["schemas"]["RotationPresetSummary"];
+            /** Yaml Text */
+            yaml_text: string;
+        };
+        /** RotationPresetSummary */
+        RotationPresetSummary: {
+            /** Combo Count */
+            combo_count: number;
+            /** Conflict */
+            conflict: boolean;
+            /**
+             * Crit Mode
+             * @enum {string}
+             */
+            crit_mode: "expected" | "crit" | "non_crit" | "random";
+            /** Enemy Id */
+            enemy_id: number | null;
+            /** Enemy Level */
+            enemy_level: number;
+            /** Enemy Name */
+            enemy_name: string;
+            enemy_poise_profile: components["schemas"]["EnemyPoiseProfile"];
+            /**
+             * Enemy Type
+             * @enum {integer}
+             */
+            enemy_type: 1 | 2 | 3;
+            /** Has Combo */
+            has_combo: boolean;
+            /** Include Kibo Damage */
+            include_kibo_damage: boolean;
+            /** Initial Slot */
+            initial_slot: number;
+            /**
+             * Kibo Auto Skill Mode
+             * @enum {string}
+             */
+            kibo_auto_skill_mode: "AUTO_CD" | "OFF";
+            /** Name */
+            name: string;
+            /** Protected */
+            protected: boolean;
+            /** Script Preview */
+            script_preview: string;
+            /**
+             * Slot Count
+             * @enum {integer}
+             */
+            slot_count: 1 | 2 | 3;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "builtin" | "user";
+            /** Step Count */
+            step_count: number;
+            /**
+             * Timing Mode
+             * @enum {string}
+             */
+            timing_mode: "timed" | "step";
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** RotationRequest */
         RotationRequest: {
-            config: components["schemas"]["RotationConfig"];
+            config: components["schemas"]["RotationConfig-Input"];
             team: components["schemas"]["TeamBuildConfig-Input"];
         };
         /** RotationResult */
@@ -2446,6 +2673,7 @@ export interface components {
             dps: number | null;
             /** Duration Sec */
             duration_sec: number | null;
+            enemy_poise_profile: components["schemas"]["EnemyPoiseProfile"];
             /** Kibo Dmg */
             kibo_dmg: number;
             /** Normal Dmg */
@@ -2457,15 +2685,53 @@ export interface components {
             /** True Dmg */
             true_dmg: number;
         };
+        /** RotationToken */
+        RotationToken: {
+            /** Active Slot */
+            active_slot: number;
+            /**
+             * Cancel Intro
+             * @default false
+             */
+            cancel_intro: boolean;
+            /** Column */
+            column: number;
+            /** End */
+            end: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "swap" | "attack" | "heavy" | "kibo" | "skill" | "combo" | "wait" | "unknown";
+            /** Line */
+            line: number;
+            /** Seconds */
+            seconds: number | null;
+            /** Start */
+            start: number;
+            /** Step */
+            step: number;
+            /** Target Slot */
+            target_slot: number | null;
+            /** Text */
+            text: string;
+            /**
+             * Valid
+             * @default true
+             */
+            valid: boolean;
+        };
         /** RotationValidationResponse */
         RotationValidationResponse: {
             /** Engine Ready */
             engine_ready: boolean;
             /** Errors */
             errors: components["schemas"]["RotationIssue"][];
+            /** Initial Slot */
+            initial_slot: number;
             summary: components["schemas"]["RotationValidationSummary"];
             /** Tokens */
-            tokens: components["schemas"]["ValidationToken"][];
+            tokens: components["schemas"]["RotationToken"][];
             /** Valid */
             valid: boolean;
         };
@@ -2542,6 +2808,20 @@ export interface components {
             display_multipliers: string[];
             /** Display Names */
             display_names: string[];
+        };
+        /** SkippedCombo */
+        SkippedCombo: {
+            /** Message */
+            message: string;
+            /** Original Step */
+            original_step: number;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "f.skipped_no_poise" | "f.skipped_broken" | "f.skipped_normal" | "f.skipped_spent";
+            /** Step Index */
+            step_index: number;
         };
         /** SlotExtras */
         SlotExtras: {
@@ -3150,42 +3430,6 @@ export interface components {
             /** Slot */
             slot: number;
         };
-        /** ValidationToken */
-        ValidationToken: {
-            /** Active Slot */
-            active_slot: number;
-            /**
-             * Cancel Intro
-             * @default false
-             */
-            cancel_intro: boolean;
-            /** Column */
-            column: number;
-            /** End */
-            end: number;
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "swap" | "attack" | "heavy" | "kibo" | "kibo_small" | "skill" | "combo" | "wait" | "unknown";
-            /** Line */
-            line: number;
-            /** Seconds */
-            seconds: number | null;
-            /** Start */
-            start: number;
-            /** Step */
-            step: number;
-            /** Target Slot */
-            target_slot: number | null;
-            /** Text */
-            text: string;
-            /**
-             * Valid
-             * @default true
-             */
-            valid: boolean;
-        };
         /** YamlPresetInput */
         YamlPresetInput: {
             /** Config */
@@ -3387,7 +3631,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "teams" | "heroes" | "kibos" | "globals";
+                kind: "teams" | "heroes" | "kibos" | "globals" | "rotations";
             };
             cookie?: never;
         };
@@ -3399,7 +3643,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": (components["schemas"]["TeamPresetSummary"] | components["schemas"]["HeroPresetSummary"] | components["schemas"]["KiboPresetSummary"] | components["schemas"]["GlobalPresetSummary"] | components["schemas"]["PresetErrorSummary"])[];
+                    "application/json": (components["schemas"]["TeamPresetSummary"] | components["schemas"]["HeroPresetSummary"] | components["schemas"]["KiboPresetSummary"] | components["schemas"]["GlobalPresetSummary"] | components["schemas"]["RotationPresetSummary"] | components["schemas"]["PresetErrorSummary"])[];
                 };
             };
             /** @description Invalid or protected preset name */
@@ -3436,7 +3680,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "teams" | "heroes" | "kibos" | "globals";
+                kind: "teams" | "heroes" | "kibos" | "globals" | "rotations";
                 name: string;
             };
             cookie?: never;
@@ -3449,7 +3693,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TeamPresetDocument"] | components["schemas"]["HeroPresetDocument"] | components["schemas"]["KiboPresetDocument"] | components["schemas"]["GlobalPresetDocument"];
+                    "application/json": components["schemas"]["TeamPresetDocument"] | components["schemas"]["HeroPresetDocument"] | components["schemas"]["KiboPresetDocument"] | components["schemas"]["GlobalPresetDocument"] | components["schemas"]["RotationPresetDocument"];
                 };
             };
             /** @description Invalid or protected preset name */
@@ -3497,7 +3741,7 @@ export interface operations {
             };
             header?: never;
             path: {
-                kind: "teams" | "heroes" | "kibos" | "globals";
+                kind: "teams" | "heroes" | "kibos" | "globals" | "rotations";
                 name: string;
             };
             cookie?: never;
@@ -3514,7 +3758,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TeamPresetDocument"] | components["schemas"]["HeroPresetDocument"] | components["schemas"]["KiboPresetDocument"] | components["schemas"]["GlobalPresetDocument"];
+                    "application/json": components["schemas"]["TeamPresetDocument"] | components["schemas"]["HeroPresetDocument"] | components["schemas"]["KiboPresetDocument"] | components["schemas"]["GlobalPresetDocument"] | components["schemas"]["RotationPresetDocument"];
                 };
             };
             /** @description Invalid or protected preset name */
@@ -3551,7 +3795,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "teams" | "heroes" | "kibos" | "globals";
+                kind: "teams" | "heroes" | "kibos" | "globals" | "rotations";
                 name: string;
             };
             cookie?: never;
@@ -3623,6 +3867,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RotationFactorComparison"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Registry or preset storage unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    rotation_enemy_api_rotation_enemy_profile_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnemyBuildConfig-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RotationEnemyResponse"];
                 };
             };
             /** @description Invalid input */

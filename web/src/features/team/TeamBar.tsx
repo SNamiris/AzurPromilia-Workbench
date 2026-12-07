@@ -37,7 +37,7 @@ export function TeamBar({ pages, path, navigate, openPresets }: {
         <div className="brand"><span className="brand-symbol"><Boxes size={22}/></span>
           <div><strong>星原战斗工坊</strong><small>蓝色星原：旅谣</small></div>
         </div>
-        <nav className="main-nav" aria-label="工作台页面">
+        <nav className="main-nav" style={{ gridTemplateColumns: `repeat(${pages.length}, minmax(0, 1fr))` }} aria-label="工作台页面">
           {pages.map(({ path: target, name, icon: Icon }) => <a href={target} key={target}
             onClick={event => navigate(event, target)} aria-current={path === target ? 'page' : undefined}>
             <Icon size={17}/>{name}</a>)}

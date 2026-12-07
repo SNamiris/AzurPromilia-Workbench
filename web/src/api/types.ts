@@ -46,15 +46,20 @@ export type PresetSummaries = {
   heroes: Extract<PresetListItem, { hero_id: number }> | PresetError
   kibos: Extract<PresetListItem, { pet_id: number }> | PresetError
   globals: Extract<PresetListItem, { iconography_summary: object }> | PresetError
+  rotations: RotationPresetSummary | PresetError
 }
 export type PresetSummary = PresetSummaries['teams']
+export type RotationPresetSummary = Extract<PresetListItem, { slot_count: number }>
+export type RotationPreset = Extract<PresetResponse, { summary: RotationPresetSummary }>
 export type Preset<Config> = Pick<PresetResponse, 'name' | 'yaml_text'> & { config: Config }
 export type PresetConfigs = {
   teams: Extract<PresetResponse, { config: { slots: unknown } }>['config']
   heroes: Extract<PresetResponse, { config: { hero: unknown } }>['config']
   kibos: Extract<PresetResponse, { config: { pet_id: unknown } }>['config']
   globals: Extract<PresetResponse, { config: { kibo_iconography: unknown } }>['config']
+  rotations: RotationPreset['config']
 }
+export type PresetDocument<K extends PresetKind> = K extends 'rotations' ? RotationPreset : Preset<PresetConfigs[K]>
 
 // The form state uses complete, defaulted configurations returned by the preset API.
 export type TeamConfig = PresetConfigs['teams']
@@ -77,6 +82,7 @@ type WireRotationRequest = JsonRequest<paths['/api/rotation/preprocess']['post']
 type WireRotationConfig = WireRotationRequest['config']
 export type EnemyBuildConfig = Required<NonNullable<WireRotationConfig['enemy']>>
 export type RotationConfig = Required<Omit<WireRotationConfig, 'enemy'>> & { enemy: EnemyBuildConfig }
+export type SlotCount = NonNullable<RotationConfig['slot_count']>
 export type RotationRequest = Omit<WireRotationRequest, 'team' | 'config'> & { team: TeamConfig; config: RotationConfig }
 export type RotationReport = JsonResponse<paths['/api/rotation/validate']['post']>
 export type PreprocessReport = JsonResponse<paths['/api/rotation/preprocess']['post']>
@@ -92,4 +98,6 @@ export type StepSnapshot = RotationResult['steps'][number]
 export type Stage3Stats = StepSnapshot['active_hero_state']['stage3_live']
 export type DamageBreakdown = StepSnapshot['step_settlement']['breakdown'][number]
 export type RotationSummary = RotationResult['summary']
+export type EnemyPoiseProfile = RotationSummary['enemy_poise_profile']
+export type RotationEnemy = JsonResponse<paths['/api/rotation/enemy-profile']['post']>
 export type KiboAutoSkillMode = RotationConfig['kibo_auto_skill_mode']

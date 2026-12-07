@@ -2,15 +2,17 @@ import { Clipboard, Download, FileText, Save, Trash2, Upload } from 'lucide-reac
 import { useEffect, useRef, useState } from 'react'
 import { api, messageOf } from '../../api/client'
 import { useTeam } from '../team/teamStore'
-import type { Preset, PresetSummaryBase, PresetKind } from '../../api/types'
+import type { Preset, PresetSummaryBase, PresetKind, SlotCount } from '../../api/types'
+import { SLOT_COUNTS } from '../rotation/rotationConfig'
 import { Badge, Button, Modal, Tabs } from '../../shared/ui'
 
 const tabs: { value: PresetKind; label: string }[] = [
   { value: 'teams', label: '整队预设' }, { value: 'heroes', label: '角色预设' },
   { value: 'kibos', label: '奇波预设' }, { value: 'globals', label: '全局预设' },
+  { value: 'rotations', label: '轴预设' },
 ]
 const emptyDraft = { name: '', yaml: '', selected: '', notice: '', error: '' }
-type PresetRow = PresetSummaryBase & { summary?: string }
+type PresetRow = PresetSummaryBase & { summary?: string; slot_count?: SlotCount }
 type WriteMode = 'save' | 'import'
 type OverwriteTarget = { name: string; mode: WriteMode }
 type Library = {
@@ -34,16 +36,22 @@ export function PresetDrawer() {
   const team = useTeam()
   const open = team.presetTab !== null
   const tab = team.presetTab ?? 'teams'
-  const [drafts, setDrafts] = useState({ teams: emptyDraft, heroes: emptyDraft, kibos: emptyDraft, globals: emptyDraft })
+  const [drafts, setDrafts] = useState({
+    teams: emptyDraft, heroes: emptyDraft, kibos: emptyDraft, globals: emptyDraft, rotations: emptyDraft,
+  })
+  const [rotationFilter, setRotationFilter] = useState('all')
   const [busy, setBusy] = useState(false)
   const [confirm, setConfirm] = useState('')
   const [overwriteTarget, setOverwriteTarget] = useState<OverwriteTarget | null>(null)
   const errorRef = useRef<HTMLParagraphElement>(null)
   const yamlRef = useRef<HTMLTextAreaElement>(null)
+  const nameRef = useRef<HTMLInputElement>(null)
   const { name, yaml, selected, notice, error } = drafts[tab]
   const config = team.config
   const slot = config?.slots[team.active]
   const kibo = slot?.kibo
+  const slotCount = config?.slots.length as SlotCount | undefined
+  const rotationMismatch = team.rotation.slot_count !== null && team.rotation.slot_count !== slotCount
 
   const libraries: Record<PresetKind, Library> = {
     teams: {
@@ -103,12 +111,33 @@ export function PresetDrawer() {
       remove: name => api.deletePreset('globals', name),
       loadLabel: '应用全局增益', saveLabel: '保存当前全局增益', currentLabel: '当前全局增益配置', placeholder: '例如：图腾全满-深渊',
     },
+    rotations: {
+      items: team.rotationPresets.items.map(preset => 'error' in preset ? preset : ({
+        ...preset, summary: [
+          `${preset.enemy_name} Lv ${preset.enemy_level}`, `${preset.step_count} 步`, `${preset.combo_count} 个合击位`, preset.script_preview,
+        ].join(' · '),
+      })),
+      issue: team.rotationPresets.issue, loading: team.rotationPresets.loading, refresh: team.rotationPresets.refresh,
+      read: presetReader(name => api.preset('rotations', name), team.applyRotationPreset),
+      save: slotCount && !rotationMismatch ? (name, createOnly) => api.savePreset('rotations', name, {
+        config: { ...team.rotation, slot_count: slotCount },
+      }, createOnly) : undefined,
+      importYaml: (name, yaml_text, createOnly) => api.savePreset('rotations', name, { yaml_text }, createOnly),
+      remove: name => api.deletePreset('rotations', name),
+      loadLabel: '载入轴', saveLabel: '保存当前轴', currentLabel: `当前 ${slotCount} 人轴`, placeholder: '例如：夏儿-首轮破韧轴',
+    },
   }
   const library = libraries[tab]
 
   useEffect(() => {
     if (open && error) errorRef.current?.focus()
   }, [open, tab, error])
+
+  useEffect(() => {
+    if (!open || team.presetFocus !== 'save') return
+    const frame = window.requestAnimationFrame(() => nameRef.current?.focus())
+    return () => window.cancelAnimationFrame(frame)
+  }, [open, team.presetFocus])
 
   function updateDraft(update: Partial<typeof emptyDraft>) {
     setDrafts(current => ({ ...current, [tab]: { ...current[tab], ...update } }))
@@ -146,6 +175,7 @@ export function PresetDrawer() {
       ? await library.importYaml(target, yaml, !overwrite)
       : await library.save?.(target, !overwrite)
     if (!preset) return
+    team.markPresetChanged(tab, preset.name)
     const action = overwrite ? '覆盖' : mode === 'import' && tab === 'teams' ? '导入并加载' : '保存'
     updateDraft({ yaml: preset.yaml_text, selected: preset.name, notice: `已${action}「${preset.name}」` })
     await library.refresh()
@@ -190,12 +220,19 @@ export function PresetDrawer() {
   function remove(name: string) {
     void perform(async () => {
       await library.remove(name)
+      team.markPresetChanged(tab, name)
       if (name === selected) updateDraft({ selected: '', yaml: '' })
       setConfirm('')
       updateDraft({ notice: `已删除「${name}」` })
       await library.refresh()
     })
   }
+
+  const groups = tab === 'rotations' ? [
+    ...SLOT_COUNTS.filter(size => rotationFilter === 'all' || rotationFilter === String(size))
+      .map(size => ({ label: `${size} 人轴`, items: library.items.filter(preset => preset.slot_count === size) })),
+    ...(rotationFilter === 'all' ? [{ label: '待修正的轴预设', items: library.items.filter(preset => !!preset.error) }] : []),
+  ] : [{ label: '', items: library.items }]
 
   return <>
     <Modal open={open} title="预设方案" onClose={() => { if (!busy && !overwriteTarget) close() }} drawer>
@@ -206,16 +243,22 @@ export function PresetDrawer() {
           team.openPresets(next)
         }}/>
         {(tab === 'heroes' || tab === 'kibos') && <span className="muted">当前 {team.active + 1} 号位</span>}
+        {tab === 'rotations' && <span className="muted">当前 {slotCount} 人编队</span>}
       </div>
       {error && <p className="notice error" tabIndex={-1} ref={errorRef} role="alert">{error}</p>}
       {notice && <p className="notice success" role="status">{notice}</p>}
       <div className="drawer-section">
         <h3>已保存预设</h3>
+        {tab === 'rotations' && <Tabs label="筛选轴人数" value={rotationFilter} onChange={setRotationFilter} options={[
+          { value: 'all', label: '全部' }, ...SLOT_COUNTS.map(size => ({ value: String(size), label: `${size} 人` })),
+        ]}/>}
         {library.issue && <p className="notice warning">{library.issue}{' '}
           <Button disabled={busy || library.loading} onClick={() => void library.refresh()}>重试</Button></p>}
         {library.loading && <p className="muted" role="status">正在读取预设…</p>}
-        {!library.loading && !library.issue && library.items.length === 0 && <p className="muted">暂无预设。</p>}
-        {library.items.map(preset => <div className="preset-row" key={preset.name}>
+        {!library.loading && !library.issue && groups.every(group => !group.items.length) && <p className="muted">暂无预设。</p>}
+        {groups.filter(group => group.items.length).map(group => <div key={group.label}>
+          {group.label && <h4 className="section-label">{group.label}</h4>}
+          {group.items.map(preset => <div className="preset-row" key={preset.name}>
           <div className="min-w-0"><strong>{preset.name}</strong>
             <Badge>{preset.source === 'builtin' ? '内置' : '用户'}</Badge>
             {preset.conflict && <Badge color="var(--warn)">同名用户预设冲突</Badge>}
@@ -237,15 +280,17 @@ export function PresetDrawer() {
               aria-label={`删除 ${preset.name}`} title="删除预设"
               onClick={() => { setOverwriteTarget(null); setConfirm(preset.name) }}><Trash2 size={15}/></Button>}
           </div>}
+          </div>)}
         </div>)}
       </div>
       <div className="drawer-section">
         <h3>保存与导入</h3>
-        <label className="field"><span>预设名称</span><input value={name} onChange={event => updateDraft({ name: event.target.value })}
+        <label className="field"><span>预设名称</span><input ref={nameRef} value={name} onChange={event => updateDraft({ name: event.target.value })}
           disabled={busy} maxLength={64} placeholder={library.placeholder}/></label>
         <div className="inline-actions">
           <Button variant="primary" disabled={busy || !library.save} onClick={() => persist('save')}><Save size={16}/>{library.saveLabel}</Button>
           {tab === 'kibos' && !kibo && <small className="muted">当前槽位未挂载奇波</small>}
+          {tab === 'rotations' && rotationMismatch && <small className="muted">当前轴与编队人数不符</small>}
         </div>
         <label className="field"><span>{selected ? `${selected}.yaml` : 'YAML 文本'}</span>
           <textarea ref={yamlRef} className="yaml-editor" spellCheck={false} value={yaml} readOnly={busy}

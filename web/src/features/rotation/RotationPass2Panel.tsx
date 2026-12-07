@@ -15,7 +15,7 @@ const TRACKS = {
   kibo_dmg: { label: '奇波', color: '#59d7d4' },
 }
 const TRACK_KEYS = Object.keys(TRACKS) as (keyof typeof TRACKS)[]
-const KIBO_MODES: Record<KiboAutoSkillMode, string> = { AUTO_CD: '自动触发', OFF: '关闭', MANUAL: '手动触发' }
+const KIBO_MODES: Record<KiboAutoSkillMode, string> = { AUTO_CD: '自动触发', OFF: '关闭' }
 const FACTOR_VIEWS = [{ value: 'enabled', label: '启用因子' }, { value: 'disabled', label: '停用因子' }] as const
 const NUMBER = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 const SIGNED = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2, signDisplay: 'exceptZero' })
@@ -65,7 +65,7 @@ function FactorComparison({ result }: { result: RotationFactorComparison }) {
   </section>
 }
 
-function DamageSummary({ summary }: { summary: RotationSummary }) {
+export function RotationDamageSummary({ summary, showTotals = true }: { summary: RotationSummary; showTotals?: boolean }) {
   const breaks = summary.break_summary
   const metrics = [
     ['总伤害', flat(summary.total_damage)], ['轴总耗时', seconds(summary.duration_sec)],
@@ -79,18 +79,24 @@ function DamageSummary({ summary }: { summary: RotationSummary }) {
 
   return <>
     <section>
-      <h3 className="section-label !mt-0">整轴汇总</h3>
+      {showTotals && <><h3 className="section-label !mt-0">整轴汇总</h3>
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
         {metrics.map(([label, value]) => <div className="rounded-md border border-line bg-canvas px-3 py-2" key={label}>
           <dt className="text-xs text-muted">{label}</dt><dd className="mt-1 text-base font-semibold">{value}</dd>
         </div>)}
-      </dl>
+      </dl></>}
       <div className="inline-actions mt-2 text-xs text-muted">
         <span>定稿轴合击步位</span>
         {breaks.combo_insertions.length ? breaks.combo_insertions.map(step => <Badge key={step}>#{step}</Badge>) : <span>—</span>}
       </div>
       {breaks.windows.length > 0 && <div className="inline-actions mt-2 text-xs text-muted">
         <span>破韧时间窗</span>{breaks.windows.map((range, index) => <Badge key={index}><TimeLabel range={range}/></Badge>)}
+      </div>}
+      {breaks.skipped_combos.length > 0 && <div className="notice warning mt-2">
+        <strong>合击跳过</strong>
+        <ul>{breaks.skipped_combos.map(combo => <li key={combo.step_index}>
+          第 {combo.step_index} 步（原第 {combo.original_step} 步） · {combo.message}
+        </li>)}</ul>
       </div>}
     </section>
     <section>
@@ -322,7 +328,7 @@ export function RotationPass2Panel({ result, stale }: { result: RotationResult |
       {current.warnings.length > 0 && <div className="notice warning" role="status">
         <ul className="list-disc pl-4">{current.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul>
       </div>}
-      <DamageSummary summary={current.summary}/>
+      <RotationDamageSummary summary={current.summary}/>
       <StepTable key={compare ? variant : 'single'} steps={current.steps}/>
     </div>
   </Card>

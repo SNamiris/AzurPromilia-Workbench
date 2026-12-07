@@ -1,5 +1,5 @@
 import type {
-  Catalog, JsonRequest, JsonResponse, Preset, PresetConfigs, PresetKind, PresetSummaries, SkillDetail,
+  Catalog, JsonRequest, JsonResponse, PresetConfigs, PresetDocument, PresetKind, PresetSummaries, SkillDetail,
 } from './types'
 import type { paths } from './generated'
 
@@ -41,12 +41,12 @@ export const api = {
   presets: <K extends PresetKind>(kind: K, signal?: AbortSignal) =>
     request<PresetSummaries[K][]>(`/api/presets/${kind}`, { signal }),
   preset: <K extends PresetKind>(kind: K, name: string, signal?: AbortSignal) =>
-    request<Preset<PresetConfigs[K]>>(presetPath(kind, name), { signal }),
+    request<PresetDocument<K>>(presetPath(kind, name), { signal }),
   savePreset: <K extends PresetKind>(kind: K, name: string, body: PresetInput<PresetConfigs[K]>,
     createOnly: NonNullable<paths['/api/presets/{kind}/{name}']['put']['parameters']['query']>['create_only']) => {
     const payload: JsonRequest<paths['/api/presets/{kind}/{name}']['put']> = body
     const path = presetPath(kind, name) + (createOnly ? '?create_only=true' : '')
-    return request<Preset<PresetConfigs[K]>>(path, { method: 'PUT', body: payload })
+    return request<PresetDocument<K>>(path, { method: 'PUT', body: payload })
   },
   deletePreset: (kind: PresetKind, name: string) => request<void>(presetPath(kind, name), { method: 'DELETE' }),
   evaluate: post('/api/panel/evaluate'),
@@ -54,6 +54,7 @@ export const api = {
   skill: (hero: number, skill: number, level: number, signal: AbortSignal) =>
     request<SkillDetail>(`/api/heroes/${hero}/skills/${skill}?level=${level}`, { signal }),
   rotation: post('/api/rotation/validate'),
+  rotationEnemy: post('/api/rotation/enemy-profile'),
   preprocessRotation: post('/api/rotation/preprocess'),
   simulateRotation: post('/api/rotation/simulate'),
   compareRotationFactors: post('/api/rotation/compare-factors'),

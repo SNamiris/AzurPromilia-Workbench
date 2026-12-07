@@ -1,15 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { api, messageOf } from '../../api/client'
+import { DEFAULT_ROTATION } from '../rotation/rotationConfig'
 import { findHero, newGlobalBonuses, newSlot } from './defaults'
-import type { Catalog, Comparison, Evaluation, GlobalBonusConfig, HeroPresetConfig, PartySlot, PresetKind, PresetSummaries, PresetSummary, TeamConfig } from '../../api/types'
+import type { Catalog, Comparison, Evaluation, GlobalBonusConfig, HeroPresetConfig, PartySlot, PresetKind, PresetSummaries, PresetSummary, RotationConfig, TeamConfig } from '../../api/types'
 
 type PanelResult = { config: TeamConfig; compare: boolean; snapshot: Evaluation; comparison: Comparison | null }
+export type ComparePresetKind = 'teams' | 'rotations'
+export const presetKey = (kind: ComparePresetKind, name: string) => `${kind}/${name.toLowerCase()}`
 
 function usePresetList<K extends PresetKind>(kind: K, active: boolean) {
   const [items, setItems] = useState<PresetSummaries[K][]>([])
   const [issue, setIssue] = useState('')
   const [loading, setLoading] = useState(false)
+  const [loaded, setLoaded] = useState(false)
   const pending = useRef<AbortController | null>(null)
   const refresh = useCallback(async () => {
     pending.current?.abort()
@@ -21,6 +25,7 @@ function usePresetList<K extends PresetKind>(kind: K, active: boolean) {
       const items = await api.presets(kind, signal)
       if (!signal.aborted) {
         setItems(items)
+        setLoaded(true)
         setIssue('')
       }
     } catch (error) {
@@ -32,9 +37,9 @@ function usePresetList<K extends PresetKind>(kind: K, active: boolean) {
 
   useEffect(() => {
     if (active) void refresh()
-    return () => pending.current?.abort()
   }, [active, refresh])
-  return { items, issue, loading, refresh }
+  useEffect(() => () => pending.current?.abort(), [])
+  return { items, issue, loading, loaded, refresh }
 }
 
 function useTeamState() {
@@ -43,11 +48,15 @@ function useTeamState() {
   const [presets, setPresets] = useState<PresetSummary[]>([])
   const [presetIssue, setPresetIssue] = useState('')
   const [presetTab, setPresetTab] = useState<PresetKind | null>(null)
+  const [presetFocus, setPresetFocus] = useState<'save' | null>(null)
+  const [rotation, setRotation] = useState(DEFAULT_ROTATION)
+  const [presetVersions, setPresetVersions] = useState<Record<string, number>>({})
   const { items: heroPresets, issue: heroPresetIssue, loading: heroPresetsLoading, refresh: refreshHeroPresets } =
     usePresetList('heroes', presetTab === 'heroes')
   const { items: kiboPresets, issue: kiboPresetIssue, loading: kiboPresetsLoading, refresh: refreshKiboPresets } =
     usePresetList('kibos', presetTab === 'kibos')
   const globalPresets = usePresetList('globals', presetTab === 'globals')
+  const rotationPresets = usePresetList('rotations', presetTab === 'rotations')
   const [active, setActive] = useState(0)
   const [compare, setCompare] = useState(false)
   const [bootError, setBootError] = useState('')
@@ -55,6 +64,8 @@ function useTeamState() {
   const [panelError, setPanelError] = useState<{ config: TeamConfig; compare: boolean; message: string } | null>(null)
   const [result, setResult] = useState<PanelResult | null>(null)
   const sequence = useRef(0)
+  const teamPresetPending = useRef<AbortController | null>(null)
+  useEffect(() => () => teamPresetPending.current?.abort(), [])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -153,13 +164,33 @@ function useTeamState() {
     setSlot(active, slot => ({ ...slot, hero: next.hero, equips: next.equips, soulessence: next.soulessence ?? null }))
   }
 
-  async function refreshPresets() {
+  const refreshPresets = useCallback(async () => {
+    teamPresetPending.current?.abort()
+    const controller = new AbortController()
+    teamPresetPending.current = controller
+    const { signal } = controller
     try {
-      setPresets(await api.presets('teams'))
-      setPresetIssue('')
+      const list = await api.presets('teams', signal)
+      if (!signal.aborted) {
+        setPresets(list)
+        setPresetIssue('')
+      }
     } catch (error) {
-      setPresetIssue(messageOf(error))
+      if (!signal.aborted) setPresetIssue(messageOf(error))
     }
+  }, [])
+
+  function markPresetChanged(kind: PresetKind, name: string) {
+    if (kind !== 'teams' && kind !== 'rotations') return
+    const key = presetKey(kind, name)
+    setPresetVersions(versions => ({ ...versions, [key]: (versions[key] ?? 0) + 1 }))
+  }
+
+  function applyRotationPreset(next: RotationConfig) {
+    if (config && next.slot_count !== config.slots.length) {
+      throw new Error(`该轴为 ${next.slot_count} 人轴，与当前 ${config.slots.length} 人编队不匹配，请先切换为 ${next.slot_count} 人编队后再载入`)
+    }
+    setRotation(next)
   }
 
   function addSlot() {
@@ -193,7 +224,10 @@ function useTeamState() {
     heroPresets, heroPresetIssue, heroPresetsLoading, refreshHeroPresets, applyHeroPreset,
     kiboPresets, kiboPresetIssue, kiboPresetsLoading, refreshKiboPresets,
     globalPresets, setGlobalBonuses,
-    presetTab, openPresets: (tab: PresetKind = 'teams') => setPresetTab(tab), closePresets: () => setPresetTab(null),
+    rotation, setRotation, rotationPresets, applyRotationPreset, presetVersions, markPresetChanged,
+    presetTab, presetFocus,
+    openPresets: (tab: PresetKind = 'teams', focus: 'save' | null = null) => { setPresetTab(tab); setPresetFocus(focus) },
+    closePresets: () => { setPresetTab(null); setPresetFocus(null) },
     addSlot, removeSlot, moveSlot, compare, setCompare,
     setFactors: (enable_factors: boolean) => setConfig(current => current && ({ ...current, enable_factors })),
     bootError, retry: () => { setBootError(''); setPresetIssue(''); setBootAttempt(value => value + 1) },

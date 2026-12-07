@@ -1,0 +1,22 @@
+.compare-controls, .compare-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.compare-toolbar { margin-bottom: 12px; }
+.compare-scroll { container-type: inline-size; }
+.compare-table .button { min-height: 30px; padding: 3px 7px; font-size: inherit; }
+.compare-table .compare-baseline { background: color-mix(in srgb, var(--blue) 7%, var(--surface)); }
+.compare-table .compare-select { min-width: 9.5rem; max-width: 13rem; margin: 0; }
+.compare-select select { text-overflow: ellipsis; }
+.compare-table .compare-target { min-width: 7rem; max-width: 11rem; white-space: normal; }
+.compare-table .compare-status { min-width: 12rem; max-width: 19rem; white-space: normal; overflow-wrap: anywhere; }
+.compare-status > * + * { margin-top: 4px; }
+.compare-status > span { display: block; }
+.compare-status > .badge { width: fit-content; white-space: normal; }
+.compare-error { color: var(--danger); }
+.compare-poise-note { color: var(--warn); }
+.compare-row-actions { display: flex; flex-wrap: wrap; gap: 4px; min-width: 8rem; max-width: 10rem; }
+.compare-detail { display: grid; gap: 12px; width: min(calc(100cqi - 18px), 65rem); }
