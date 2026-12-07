@@ -1,0 +1,75 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500574
+# 50057401 p[0], 60 fps, max_frames=303, timestop_frames=0
+q:
+  skill_id: 50057401
+  full_duration: 5.05
+  hits:
+    - t: 0.93
+      element: dark
+      scaling_stat: atk
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, dark]
+      detached: true
+    - t: 1.0
+      detached: true
+      element: none
+      scaling_stat: atk
+      tags: [q, none, dot]
+      skill_ref: {skill_id: 50057401, display_index: 2, share: 50.0}
+      poise_mult: 1.0
+    - t: 1.983333333
+      detached: true
+      element: dark
+      scaling_stat: atk
+      tags: [q, dark]
+      skill_ref:
+        skill_id: 50057401
+        display_index: 0
+        share: 0.30001228048630724
+        level_shares: {2: 0.30004093327875564, 3: 0.29999181468445607, 4: 0.3, 5: 0.29999693034963315}
+      poise_mult: 0.485
+    - t: 2.05
+      detached: true
+      element: dark
+      scaling_stat: atk
+      tags: [q, dark]
+      skill_ref:
+        skill_id: 50057401
+        display_index: 0
+        share: 0.1749969298784232
+        level_shares: {2: 0.1749897666803111, 3: 0.17500204632888597, 4: 0.175, 5: 0.1750007674125917}
+      poise_mult: 0.283
+small_skills:
+  - skill_id: 504031
+    full_duration: 1.5
+    hits:
+      - t: 0.666666667
+        detached: true
+        launch_t: 0.666666667
+        element: wind
+        scaling_stat: atk
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504031, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.012
+  - skill_id: 509003
+    full_duration: 1.166666667
+    hits:
+      - t: 0.46
+        element: dark
+        scaling_stat: atk
+        mult: 0.472
+        tags: [qs2, dark]
+        poise_mult: 0.3
+break_skill:
+  skill_id: 50057403
+  full_duration: 1.666666667
+  hits:
+    - t: 0.666666667
+      element: dark
+      scaling_stat: atk
+      tags: [f, dark]
+      skill_ref: {skill_id: 50057403, display_index: 0, share: 1.0}
+      poise_mult: 0.1

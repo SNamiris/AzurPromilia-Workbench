@@ -1,0 +1,164 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500180
+# 50018001 p[0], 60 fps, max_frames=150, timestop_frames=0
+q:
+  skill_id: 50018001
+  full_duration: 2.5
+  hits:
+    - t: 0.333333333
+      detached: true
+      element: dark
+      scaling_stat: atk
+      tags: [q, dark]
+      skill_ref:
+        skill_id: 50018001
+        display_index: 0
+        share: 0.116751269035533
+        level_shares: {2: 0.1166902404526167, 3: 0.11658177702320317, 4: 0.11670588235294117, 5: 0.11667373780229105}
+      poise_mult: 0.141
+    - t: 0.333333333
+      mult: 0
+      element: dark
+      mark_add: {dark: 1}
+      poise_mult: 0
+      tags: [q, dark]
+      detached: true
+    - t: 1.416666667
+      detached: true
+      element: dark
+      scaling_stat: atk
+      tags: [q, dark]
+      skill_ref:
+        skill_id: 50018001
+        display_index: 0
+        share: 0.29949238578680204
+        level_shares: {2: 0.29985855728429983, 3: 0.300509337860781, 4: 0.29976470588235293, 5: 0.2999575731862537}
+      poise_mult: 0.364
+small_skills:
+  - skill_id: 509017
+    full_duration: 1.566666667
+    hits:
+      - t: 0.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark]
+        skill_ref: {skill_id: 509017, display_index: 0, share: 0.5}
+        poise_mult: 0.002
+      - t: 0.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark]
+        skill_ref: {skill_id: 509017, display_index: 0, share: 0.5}
+        poise_mult: 0.002
+      - t: 1.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
+        poise_mult: 0.002
+      - t: 1.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
+        poise_mult: 0.002
+      - t: 2.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
+        poise_mult: 0.002
+      - t: 2.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
+        poise_mult: 0.002
+      - t: 3.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
+        poise_mult: 0.002
+      - t: 3.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
+        poise_mult: 0.002
+      - t: 4.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
+        poise_mult: 0.002
+      - t: 4.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
+        poise_mult: 0.002
+      - t: 5.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
+        poise_mult: 0.002
+      - t: 5.766666667
+        detached: true
+        launch_t: 0.666666667
+        element: dark
+        scaling_stat: atk
+        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
+        poise_mult: 0.002
+      - t: 6.68
+        detached: true
+        element: dark
+        scaling_stat: atk
+        skill_ref: {skill_id: 509017, display_index: 2}
+        poise_mult: 0
+        tags: [qs1, dark, dot]
+  - skill_id: 509002
+    full_duration: 2.066666667
+    hits:
+      - t: 0.75
+        detached: true
+        launch_t: 0.75
+        element: dark
+        scaling_stat: atk
+        tags: [qs2, dark]
+        skill_ref: {skill_id: 509002, display_index: 0, share: 1.0}
+        poise_mult: 0.035
+break_skill:
+  skill_id: 50018004
+  full_duration: 1.716666667
+  hits:
+    - t: 0.75
+      element: dark
+      scaling_stat: atk
+      tags: [f, dark]
+      skill_ref: {skill_id: 50018004, display_index: 0, share: 1.0}
+      poise_mult: 0.1

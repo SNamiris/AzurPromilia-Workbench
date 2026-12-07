@@ -1,0 +1,209 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500470
+# 50047001 p[0], 60 fps, max_frames=280, timestop_frames=0
+q:
+  skill_id: 50047001
+  full_duration: 4.666666667
+  hits:
+    - t: 0.65
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50047001
+        display_index: 1
+        share: 0.2
+        level_shares: {2: 0.20002046245140168, 5: 0.20001227822456874}
+      poise_mult: 0.162
+    - t: 1.15
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50047001
+        display_index: 1
+        share: 0.2
+        level_shares: {2: 0.20002046245140168, 5: 0.20001227822456874}
+      poise_mult: 0.162
+    - t: 1.45
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50047001
+        display_index: 1
+        share: 0.2
+        level_shares: {2: 0.20002046245140168, 5: 0.20001227822456874}
+      poise_mult: 0.162
+    - t: 1.933333333
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50047001
+        display_index: 1
+        share: 0.2
+        level_shares: {2: 0.20002046245140168, 5: 0.20001227822456874}
+      poise_mult: 0.162
+    - t: 3.0
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50047001
+        display_index: 1
+        share: 0.4
+        level_shares: {2: 0.39993861264579494, 5: 0.39996316532629383}
+      poise_mult: 0.323
+    - t: 3.35
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref: {skill_id: 50047001, display_index: 0, share: 0.16666666666666666}
+      poise_mult: 0.162
+    - t: 3.416666667
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref: {skill_id: 50047001, display_index: 0, share: 0.16666666666666666}
+      poise_mult: 0.162
+    - t: 3.483333333
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref: {skill_id: 50047001, display_index: 0, share: 0.16666666666666666}
+      poise_mult: 0.162
+small_skills:
+  - skill_id: 506033
+    full_duration: 1.766666667
+    hits:
+      - t: 0.85
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+      - t: 0.866
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+      - t: 0.882
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+      - t: 0.898
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+      - t: 0.914
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+      - t: 0.93
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+      - t: 0.946
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+      - t: 0.962
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+      - t: 0.978
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+      - t: 0.994
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+      - t: 1.01
+        detached: true
+        launch_t: 0.85
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506033, display_index: 0, share: 0.09090909090909091}
+        poise_mult: 0.005
+  - skill_id: 506002
+    full_duration: 0.833333333
+    hits:
+      - t: 0.583333333
+        detached: true
+        element: earth
+        scaling_stat: atk
+        tags: [qs2, earth]
+        skill_ref: {skill_id: 506002, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.017
+      - t: 0.666666667
+        detached: true
+        element: earth
+        scaling_stat: atk
+        tags: [qs2, earth]
+        skill_ref: {skill_id: 506002, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.017
+      - t: 0.75
+        detached: true
+        element: earth
+        scaling_stat: atk
+        tags: [qs2, earth]
+        skill_ref: {skill_id: 506002, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.017
+break_skill:
+  skill_id: 50047007
+  full_duration: 1.466666667
+  hits:
+    - t: 0.666666667
+      element: earth
+      scaling_stat: atk
+      tags: [f, earth]
+      skill_ref: {skill_id: 50047007, display_index: 0, share: 1.0}
+      poise_mult: 0.1

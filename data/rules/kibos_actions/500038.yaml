@@ -1,0 +1,70 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500038
+# 50003801 p[0], 60 fps, max_frames=114, timestop_frames=0
+q:
+  skill_id: 50003801
+  full_duration: 1.9
+  hits:
+    - t: 1.0
+      detached: true
+      element: fire
+      tags: [q, fire]
+      skill_ref:
+        skill_id: 50003801
+        display_index: 0
+        share: 0.2
+        level_shares: {3: 0.19998354721948008, 4: 0.20001370895880458, 5: 0.20001233882411007}
+      poise_mult: 0.242
+    - t: 1.066666667
+      detached: true
+      element: fire
+      tags: [q, fire]
+      skill_ref:
+        skill_id: 50003801
+        display_index: 0
+        share: 0.2
+        level_shares: {3: 0.19998354721948008, 4: 0.20001370895880458, 5: 0.20001233882411007}
+      poise_mult: 0.242
+      mark_consume:
+        - elements: [fire]
+          max_count: 1
+          trigger_overlimit: true
+    - t: 1.6
+      detached: true
+      launch_t: 1.0
+      element: fire
+      tags: [q, fire]
+      skill_ref:
+        skill_id: 50003801
+        display_index: 0
+        share: 0.6
+        level_shares: {3: 0.6000329055610398, 4: 0.5999725820823908, 5: 0.5999753223517799}
+      poise_mult: 0.727
+small_skills:
+  - skill_id: 501003
+    full_duration: 1.333333333
+    hits:
+      - t: 1.25
+        detached: true
+        launch_t: 1.25
+        element: fire
+        tags: [qs1, fire]
+        skill_ref: {skill_id: 501003, display_index: 0, share: 1.0}
+        poise_mult: 0.087
+  - skill_id: 501010
+    full_duration: 1.083333333
+    hits:
+      - t: 0.666666667
+        element: fire
+        tags: [qs2, fire]
+        skill_ref: {skill_id: 501010, display_index: 0, share: 1.0}
+        poise_mult: 0.052
+break_skill:
+  skill_id: 50003804
+  full_duration: 1.583333333
+  hits:
+    - t: 0.666666667
+      element: fire
+      tags: [f, fire]
+      skill_ref: {skill_id: 50003804, display_index: 0, share: 1.0}
+      poise_mult: 0.1

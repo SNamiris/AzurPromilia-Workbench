@@ -1,0 +1,86 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500713
+# 50071301 p[0], 60 fps, max_frames=164, timestop_frames=0
+q:
+  skill_id: 50071301
+  full_duration: 2.733333333
+  hits:
+    - t: 0.55
+      detached: true
+      element: ice
+      scaling_stat: atk
+      tags: [q, ice]
+      skill_ref:
+        skill_id: 50071301
+        display_index: 1
+        share: 0.583356070941337
+        level_shares: {2: 0.5832196452933152, 3: 0.5834091322539567, 4: 0.5832954373199939}
+      poise_mult: 0.283
+    - t: 1.266666667
+      detached: true
+      element: ice
+      scaling_stat: atk
+      tags: [q, ice]
+      skill_ref:
+        skill_id: 50071301
+        display_index: 0
+        share: 0.42855472404115996
+        level_shares: {2: 0.4286549707602339, 3: 0.42851574680386656, 4: 0.42859927234927236}
+      poise_mult: 0.485
+small_skills:
+  - skill_id: 503081
+    full_duration: 1.5
+    hits:
+      - t: 1.066666667
+        detached: true
+        launch_t: 0.666666667
+        element: ice
+        scaling_stat: atk
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503081, display_index: 0, share: 1.0}
+        poise_mult: 0.017
+      - t: 1.066666667
+        detached: true
+        launch_t: 0.666666667
+        element: ice
+        scaling_stat: atk
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503081, display_index: 0, share: 1.0}
+        poise_mult: 0.017
+      - t: 1.066666667
+        detached: true
+        launch_t: 0.666666667
+        element: ice
+        scaling_stat: atk
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503081, display_index: 0, share: 1.0}
+        poise_mult: 0.017
+  - skill_id: 503031
+    full_duration: 1.583333333
+    hits:
+      - t: 0.766666667
+        detached: true
+        launch_t: 0.766666667
+        element: ice
+        scaling_stat: atk
+        tags: [qs2, ice]
+        skill_ref: {skill_id: 503031, display_index: 0, share: 0.5}
+        poise_mult: 0.009
+      - t: 0.766666667
+        detached: true
+        launch_t: 0.766666667
+        element: ice
+        scaling_stat: atk
+        tags: [qs2, ice]
+        skill_ref: {skill_id: 503031, display_index: 0, share: 0.5}
+        poise_mult: 0.009
+break_skill:
+  skill_id: 50071303
+  full_duration: 1.983333333
+  hits:
+    - t: 0.666666667
+      element: ice
+      scaling_stat: atk
+      tags: [f, ice]
+      skill_ref: {skill_id: 50071303, display_index: 0, share: 1.0}
+      poise_mult: 0.1

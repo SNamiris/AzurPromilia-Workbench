@@ -1,0 +1,72 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500206
+# 50020601 p[0], 60 fps, max_frames=80, timestop_frames=0
+q:
+  skill_id: 50020601
+  full_duration: 1.333333333
+  hits:
+    - t: 0.45
+      detached: true
+      tags: [q, light]
+      element: light
+      skill_ref: {skill_id: 50020601, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.539
+    - t: 0.45
+      mult: 0
+      mark_add: {light: 1}
+      tags: [q, light]
+      detached: true
+    - t: 0.533333333
+      detached: true
+      tags: [q, light]
+      element: light
+      skill_ref: {skill_id: 50020601, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.539
+    - t: 0.633333333
+      detached: true
+      tags: [q, light]
+      element: light
+      skill_ref: {skill_id: 50020601, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.539
+small_skills:
+  - skill_id: 508022
+    full_duration: 1.5
+    hits:
+      - t: 0.8
+        detached: true
+        launch_t: 0.8
+        tags: [qs1, light]
+        element: light
+        skill_ref: {skill_id: 508022, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.012
+      - t: 0.8
+        detached: true
+        launch_t: 0.8
+        tags: [qs1, light]
+        element: light
+        skill_ref: {skill_id: 508022, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.012
+      - t: 0.8
+        detached: true
+        launch_t: 0.8
+        tags: [qs1, light]
+        element: light
+        skill_ref: {skill_id: 508022, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.012
+  - skill_id: 508051
+    full_duration: 1.5
+    hits:
+      - t: 0.683333333
+        tags: [qs2, light]
+        element: light
+        skill_ref: {skill_id: 508051, display_index: 0, share: 1.0}
+        poise_mult: 0.017
+break_skill:
+  skill_id: 50020604
+  full_duration: 1.583333333
+  hits:
+    - t: 0.666666667
+      tags: [f, light]
+      element: light
+      skill_ref: {skill_id: 50020604, display_index: 0, share: 1.0}
+      poise_mult: 0.1

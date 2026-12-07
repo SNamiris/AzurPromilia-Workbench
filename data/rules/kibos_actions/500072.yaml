@@ -1,0 +1,161 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500072
+# 50007201 p[0], 60 fps, max_frames=175, timestop_frames=0
+q:
+  skill_id: 50007201
+  full_duration: 2.916666667
+  hits:
+    - t: 0.45
+      detached: true
+      element: ice
+      tags: [q, ice]
+      skill_ref: {skill_id: 50007201, display_index: 1, share: 0.25}
+      poise_mult: 0.151
+    - t: 0.5
+      detached: true
+      element: ice
+      tags: [q, ice]
+      skill_ref: {skill_id: 50007201, display_index: 1, share: 0.25}
+      poise_mult: 0.151
+    - t: 0.55
+      detached: true
+      element: ice
+      tags: [q, ice]
+      skill_ref: {skill_id: 50007201, display_index: 1, share: 0.25}
+      poise_mult: 0.151
+    - t: 0.716666667
+      detached: true
+      element: ice
+      tags: [q, ice]
+      skill_ref: {skill_id: 50007201, display_index: 1, share: 0.25}
+      poise_mult: 0.151
+    - t: 1.133333333
+      detached: true
+      element: ice
+      tags: [q, ice]
+      skill_ref: {skill_id: 50007201, display_index: 2, share: 0.3333333333333333}
+      poise_mult: 0.202
+small_skills:
+  - skill_id: 503004
+    full_duration: 2.483333333
+    hits:
+      - t: 1.183333333
+        detached: true
+        launch_t: 1.183333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 1.283333333
+        detached: true
+        launch_t: 1.283333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 1.383333333
+        detached: true
+        launch_t: 1.383333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 1.483333333
+        detached: true
+        launch_t: 1.483333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 1.583333333
+        detached: true
+        launch_t: 1.583333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 1.683333333
+        detached: true
+        launch_t: 1.683333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 1.783333333
+        detached: true
+        launch_t: 1.783333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 1.883333333
+        detached: true
+        launch_t: 1.883333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 1.983333333
+        detached: true
+        launch_t: 1.983333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 2.083333333
+        detached: true
+        launch_t: 2.083333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 2.183333333
+        detached: true
+        launch_t: 2.183333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 2.283333333
+        detached: true
+        launch_t: 2.283333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 2.383333333
+        detached: true
+        launch_t: 2.383333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+      - t: 2.483333333
+        detached: true
+        launch_t: 2.483333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503004, display_index: 0, share: 1.0}
+        poise_mult: 0.014
+  - skill_id: 503073
+    full_duration: 3.0
+    hits:
+      - t: 0.833333333
+        element: ice
+        tags: [qs2, ice]
+        skill_ref: {skill_id: 503073, display_index: 0, share: 0.16666666666666666}
+        poise_mult: 0.013
+      - t: 2.033333333
+        element: ice
+        tags: [qs2, ice]
+        skill_ref: {skill_id: 503073, display_index: 0, share: 0.16666666666666666}
+        poise_mult: 0.013
+break_skill:
+  skill_id: 50007204
+  full_duration: 2.166666667
+  hits:
+    - t: 0.666666667
+      element: ice
+      tags: [f, ice]
+      skill_ref: {skill_id: 50007204, display_index: 0, share: 1.0}
+      poise_mult: 0.1

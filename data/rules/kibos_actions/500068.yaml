@@ -1,0 +1,141 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500068
+# 50006801 p[0], 60 fps, max_frames=152, timestop_frames=0
+q:
+  skill_id: 50006801
+  full_duration: 2.533333333
+  hits:
+    - t: 0.333333333
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref: {skill_id: 50006801, display_index: 0, share: 1.0}
+      poise_mult: 0.135
+    - t: 0.466666667
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref: {skill_id: 50006801, display_index: 0, share: 1.0}
+      poise_mult: 0.135
+    - t: 0.6
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref: {skill_id: 50006801, display_index: 0, share: 1.0}
+      poise_mult: 0.135
+    - t: 0.733333333
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref: {skill_id: 50006801, display_index: 0, share: 1.0}
+      poise_mult: 0.135
+    - t: 1.0
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref: {skill_id: 50006801, display_index: 0, share: 1.0}
+      poise_mult: 0.135
+    - t: 1.1
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref: {skill_id: 50006801, display_index: 0, share: 1.0}
+      poise_mult: 0.135
+    - t: 1.183333333
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref: {skill_id: 50006801, display_index: 0, share: 1.0}
+      poise_mult: 0.135
+    - t: 1.283333333
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref: {skill_id: 50006801, display_index: 0, share: 1.0}
+      poise_mult: 0.135
+    - t: 1.683333333
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref:
+        skill_id: 50006801
+        display_index: 1
+        share: 0.2400353643262359
+        level_shares: {2: 0.239963167587477, 3: 0.2399921410678324, 4: 0.24001309757694828, 5: 0.2399720063354083}
+      poise_mult: 0.323
+    - t: 1.816666667
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref:
+        skill_id: 50006801
+        display_index: 1
+        share: 0.12001768216311795
+        level_shares: {2: 0.120012277470841, 3: 0.1199960705339162, 4: 0.12000654878847414, 5: 0.12000442005230395}
+      poise_mult: 0.162
+    - t: 1.966666667
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref:
+        skill_id: 50006801
+        display_index: 1
+        share: 0.12001768216311795
+        level_shares: {2: 0.120012277470841, 3: 0.1199960705339162, 4: 0.12000654878847414, 5: 0.12000442005230395}
+      poise_mult: 0.162
+    - t: 2.116666667
+      detached: true
+      element: water
+      tags: [q, water]
+      skill_ref:
+        skill_id: 50006801
+        display_index: 1
+        share: 0.12001768216311795
+        level_shares: {2: 0.120012277470841, 3: 0.1199960705339162, 4: 0.12000654878847414, 5: 0.12000442005230395}
+      poise_mult: 0.162
+      mark_consume:
+        - elements: [water]
+          max_count: 1
+          trigger_overlimit: true
+small_skills:
+  - skill_id: 502063
+    full_duration: 4.566666667
+    hits:
+      - t: 1.116666667
+        element: water
+        tags: [qs1, water]
+        skill_ref: {skill_id: 502063, display_index: 0, share: 0.25}
+        poise_mult: 0.013
+  - skill_id: 502091
+    full_duration: 1.75
+    hits:
+      - t: 0.916666667
+        detached: true
+        launch_t: 0.916666667
+        element: water
+        tags: [qs2, water]
+        skill_ref: {skill_id: 502091, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+      - t: 1.116666667
+        detached: true
+        launch_t: 0.916666667
+        element: water
+        tags: [qs2, water]
+        skill_ref: {skill_id: 502091, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+      - t: 1.316666667
+        detached: true
+        launch_t: 0.916666667
+        element: water
+        tags: [qs2, water]
+        skill_ref: {skill_id: 502091, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+break_skill:
+  skill_id: 50006804
+  full_duration: 1.833333333
+  hits:
+    - t: 0.733333333
+      element: water
+      tags: [f, water]
+      skill_ref: {skill_id: 50006804, display_index: 0, share: 1.0}
+      poise_mult: 0.1

@@ -1,0 +1,529 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+hero_ids: [107001]
+actions:
+  # 10700101 p[0], 60 fps, max_frames=210, timestop_frames=0
+  a1:
+    full_duration: 0.75
+    cancel_to: {z: 0.016666667, a: 0.333333333, f: 0.2, r: 0.2, e: 0.2, a2: 0.333333333}
+    hits:
+      - t: 0.2
+        detached: true
+        launch_t: 0.2
+        element: wind
+        skill_ref:
+          skill_id: 10700101
+          display_index: 0
+          share: 0.13513513513513514
+          level_shares: {2: 0.13524590163934427, 3: 0.13533834586466165, 4: 0.13541666666666666, 5: 0.13548387096774195,
+            6: 0.1347305389221557, 7: 0.1348314606741573, 8: 0.1349206349206349, 9: 0.135, 10: 0.13507109004739337, 12: 0.1351931330472103}
+        poise_mult: 0.1666
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: xifuliya_wind_breath}
+            state_add: xifuliya_wind_words
+            value: 1
+            cap: 10
+      - t: 0.2
+        mult: 0
+        condition:
+          state_min: {xifuliya_wind_words: 10}
+        mark_add: {wind: 1}
+        buff_ops:
+          - {at: hit_last, state_clear: xifuliya_wind_words}
+          - {at: hit_last, state_clear: xifuliya_bloom}
+          - {at: hit_last, state_set: xifuliya_wind_breath, value: 1, duration_sec: 15}
+          - at: hit_last
+            buff:
+              id: xifuliya-wind-breath
+              name: 风息
+              source: 西芙莉雅:交给露米吧
+              stat_channel: dmg_up
+              stage: stage3_flat
+              tags: [overlimit]
+              value: 0.18
+              duration_sec: 15
+      - t: 0.29
+        detached: true
+        condition: {on_field: true, not_state: xifuliya_lumi_auto}
+        skill_ref: {skill_id: 10700101, display_index: 2}
+        poise_mult: 0.08
+        buff_ops:
+          - {at: hit_last, state_set: xifuliya_lumi_auto, value: 1, duration_sec: 1}
+  # 10700102 p[4], 60 fps, max_frames=220, timestop_frames=0
+  a2:
+    full_duration: 1.25
+    cancel_to: {z: 0.383333333, a: 0.383333333, f: 0.283333333, r: 0.283333333, e: 0.283333333}
+    hits:
+      - t: 0.116666667
+        detached: true
+        launch_t: 0.116666667
+        element: wind
+        skill_ref:
+          skill_id: 10700101
+          display_index: 0
+          share: 0.13513513513513514
+          level_shares: {2: 0.13524590163934427, 3: 0.13533834586466165, 4: 0.13541666666666666, 5: 0.13548387096774195,
+            6: 0.1347305389221557, 7: 0.1348314606741573, 8: 0.1349206349206349, 9: 0.135, 10: 0.13507109004739337, 12: 0.1351931330472103}
+        poise_mult: 0.0958
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: xifuliya_wind_breath}
+            state_add: xifuliya_wind_words
+            value: 1
+            cap: 10
+      - t: 0.283333333
+        detached: true
+        launch_t: 0.283333333
+        element: wind
+        skill_ref:
+          skill_id: 10700101
+          display_index: 0
+          share: 0.13513513513513514
+          level_shares: {2: 0.13524590163934427, 3: 0.13533834586466165, 4: 0.13541666666666666, 5: 0.13548387096774195,
+            6: 0.1347305389221557, 7: 0.1348314606741573, 8: 0.1349206349206349, 9: 0.135, 10: 0.13507109004739337, 12: 0.1351931330472103}
+        poise_mult: 0.0958
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: xifuliya_wind_breath}
+            state_add: xifuliya_wind_words
+            value: 1
+            cap: 10
+      - t: 0.283333333
+        mult: 0
+        condition: &id001
+          state_min: {xifuliya_wind_words: 10}
+        mark_add: &id002 {wind: 1}
+        buff_ops: &id003
+          - {at: hit_last, state_clear: xifuliya_wind_words}
+          - {at: hit_last, state_clear: xifuliya_bloom}
+          - {at: hit_last, state_set: xifuliya_wind_breath, value: 1, duration_sec: 15}
+          - at: hit_last
+            buff:
+              id: xifuliya-wind-breath
+              name: 风息
+              source: 西芙莉雅:交给露米吧
+              stat_channel: dmg_up
+              stage: stage3_flat
+              tags: [overlimit]
+              value: 0.18
+              duration_sec: 15
+      - t: 0.283333333
+        mult: 0
+        condition: *id001
+        mark_add: *id002
+        buff_ops: *id003
+      - t: 0.38
+        detached: true
+        condition: {on_field: true, not_state: xifuliya_lumi_auto}
+        skill_ref: {skill_id: 10700101, display_index: 2}
+        poise_mult: 0.08
+        buff_ops:
+          - {at: hit_last, state_set: xifuliya_lumi_auto, value: 1, duration_sec: 1}
+  # 10700103 p[4], 60 fps, max_frames=230, timestop_frames=0
+  a3:
+    full_duration: 1.0
+    cancel_to: {z: 0.75, a: 1.0, f: 0.516666667, r: 0.516666667, e: 0.516666667}
+    hits:
+      - t: 0.516666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10700101
+          display_index: 0
+          share: 0.1981981981981982
+          level_shares: {2: 0.19836065573770492, 3: 0.19849624060150375, 4: 0.1986111111111111, 5: 0.19870967741935483,
+            6: 0.19760479041916168, 7: 0.19775280898876405, 8: 0.19788359788359788, 9: 0.198, 10: 0.1981042654028436,
+            12: 0.1982832618025751}
+        poise_mult: 0.1666
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: xifuliya_wind_breath}
+            state_add: xifuliya_wind_words
+            value: 1
+            cap: 10
+      - t: 0.516666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10700101
+          display_index: 0
+          share: 0.1981981981981982
+          level_shares: {2: 0.19836065573770492, 3: 0.19849624060150375, 4: 0.1986111111111111, 5: 0.19870967741935483,
+            6: 0.19760479041916168, 7: 0.19775280898876405, 8: 0.19788359788359788, 9: 0.198, 10: 0.1981042654028436,
+            12: 0.1982832618025751}
+        poise_mult: 0.1666
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: xifuliya_wind_breath}
+            state_add: xifuliya_wind_words
+            value: 1
+            cap: 10
+      - t: 0.516666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10700101
+          display_index: 0
+          share: 0.1981981981981982
+          level_shares: {2: 0.19836065573770492, 3: 0.19849624060150375, 4: 0.1986111111111111, 5: 0.19870967741935483,
+            6: 0.19760479041916168, 7: 0.19775280898876405, 8: 0.19788359788359788, 9: 0.198, 10: 0.1981042654028436,
+            12: 0.1982832618025751}
+        poise_mult: 0.1666
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: xifuliya_wind_breath}
+            state_add: xifuliya_wind_words
+            value: 1
+            cap: 10
+      - t: 0.516666667
+        mult: 0
+        condition: &id004
+          state_min: {xifuliya_wind_words: 10}
+        mark_add: &id005 {wind: 1}
+        buff_ops: &id006
+          - {at: hit_last, state_clear: xifuliya_wind_words}
+          - {at: hit_last, state_clear: xifuliya_bloom}
+          - {at: hit_last, state_set: xifuliya_wind_breath, value: 1, duration_sec: 15}
+          - at: hit_last
+            buff:
+              id: xifuliya-wind-breath
+              name: 风息
+              source: 西芙莉雅:交给露米吧
+              stat_channel: dmg_up
+              stage: stage3_flat
+              tags: [overlimit]
+              value: 0.18
+              duration_sec: 15
+      - t: 0.516666667
+        mult: 0
+        condition: *id004
+        mark_add: *id005
+        buff_ops: *id006
+      - t: 0.516666667
+        mult: 0
+        condition: *id004
+        mark_add: *id005
+        buff_ops: *id006
+      - t: 0.55
+        detached: true
+        condition: {on_field: true, not_state: xifuliya_lumi_auto}
+        skill_ref: {skill_id: 10700101, display_index: 2}
+        poise_mult: 0.08
+        buff_ops:
+          - {at: hit_last, state_set: xifuliya_lumi_auto, value: 1, duration_sec: 1}
+  # 10700102 p[0], 60 fps, max_frames=270, timestop_frames=0
+  a*:
+    full_duration: 1.166666667
+    cancel_to: {z: 0.6, a: 0.6, f: 0.35, r: 0.35, e: 0.35, a2: 0.6}
+    hits:
+      - t: 0.35
+        detached: true
+        launch_t: 0.35
+        element: wind
+        skill_ref:
+          skill_id: 10700101
+          display_index: 1
+          share: 1.0
+          level_shares: {2: 1.0057142857142858, 3: 1.0105263157894737, 4: 0.9904761904761905, 5: 0.9955555555555555,
+            7: 1.003921568627451, 8: 1.0074074074074073, 9: 0.993103448275862, 10: 0.9967213114754099, 12: 1.0029850746268656}
+        poise_mult: 0.3
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: xifuliya_wind_breath}
+            state_add: xifuliya_wind_words
+            value: 1
+            cap: 10
+      - t: 0.35
+        mult: 0
+        condition:
+          state_min: {xifuliya_wind_words: 10}
+        mark_add: {wind: 1}
+        buff_ops:
+          - {at: hit_last, state_clear: xifuliya_wind_words}
+          - {at: hit_last, state_clear: xifuliya_bloom}
+          - {at: hit_last, state_set: xifuliya_wind_breath, value: 1, duration_sec: 15}
+          - at: hit_last
+            buff:
+              id: xifuliya-wind-breath
+              name: 风息
+              source: 西芙莉雅:交给露米吧
+              stat_channel: dmg_up
+              stage: stage3_flat
+              tags: [overlimit]
+              value: 0.18
+              duration_sec: 15
+      - t: 0.38
+        detached: true
+        condition: {on_field: true, not_state: xifuliya_lumi_auto}
+        skill_ref: {skill_id: 10700101, display_index: 2}
+        poise_mult: 0.08
+        buff_ops:
+          - {at: hit_last, state_set: xifuliya_lumi_auto, value: 1, duration_sec: 1}
+  # 10700110 p[0], 60 fps, max_frames=165, timestop_frames=0
+  z:
+    full_duration: 1.0
+    cancel_to: {a: 0.633333333, z: 0.633333333, f: 1.0, r: 1.0, e: 1.0}
+    hits:
+      - t: 0.25
+        detached: true
+        launch_t: 0.25
+        element: wind
+        skill_ref: {skill_id: 10700101, display_index: 3, share: 0.5}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            condition: {has_state: xifuliya_wind_breath}
+            state_add: xifuliya_bloom
+            value: 1
+            cap: 4
+      - t: 0.25
+        detached: true
+        launch_t: 0.25
+        element: wind
+        skill_ref: {skill_id: 10700101, display_index: 3, share: 0.5}
+        poise_mult: 0.1583
+      - t: 0.4
+        detached: true
+        launch_t: 0.25
+        element: wood
+        condition:
+          has_state: xifuliya_wind_breath
+          state_min: {xifuliya_bloom: 4}
+        skill_ref: {skill_id: 10700101, display_index: 4, share: 1.0}
+        poise_mult: 0.1583
+        mark_consume:
+          - elements: [wind, wood]
+            max_count: 1
+          - elements: [wind, wood]
+            max_count: 1
+        buff_ops:
+          - {at: hit_last, state_clear: xifuliya_bloom}
+      - t: 0.466666667
+        detached: true
+        launch_t: 0.466666667
+        element: wind
+        skill_ref: {skill_id: 10700101, display_index: 3, share: 0.5}
+        poise_mult: 0.1583
+      - t: 0.466666667
+        detached: true
+        launch_t: 0.466666667
+        element: wind
+        skill_ref: {skill_id: 10700101, display_index: 3, share: 0.5}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            condition: {has_state: xifuliya_wind_breath}
+            state_add: xifuliya_bloom
+            value: 1
+            cap: 4
+      - t: 0.616666667
+        detached: true
+        launch_t: 0.466666667
+        element: wood
+        condition:
+          has_state: xifuliya_wind_breath
+          state_min: {xifuliya_bloom: 4}
+        skill_ref: {skill_id: 10700101, display_index: 4, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - {at: hit_last, state_clear: xifuliya_bloom}
+      - t: 0.78
+        detached: true
+        skill_ref: {skill_id: 10700101, display_index: 5}
+        poise_mult: 0.22
+  # 10700112 p[1], 60 fps, max_frames=277, timestop_frames=0
+  e:
+    skill_id: 10700112
+    full_duration: 2.583333333
+    cancel_to: {f: 1.033333333, r: 1.033333333, z: 1.95, a: 1.95, e: 2.583333333}
+    hits:
+      - t: 0.166666667
+        detached: true
+        element: wood
+        skill_ref: {skill_id: 10700112, display_index: 0, share: 0.25}
+        poise_mult: 0.1083
+        mark_consume:
+          - elements: [wood]
+            max_count: 1
+      - t: 0.35
+        detached: true
+        element: wood
+        skill_ref:
+          skill_id: 10700112
+          display_index: 1
+          share: 0.26666666666666666
+          level_shares: {2: 0.26506024096385544, 4: 0.2653061224489796, 6: 0.26548672566371684, 8: 0.265625, 10: 0.26573426573426573,
+            12: 0.26582278481012656}
+        poise_mult: 0.1083
+      - t: 0.65
+        detached: true
+        element: wood
+        skill_ref:
+          skill_id: 10700112
+          display_index: 1
+          share: 0.26666666666666666
+          level_shares: {2: 0.26506024096385544, 4: 0.2653061224489796, 6: 0.26548672566371684, 8: 0.265625, 10: 0.26573426573426573,
+            12: 0.26582278481012656}
+        poise_mult: 0.1083
+      - t: 0.95
+        detached: true
+        element: wood
+        skill_ref:
+          skill_id: 10700112
+          display_index: 1
+          share: 0.26666666666666666
+          level_shares: {2: 0.26506024096385544, 4: 0.2653061224489796, 6: 0.26548672566371684, 8: 0.265625, 10: 0.26573426573426573,
+            12: 0.26582278481012656}
+        poise_mult: 0.1083
+      - t: 1.5
+        detached: true
+        launch_t: 1.5
+        element: wind
+        skill_ref: {skill_id: 10700112, display_index: 2, share: 0.125}
+        poise_mult: 0.1083
+      - t: 1.515
+        detached: true
+        launch_t: 1.5
+        element: wind
+        skill_ref: {skill_id: 10700112, display_index: 2, share: 0.125}
+        poise_mult: 0.1083
+      - t: 1.515
+        detached: true
+        launch_t: 1.5
+        element: wind
+        skill_ref: {skill_id: 10700112, display_index: 2, share: 0.125}
+        poise_mult: 0.1083
+      - t: 1.515
+        detached: true
+        launch_t: 1.5
+        element: wind
+        skill_ref: {skill_id: 10700112, display_index: 2, share: 0.125}
+        poise_mult: 0.1083
+      - t: 1.53
+        detached: true
+        launch_t: 1.5
+        element: wind
+        skill_ref: {skill_id: 10700112, display_index: 2, share: 0.125}
+        poise_mult: 0.1083
+  # 10700113 p[0], 60 fps, max_frames=280, timestop_frames=132
+  r:
+    skill_id: 10700113
+    full_duration: 0.8
+    cancel_to: {a: 0.633333333, f: 0.633333333, r: 0.633333333, e: 0.633333333, z: 0.633333333, swap: 0.633333333}
+    hits:
+      - t: 0.016666667
+        element: wind
+        skill_ref: {skill_id: 10700113, display_index: 0, share: 0.375}
+        poise_mult: 0.1416
+        mark_consume:
+          - elements: [wind]
+            max_count: 1
+          - elements: [wind]
+            max_count: 1
+          - elements: [wood]
+            max_count: 1
+      - t: 0.15
+        element: wind
+        skill_ref: {skill_id: 10700113, display_index: 0, share: 0.125}
+        poise_mult: 0.1416
+      - t: 0.25
+        element: wind
+        skill_ref: {skill_id: 10700113, display_index: 0, share: 0.125}
+        poise_mult: 0.1416
+      - t: 0.35
+        element: wind
+        skill_ref: {skill_id: 10700113, display_index: 0, share: 0.125}
+        poise_mult: 0.1416
+      - t: 0.45
+        element: wind
+        skill_ref: {skill_id: 10700113, display_index: 0, share: 0.125}
+        poise_mult: 0.1416
+      - t: 0.55
+        element: wind
+        skill_ref: {skill_id: 10700113, display_index: 0, share: 0.125}
+        poise_mult: 0.1416
+        mark_consume:
+          - elements: [wood]
+            max_count: 1
+  # 10700121 p[0], 60 fps, max_frames=250, timestop_frames=60
+  intro:
+    skill_id: 10700121
+    full_duration: 0.766666667
+    cancel_to: {a: 0.766666667, f: 0.766666667, r: 0.766666667, e: 0.766666667, z: 0.766666667, swap: 0.766666667}
+    hits:
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10700121, display_index: 1, share: 0.75}
+        poise_mult: 0.0883
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10700121, display_index: 0, share: 1.3333333333333333}
+        poise_mult: 0.0883
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10700121, display_index: 1, share: 0.75}
+        poise_mult: 0.0883
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10700121, display_index: 0, share: 1.3333333333333333}
+        poise_mult: 0.0883
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10700121, display_index: 1, share: 0.75}
+        poise_mult: 0.0883
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10700121, display_index: 0, share: 1.3333333333333333}
+        poise_mult: 0.0883
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10700121, display_index: 1, share: 0.75}
+        poise_mult: 0.0883
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10700121, display_index: 0, share: 1.3333333333333333}
+        poise_mult: 0.0883
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10700121, display_index: 1, share: 0.75}
+        poise_mult: 0.0883
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10700121, display_index: 0, share: 1.3333333333333333}
+        poise_mult: 0.0883
+      - t: 0.0
+        mult: 0
+        mark_add: {wood: 1}
+  # 10700126 p[0], 60 fps, max_frames=260, timestop_frames=0
+  f:
+    full_duration: 0.833333333
+    hits:
+      - t: 0.666666667
+        element: wind
+        skill_ref: {skill_id: 10700112, display_index: 3, share: 1.0}
+        poise_mult: 0.4166
+    cancel_to: {z: 0.833333333, a: 0.833333333, f: 0.833333333, r: 0.833333333, e: 0.833333333}
+transitions: []

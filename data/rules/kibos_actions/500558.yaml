@@ -1,0 +1,69 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500558
+# 50055801 p[0], 60 fps, max_frames=310, timestop_frames=0
+q:
+  skill_id: 50055801
+  full_duration: 5.166666667
+  hits:
+    - t: 0.383333333
+      mult: 0
+      mark_add: {dark: 1}
+      tags: [q, dark]
+      detached: true
+    - t: 0.733333333
+      detached: true
+      tags: [q, dark]
+      element: dark
+      skill_ref:
+        skill_id: 50055801
+        display_index: 0
+        share: 0.1638418079096045
+        level_shares: {3: 0.16390977443609023}
+      poise_mult: 0.259
+    - t: 2.4
+      detached: true
+      tags: [q, dark]
+      element: dark
+      skill_ref:
+        skill_id: 50055801
+        display_index: 0
+        share: 0.1807909604519774
+        level_shares: {3: 0.18045112781954886}
+      poise_mult: 0.323
+small_skills:
+  - skill_id: 509005
+    full_duration: 2.15
+    hits:
+      - t: 0.833333333
+        detached: true
+        launch_t: 0.833333333
+        tags: [qs1, dark]
+        element: dark
+        skill_ref: {skill_id: 509005, display_index: 1, share: 1.0}
+        poise_mult: 0.031
+      - t: 1.233333333
+        detached: true
+        launch_t: 0.833333333
+        tags: [qs1, dark]
+        element: dark
+        skill_ref: {skill_id: 509005, display_index: 0, share: 1.0}
+        poise_mult: 0.021
+  - skill_id: 509002
+    full_duration: 2.066666667
+    hits:
+      - t: 0.75
+        detached: true
+        launch_t: 0.75
+        tags: [qs2, dark]
+        element: dark
+        skill_ref: {skill_id: 509002, display_index: 0, share: 1.0}
+        poise_mult: 0.035
+break_skill:
+  skill_id: 50055803
+  full_duration: 1.666666667
+  hits:
+    - t: 0.666666667
+      tags: [f, dark]
+      element: dark
+      skill_ref: {skill_id: 50055803, display_index: 0, share: 1.0}
+      poise_mult: 0.1

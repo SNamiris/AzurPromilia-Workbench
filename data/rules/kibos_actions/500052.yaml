@@ -1,0 +1,89 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500052
+# 50005202 p[0], 60 fps, max_frames=70, timestop_frames=0
+q:
+  skill_id: 50005202
+  full_duration: 1.166666667
+  hits:
+    - t: 0.483333333
+      detached: true
+      element: earth
+      tags: [q, earth]
+      skill_ref: {skill_id: 50005202, display_index: 0, share: 1.0}
+      poise_mult: 0.303
+    - t: 0.566666667
+      detached: true
+      element: earth
+      tags: [q, earth]
+      skill_ref: {skill_id: 50005202, display_index: 0, share: 1.0}
+      poise_mult: 0.303
+    - t: 0.666666667
+      detached: true
+      element: earth
+      tags: [q, earth]
+      skill_ref: {skill_id: 50005202, display_index: 0, share: 1.0}
+      poise_mult: 0.303
+    - t: 0.766666667
+      detached: true
+      element: earth
+      tags: [q, earth]
+      skill_ref: {skill_id: 50005202, display_index: 0, share: 1.0}
+      poise_mult: 0.303
+small_skills:
+  - skill_id: 506062
+    full_duration: 1.683333333
+    hits:
+      - t: 0.75
+        detached: true
+        launch_t: 0.75
+        element: earth
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506062, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+      - t: 1.95
+        detached: true
+        launch_t: 0.75
+        element: earth
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506062, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+      - t: 2.75
+        detached: true
+        launch_t: 0.75
+        element: earth
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506062, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+  - skill_id: 506032
+    full_duration: 1.683333333
+    hits:
+      - t: 0.75
+        detached: true
+        launch_t: 0.75
+        element: earth
+        tags: [qs2, earth]
+        skill_ref: {skill_id: 506032, display_index: 0, share: 1.0}
+        poise_mult: 0.012
+      - t: 1.75
+        detached: true
+        launch_t: 0.75
+        element: earth
+        tags: [qs2, earth]
+        skill_ref: {skill_id: 506032, display_index: 0, share: 1.0}
+        poise_mult: 0.012
+      - t: 2.75
+        detached: true
+        launch_t: 0.75
+        element: earth
+        tags: [qs2, earth]
+        skill_ref: {skill_id: 506032, display_index: 0, share: 1.0}
+        poise_mult: 0.012
+break_skill:
+  skill_id: 50005204
+  full_duration: 2.333333333
+  hits:
+    - t: 0.666666667
+      element: earth
+      tags: [f, earth]
+      skill_ref: {skill_id: 50005204, display_index: 0, share: 1.0}
+      poise_mult: 0.1

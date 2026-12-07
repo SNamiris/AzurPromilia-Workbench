@@ -1,0 +1,275 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500819
+# 50081901 p[0], 60 fps, max_frames=79, timestop_frames=0
+q:
+  skill_id: 50081901
+  full_duration: 1.316666667
+  hits:
+    - t: 0.483333333
+      detached: true
+      launch_t: 0.483333333
+      element: thunder
+      scaling_stat: atk
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50081901, display_index: 0, share: 1.0}
+      poise_mult: 0.0
+    - t: 5.483333333
+      detached: true
+      launch_t: 0.483333333
+      element: thunder
+      scaling_stat: atk
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50081901, display_index: 0, share: 1.0}
+      poise_mult: 0.0
+    - t: 10.483333333
+      detached: true
+      launch_t: 0.483333333
+      element: thunder
+      scaling_stat: atk
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50081901, display_index: 0, share: 1.0}
+      poise_mult: 0.0
+    - t: 15.483333333
+      detached: true
+      launch_t: 0.483333333
+      element: thunder
+      scaling_stat: atk
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50081901, display_index: 0, share: 1.0}
+      poise_mult: 0.0
+small_skills:
+  - skill_id: 507082
+    full_duration: 1.0
+    buff_ops:
+      - {at: cast, state_clear: kibo_507082_enhanced}
+      - {at: cast, state_add: kibo_507082_casts, value: 1}
+      - at: cast
+        condition:
+          state_min: {kibo_507082_casts: 6}
+        state_set: kibo_507082_enhanced
+      - at: cast
+        condition: {has_state: kibo_507082_enhanced}
+        state_clear: kibo_507082_casts
+    hits:
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.266666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.34
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: &id001 {skill_id: 507082, display_index: 0}
+        condition: &id002 {not_state: kibo_507082_enhanced}
+        tags: &id003 [qs1, thunder]
+        poise_mult: 0.0375
+      - t: 0.34
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: &id004 {skill_id: 507082, display_index: 1}
+        condition: &id005 {has_state: kibo_507082_enhanced}
+        tags: &id006 [qs1, thunder]
+        poise_mult: 0.017647
+      - t: 0.366666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.37
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id001
+        condition: *id002
+        tags: *id003
+        poise_mult: 0.0375
+      - t: 0.39
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id001
+        condition: *id002
+        tags: *id003
+        poise_mult: 0.0375
+      - t: 0.42
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id001
+        condition: *id002
+        tags: *id003
+        poise_mult: 0.0375
+      - t: 0.44
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id004
+        condition: *id005
+        tags: *id006
+        poise_mult: 0.017647
+      - t: 0.466666667
+        detached: true
+        launch_t: 0.166666667
+        element: thunder
+        scaling_stat: atk
+        condition: {has_state: kibo_507082_enhanced}
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.54
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id004
+        condition: *id005
+        tags: *id006
+        poise_mult: 0.017647
+      - t: 0.56
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id001
+        condition: *id002
+        tags: *id003
+        poise_mult: 0.0375
+      - t: 0.59
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id001
+        condition: *id002
+        tags: *id003
+        poise_mult: 0.0375
+      - t: 0.61
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id001
+        condition: *id002
+        tags: *id003
+        poise_mult: 0.0375
+      - t: 0.64
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id001
+        condition: *id002
+        tags: *id003
+        poise_mult: 0.0375
+      - t: 0.64
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id004
+        condition: *id005
+        tags: *id006
+        poise_mult: 0.017647
+      - t: 0.74
+        detached: true
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id004
+        condition: *id005
+        tags: *id006
+        poise_mult: 0.017647
+break_skill:
+  skill_id: 50081904
+  full_duration: 1.5
+  hits:
+    - t: 0.666666667
+      element: thunder
+      scaling_stat: atk
+      tags: [f, thunder]
+      skill_ref: {skill_id: 50081904, display_index: 0, share: 1.0}
+      poise_mult: 0.1

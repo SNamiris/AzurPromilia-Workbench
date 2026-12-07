@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "azurpromilia-workbench"
+version = "0.1.0"
+description = "《蓝色星原：旅谣》面板与战斗计算工作台"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.2,<3",
+    "pydantic>=2.12,<3",
+    "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.128,<1", "uvicorn>=0.40,<1"]
+dev = ["pytest>=9,<10", "httpx>=0.28,<1", "ruff>=0.11,<1", "build>=1.2,<2"]
+
+[project.scripts]
+ap-workbench = "ap_workbench.cli.main:main"
+
+[tool.hatch.build]
+exclude = ["**/__pycache__", "*.pyc", "/web/node_modules", "/web/.pnpm-store", "/web/dist"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ap_workbench"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data/registry" = "ap_workbench/_assets/registry"
+"data/presets" = "ap_workbench/_assets/presets"
+
+[tool.hatch.build.targets.sdist]
+only-include = [".gitattributes", ".gitignore", "LICENSE", "README.md", "pyproject.toml", "src", "data", "docs", "scripts", "tests", "web"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

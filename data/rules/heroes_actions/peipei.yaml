@@ -1,0 +1,425 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+hero_ids: [101008]
+actions:
+  # 10100801 p[0], 60 fps, max_frames=165, timestop_frames=0
+  a1:
+    full_duration: 0.4
+    cancel_to: {a2: 0.25}
+    hits:
+      - t: 0.183333333
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.07763975155279502
+          level_shares: {2: 0.07768361581920905, 3: 0.07772020725388601, 4: 0.07756563245823389, 5: 0.07760532150776053,
+            7: 0.07766990291262135, 8: 0.07769652650822668, 9: 0.07758620689655173, 10: 0.07761437908496732, 12: 0.07766272189349112}
+        poise_mult: 0.125
+  # 10100802 p[0], 60 fps, max_frames=150, timestop_frames=0
+  a2:
+    full_duration: 0.75
+    cancel_to: {a3: 0.583333333}
+    hits:
+      - t: 0.183333333
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.046583850931677016
+          level_shares: {2: 0.046610169491525424, 3: 0.046632124352331605, 4: 0.046539379474940336, 5: 0.04656319290465632,
+            7: 0.04660194174757282, 8: 0.04661791590493602, 9: 0.04655172413793104, 10: 0.04656862745098039, 12: 0.04659763313609468}
+        poise_mult: 0.1458
+      - t: 0.5
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.12422360248447205
+          level_shares: {2: 0.12429378531073447, 3: 0.12435233160621761, 4: 0.12410501193317422, 5: 0.12416851441241686,
+            7: 0.12427184466019417, 8: 0.12431444241316271, 9: 0.12413793103448276, 10: 0.12418300653594772, 12: 0.1242603550295858}
+        poise_mult: 0.1458
+  # 10100803 p[0], 60 fps, max_frames=230, timestop_frames=0
+  a3:
+    full_duration: 0.75
+    cancel_to: {a4: 0.6}
+    hits:
+      - t: 0.15
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.024844720496894408
+          level_shares: {2: 0.024858757062146894, 3: 0.024870466321243522, 4: 0.024821002386634844, 5: 0.02483370288248337,
+            7: 0.024854368932038837, 8: 0.02486288848263254, 9: 0.02482758620689655, 10: 0.02483660130718954, 12: 0.02485207100591716}
+        poise_mult: 0.075
+      - t: 0.233333333
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.024844720496894408
+          level_shares: {2: 0.024858757062146894, 3: 0.024870466321243522, 4: 0.024821002386634844, 5: 0.02483370288248337,
+            7: 0.024854368932038837, 8: 0.02486288848263254, 9: 0.02482758620689655, 10: 0.02483660130718954, 12: 0.02485207100591716}
+        poise_mult: 0.075
+      - t: 0.316666667
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.024844720496894408
+          level_shares: {2: 0.024858757062146894, 3: 0.024870466321243522, 4: 0.024821002386634844, 5: 0.02483370288248337,
+            7: 0.024854368932038837, 8: 0.02486288848263254, 9: 0.02482758620689655, 10: 0.02483660130718954, 12: 0.02485207100591716}
+        poise_mult: 0.075
+      - t: 0.433333333
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.12422360248447205
+          level_shares: {2: 0.12429378531073447, 3: 0.12435233160621761, 4: 0.12410501193317422, 5: 0.12416851441241686,
+            7: 0.12427184466019417, 8: 0.12431444241316271, 9: 0.12413793103448276, 10: 0.12418300653594772, 12: 0.1242603550295858}
+        poise_mult: 0.075
+  # 10100804 p[0], 60 fps, max_frames=313, timestop_frames=0
+  a4:
+    full_duration: 1.716666667
+    cancel_to: {}
+    hits:
+      - t: 0.316666667
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.046583850931677016
+          level_shares: {2: 0.046610169491525424, 3: 0.046632124352331605, 4: 0.046539379474940336, 5: 0.04656319290465632,
+            7: 0.04660194174757282, 8: 0.04661791590493602, 9: 0.04655172413793104, 10: 0.04656862745098039, 12: 0.04659763313609468}
+        poise_mult: 0.1107
+      - t: 0.6
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.046583850931677016
+          level_shares: {2: 0.046610169491525424, 3: 0.046632124352331605, 4: 0.046539379474940336, 5: 0.04656319290465632,
+            7: 0.04660194174757282, 8: 0.04661791590493602, 9: 0.04655172413793104, 10: 0.04656862745098039, 12: 0.04659763313609468}
+        poise_mult: 0.1107
+      - t: 1.266666667
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.18633540372670807
+          level_shares: {2: 0.1864406779661017, 3: 0.18652849740932642, 4: 0.18615751789976134, 5: 0.18625277161862527,
+            7: 0.18640776699029127, 8: 0.18647166361974407, 9: 0.18620689655172415, 10: 0.18627450980392157, 12: 0.1863905325443787}
+        poise_mult: 0.1107
+      - t: 1.366666667
+        detached: true
+        launch_t: 1.266666667
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 0
+          share: 0.06832298136645963
+          level_shares: {2: 0.06836158192090395, 3: 0.06839378238341969, 4: 0.06825775656324583, 5: 0.06829268292682927,
+            7: 0.0683495145631068, 8: 0.06837294332723949, 9: 0.06827586206896552, 10: 0.06830065359477124, 12: 0.0683431952662722}
+        poise_mult: 0.1107
+  # 10100810 p[0], 60 fps, max_frames=203, timestop_frames=0
+  z:
+    full_duration: 1.0
+    cancel_to: {a: 0.916666667, f: 0.916666667, r: 1.0, e: 1.0, z: 1.0}
+    hits:
+      - t: 0.2
+        element: earth
+        skill_ref: {skill_id: 10100801, display_index: 1, share: 0.16666666666666666}
+        poise_mult: 0.1145
+      - t: 0.3
+        element: earth
+        skill_ref: {skill_id: 10100801, display_index: 1, share: 0.16666666666666666}
+        poise_mult: 0.1145
+      - t: 0.4
+        element: earth
+        skill_ref: {skill_id: 10100801, display_index: 1, share: 0.16666666666666666}
+        poise_mult: 0.1145
+      - t: 0.766666667
+        element: earth
+        skill_ref: {skill_id: 10100801, display_index: 1, share: 0.5}
+        poise_mult: 0.1145
+  # 10100843 p[2], 60 fps, max_frames=317, timestop_frames=0 / 10100843 p[3], 60 fps, max_frames=325, timestop_frames=0
+  z*:
+    full_duration: 2.8
+    repeat_unit_duration: 2.8
+    default_repeat_count: 4
+    preserve_combo: true
+    cancel_to: {z: 2.666666667, f: 2.8, r: 2.8, e: 2.8, swap: 2.75}
+    hits:
+      - t: 0.216666667
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10100801, display_index: 3, share: 0.10526315789473684}
+        poise_mult: 0.15
+      - t: 0.416666667
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10100801, display_index: 3, share: 0.10526315789473684}
+        poise_mult: 0.15
+      - t: 0.9
+        detached: true
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 2
+          share: 0.06857142857142857
+          level_shares: {2: 0.06853582554517133, 4: 0.06854130052724078, 6: 0.06854531607006854, 8: 0.06854838709677419,
+            10: 0.06855081178592905, 12: 0.06855277475516866}
+        poise_mult: 0.15
+        branches:
+          - condition:
+              any_element_marks: [earth, light]
+              min_marks: 2
+            skill_ref: {skill_id: 10100801, display_index: 2, share: 0.08228571428571428}
+      - t: 0.966666667
+        detached: true
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 2
+          share: 0.06857142857142857
+          level_shares: {2: 0.06853582554517133, 4: 0.06854130052724078, 6: 0.06854531607006854, 8: 0.06854838709677419,
+            10: 0.06855081178592905, 12: 0.06855277475516866}
+        poise_mult: 0.15
+        branches:
+          - condition:
+              any_element_marks: [earth, light]
+              min_marks: 2
+            skill_ref: {skill_id: 10100801, display_index: 2, share: 0.08228571428571428}
+      - t: 1.566666667
+        detached: true
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 2
+          share: 0.05714285714285714
+          level_shares: {2: 0.05711318795430945, 4: 0.05711775043936731, 6: 0.05712109672505712, 8: 0.05712365591397849,
+            10: 0.057125676488274206, 12: 0.057127312295973884}
+        poise_mult: 0.1111
+        branches:
+          - condition:
+              any_element_marks: [earth, light]
+              min_marks: 2
+            skill_ref: {skill_id: 10100801, display_index: 2, share: 0.06857142857142856}
+      - t: 1.75
+        detached: true
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 2
+          share: 0.05714285714285714
+          level_shares: {2: 0.05711318795430945, 4: 0.05711775043936731, 6: 0.05712109672505712, 8: 0.05712365591397849,
+            10: 0.057125676488274206, 12: 0.057127312295973884}
+        poise_mult: 0.1111
+        branches:
+          - condition:
+              any_element_marks: [earth, light]
+              min_marks: 2
+            skill_ref: {skill_id: 10100801, display_index: 2, share: 0.06857142857142856}
+      - t: 1.85
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10100801, display_index: 3, share: 0.08771929824561403}
+        poise_mult: 0.1111
+      - t: 1.95
+        detached: true
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 2
+          share: 0.05714285714285714
+          level_shares: {2: 0.05711318795430945, 4: 0.05711775043936731, 6: 0.05712109672505712, 8: 0.05712365591397849,
+            10: 0.057125676488274206, 12: 0.057127312295973884}
+        poise_mult: 0.1111
+        branches:
+          - condition:
+              any_element_marks: [earth, light]
+              min_marks: 2
+            skill_ref: {skill_id: 10100801, display_index: 2, share: 0.06857142857142856}
+      - t: 2.05
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10100801, display_index: 3, share: 0.08771929824561403}
+        poise_mult: 0.1111
+      - t: 2.15
+        detached: true
+        element: earth
+        skill_ref:
+          skill_id: 10100801
+          display_index: 2
+          share: 0.05714285714285714
+          level_shares: {2: 0.05711318795430945, 4: 0.05711775043936731, 6: 0.05712109672505712, 8: 0.05712365591397849,
+            10: 0.057125676488274206, 12: 0.057127312295973884}
+        poise_mult: 0.1111
+        branches:
+          - condition:
+              any_element_marks: [earth, light]
+              min_marks: 2
+            skill_ref: {skill_id: 10100801, display_index: 2, share: 0.06857142857142856}
+      - t: 2.516666667
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10100801, display_index: 3, share: 0.08771929824561403}
+        poise_mult: 0.1111
+      - t: 2.583333334
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10100801, display_index: 3, share: 0.08771929824561403}
+        poise_mult: 0.1111
+        buff_ops:
+          - at: hit_last
+            buff: {id: peipei-chivalry, name: 侠气纵横, source: '佩佩:z*', stat_channel: def_pen_pct, stage: stage3_flat, value: 0.08,
+              duration_sec: 15, max_stacks: 3, stack_rule: stack}
+  # 10100812 p[0], 60 fps, max_frames=350, timestop_frames=0
+  e:
+    skill_id: 10100812
+    full_duration: 1.666666667
+    cancel_to: {a: 1.666666667, f: 1.666666667, r: 1.666666667, e: 1.666666667, z: 1.666666667, swap: 1.666666667}
+    hits:
+      - t: 0.183333333
+        detached: true
+        element: earth
+        skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.0757
+      - t: 0.3
+        detached: true
+        element: earth
+        skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.0757
+      - t: 0.416666667
+        detached: true
+        element: earth
+        skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.0757
+      - t: 0.533333333
+        detached: true
+        element: earth
+        skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.0757
+      - t: 0.65
+        detached: true
+        element: earth
+        skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.0757
+      - t: 0.766666667
+        detached: true
+        element: earth
+        skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.0757
+      - t: 0.883333333
+        detached: true
+        element: earth
+        skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.0757
+        mark_add: {earth: 1}
+      - t: 1.166666667
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10100812, display_index: 1, share: 0.5555555555555556}
+        poise_mult: 0.0757
+      - t: 1.25
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10100812, display_index: 1, share: 0.2222222222222222}
+        poise_mult: 0.0757
+      - t: 1.35
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10100812, display_index: 1, share: 0.2222222222222222}
+        poise_mult: 0.0757
+      - t: 1.45
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10100812, display_index: 1, share: 0.2222222222222222}
+        poise_mult: 0.0757
+    buff_ops:
+      - {at: cast, state_set: yinyang, value: 1, duration_sec: 15}
+  # 10100813 p[0], 60 fps, max_frames=330, timestop_frames=167
+  r:
+    skill_id: 10100813
+    full_duration: 1.383333333
+    cancel_to: {a: 1.133333333, f: 1.133333333, r: 1.133333333, e: 1.133333333, z: 1.133333333, swap: 1.05}
+    hits:
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref:
+          skill_id: 10100813
+          display_index: 1
+          share: 0.2
+          level_shares: {2: 0.19975786924939468, 4: 0.19979508196721313, 6: 0.19982238010657194, 8: 0.19984326018808776,
+            10: 0.19985974754558206, 12: 0.1998730964467005}
+        poise_mult: 0.2447
+      - t: 0.683333333
+        element: light
+        skill_ref:
+          skill_id: 10100813
+          display_index: 1
+          share: 0.6666666666666666
+          level_shares: {2: 0.6658595641646489, 4: 0.6659836065573771, 6: 0.6660746003552398, 8: 0.6661442006269592,
+            10: 0.6661991584852734, 12: 0.666243654822335}
+        poise_mult: 0.2447
+      - t: 0.883333333
+        element: light
+        skill_ref:
+          skill_id: 10100813
+          display_index: 1
+          share: 0.3333333333333333
+          level_shares: {2: 0.33292978208232443, 4: 0.33299180327868855, 6: 0.3330373001776199, 8: 0.3330721003134796,
+            10: 0.3330995792426367, 12: 0.3331218274111675}
+        poise_mult: 0.2447
+        mark_add: {earth: 1}
+      - t: 0.983333333
+        element: earth
+        skill_ref: {skill_id: 10100813, display_index: 0, share: 0.13157894736842105}
+        poise_mult: 0.2447
+        branches:
+          - condition:
+              any_element_marks: [earth, light]
+              min_marks: 2
+            skill_ref: {skill_id: 10100813, share: 0.17105263157894737}
+    buff_ops:
+      - {at: cast, state_set: yinyang, value: 1, duration_sec: 15}
+  # 10100821 p[0], 60 fps, max_frames=271, timestop_frames=50
+  intro:
+    skill_id: 10100821
+    full_duration: 1.166666667
+    hits:
+      - t: 0.166666667
+        element: earth
+        skill_ref: {skill_id: 10100821, display_index: 0, share: 0.4}
+        poise_mult: 0.2187
+      - t: 0.216666667
+        element: earth
+        skill_ref: {skill_id: 10100821, display_index: 0, share: 0.2}
+        poise_mult: 0.2187
+      - t: 0.266666667
+        element: earth
+        skill_ref: {skill_id: 10100821, display_index: 0, share: 0.2}
+        poise_mult: 0.2187
+      - t: 0.316666667
+        element: earth
+        skill_ref: {skill_id: 10100821, display_index: 0, share: 0.2}
+        poise_mult: 0.2187
+        mark_add: {earth: 1}
+    cancel_to: {f: 0.916666667, r: 0.916666667, e: 0.916666667, z: 0.916666667, a: 1.166666667, swap: 0.5}
+  # 10100826 p[0], 60 fps, max_frames=203, timestop_frames=0
+  f:
+    full_duration: 1.0
+    hits:
+      - t: 0.666666667
+        element: earth
+        skill_ref: {skill_id: 10100812, display_index: 2, share: 1.0}
+        poise_mult: 0.5
+    cancel_to: {a: 1.0, f: 1.0, r: 1.0, e: 1.0, z: 1.0}
+transitions:
+  - {prev: e, next: z, override_action: z*, require_state: yinyang}
+  - {prev: r, next: z, override_action: z*, require_state: yinyang}
+  - {prev: a, next: z, override_action: z*, require_state: yinyang}
+  - {prev: intro, next: z, override_action: z*, require_state: yinyang}

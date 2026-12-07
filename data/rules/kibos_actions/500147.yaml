@@ -1,0 +1,107 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500147
+# 50014701 p[0], 60 fps, max_frames=135, timestop_frames=0
+q:
+  skill_id: 50014701
+  full_duration: 2.25
+  hits:
+    - t: 0.433333333
+      detached: true
+      element: wood
+      scaling_stat: atk
+      tags: [q, wood]
+      skill_ref: {skill_id: 50014701, display_index: 0, share: 1.0}
+      poise_mult: 0.539
+      mark_consume:
+        - elements: [wood]
+          max_count: 1
+          trigger_overlimit: false
+    - t: 0.533333333
+      detached: true
+      element: wood
+      scaling_stat: atk
+      tags: [q, wood]
+      skill_ref: {skill_id: 50014701, display_index: 0, share: 1.0}
+      poise_mult: 0.539
+    - t: 0.633333333
+      detached: true
+      element: wood
+      scaling_stat: atk
+      tags: [q, wood]
+      skill_ref: {skill_id: 50014701, display_index: 0, share: 1.0}
+      poise_mult: 0.539
+small_skills:
+  - skill_id: 505121
+    full_duration: 0.833333333
+    hits:
+      - t: 0.733333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        scaling_stat: atk
+        tags: [qs1, wood]
+        skill_ref: {skill_id: 505121, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 3.233333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        scaling_stat: atk
+        tags: [qs1, wood]
+        skill_ref: {skill_id: 505121, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 5.733333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        scaling_stat: atk
+        tags: [qs1, wood]
+        skill_ref: {skill_id: 505121, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 8.233333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        scaling_stat: atk
+        tags: [qs1, wood]
+        skill_ref: {skill_id: 505121, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+  - skill_id: 505111
+    full_duration: 0.916666667
+    hits:
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        element: wood
+        scaling_stat: atk
+        tags: [qs2, wood]
+        skill_ref: {skill_id: 505111, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.316666667
+        element: wood
+        scaling_stat: atk
+        tags: [qs2, wood]
+        skill_ref: {skill_id: 505111, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+      - t: 0.466666667
+        detached: true
+        launch_t: 0.316666667
+        element: wood
+        scaling_stat: atk
+        tags: [qs2, wood]
+        skill_ref: {skill_id: 505111, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+break_skill:
+  skill_id: 50014704
+  full_duration: 1.683333333
+  hits:
+    - t: 0.616666667
+      detached: true
+      launch_t: 0.616666667
+      element: wood
+      scaling_stat: atk
+      tags: [f, wood]
+      skill_ref: {skill_id: 50014704, display_index: 0, share: 1.0}
+      poise_mult: 0.1

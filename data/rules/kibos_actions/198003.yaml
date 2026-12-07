@@ -1,0 +1,192 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 198003
+# 50053701 p[0], 60 fps, max_frames=830, timestop_frames=99
+q:
+  skill_id: 50053701
+  full_duration: 13.833333333
+  hits:
+    - t: 0.5
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 1
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 1.5
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 2
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 2.5
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 3
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 3.5
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 4
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 4.5
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 5
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 5.5
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 6
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 6.5
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 7
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+    - t: 7.5
+      detached: true
+      element: light
+      scaling_stat: max_hp
+      mult: 0
+      heal: true
+      poise_mult: 0
+      tags: [q, light]
+small_skills:
+  - skill_id: 504005
+    full_duration: 2.333333333
+    hits:
+      - t: 1.0
+        detached: true
+        launch_t: 1.0
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504005, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 1.25
+        detached: true
+        launch_t: 1.25
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504005, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 1.5
+        detached: true
+        launch_t: 1.5
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504005, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 1.75
+        detached: true
+        launch_t: 1.75
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504005, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 2.166666667
+        detached: true
+        launch_t: 2.166666667
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504005, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 2.166666667
+        detached: true
+        launch_t: 2.166666667
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504005, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+  - skill_id: 509002
+    full_duration: 2.066666667
+    hits:
+      - t: 0.75
+        detached: true
+        launch_t: 0.75
+        element: dark
+        tags: [qs2, dark]
+        skill_ref: {skill_id: 509002, display_index: 0, share: 1.0}
+        poise_mult: 0.035
+break_skill:
+  skill_id: 50053704
+  full_duration: 1.75
+  hits:
+    - t: 0.666666667
+      element: light
+      tags: [f, light]
+      skill_ref: {skill_id: 50053704, display_index: 0, share: 1.0}
+      poise_mult: 0.1

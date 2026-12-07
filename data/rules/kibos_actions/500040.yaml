@@ -1,0 +1,53 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500040
+# 50004002 p[0], 60 fps, max_frames=118, timestop_frames=0
+q:
+  skill_id: 50004002
+  full_duration: 1.966666667
+  hits:
+    - t: 0.983333333
+      detached: true
+      element: earth
+      tags: [q, earth]
+      skill_ref: {skill_id: 50004002, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.539
+    - t: 1.05
+      detached: true
+      element: earth
+      tags: [q, earth]
+      skill_ref: {skill_id: 50004002, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.539
+    - t: 1.133333333
+      detached: true
+      element: earth
+      tags: [q, earth]
+      skill_ref: {skill_id: 50004002, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.539
+small_skills:
+  - skill_id: 506004
+    full_duration: 1.166666667
+    hits:
+      - t: 0.75
+        element: earth
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506004, display_index: 0, share: 1.0}
+        poise_mult: 0.052
+  - skill_id: 506001
+    full_duration: 1.0
+    hits:
+      - t: 0.75
+        detached: true
+        launch_t: 0.75
+        element: earth
+        tags: [qs2, earth]
+        skill_ref: {skill_id: 506001, display_index: 0, share: 1.0}
+        poise_mult: 0.052
+break_skill:
+  skill_id: 50004004
+  full_duration: 1.416666667
+  hits:
+    - t: 0.666666667
+      element: earth
+      tags: [f, earth]
+      skill_ref: {skill_id: 50004004, display_index: 0, share: 1.0}
+      poise_mult: 0.1

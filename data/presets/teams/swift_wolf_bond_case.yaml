@@ -1,0 +1,15 @@
+slots:
+  - hero: {hero_id: 101003, level: 100, rank: 12, rank_star_gifts: [1, 2, 3, 4, 5], favorability: 10}
+    equips:
+      pieces:
+        - {equip_id: 1469611, slot: 1, level: 15, quality: 5, star: 0}
+    soulessence: {soulessence_id: 10241, level: 100, grade: 1}
+    kibo:
+      pet_id: 500001
+      level: 100
+      starsoul_stage: 6
+      favorability: 10
+      potentials: {atk: D, def_: D, max_hp: D, mastery: D, break_value: D, cri: F}
+      factors:
+        1: 532051 # 凌厉·优良，奇波特技触发
+        2: 533818 # 大力士，+10% 攻和 +170 超限

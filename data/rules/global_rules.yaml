@@ -1,0 +1,128 @@
+abyss_buffs:
+  1010001: # 迅岚
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: elem_dmg_up, tags: [wind], target: team, value: 0.20}]
+  1010002: # 燎锋
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: elem_dmg_up, tags: [fire], target: team, value: 0.20}]
+  1010003: # 破势
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: break_eff, target: team, value: 0.30}]
+  1010004: # 极锐
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: cri, target: team, value: 0.15}
+          - {channel: cri_dmg, target: team, value: 0.30}
+  1010005: # 锐进
+    triggers:
+      - event: on_crit
+        condition: {actor: active_hero}
+        effects: [{channel: dmg_up, tags: [a, z], value: 0.05, stacks: 5, duration: 15}]
+  1010006: # 同调
+    triggers:
+      - event: on_gain_mark
+        effects: [{channel: dmg_up, target: team, value: 0.08, stacks: 3, duration: 24}]
+  1010007: # 共鸣
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: energy_restore, stage: special, target: team, value: 5}]
+  1020001: # 焚风
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: elem_dmg_up, tags: [wind], target: team, value: 0.25}
+          - {channel: elem_dmg_up, tags: [fire], target: team, value: 0.25}
+  1020002: # 溃伤
+    triggers:
+      - event: always_in_combat
+        condition: {target_is_broken: true}
+        effects: [{channel: broken_damage_multiplier, stage: special, target: enemy, value: 2.20}]
+  1020003: # 增谐
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: mastery, target: team, value: 200}]
+  1020004: # 星馈
+    triggers:
+      - event: on_cast
+        condition: {action: z, after_action: f, within_sec: 3, cooldown_sec: 30}
+        effects: [{channel: energy_restore, stage: special, target: team, value: 10}]
+  1020005: # 聚蓄
+    triggers:
+      - event: on_apply_mark
+        effects: [{channel: mastery, value: 50, stacks: 5, duration: 24}]
+  1020006: # 协动
+    triggers:
+      - event: on_cast
+        condition: {action: q, recipient: active_hero}
+        effects: [{channel: break_eff, value: 0.30, duration: 15}]
+  1020007: # 援护
+    triggers:
+      - event: on_cast
+        condition: {action: e, professions: [4, 5]}
+        effects: [{channel: dmg_down, target: team, value: 0.50, duration: 20}]
+  1030001: # 蓄击
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: mastery, stage: stage3_pct, target: team, value: 0.10}]
+      - event: on_cast
+        condition: {action: r}
+        effects: [{channel: dmg_up, tags: [z], value: 0.20, duration: 15}]
+  1101001: &shadow_wind # 晦风
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: restraint_bonus, stage: special, target: enemy, value: 0.15}
+          - {channel: elem_dmg_down, tags: [wind], target: enemy, value: -0.20}
+          - {channel: elem_dmg_down, tags: [dark], target: enemy, value: -0.20}
+  1101101: *shadow_wind
+  2030001: # 超谐
+    triggers:
+      - event: on_overlimit
+        condition: {elements: [wind, light]}
+        effects: [{channel: mastery, value: 50, duration: 18, stacks: 5}]
+  2030002: # 蓄势
+    triggers:
+      - event: on_hit
+        condition: {elements: [light, earth]}
+        effects: [{channel: cri_dmg, value: 0.50, duration: 10}]
+  2030003: # 谐动
+    triggers:
+      - event: always_in_combat
+        condition: {has_mark: wind}
+        effects: [{channel: elem_dmg_up, tags: [a, wind], target: team, value: 0.30}]
+      - event: always_in_combat
+        condition: {has_mark: fire}
+        effects: [{channel: elem_dmg_up, tags: [a, fire], target: team, value: 0.30}]
+  2101001: &overlimit # 破限
+    triggers:
+      - event: on_overlimit
+        condition: {elements: [wind, light, fire]}
+        effects: [{channel: mastery, value: 75, duration: 15, stacks: 5}]
+  2101002: # 叠进
+    triggers:
+      - event: on_cast
+        condition: {actions: [a, z]}
+        effects:
+          - {channel: cri, value: 0.02, duration: 12, stacks: 6}
+          - {channel: cri_dmg, value: 0.04, duration: 12, stacks: 6}
+  2101003: # 奇技
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: dmg_up, value: 0.12, duration: 24}]
+  2101101: *overlimit
+  2101102: # 联协
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: elem_dmg_up, value: 0.30, duration: 24}]
+  2101103: # 暴势
+    triggers:
+      - event: on_cast
+        condition: {actions: [e, r]}
+        effects: [{channel: dmg_up, tags: [a], value: 0.20, duration: 30, stacks: 2}]

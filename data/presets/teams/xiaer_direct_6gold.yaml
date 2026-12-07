@@ -1,0 +1,41 @@
+# 《夏尔配队》纯直伤 #01。Lv100、0 弦与 1 阶五星灵子，四件满强化金装。
+slots:
+  - hero: {hero_id: 109002, level: 100, rank: 12, favorability: 10} # 夏儿
+    equips:
+      pieces: # 藏锋破势
+        - {equip_id: 1461711, slot: 2, level: 15, star: 6}
+        - {equip_id: 1461811, slot: 3, level: 15, star: 6}
+        - {equip_id: 1461911, slot: 4, level: 15, star: 6}
+        - {equip_id: 1462211, slot: 5, level: 15, star: 6}
+    soulessence: {soulessence_id: 10071, level: 100, grade: 1} # 羽夜的思念
+    kibo:
+      pet_id: 500364 # 阿玛尔蒂亚
+      starsoul_stage: 6
+      potentials: {atk: SSS, def_: B, max_hp: B, mastery: SS, break_value: B, cri: SS}
+      factors: {1: 532082, 2: 533818, 3: 533099, 4: 533825, 5: 533036, 6: 533069, 7: 533054, 8: 533098}
+  - hero: {hero_id: 101014, level: 100, rank: 12, favorability: 10} # 兰香子
+    equips:
+      pieces: # 行旅磨锋
+        - {equip_id: 1467311, slot: 2, level: 15, star: 6}
+        - {equip_id: 1467411, slot: 3, level: 15, star: 6}
+        - {equip_id: 1467511, slot: 4, level: 15, star: 6}
+        - {equip_id: 1467711, slot: 5, level: 15, star: 6}
+    soulessence: {soulessence_id: 10083, level: 100, grade: 1} # 一梦千约
+    kibo:
+      pet_id: 500558 # 黑白无安
+      starsoul_stage: 6
+      potentials: {atk: SSS, def_: B, max_hp: B, mastery: SS, break_value: B, cri: SS}
+      factors: {1: 532076, 2: 533818, 3: 533099, 4: 533825, 5: 533036, 6: 533069, 7: 533054, 8: 533098}
+  - hero: {hero_id: 108002, level: 100, rank: 12, favorability: 10} # 璐璐卡
+    equips:
+      pieces: # 愈伤的慈悲
+        - {equip_id: 1465911, slot: 2, level: 15, star: 6}
+        - {equip_id: 1466011, slot: 3, level: 15, star: 6}
+        - {equip_id: 1466111, slot: 4, level: 15, star: 6}
+        - {equip_id: 1466411, slot: 5, level: 15, star: 6}
+    soulessence: {soulessence_id: 10240, level: 100, grade: 1} # 林间舞会
+    kibo:
+      pet_id: 500206 # 驮驮龙
+      starsoul_stage: 6
+      potentials: {atk: SS, def_: B, max_hp: SSS, mastery: B, break_value: SS, cri: SS}
+      factors: {1: 532085, 2: 533818, 3: 533099, 4: 533825, 5: 533036, 6: 533069, 7: 533054, 8: 533098}

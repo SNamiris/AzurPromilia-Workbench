@@ -1,0 +1,419 @@
+# Numeric references resolve against skillsub_ele_value for the selected table grade.
+10021: # 修行中
+  triggers:
+    - event: on_hit
+      condition: {element: earth}
+      effects: [{channel: elem_dmg_up, tags: [light], value: {element_id: 19010102}, duration: 5}]
+    - event: on_hit
+      condition: {element: light}
+      effects: [{channel: dmg_up, tags: [z], value: {element_id: 19010107}, duration: 5}]
+10032: # 唤灵
+  triggers:
+    - event: on_exit
+      condition: {action: starlink, starlink_type: lingering}
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19003403}, duration: 24}]
+      conversions:
+        - {source_owner: self, source_stat: max_hp, slope: {element_id: 19003402}, target_owner: team, target_stat: heal, target_stage: special}
+10037: # 厨房的秘密
+  triggers:
+    - event: on_cast
+      condition: {action: e}
+      effects: [{channel: mastery, stage: stage3_pct, value: {element_id: 19004501}, duration: 20, stacks: 3}]
+10071: # 羽夜的思念
+  triggers:
+    - event: always_in_combat
+      condition: {any_element_marks: [water, light], min_marks: 2}
+      effects:
+        - {channel: cri, tags: [z], value: {element_id: 19006502}}
+        - {channel: dmg_up, tags: [z], value: {element_id: 19006506}}
+10076: # 碧空之下
+  triggers:
+    - event: on_cast
+      condition: {action: a}
+      effects: [{channel: break_eff, value: {element_id: 19001908}, duration: 3, stacks: 2, notes: 威势}]
+    - event: on_consume_mark
+      condition: {element: wind, consume_buff: 威势, stacks: 2}
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19001902}, duration: 24}]
+10083: # 一梦千约
+  triggers:
+    - event: on_hit
+      condition: {element: dark, cooldown_sec: 2.8}
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19010002}, duration: 20, stacks: 5}]
+10122: # 花之舞
+  triggers:
+    - event: on_overlimit
+      condition: {elements: [wind, light]}
+      effects: [{channel: mastery, stage: stage3_pct, value: {element_id: 19005703}, duration: 8}]
+    - event: on_cast
+      condition: {stacks_by_action: {a: 1, e: 3, r: 3}}
+      effects: [{channel: mastery_cr, value: {element_id: 19005704}, duration: 4, stacks: 3, notes: 花舞}]
+10146: # 新生
+  triggers:
+    - event: on_cast
+      condition: {action: z, acquired_elements: [wood, wind], within_sec: 6}
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19004203}, duration: 20}]
+10147: # 充能时间
+  triggers:
+    - event: on_enter
+      condition: {action: starlink, starlink_type: entry}
+      effects: [{channel: break_eff, tags: [z], value: {element_id: 19001002}, duration: 6}]
+    - event: on_consume_mark
+      condition: {elements: [water, wood]}
+      effects: [{channel: dmg_up, tags: [z], target: team, value: {element_id: 19001008}, duration: 24}]
+10154: # 月下秘仪
+  triggers:
+    - event: on_consume_mark
+      condition: {element: fire}
+      effects: [{channel: cri, tags: [a], value: {element_id: 19002402}, duration: 20}]
+    - event: on_cast
+      condition: {action: a}
+      effects: [{channel: cri_dmg, tags: [a], value: {element_id: 19002406}, duration: 5, stacks: 5}]
+10196: # 热火朝天
+  triggers:
+    - event: always_in_combat
+      condition: {observe: mark_acquired, independent_by: mark_element}
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19007901}, duration: 24}]
+10218: # 点滴积累
+  triggers:
+    - event: always_in_combat
+      condition: {interval_sec: 1, clear_after_out_of_combat_sec: 5}
+      effects: [{channel: atk, stage: stage3_pct, value: {element_id: 19011002}, stacks: 5}]
+10219: # 迫不及待
+  triggers:
+    - event: on_consume_mark
+      condition: {every_marks_consumed: 2}
+      effects: [{channel: mastery, stage: stage3_pct, value: {element_id: 19011102}, duration: 15}]
+10220: # 捕捉「闪亮」
+  triggers:
+    - event: always_in_combat
+      condition: {seconds_since_damage_received: 2, active_at_combat_start: true}
+      effects: [{channel: atk, stage: stage3_pct, value: {element_id: 19011202}}]
+10221: # 利箭锋芒
+  triggers:
+    - event: on_cast
+      condition: {collect_distinct_actions: [a, z, e, r], reset_on_complete: true}
+      effects: [{channel: dmg_up, value: {element_id: 19011311}, duration: 24}]
+10237: # 碧水激浪
+  triggers:
+    - event: on_crit
+      effects: [{channel: dmg_up, value: {element_id: 19010502}, duration: 15, stacks: 3}]
+10238: # 破坏大王
+  triggers:
+    - event: on_break
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19010602}, duration: 24}]
+10239: # 猛攻对决
+  triggers:
+    - event: always_in_combat
+      condition: {min_marks: 3, persist_below_min_sec: 8}
+      effects: [{channel: mastery, stage: stage3_pct, value: {element_id: 19010702}}]
+10240: # 林间舞会
+  triggers:
+    - event: on_cast
+      condition: {action: starlink}
+      effects:
+        - {channel: dmg_down, target: team, value: {element_id: 19010802}, duration: 24}
+        - {channel: dmg_up, target: team, value: {element_id: 19010804}, duration: 24}
+10241: # 夜栖鸮语
+  triggers:
+    - event: always_in_combat
+      condition: {observe: mark_acquired, on_field: true}
+      effects: [{channel: intuition, stage: special, value: 1, stacks: 5}]
+    - event: on_cast
+      condition: {action: r, consume_buff: intuition, scale_by_consumed_stacks: true}
+      effects: [{channel: mastery_cr, target: team, value: {element_id: 19010904}, duration: 24}]
+10255: # 彻底清理！
+  triggers:
+    - event: on_consume_mark
+      condition: {action: z, elements: [thunder, dark]}
+      effects: [{channel: break_eff, value: {element_id: 19010402}, duration: 24}]
+    - event: on_consume_mark
+      condition: {action: r, elements: [thunder, dark]}
+      effects: [{channel: cri, target: team, value: {element_id: 19010405}, duration: 24}]
+
+# 4★
+10001: # 汁石就是力量
+  triggers:
+    - event: on_cast
+      condition: {action: z}
+      effects: [{channel: break_eff, value: {element_id: 19004802}, duration: 10}]
+10008: # 可以吃吗
+  triggers:
+    - event: on_consume_mark
+      condition: {action: z, elements: [water, wood]}
+      effects: [{channel: break_eff, value: {element_id: 19001108}, duration: 12}]
+10011: # 功夫是这样的！
+  triggers:
+    - event: on_cast
+      condition: {action: e, any_element_marks: [earth], min_marks: 2}
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19005303}, duration: 12}]
+10018: # 飞行试验
+  triggers:
+    - event: on_hit
+      condition: {action: z, any_element_marks: [thunder], min_marks: 2}
+      effects: [{channel: 'elem_dmg_up:7', target: team, value: {element_id: 19004003}, duration: 12, stacks: 5}]
+10044: # 狩猎姿态
+  triggers:
+    - event: on_overlimit
+      condition: {elements: [fire, wind]}
+      effects: [{channel: 'elem_dmg_up:1', value: {element_id: 19005503}, duration: 16}]
+10078: # 星晚的追忆
+  triggers:
+    - event: always_in_combat
+      condition: {any_element_marks: [thunder], min_marks: 2}
+      effects:
+        - {channel: dmg_up, tags: [e], value: {element_id: 19004601}}
+        - {channel: dmg_up, tags: [r], value: {element_id: 19004604}}
+10084: # 风语之愿
+  triggers:
+    - event: on_cast
+      condition: {action: z}
+      effects: [{channel: mastery, stage: stage3_pct, value: {element_id: 19006001}, duration: 6, stacks: 4}]
+10094: # 陪伴
+  triggers:
+    - event: on_cast
+      condition: {action: e}
+      effects: [{channel: dmg_up, tags: [z], value: {element_id: 19006602}, duration: 15}]
+10095: # 甜点时光
+  triggers:
+    - event: on_gain_mark
+      condition: {element: wind, after_parry_sec: 5}
+      active: false # 木桩模式无格挡
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19003203}, duration: 16}]
+10098: # 此身为枪
+  triggers:
+    - event: on_hit
+      condition: {action: z}
+      effects: [{channel: dmg_up, tags: [z], value: {element_id: 19006702}, duration: 4}]
+10101: # 归来
+  triggers:
+    - event: on_hit
+      condition: {action: a}
+      effects: [{channel: break_eff, tags: [a], value: {element_id: 19002002}, duration: 4, stacks: 5}]
+10107: # 药草大丰收
+  triggers:
+    - event: on_cast
+      condition: {action: e}
+      effects: [{channel: cri_dmg, target: team, value: {element_id: 19003506}, duration: 15}]
+      conversions:
+        - {source_owner: self, source_stat: max_hp, slope: {element_id: 19003503}, target_owner: team, target_stat: heal, target_stage: special}
+10120: # 来者何人
+  triggers:
+    - event: on_hit
+      condition: {element: ice}
+      effects: [{channel: mastery, stage: stage3_pct, target: team, value: {element_id: 19009802}, duration: 12}]
+10121: # 折纸寄情
+  triggers:
+    - event: on_cast
+      condition: {action: a}
+      effects: [{channel: 'elem_dmg_up:2', value: {element_id: 19005802}, duration: 20}]
+    - event: on_cast
+      condition: {action: z}
+      effects: [{channel: 'elem_dmg_up:2', value: {element_id: 19005804}, duration: 20}]
+    - event: on_cast
+      condition: {action: e}
+      effects: [{channel: 'elem_dmg_up:2', value: {element_id: 19005806}, duration: 20}]
+    - event: on_cast
+      condition: {action: r}
+      effects: [{channel: 'elem_dmg_up:2', value: {element_id: 19005808}, duration: 20}]
+10123: # 桃芳春笺
+  triggers:
+    - event: on_overlimit
+      condition: {element: wind}
+      effects: [{channel: 'elem_dmg_up:2', value: {element_id: 19005901}, duration: 12}]
+10130: # 女仆的疗养日
+  triggers:
+    - event: on_hit
+      condition: {element: thunder}
+      effects: [{channel: dmg_up, tags: [z], value: {element_id: 19002802}, duration: 5}]
+10132: # 暗中观察
+  triggers:
+    - event: on_heal
+      condition: {recipient: active_hero}
+      effects: [{channel: atk, stage: stage3_pct, value: {element_id: 19004303}, duration: 8}]
+10149: # 失控飞行
+  triggers:
+    - event: always_in_combat
+      condition: {observe: mark_acquired, on_field: true, element: fire}
+      effects: [{channel: mastery, stage: stage3_pct, target: team, value: {element_id: 19002202}, duration: 24}]
+10155: # 恶作剧前奏
+  triggers:
+    - event: on_hit
+      condition: {action: a}
+      effects: [{channel: 'elem_dmg_up:1', value: {element_id: 19002502}, duration: 5, stacks: 5}]
+10170: # 攀高的幼崽
+  triggers:
+    - event: on_shield
+      condition: {on_field: true}
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19007406}, duration: 20}]
+10175: # 一点都不痛
+  triggers:
+    - event: on_heal
+      condition: {action: r, recipient: active_hero}
+      effects: [{channel: atk, stage: stage3_pct, value: {element_id: 19001402}, duration: 20}]
+10197: # 安睡吧，宝贝
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: dmg_up, target: partner, value: {element_id: 19007702}}]
+10198: # 星之种
+  triggers:
+    - event: on_cast
+      condition: {actor_actions: {self: [e], partner: [q]}}
+      effects:
+        - {channel: 'elem_dmg_up:1', value: {element_id: 19007602}, duration: 8}
+        - {channel: 'elem_dmg_up:1', target: partner, value: {element_id: 19007602}, duration: 8}
+10200: # 未来之星
+  triggers:
+    - event: on_cast
+      condition: {action: e}
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19009602}, duration: 15, stacks: 2}]
+10216: # 耕种之时
+  triggers:
+    - event: on_cast
+      condition: {action: starlink}
+      conversions:
+        - {source_owner: self, source_stat: max_hp, slope: {element_id: 19007805}, target_owner: team, target_stat: shield, target_stage: special}
+10217: # 编织温暖
+  triggers:
+    - event: on_hit
+      condition: {subject: damage_receiver}
+      effects:
+        - {channel: def_, stage: stage3_pct, value: {element_id: 19011402}, duration: 8}
+        - {channel: suffer_heal_up, value: {element_id: 19011403}, duration: 8}
+10222: # 拉锯！战！
+  triggers:
+    - event: on_enter
+      condition: {cooldown_sec: 12}
+      effects: [{channel: atk, stage: stage3_pct, value: {element_id: 19011802}, duration: 15}]
+10223: # 嘟噜的自我修养
+  triggers:
+    - event: on_heal
+      condition: {cooldown_sec: 6}
+      effects: [{channel: energy_restore, stage: special, value: {element_id: 19011502, unit: bp}}]
+10224: # 加大火力
+  triggers:
+    - event: on_cast
+      condition: {action: e}
+      effects: [{channel: break_eff, value: {element_id: 19011702}, duration: 16}]
+10225: # 美味稍等片刻
+  triggers:
+    - event: on_consume_mark
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19011602}, duration: 24}]
+10248: # 精打细算
+  triggers:
+    - event: on_cast
+      condition: {action: z}
+      effects: [{channel: 'elem_dmg_up:3', value: {element_id: 19009402}, duration: 5, stacks: 4}]
+10252: # 今日风平浪静
+  triggers:
+    - event: on_cast
+      condition: {action: e}
+      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19012802}, duration: 15, notes: 今日风平浪静·攻击}]
+    - event: on_cast
+      condition: {action: r, has_buff: 今日风平浪静·攻击}
+      effects: [{channel: dmg_up, target: team, value: {element_id: 19012804}, duration: 15}]
+10253: # 星之意志
+  triggers:
+    - event: always_in_combat
+      condition: {observe: mark_acquired, on_field: true}
+      effects: [{channel: energy_restore, stage: special, value: {element_id: 19010221, unit: bp}}]
+
+# 3★
+10014: # 怀疑
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: dmg_up, value: {element_id: 19012701}}]
+10015: # 黯星花
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: def_pen_pct, value: {element_id: 19012601}}]
+10034: # 五谷丰登
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: 'elem_dmg_up:8', value: {element_id: 19008901}}]
+10047: # 传承
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: 'elem_dmg_up:1', value: {element_id: 19008101}}]
+10048: # 璇枢
+  triggers:
+    - event: on_enter
+      effects: [{channel: atk, stage: stage3_pct, value: {element_id: 19009202}, duration: 8}]
+10050: # 魂引
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: 'elem_dmg_up:9', value: {element_id: 19008401}}]
+10052: # 小小木雕
+  triggers:
+    - event: always_in_combat
+      condition: {observe: mark_acquired}
+      effects: [{channel: heal_up, value: {element_id: 19009102}, duration: 10}]
+10055: # 远古秘钥
+  triggers:
+    - event: on_cast
+      condition: {action: r}
+      effects: [{channel: mastery, stage: stage3_pct, target: team, value: {element_id: 19009302}, duration: 20}]
+10056: # 淳朴之音
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: 'elem_dmg_up:2', value: {element_id: 19008201}}]
+10057: # 命土
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: 'elem_dmg_up:4', value: {element_id: 19008601}}]
+10058: # 往事
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: 'elem_dmg_up:3', value: {element_id: 19008701}}]
+10059: # 禁呪
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: 'elem_dmg_up:7', value: {element_id: 19008501}}]
+10060: # 宵祝
+  triggers:
+    - event: on_cast
+      condition: {action: e}
+      effects: [{channel: dmg_up, tags: [a], value: {element_id: 19009002}, duration: 24}]
+10061: # 残局
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: 'elem_dmg_up:5', value: {element_id: 19008001}}]
+10062: # 分道扬镳
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: 'elem_dmg_up:6', value: {element_id: 19008301}}]
+10063: # 屋嘟娃娃
+  triggers:
+    - event: on_hit
+      condition: {on_kill: true}
+      active: false
+      notes: 木桩无击杀事件。
+      conversions:
+        - {source_owner: self, source_stat: max_hp, slope: {element_id: 19008802}, target_owner: self, target_stat: heal, target_stage: special}
+10066: # 森境之灵
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: break_eff, value: {element_id: 19012201}}]
+10067: # 水境之灵
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: heal_up, value: {element_id: 19012301}}]
+10068: # 苍鹰图腾
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: mastery, stage: stage3_pct, value: {element_id: 19011901}}]
+10069: # 狼魂图腾
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: mastery_cr, value: {element_id: 19012001}}]
+10070: # 夜鸮图腾
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: cri, value: {element_id: 19012101}}]
+10073: # 岚境之灵
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: sp_get_up, value: {element_id: 19012401}}]
+10074: # 焰境之灵
+  triggers:
+    - event: always_in_combat
+      effects: [{channel: cri_dmg, value: {element_id: 19012501}}]

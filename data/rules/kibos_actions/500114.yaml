@@ -1,0 +1,78 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500114
+# 50011402 p[0], 60 fps, max_frames=100, timestop_frames=0
+q:
+  skill_id: 50011402
+  full_duration: 1.666666667
+  hits:
+    - t: 0.35
+      detached: true
+      element: ice
+      tags: [q, ice]
+      skill_ref: {skill_id: 50011402, display_index: 0, share: 1.0}
+      poise_mult: 1.616
+    - t: 0.366666667
+      element: ice
+      mult: 0
+      poise_mult: 0
+      mark_add: {ice: 1}
+      tags: [q, ice]
+      detached: true
+small_skills:
+  - skill_id: 503121
+    full_duration: 0.833333333
+    hits:
+      - t: 0.483333333
+        detached: true
+        launch_t: 0.483333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503121, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.006
+      - t: 0.583333333
+        detached: true
+        launch_t: 0.583333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503121, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.006
+      - t: 0.683333333
+        detached: true
+        launch_t: 0.683333333
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503121, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.006
+  - skill_id: 503131
+    full_duration: 0.833333333
+    hits:
+      - t: 1.01
+        detached: true
+        launch_t: 0.5
+        element: ice
+        tags: [qs2, ice]
+        skill_ref: {skill_id: 503131, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.012
+      - t: 1.41
+        detached: true
+        launch_t: 0.5
+        element: ice
+        tags: [qs2, ice]
+        skill_ref: {skill_id: 503131, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.012
+      - t: 1.81
+        detached: true
+        launch_t: 0.5
+        element: ice
+        tags: [qs2, ice]
+        skill_ref: {skill_id: 503131, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.012
+break_skill:
+  skill_id: 50011404
+  full_duration: 2.0
+  hits:
+    - t: 0.666666667
+      element: ice
+      tags: [f, ice]
+      skill_ref: {skill_id: 50011404, display_index: 0, share: 1.0}
+      poise_mult: 0.1

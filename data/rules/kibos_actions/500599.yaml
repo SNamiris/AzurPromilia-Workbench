@@ -1,0 +1,367 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500599
+# 50059903 p[0], 60 fps, max_frames=218, timestop_frames=0
+q:
+  skill_id: 50059903
+  full_duration: 3.633333333
+  hits:
+    - t: 0.0
+      element: earth
+      mult: 0
+      poise_mult: 0
+      mark_add: {earth: 1}
+      tags: [q, earth]
+      detached: true
+    - t: 0.283333333
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50059903
+        display_index: 0
+        share: 0.060008186655751125
+        level_shares: {2: 0.06002728512960437, 3: 0.06002728512960437, 4: 0.05999545144416648}
+      poise_mult: 0.097
+    - t: 0.366666667
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50059903
+        display_index: 0
+        share: 0.060008186655751125
+        level_shares: {2: 0.06002728512960437, 3: 0.06002728512960437, 4: 0.05999545144416648}
+      poise_mult: 0.097
+    - t: 0.716666667
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50059903
+        display_index: 0
+        share: 0.060008186655751125
+        level_shares: {2: 0.06002728512960437, 3: 0.06002728512960437, 4: 0.05999545144416648}
+      poise_mult: 0.097
+    - t: 0.8
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50059903
+        display_index: 0
+        share: 0.060008186655751125
+        level_shares: {2: 0.06002728512960437, 3: 0.06002728512960437, 4: 0.05999545144416648}
+      poise_mult: 0.097
+    - t: 0.883333333
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50059903
+        display_index: 0
+        share: 0.060008186655751125
+        level_shares: {2: 0.06002728512960437, 3: 0.06002728512960437, 4: 0.05999545144416648}
+      poise_mult: 0.097
+    - t: 1.9
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50059903
+        display_index: 0
+        share: 0.13999181334424887
+        level_shares: {2: 0.13997271487039564, 3: 0.13997271487039564, 4: 0.14000454855583352}
+      poise_mult: 0.226
+    - t: 2.016666667
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50059903
+        display_index: 0
+        share: 0.13999181334424887
+        level_shares: {2: 0.13997271487039564, 3: 0.13997271487039564, 4: 0.14000454855583352}
+      poise_mult: 0.226
+    - t: 2.133333333
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50059903
+        display_index: 0
+        share: 0.13999181334424887
+        level_shares: {2: 0.13997271487039564, 3: 0.13997271487039564, 4: 0.14000454855583352}
+      poise_mult: 0.226
+    - t: 2.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: &id001 {skill_id: 50059903, display_index: 1}
+      poise_mult: 0
+      tags: &id002 [q, none, dot]
+    - t: 2.25
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50059903
+        display_index: 0
+        share: 0.13999181334424887
+        level_shares: {2: 0.13997271487039564, 3: 0.13997271487039564, 4: 0.14000454855583352}
+      poise_mult: 0.226
+    - t: 2.383333333
+      detached: true
+      element: earth
+      scaling_stat: atk
+      tags: [q, earth]
+      skill_ref:
+        skill_id: 50059903
+        display_index: 0
+        share: 0.13999181334424887
+        level_shares: {2: 0.13997271487039564, 3: 0.13997271487039564, 4: 0.14000454855583352}
+      poise_mult: 0.226
+    - t: 3.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 4.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 5.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 6.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 7.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 8.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 9.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 10.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 11.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 12.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 13.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 14.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 15.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 16.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 17.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 18.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 19.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 20.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 21.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 22.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 23.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 24.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 25.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 26.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 27.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 28.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 29.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 30.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+    - t: 31.18
+      detached: true
+      element: none
+      scaling_stat: atk
+      skill_ref: *id001
+      poise_mult: 0
+      tags: *id002
+small_skills:
+  - skill_id: 506081
+    full_duration: 1.6
+    hits:
+      - t: 0.683333333
+        detached: true
+        launch_t: 0.683333333
+        element: earth
+        scaling_stat: atk
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506081, display_index: 0, share: 1.0}
+        poise_mult: 0.017
+  - skill_id: 506051
+    full_duration: 1.6
+    hits:
+      - t: 0.983333333
+        detached: true
+        launch_t: 0.683333333
+        element: earth
+        scaling_stat: atk
+        tags: [qs2, earth]
+        skill_ref: {skill_id: 506051, display_index: 0, share: 1.0}
+        poise_mult: 0.017
+break_skill:
+  skill_id: 50059901
+  full_duration: 1.5
+  hits:
+    - t: 0.666666667
+      element: earth
+      scaling_stat: atk
+      tags: [f, earth]
+      skill_ref: {skill_id: 50059901, display_index: 0, share: 1.0}
+      poise_mult: 0.1

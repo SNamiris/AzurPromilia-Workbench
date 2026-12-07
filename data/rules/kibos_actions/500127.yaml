@@ -1,0 +1,121 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500127
+# 50012702 p[0], 60 fps, max_frames=75, timestop_frames=0
+q:
+  skill_id: 50012702
+  full_duration: 1.25
+  hits:
+    - t: 0.333333333
+      detached: true
+      launch_t: 0.333333333
+      element: wind
+      tags: [q, wind]
+      skill_ref: {skill_id: 50012702, display_index: 0, share: 0.14285714285714285}
+      poise_mult: 0.231
+    - t: 0.366666667
+      element: wind
+      mult: 0
+      poise_mult: 0
+      mark_add: {wind: 1}
+      tags: [q, wind]
+      detached: true
+    - t: 0.633333333
+      detached: true
+      launch_t: 0.333333333
+      element: wind
+      tags: [q, wind]
+      skill_ref: {skill_id: 50012702, display_index: 0, share: 0.14285714285714285}
+      poise_mult: 0.231
+    - t: 0.933333333
+      detached: true
+      launch_t: 0.333333333
+      element: wind
+      tags: [q, wind]
+      skill_ref: {skill_id: 50012702, display_index: 0, share: 0.14285714285714285}
+      poise_mult: 0.231
+    - t: 1.233333333
+      detached: true
+      launch_t: 0.333333333
+      element: wind
+      tags: [q, wind]
+      skill_ref: {skill_id: 50012702, display_index: 0, share: 0.14285714285714285}
+      poise_mult: 0.231
+    - t: 1.533333333
+      detached: true
+      launch_t: 0.333333333
+      element: wind
+      tags: [q, wind]
+      skill_ref: {skill_id: 50012702, display_index: 0, share: 0.14285714285714285}
+      poise_mult: 0.231
+    - t: 1.833333333
+      detached: true
+      launch_t: 0.333333333
+      element: wind
+      tags: [q, wind]
+      skill_ref: {skill_id: 50012702, display_index: 0, share: 0.14285714285714285}
+      poise_mult: 0.231
+    - t: 2.133333333
+      detached: true
+      launch_t: 0.333333333
+      element: wind
+      tags: [q, wind]
+      skill_ref: {skill_id: 50012702, display_index: 0, share: 0.14285714285714285}
+      poise_mult: 0.231
+small_skills:
+  - skill_id: 504012
+    full_duration: 0.833333333
+    hits:
+      - t: 0.1
+        detached: true
+        launch_t: 0.1
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504012, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+      - t: 0.233333333
+        detached: true
+        launch_t: 0.233333333
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504012, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+      - t: 0.383333333
+        detached: true
+        launch_t: 0.383333333
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504012, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+  - skill_id: 504066
+    full_duration: 1.566666667
+    hits:
+      - t: 0.666666667
+        detached: true
+        launch_t: 0.666666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504066, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.666666667
+        detached: true
+        launch_t: 0.666666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504066, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.666666667
+        detached: true
+        launch_t: 0.666666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504066, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+break_skill:
+  skill_id: 50012704
+  full_duration: 1.55
+  hits:
+    - t: 0.666666667
+      element: wind
+      tags: [f, wind]
+      skill_ref: {skill_id: 50012704, display_index: 0, share: 1.0}
+      poise_mult: 0.1

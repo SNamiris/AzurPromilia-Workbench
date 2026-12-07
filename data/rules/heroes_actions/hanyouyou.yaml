@@ -1,0 +1,416 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+hero_ids: [101003]
+actions:
+  # 10100301 p[0], 60 fps, max_frames=159, timestop_frames=0
+  a1:
+    full_duration: 0.833333333
+    cancel_to: {a: 0.3, f: 0.216666667, r: 0.216666667, e: 0.216666667, z: 0.216666667}
+    hits:
+      - t: 0.216666667
+        detached: true
+        launch_t: 0.216666667
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.04736842105263158}
+        poise_mult: 0.15
+  # 10100302 p[0], 60 fps, max_frames=162, timestop_frames=0
+  a2:
+    full_duration: 0.916666667
+    cancel_to: {f: 0.466666667, z: 0.633333333, a: 0.633333333, r: 0.466666667, e: 0.466666667}
+    hits:
+      - t: 0.35
+        detached: true
+        launch_t: 0.35
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1583
+      - t: 0.466666667
+        detached: true
+        launch_t: 0.466666667
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1583
+  # 10100303 p[0], 60 fps, max_frames=212, timestop_frames=0
+  a3:
+    full_duration: 0.833333333
+    cancel_to: {f: 0.316666667, z: 0.316666667, a: 0.533333333, r: 0.316666667, e: 0.316666667}
+    hits:
+      - t: 0.216666667
+        detached: true
+        launch_t: 0.216666667
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.03684210526315789}
+        poise_mult: 0.0888
+      - t: 0.266666667
+        detached: true
+        launch_t: 0.266666667
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.03684210526315789}
+        poise_mult: 0.0888
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.316666667
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.03684210526315789}
+        poise_mult: 0.0888
+  # 10100304 p[0], 60 fps, max_frames=196, timestop_frames=0
+  a4:
+    full_duration: 1.233333333
+    cancel_to: {a: 0.85, f: 0.566666667, r: 0.566666667, e: 0.566666667, z: 0.566666667}
+    hits:
+      - t: 0.633333333
+        detached: true
+        launch_t: 0.566666667
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1062
+      - t: 0.983333333
+        detached: true
+        launch_t: 0.566666667
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1062
+      - t: 1.133333333
+        detached: true
+        launch_t: 0.566666667
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1062
+      - t: 1.283333333
+        detached: true
+        launch_t: 0.566666667
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1062
+  # 10100305 p[0], 60 fps, max_frames=180, timestop_frames=0
+  a5:
+    full_duration: 1.416666667
+    cancel_to: {f: 0.75, z: 1.4, a: 1.416666667, r: 0.75, e: 0.75}
+    hits:
+      - t: 0.833333333
+        detached: true
+        launch_t: 0.75
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.13157894736842105}
+        poise_mult: 0.177
+      - t: 1.083333333
+        detached: true
+        launch_t: 0.75
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.13157894736842105}
+        poise_mult: 0.177
+      - t: 1.233333333
+        detached: true
+        launch_t: 0.75
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.13157894736842105}
+        poise_mult: 0.177
+      - t: 1.383333333
+        detached: true
+        launch_t: 0.75
+        element: fire
+        skill_ref: {skill_id: 10100301, display_index: 0, share: 0.13157894736842105}
+        poise_mult: 0.177
+  # 10100310 p[0], 60 fps, max_frames=248, timestop_frames=0
+  z:
+    full_duration: 1.083333333
+    cancel_to: {a: 1.016666667, f: 1.083333333, r: 1.083333333, e: 1.083333333, z: 1.083333333, z2: 1.016666667}
+    hits:
+      - t: 0.45
+        detached: true
+        condition: &id001 {has_state: han_detonation}
+        skill_ref: &id002 {skill_id: 10100301, display_index: 3}
+        poise_mult: 0.06
+      - t: 0.45
+        mult: 0
+        condition: {has_state: han_fireworks}
+        buff_ops:
+          - {at: hit_last, state_set: han_detonation, duration_sec: 0.5}
+      - t: 0.466666667
+        detached: true
+        launch_t: 0.466666667
+        element: fire
+        skill_ref:
+          skill_id: 10100301
+          display_index: 1
+          share: 1.0
+          level_shares: {2: 0.9705882352941176, 4: 0.975, 6: 0.9782608695652174, 8: 0.9807692307692307, 10: 0.9827586206896551,
+            12: 0.984375}
+        poise_mult: 0.127
+      - t: 0.53
+        detached: true
+        condition: *id001
+        skill_ref: *id002
+        poise_mult: 0.06
+      - t: 0.61
+        detached: true
+        condition: *id001
+        skill_ref: *id002
+        poise_mult: 0.06
+      - t: 0.69
+        detached: true
+        condition: *id001
+        skill_ref: *id002
+        poise_mult: 0.06
+      - t: 0.77
+        detached: true
+        condition: *id001
+        skill_ref: *id002
+        poise_mult: 0.06
+        buff_ops:
+          - at: hit_last
+            buff: {id: hanyouyou-scorch, name: 灼灼, source: 寒悠悠, target_scope: team, stat_channel: mastery, stage: stage3_pct,
+              value: 0.08, duration_sec: 24, max_stacks: 2, stack_rule: stack}
+          - at: hit_last
+            buff: {id: hanyouyou-fun, name: 来点好玩的！, source: 来点好玩的！, target_scope: team_heroes, stat_channel: 'elem_dmg_up:1',
+              stage: stage3_flat, value: 0.1, duration_sec: 24}
+  # 10100341 p[0], 60 fps, max_frames=211, timestop_frames=0
+  z2:
+    full_duration: 1.183333333
+    cancel_to: {f: 1.083333333, a: 1.183333333, r: 1.183333333, e: 1.183333333, z: 1.183333333}
+    hits:
+      - t: 0.033333333
+        mult: 0
+        condition: {has_state: han_charge_mark}
+        mark_add: {fire: 1}
+        buff_ops:
+          - {at: hit_last, state_clear: han_charge_mark}
+      - t: 0.4
+        detached: true
+        launch_t: 0.4
+        element: fire
+        skill_ref:
+          skill_id: 10100301
+          display_index: 2
+          share: 1.0
+          level_shares: {2: 0.9705882352941176, 4: 0.975, 6: 0.9782608695652174, 8: 0.9807692307692307, 10: 0.9827586206896551,
+            12: 0.984375}
+        poise_mult: 0.0986
+      - t: 0.7
+        detached: true
+        condition: &id003 {has_state: han_detonation}
+        skill_ref: &id004 {skill_id: 10100301, display_index: 3}
+        poise_mult: 0.06
+      - t: 0.7
+        mult: 0
+        condition: {has_state: han_fireworks}
+        buff_ops:
+          - {at: hit_last, state_set: han_detonation, duration_sec: 0.5}
+      - t: 0.8
+        detached: true
+        condition: *id003
+        skill_ref: *id004
+        poise_mult: 0.06
+      - t: 0.9
+        detached: true
+        condition: *id003
+        skill_ref: *id004
+        poise_mult: 0.06
+      - t: 1.0
+        detached: true
+        condition: *id003
+        skill_ref: *id004
+        poise_mult: 0.06
+      - t: 1.1
+        detached: true
+        condition: *id003
+        skill_ref: *id004
+        poise_mult: 0.06
+        buff_ops:
+          - at: hit_last
+            buff: {id: hanyouyou-scorch, name: 灼灼, source: 寒悠悠, target_scope: team, stat_channel: mastery, stage: stage3_pct,
+              value: 0.08, duration_sec: 24, max_stacks: 2, stack_rule: stack}
+          - at: hit_last
+            buff: {id: hanyouyou-fun, name: 来点好玩的！, source: 来点好玩的！, target_scope: team_heroes, stat_channel: 'elem_dmg_up:1',
+              stage: stage3_flat, value: 0.1, duration_sec: 24}
+  # 10100312 p[0], 60 fps, max_frames=180, timestop_frames=0
+  e:
+    skill_id: 10100312
+    full_duration: 1.616666667
+    cancel_to: {a: 1.55, f: 1.55, r: 1.55, z: 1.55, e: 1.616666667, swap: 1.616666667}
+    hits:
+      - t: 1.016666667
+        detached: true
+        launch_t: 0.866666667
+        element: fire
+        skill_ref:
+          skill_id: 10100312
+          display_index: 0
+          share: 0.14285714285714285
+          level_shares: {2: 0.14224137931034483, 4: 0.14233576642335766, 6: 0.14240506329113925, 8: 0.1424581005586592,
+            10: 0.1425, 12: 0.1425339366515837}
+        poise_mult: 0.119
+      - t: 1.05
+        mult: 0
+        detached: true
+        mark_add: {fire: 1}
+      - t: 1.133333333
+        detached: true
+        launch_t: 0.866666667
+        element: fire
+        skill_ref:
+          skill_id: 10100312
+          display_index: 0
+          share: 0.14285714285714285
+          level_shares: {2: 0.14224137931034483, 4: 0.14233576642335766, 6: 0.14240506329113925, 8: 0.1424581005586592,
+            10: 0.1425, 12: 0.1425339366515837}
+        poise_mult: 0.119
+      - t: 1.216666667
+        detached: true
+        launch_t: 0.866666667
+        element: fire
+        skill_ref:
+          skill_id: 10100312
+          display_index: 0
+          share: 0.14285714285714285
+          level_shares: {2: 0.14224137931034483, 4: 0.14233576642335766, 6: 0.14240506329113925, 8: 0.1424581005586592,
+            10: 0.1425, 12: 0.1425339366515837}
+        poise_mult: 0.119
+      - t: 1.566666667
+        detached: true
+        launch_t: 0.866666667
+        element: fire
+        skill_ref:
+          skill_id: 10100312
+          display_index: 0
+          share: 0.14285714285714285
+          level_shares: {2: 0.14224137931034483, 4: 0.14233576642335766, 6: 0.14240506329113925, 8: 0.1424581005586592,
+            10: 0.1425, 12: 0.1425339366515837}
+        poise_mult: 0.119
+      - t: 1.65
+        detached: true
+        launch_t: 0.866666667
+        element: fire
+        skill_ref:
+          skill_id: 10100312
+          display_index: 0
+          share: 0.14285714285714285
+          level_shares: {2: 0.14224137931034483, 4: 0.14233576642335766, 6: 0.14240506329113925, 8: 0.1424581005586592,
+            10: 0.1425, 12: 0.1425339366515837}
+        poise_mult: 0.119
+      - t: 1.733333333
+        detached: true
+        launch_t: 0.866666667
+        element: fire
+        skill_ref:
+          skill_id: 10100312
+          display_index: 0
+          share: 0.14285714285714285
+          level_shares: {2: 0.14224137931034483, 4: 0.14233576642335766, 6: 0.14240506329113925, 8: 0.1424581005586592,
+            10: 0.1425, 12: 0.1425339366515837}
+        poise_mult: 0.119
+      - t: 1.816666667
+        detached: true
+        launch_t: 0.866666667
+        element: fire
+        skill_ref:
+          skill_id: 10100312
+          display_index: 0
+          share: 0.14285714285714285
+          level_shares: {2: 0.14224137931034483, 4: 0.14233576642335766, 6: 0.14240506329113925, 8: 0.1424581005586592,
+            10: 0.1425, 12: 0.1425339366515837}
+        poise_mult: 0.119
+        buff_ops:
+          - {at: hit_last, state_set: han_fireworks, duration_sec: 10}
+    buff_ops:
+      - {at: cast, state_set: han_charge_mark}
+  # 10100313 p[0], 60 fps, max_frames=290, timestop_frames=151
+  r:
+    skill_id: 10100313
+    full_duration: 1.55
+    cancel_to: {f: 0.766666667, z: 0.766666667, r: 1.283333333, e: 1.283333333, a: 1.5, swap: 1.55}
+    hits:
+      - t: 0.416666667
+        detached: true
+        launch_t: 0.0
+        element: fire
+        skill_ref: {skill_id: 10100313, display_index: 0, share: 0.10256410256410256}
+        poise_mult: 0.2869
+      - t: 0.55
+        detached: true
+        launch_t: 0.0
+        element: fire
+        skill_ref: {skill_id: 10100313, display_index: 0, share: 0.10256410256410256}
+        poise_mult: 0.2869
+      - t: 0.7
+        detached: true
+        launch_t: 0.0
+        element: fire
+        skill_ref: {skill_id: 10100313, display_index: 0, share: 0.10256410256410256}
+        poise_mult: 0.2869
+        mark_add: {fire: 1}
+      - t: 0.833333333
+        detached: true
+        launch_t: 0.0
+        element: fire
+        skill_ref: {skill_id: 10100313, display_index: 0, share: 0.10256410256410256}
+        poise_mult: 0.2869
+      - t: 0.933333333
+        detached: true
+        launch_t: 0.0
+        element: fire
+        skill_ref: {skill_id: 10100313, display_index: 0, share: 0.10256410256410256}
+        poise_mult: 0.2869
+        mark_add: {fire: 1}
+      - t: 1.033333333
+        detached: true
+        launch_t: 0.0
+        element: fire
+        skill_ref: {skill_id: 10100313, display_index: 0, share: 0.10256410256410256}
+        poise_mult: 0.2869
+      - t: 1.2
+        detached: true
+        launch_t: 0.0
+        element: fire
+        skill_ref: {skill_id: 10100313, display_index: 0, share: 0.38461538461538464}
+        poise_mult: 0.2869
+        mark_add: {fire: 1}
+    buff_ops:
+      - at: cast
+        buff: &id005 {id: hanyouyou-scorch, name: 灼灼, source: 寒悠悠, target_scope: team, stat_channel: mastery, stage: stage3_pct,
+          value: 0.08, duration_sec: 24, max_stacks: 2, stack_rule: stack}
+      - at: cast
+        buff: *id005
+      - at: end
+        buff: {id: hanyouyou-rain-mastery, name: 沐星雨, source: '寒悠悠:r', target_scope: team, stat_channel: mastery, stage: stage3_pct,
+          value: 0.24, duration_sec: 15}
+  # 10100322 p[0], 60 fps, max_frames=140, timestop_frames=0
+  outro:
+    skill_id: 10100322
+    full_duration: 2.333333333
+    hits:
+      - t: 0.483333333
+        detached: true
+        element: wood
+        skill_ref: {skill_id: 10100322, display_index: 0, share: 0.19230769230769232}
+        poise_mult: 0.2333
+      - t: 0.55
+        detached: true
+        element: wood
+        skill_ref: {skill_id: 10100322, display_index: 0, share: 0.19230769230769232}
+        poise_mult: 0.2333
+      - t: 0.616666667
+        detached: true
+        element: wood
+        skill_ref: {skill_id: 10100322, display_index: 0, share: 0.19230769230769232}
+        poise_mult: 0.2333
+      - t: 0.683333333
+        detached: true
+        element: wood
+        skill_ref: {skill_id: 10100322, display_index: 0, share: 0.19230769230769232}
+        poise_mult: 0.2333
+      - t: 0.95
+        detached: true
+        element: wood
+        skill_ref: {skill_id: 10100322, display_index: 0, share: 0.23076923076923078}
+        poise_mult: 0.2333
+        mark_add: {fire: 1}
+  # 10100326 p[0], 60 fps, max_frames=248, timestop_frames=0
+  f:
+    full_duration: 0.833333333
+    hits:
+      - t: 0.666666667
+        element: fire
+        skill_ref: {skill_id: 10100312, display_index: 1, share: 1.0}
+        poise_mult: 0.3333
+    cancel_to: {a: 0.833333333, f: 0.833333333, r: 0.833333333, e: 0.833333333, z: 0.833333333}
+transitions: []

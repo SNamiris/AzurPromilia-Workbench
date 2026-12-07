@@ -1,0 +1,529 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+hero_ids: [103002]
+actions:
+  # 10300201 p[0], 60 fps, max_frames=220, timestop_frames=0
+  a1:
+    full_duration: 0.666666667
+    cancel_to: {a: 0.25, f: 0.183333333, r: 0.183333333, e: 0.183333333, z: 0.183333333}
+    hits:
+      - t: 0.183333333
+        detached: true
+        launch_t: 0.183333333
+        element: fire
+        skill_ref: {skill_id: 10300201, display_index: 0, share: 0.17777777777777778}
+        poise_mult: 0.125
+  # 10300202 p[0], 60 fps, max_frames=254, timestop_frames=0
+  a2:
+    full_duration: 0.7
+    cancel_to: {a: 0.7, f: 0.216666667, r: 0.216666667, e: 0.216666667, z: 0.216666667, a3: 0.383333333}
+    hits:
+      - t: 0.216666667
+        detached: true
+        launch_t: 0.216666667
+        element: fire
+        skill_ref: {skill_id: 10300201, display_index: 0, share: 0.28888888888888886}
+        poise_mult: 0.1916
+  # 10300203 p[0], 60 fps, max_frames=260, timestop_frames=0
+  a3:
+    full_duration: 4.333333333
+    cancel_to: {f: 0.383333333, r: 0.383333333, e: 0.383333333, z: 0.383333333, a*: 0.566666667}
+    hits:
+      - t: 0.3
+        detached: true
+        launch_t: 0.3
+        element: fire
+        skill_ref: {skill_id: 10300201, display_index: 0, share: 0.26666666666666666}
+        poise_mult: 0.1583
+      - t: 0.383333333
+        detached: true
+        launch_t: 0.383333333
+        element: fire
+        skill_ref: {skill_id: 10300201, display_index: 0, share: 0.26666666666666666}
+        poise_mult: 0.1583
+  # 10300201 p[1], 60 fps, max_frames=210, timestop_frames=0
+  a*:
+    full_duration: 0.316666667
+    repeat_unit_duration: 0.316666667
+    cancel_to: {f: 0.016666667, r: 0.016666667, e: 0.016666667, z: 0.016666667}
+    hits:
+      - t: 0.283333333
+        element: fire
+        skill_ref: {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
+        poise_mult: 0.0648
+      - t: 0.35
+        detached: true
+        launch_t: 0.183333333
+        element: fire
+        skill_ref: {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
+        poise_mult: 0.0648
+      - t: 0.433333333
+        detached: true
+        launch_t: 0.183333333
+        element: fire
+        skill_ref: {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
+        poise_mult: 0.0648
+    buff_ops:
+      - at: cast
+        state_add: ammo
+        value: -1
+        condition: {has_state: ammo, not_state: infinite_ammo}
+      - {at: cast, state_add: overheat, value: 1, cap: 6, duration_sec: 22}
+      - at: cast
+        buff: {id: ruby-heat-cri, name: 红温·暴击率, source: 红宝石, stat_channel: cri, stage: stage3_flat, value: 0.04, duration_sec: 22,
+          max_stacks: 6, stack_rule: stack}
+      - at: cast
+        buff:
+          id: ruby-heat-a
+          name: 红温·普攻伤害
+          source: 红宝石
+          stat_channel: dmg_up
+          stage: stage3_flat
+          value: 0.04
+          tags: [a]
+          duration_sec: 22
+          max_stacks: 6
+          stack_rule: stack
+  # 10300210 p[0], 60 fps, max_frames=202, timestop_frames=0
+  z:
+    full_duration: 0.65
+    cancel_to: {f: 0.633333333, r: 0.633333333, e: 0.633333333, z: 0.633333333, a: 0.65, a*: 0.3}
+    hits:
+      - t: 0.24
+        mult: 0
+        condition: {not_state: heavy_fire_mark}
+        mark_add: {fire: 1}
+        buff_ops:
+          - {at: hit_last, state_set: heavy_fire_mark, value: 1, duration_sec: 10}
+    buff_ops:
+      - {at: cast, state_add: ammo, value: 1, cap: 12}
+      - {at: cast, state_add: overheat, value: 1, cap: 6, duration_sec: 22}
+      - at: cast
+        buff: {id: ruby-heat-cri, name: 红温·暴击率, source: 红宝石, stat_channel: cri, stage: stage3_flat, value: 0.04, duration_sec: 22,
+          max_stacks: 6, stack_rule: stack}
+      - at: cast
+        buff:
+          id: ruby-heat-a
+          name: 红温·普攻伤害
+          source: 红宝石
+          stat_channel: dmg_up
+          stage: stage3_flat
+          value: 0.04
+          tags: [a]
+          duration_sec: 22
+          max_stacks: 6
+          stack_rule: stack
+  # 10300212 p[0], 60 fps, max_frames=204, timestop_frames=0
+  e:
+    skill_id: 10300212
+    full_duration: 1.166666667
+    cancel_to: {a: 1.066666667, f: 1.066666667, r: 1.066666667, e: 1.066666667, z: 1.066666667, swap: 1.166666667}
+    hits:
+      - t: 0.616666667
+        detached: true
+        element: fire
+        skill_ref:
+          skill_id: 10300212
+          display_index: 0
+          share: 0.24475524475524477
+          level_shares: {2: 0.24522292993630573, 3: 0.2441860465116279, 4: 0.2446236559139785, 5: 0.245, 6: 0.2441860465116279,
+            7: 0.2445414847161572, 8: 0.2448559670781893, 9: 0.245136186770428, 10: 0.24448529411764705, 12: 0.245}
+        poise_mult: 0.0761
+      - t: 0.733333333
+        detached: true
+        element: fire
+        skill_ref:
+          skill_id: 10300212
+          display_index: 0
+          share: 0.1258741258741259
+          level_shares: {2: 0.12611464968152866, 3: 0.12558139534883722, 4: 0.12580645161290321, 5: 0.126, 6: 0.12558139534883722,
+            7: 0.125764192139738, 8: 0.1259259259259259, 9: 0.12607003891050583, 10: 0.12573529411764706, 12: 0.126}
+        poise_mult: 0.0761
+      - t: 0.816666667
+        detached: true
+        element: fire
+        skill_ref:
+          skill_id: 10300212
+          display_index: 0
+          share: 0.1258741258741259
+          level_shares: {2: 0.12611464968152866, 3: 0.12558139534883722, 4: 0.12580645161290321, 5: 0.126, 6: 0.12558139534883722,
+            7: 0.125764192139738, 8: 0.1259259259259259, 9: 0.12607003891050583, 10: 0.12573529411764706, 12: 0.126}
+        poise_mult: 0.0761
+      - t: 0.9
+        detached: true
+        element: fire
+        skill_ref:
+          skill_id: 10300212
+          display_index: 0
+          share: 0.1258741258741259
+          level_shares: {2: 0.12611464968152866, 3: 0.12558139534883722, 4: 0.12580645161290321, 5: 0.126, 6: 0.12558139534883722,
+            7: 0.125764192139738, 8: 0.1259259259259259, 9: 0.12607003891050583, 10: 0.12573529411764706, 12: 0.126}
+        poise_mult: 0.0761
+      - t: 0.983333333
+        detached: true
+        element: fire
+        skill_ref:
+          skill_id: 10300212
+          display_index: 0
+          share: 0.1258741258741259
+          level_shares: {2: 0.12611464968152866, 3: 0.12558139534883722, 4: 0.12580645161290321, 5: 0.126, 6: 0.12558139534883722,
+            7: 0.125764192139738, 8: 0.1259259259259259, 9: 0.12607003891050583, 10: 0.12573529411764706, 12: 0.126}
+        poise_mult: 0.0761
+      - t: 1.066666667
+        detached: true
+        element: fire
+        skill_ref:
+          skill_id: 10300212
+          display_index: 0
+          share: 0.1258741258741259
+          level_shares: {2: 0.12611464968152866, 3: 0.12558139534883722, 4: 0.12580645161290321, 5: 0.126, 6: 0.12558139534883722,
+            7: 0.125764192139738, 8: 0.1259259259259259, 9: 0.12607003891050583, 10: 0.12573529411764706, 12: 0.126}
+        poise_mult: 0.0761
+      - t: 1.15
+        detached: true
+        element: fire
+        skill_ref:
+          skill_id: 10300212
+          display_index: 0
+          share: 0.1258741258741259
+          level_shares: {2: 0.12611464968152866, 3: 0.12558139534883722, 4: 0.12580645161290321, 5: 0.126, 6: 0.12558139534883722,
+            7: 0.125764192139738, 8: 0.1259259259259259, 9: 0.12607003891050583, 10: 0.12573529411764706, 12: 0.126}
+        poise_mult: 0.0761
+        mark_consume:
+          - elements: [fire]
+            max_count: 1
+        buff_ops:
+          - at: hit_last
+            condition: {marks_consumed: 1}
+            state_set: ammo
+            value: 12
+  # 10300213 p[0], 60 fps, max_frames=484, timestop_frames=114
+  r:
+    skill_id: 10300213
+    full_duration: 3.683333333
+    cancel_to: {z: 3.516666667, a: 3.683333333, f: 3.683333333, r: 3.683333333, e: 3.683333333, swap: 3.483333333}
+    hits:
+      - t: 0.05
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 0.183333333
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 0.316666667
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 0.45
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 0.583333333
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 0.716666667
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 0.85
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 0.983333333
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+        mark_consume:
+          - elements: [thunder]
+            max_count: 1
+      - t: 1.116666667
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 1.25
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 1.383333333
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 1.516666667
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 1.65
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 1.783333333
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 1.916666667
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 2.05
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.004125412541254125
+          level_shares: {2: 0.004126031507876969, 3: 0.0041265474552957355, 4: 0.004124365482233503, 5: 0.0041249263406010605,
+            7: 0.0041258380608561115, 8: 0.00412621359223301, 9: 0.004124656278643446, 10: 0.004125054277029961, 12: 0.0041257367387033395}
+        poise_mult: 0.1096
+      - t: 2.45
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.12376237623762376
+          level_shares: {2: 0.12378094523630907, 3: 0.12379642365887207, 4: 0.12373096446700507, 5: 0.12374779021803183,
+            7: 0.12377514182568335, 8: 0.12378640776699029, 9: 0.12373968835930339, 10: 0.12375162831089882, 12: 0.1237721021611002}
+        poise_mult: 0.1096
+      - t: 2.833333333
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.04950495049504951
+          level_shares: {2: 0.04951237809452363, 3: 0.04951856946354883, 4: 0.04949238578680203, 5: 0.049499116087212726,
+            7: 0.04951005673027334, 8: 0.04951456310679612, 9: 0.04949587534372136, 10: 0.04950065132435953, 12: 0.04950884086444008}
+        poise_mult: 0.1096
+      - t: 2.9
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.04950495049504951
+          level_shares: {2: 0.04951237809452363, 3: 0.04951856946354883, 4: 0.04949238578680203, 5: 0.049499116087212726,
+            7: 0.04951005673027334, 8: 0.04951456310679612, 9: 0.04949587534372136, 10: 0.04950065132435953, 12: 0.04950884086444008}
+        poise_mult: 0.1096
+      - t: 2.966666667
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.04950495049504951
+          level_shares: {2: 0.04951237809452363, 3: 0.04951856946354883, 4: 0.04949238578680203, 5: 0.049499116087212726,
+            7: 0.04951005673027334, 8: 0.04951456310679612, 9: 0.04949587534372136, 10: 0.04950065132435953, 12: 0.04950884086444008}
+        poise_mult: 0.1096
+      - t: 3.1
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.2887788778877888
+          level_shares: {2: 0.2888222055513878, 3: 0.28885832187070154, 4: 0.2887055837563452, 5: 0.2887448438420743,
+            7: 0.2888086642599278, 8: 0.28883495145631066, 9: 0.2887259395050413, 10: 0.2887537993920973, 12: 0.2888015717092338}
+        poise_mult: 0.1096
+        mark_consume:
+          - elements: [fire]
+            max_count: 1
+      - t: 3.216666667
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.09323432343234324
+          level_shares: {2: 0.09324831207801951, 3: 0.09325997248968364, 4: 0.09321065989847716, 5: 0.09322333529758398,
+            7: 0.09324394017534812, 8: 0.09325242718446602, 9: 0.09321723189734189, 10: 0.09322622666087711, 12: 0.09324165029469549}
+        poise_mult: 0.1096
+      - t: 3.316666667
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.09323432343234324
+          level_shares: {2: 0.09324831207801951, 3: 0.09325997248968364, 4: 0.09321065989847716, 5: 0.09322333529758398,
+            7: 0.09324394017534812, 8: 0.09325242718446602, 9: 0.09321723189734189, 10: 0.09322622666087711, 12: 0.09324165029469549}
+        poise_mult: 0.1096
+      - t: 3.416666667
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.09323432343234324
+          level_shares: {2: 0.09324831207801951, 3: 0.09325997248968364, 4: 0.09321065989847716, 5: 0.09322333529758398,
+            7: 0.09324394017534812, 8: 0.09325242718446602, 9: 0.09321723189734189, 10: 0.09322622666087711, 12: 0.09324165029469549}
+        poise_mult: 0.1096
+      - t: 3.516666667
+        element: fire
+        skill_ref:
+          skill_id: 10300213
+          display_index: 0
+          share: 0.09323432343234324
+          level_shares: {2: 0.09324831207801951, 3: 0.09325997248968364, 4: 0.09321065989847716, 5: 0.09322333529758398,
+            7: 0.09324394017534812, 8: 0.09325242718446602, 9: 0.09321723189734189, 10: 0.09322622666087711, 12: 0.09324165029469549}
+        poise_mult: 0.1096
+        buff_ops:
+          - at: hit_last
+            condition: {marks_consumed: 1}
+            state_set: ammo
+            value: 12
+          - at: hit_last
+            condition: {marks_consumed: 1}
+            state_set: infinite_ammo
+            value: 1
+            duration_sec: 5
+          - at: hit_last
+            condition: {marks_consumed: 2}
+            state_set: infinite_ammo
+            value: 1
+            duration_sec: 10
+    buff_ops:
+      - {at: cast, state_set: overheat, value: 6, duration_sec: 22}
+      - &id001
+        at: cast
+        buff: {id: ruby-heat-cri, name: 红温·暴击率, source: 红宝石, stat_channel: cri, stage: stage3_flat, value: 0.04, duration_sec: 22,
+          max_stacks: 6, stack_rule: stack}
+      - *id001
+      - *id001
+      - *id001
+      - *id001
+      - *id001
+      - &id002
+        at: cast
+        buff:
+          id: ruby-heat-a
+          name: 红温·普攻伤害
+          source: 红宝石
+          stat_channel: dmg_up
+          stage: stage3_flat
+          value: 0.04
+          tags: [a]
+          duration_sec: 22
+          max_stacks: 6
+          stack_rule: stack
+      - *id002
+      - *id002
+      - *id002
+      - *id002
+      - *id002
+  # 10300221 p[0], 60 fps, max_frames=225, timestop_frames=52
+  intro:
+    skill_id: 10300221
+    full_duration: 0.683333333
+    hits:
+      - t: 0.1
+        element: fire
+        skill_ref: {skill_id: 10300221, display_index: 0, share: 0.5}
+        poise_mult: 0.1333
+      - t: 0.2
+        element: fire
+        skill_ref: {skill_id: 10300221, display_index: 0, share: 0.125}
+        poise_mult: 0.1333
+      - t: 0.3
+        element: fire
+        skill_ref: {skill_id: 10300221, display_index: 0, share: 0.125}
+        poise_mult: 0.1333
+      - t: 0.4
+        element: fire
+        skill_ref: {skill_id: 10300221, display_index: 0, share: 0.125}
+        poise_mult: 0.1333
+      - t: 0.5
+        element: fire
+        skill_ref: {skill_id: 10300221, display_index: 0, share: 0.125}
+        poise_mult: 0.1333
+        mark_consume:
+          - elements: [thunder]
+            max_count: 1
+        buff_ops:
+          - at: hit_last
+            condition: {marks_consumed: 1}
+            state_set: ammo
+            value: 12
+    cancel_to: {a: 0.466666667, f: 0.683333333, r: 0.683333333, e: 0.683333333, z: 0.683333333, swap: 0.283333333}
+  # 10300226 p[0], 60 fps, max_frames=302, timestop_frames=0
+  f:
+    full_duration: 0.95
+    hits:
+      - t: 0.666666667
+        element: fire
+        skill_ref: {skill_id: 10300212, display_index: 1, share: 1.0}
+        poise_mult: 0.475
+    cancel_to: {a: 0.95, f: 0.95, r: 0.95, e: 0.95, z: 0.95}
+transitions:
+  - {prev: e, next: a, override_action: a*, require_state: ammo}
+  - {prev: r, next: a, override_action: a*, require_state: ammo}
+  - {prev: intro, next: a, override_action: a*, require_state: ammo}
+  - {prev: z, next: a, override_action: a*, require_state: ammo}
+  - {prev: a3, next: a, override_action: a*, require_state: ammo}
+  - {prev: a*, next: a, override_action: a*, require_state: ammo}

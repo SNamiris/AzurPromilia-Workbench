@@ -1,0 +1,268 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500175
+# 50017502 p[0], 60 fps, max_frames=240, timestop_frames=0
+q:
+  skill_id: 50017502
+  full_duration: 4.0
+  hits:
+    - t: 0.85
+      detached: true
+      element: thunder
+      scaling_stat: atk
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50017502, display_index: 0, share: 1.0}
+      poise_mult: 0.404
+      mark_consume:
+        - elements: [thunder]
+          max_count: 1
+          trigger_overlimit: false
+    - t: 0.95
+      detached: true
+      element: thunder
+      scaling_stat: atk
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50017502, display_index: 0, share: 1.0}
+      poise_mult: 0.404
+    - t: 1.8
+      detached: true
+      element: thunder
+      scaling_stat: atk
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50017502, display_index: 0, share: 1.0}
+      poise_mult: 0.404
+    - t: 1.9
+      detached: true
+      element: thunder
+      scaling_stat: atk
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50017502, display_index: 0, share: 1.0}
+      poise_mult: 0.404
+small_skills:
+  - skill_id: 507082
+    full_duration: 1.0
+    buff_ops:
+      - at: cast
+        state_clear: casts_507082_6
+        condition:
+          state_min: {casts_507082_6: 6}
+      - {at: cast, state_add: casts_507082_6}
+      - {at: cast, state_clear: charged_507082}
+      - at: cast
+        state_set: charged_507082
+        condition:
+          state_min: {casts_507082_6: 6}
+    hits:
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.266666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.28
+        detached: true
+        condition: &id001 {not_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        skill_ref: &id002 {skill_id: 507082, display_index: 0}
+        poise_mult: 0.0375
+        tags: [qs1, thunder]
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.32
+        detached: true
+        condition: &id003 {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        skill_ref: &id004 {skill_id: 507082, display_index: 1}
+        poise_mult: 0.01875
+        tags: [qs1, thunder]
+      - t: 0.34
+        detached: true
+        condition: *id001
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id002
+        poise_mult: 0.0375
+        tags: [qs1, thunder]
+      - t: 0.366666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.4
+        detached: true
+        condition: *id001
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id002
+        poise_mult: 0.0375
+        tags: [qs1, thunder]
+      - t: 0.42
+        detached: true
+        condition: *id003
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id004
+        poise_mult: 0.01875
+        tags: [qs1, thunder]
+      - t: 0.46
+        detached: true
+        condition: *id001
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id002
+        poise_mult: 0.0375
+        tags: [qs1, thunder]
+      - t: 0.466666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {has_state: charged_507082}
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507082, display_index: 2, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.52
+        detached: true
+        condition: *id001
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id002
+        poise_mult: 0.0375
+        tags: [qs1, thunder]
+      - t: 0.52
+        detached: true
+        condition: *id003
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id004
+        poise_mult: 0.01875
+        tags: [qs1, thunder]
+      - t: 0.58
+        detached: true
+        condition: *id001
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id002
+        poise_mult: 0.0375
+        tags: [qs1, thunder]
+      - t: 0.62
+        detached: true
+        condition: *id003
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id004
+        poise_mult: 0.01875
+        tags: [qs1, thunder]
+      - t: 0.64
+        detached: true
+        condition: *id001
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id002
+        poise_mult: 0.0375
+        tags: [qs1, thunder]
+      - t: 0.7
+        detached: true
+        condition: *id001
+        element: thunder
+        scaling_stat: atk
+        skill_ref: *id002
+        poise_mult: 0.0375
+        tags: [qs1, thunder]
+break_skill:
+  skill_id: 50017504
+  full_duration: 1.633333333
+  hits:
+    - t: 0.666666667
+      element: thunder
+      scaling_stat: atk
+      tags: [f, thunder]
+      skill_ref: {skill_id: 50017504, display_index: 0, share: 1.0}
+      poise_mult: 0.1

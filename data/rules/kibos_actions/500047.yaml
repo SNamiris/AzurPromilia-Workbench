@@ -1,0 +1,144 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500047
+# 50004705 p[0], 60 fps, max_frames=108, timestop_frames=0
+q:
+  skill_id: 50004705
+  full_duration: 1.8
+  hits:
+    - t: 0.366666667
+      detached: true
+      launch_t: 0.366666667
+      element: wood
+      scaling_stat: max_hp
+      heal: true
+      tags: [q, wood]
+      mult: 0
+      poise_mult: 0.323
+    - t: 2.366666667
+      detached: true
+      launch_t: 0.366666667
+      element: wood
+      scaling_stat: max_hp
+      heal: true
+      tags: [q, wood]
+      mult: 0
+      poise_mult: 0.323
+    - t: 4.366666667
+      detached: true
+      launch_t: 0.366666667
+      element: wood
+      scaling_stat: max_hp
+      heal: true
+      tags: [q, wood]
+      mult: 0
+      poise_mult: 0.323
+    - t: 6.366666667
+      detached: true
+      launch_t: 0.366666667
+      element: wood
+      scaling_stat: max_hp
+      heal: true
+      tags: [q, wood]
+      mult: 0
+      poise_mult: 0.323
+    - t: 8.366666667
+      detached: true
+      launch_t: 0.366666667
+      element: wood
+      scaling_stat: max_hp
+      heal: true
+      tags: [q, wood]
+      mult: 0
+      poise_mult: 0.323
+small_skills:
+  - skill_id: 505121
+    full_duration: 0.833333333
+    hits:
+      - t: 0.733333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        tags: [qs1, wood]
+        skill_ref: {skill_id: 505121, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 3.233333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        tags: [qs1, wood]
+        skill_ref: {skill_id: 505121, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 5.733333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        tags: [qs1, wood]
+        skill_ref: {skill_id: 505121, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 8.233333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        tags: [qs1, wood]
+        skill_ref: {skill_id: 505121, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+  - skill_id: 505112
+    full_duration: 1.5
+    buff_ops:
+      - {at: cast, state_clear: kibo_505112_enhanced}
+      - at: cast
+        state_set: kibo_505112_enhanced
+        condition:
+          state_min: {kibo_505112_casts: 4}
+      - at: cast
+        state_clear: kibo_505112_casts
+        condition: {has_state: kibo_505112_enhanced}
+      - at: cast
+        state_add: kibo_505112_casts
+        condition: {not_state: kibo_505112_enhanced}
+    hits:
+      - t: 0.416666667
+        detached: true
+        launch_t: 0.216666667
+        element: wood
+        tags: [qs2, wood]
+        skill_ref: {skill_id: 505112, display_index: 0, share: 1.0}
+        poise_mult: 0.001
+      - t: 0.416666667
+        detached: true
+        launch_t: 0.216666667
+        element: wood
+        tags: [qs2, wood]
+        skill_ref: {skill_id: 505112, display_index: 0, share: 1.0}
+        poise_mult: 0.001
+      - t: 0.483333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        tags: [qs2, wood]
+        skill_ref: {skill_id: 505112, display_index: 0, share: 1.0}
+        poise_mult: 0.001
+      - t: 0.483333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        tags: [qs2, wood]
+        skill_ref: {skill_id: 505112, display_index: 0, share: 1.0}
+        poise_mult: 0.001
+      - t: 0.483333333
+        detached: true
+        launch_t: 0.283333333
+        element: wood
+        condition: {has_state: kibo_505112_enhanced}
+        tags: [qs2, wood]
+        skill_ref: {skill_id: 505112, display_index: 1, share: 1.0}
+        poise_mult: 0.014
+break_skill:
+  skill_id: 50004703
+  full_duration: 1.75
+  hits:
+    - t: 0.666666667
+      element: wood
+      tags: [f, wood]
+      skill_ref: {skill_id: 50004703, display_index: 0, share: 1.0}
+      poise_mult: 0.1

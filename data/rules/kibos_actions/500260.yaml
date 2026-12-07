@@ -1,0 +1,102 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500260
+# 50026001 p[0], 60 fps, max_frames=170, timestop_frames=0
+q:
+  skill_id: 50026001
+  full_duration: 2.833333333
+  hits:
+    - t: 0.75
+      detached: true
+      launch_t: 0.75
+      tags: [q, wood]
+      element: wood
+      skill_ref: {skill_id: 50026001, display_index: 0, share: 1.0}
+      poise_mult: 1.616
+    - t: 0.75
+      detached: true
+      launch_t: 0.75
+      tags: [q, wood]
+      element: wood
+      skill_ref: {skill_id: 50026001, display_index: 0, share: 1.0}
+      poise_mult: 1.616
+    - t: 0.75
+      detached: true
+      launch_t: 0.75
+      tags: [q, wood]
+      element: wood
+      skill_ref: {skill_id: 50026001, display_index: 0, share: 1.0}
+      poise_mult: 1.616
+    - t: 0.75
+      mult: 0
+      mark_add: {wood: 1}
+      tags: [q, wood]
+      detached: true
+    - t: 1.25
+      detached: true
+      launch_t: 1.25
+      tags: [q, wood]
+      element: wood
+      skill_ref: {skill_id: 50026001, display_index: 0, share: 1.0}
+      poise_mult: 1.616
+    - t: 1.25
+      detached: true
+      launch_t: 1.25
+      tags: [q, wood]
+      element: wood
+      skill_ref: {skill_id: 50026001, display_index: 0, share: 1.0}
+      poise_mult: 1.616
+    - t: 1.25
+      detached: true
+      launch_t: 1.25
+      tags: [q, wood]
+      element: wood
+      skill_ref: {skill_id: 50026001, display_index: 0, share: 1.0}
+      poise_mult: 1.616
+    - t: 1.75
+      detached: true
+      launch_t: 1.75
+      tags: [q, wood]
+      element: wood
+      skill_ref: {skill_id: 50026001, display_index: 0, share: 1.0}
+      poise_mult: 1.616
+    - t: 1.75
+      detached: true
+      launch_t: 1.75
+      tags: [q, wood]
+      element: wood
+      skill_ref: {skill_id: 50026001, display_index: 0, share: 1.0}
+      poise_mult: 1.616
+    - t: 1.75
+      detached: true
+      launch_t: 1.75
+      tags: [q, wood]
+      element: wood
+      skill_ref: {skill_id: 50026001, display_index: 0, share: 1.0}
+      poise_mult: 1.616
+small_skills:
+  - skill_id: 505133
+    full_duration: 3.416666667
+    hits:
+      - t: 1.0
+        tags: [qs1, wood]
+        element: wood
+        skill_ref: {skill_id: 505133, display_index: 0, share: 1.0}
+        poise_mult: 0.01
+  - skill_id: 505031
+    full_duration: 3.1
+    hits:
+      - t: 0.716666667
+        detached: true
+        tags: [qs2, wood]
+        element: wood
+        skill_ref: {skill_id: 505031, display_index: 0, share: 0.08333333333333333}
+        poise_mult: 0.003
+break_skill:
+  skill_id: 50026004
+  full_duration: 2.75
+  hits:
+    - t: 0.666666667
+      tags: [f, wood]
+      element: wood
+      skill_ref: {skill_id: 50026004, display_index: 0, share: 1.0}
+      poise_mult: 0.1

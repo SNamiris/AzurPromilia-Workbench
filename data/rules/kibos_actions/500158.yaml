@@ -1,0 +1,142 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500158
+# 50015802 p[0], 60 fps, max_frames=240, timestop_frames=0
+q:
+  skill_id: 50015802
+  full_duration: 4.0
+  hits:
+    - t: 0.566666667
+      detached: true
+      launch_t: 0.566666667
+      element: fire
+      scaling_stat: atk
+      tags: [q, fire]
+      skill_ref:
+        skill_id: 50015802
+        display_index: 0
+        share: 0.05555896617349131
+        level_shares: {2: 0.055558397708088195, 3: 0.05554873306316264, 4: 0.0555593451568895}
+      poise_mult: 0.808
+    - t: 0.566666667
+      mult: 0
+      element: fire
+      mark_add: {fire: 1}
+      poise_mult: 0
+      tags: [q, fire]
+      detached: true
+    - t: 1.75
+      detached: true
+      element: fire
+      scaling_stat: atk
+      tags: [q, fire]
+      skill_ref:
+        skill_id: 50015802
+        display_index: 0
+        share: 0.4999693044385782
+        level_shares: {2: 0.4999744206272062, 3: 0.5000614024315363, 4: 0.49996589358799454}
+      poise_mult: 0.09
+small_skills:
+  - skill_id: 501004
+    full_duration: 1.833333333
+    hits:
+      - t: 0.766666667
+        detached: true
+        launch_t: 0.766666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs1, fire]
+        skill_ref: {skill_id: 501004, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.006
+      - t: 0.916666667
+        detached: true
+        launch_t: 0.916666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs1, fire]
+        skill_ref: {skill_id: 501004, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.006
+      - t: 1.066666667
+        detached: true
+        launch_t: 1.066666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs1, fire]
+        skill_ref: {skill_id: 501004, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.006
+  - skill_id: 501005
+    full_duration: 1.916666667
+    hits:
+      - t: 0.766666667
+        detached: true
+        launch_t: 0.766666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs2, fire]
+        skill_ref: {skill_id: 501005, display_index: 0, share: 1.0}
+        poise_mult: 0.007
+      - t: 0.766666667
+        detached: true
+        launch_t: 0.766666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs2, fire]
+        skill_ref: {skill_id: 501005, display_index: 1, share: 1.0}
+        poise_mult: 0.009
+      - t: 0.767666667
+        detached: true
+        launch_t: 0.766666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs2, fire]
+        skill_ref: {skill_id: 501005, display_index: 3, share: 1.0}
+        poise_mult: 0.01
+      - t: 0.767666667
+        detached: true
+        launch_t: 0.766666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs2, fire]
+        skill_ref: {skill_id: 501005, display_index: 2, share: 1.0}
+        poise_mult: 0.009
+      - t: 0.767666667
+        detached: true
+        launch_t: 0.766666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs2, fire]
+        skill_ref: {skill_id: 501005, display_index: 3, share: 1.0}
+        poise_mult: 0.01
+      - t: 0.767666667
+        detached: true
+        launch_t: 0.766666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs2, fire]
+        skill_ref: {skill_id: 501005, display_index: 2, share: 1.0}
+        poise_mult: 0.009
+      - t: 0.767666667
+        detached: true
+        launch_t: 0.766666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs2, fire]
+        skill_ref: {skill_id: 501005, display_index: 3, share: 1.0}
+        poise_mult: 0.01
+      - t: 0.767666667
+        detached: true
+        launch_t: 0.766666667
+        element: fire
+        scaling_stat: atk
+        tags: [qs2, fire]
+        skill_ref: {skill_id: 501005, display_index: 2, share: 1.0}
+        poise_mult: 0.009
+break_skill:
+  skill_id: 50015804
+  full_duration: 1.85
+  hits:
+    - t: 0.666666667
+      element: fire
+      scaling_stat: atk
+      tags: [f, fire]
+      skill_ref: {skill_id: 50015804, display_index: 0, share: 1.0}
+      poise_mult: 0.1

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+/build/
+/dist/
+/.local/
+
+# Frontend dependencies and bundles
+/web/node_modules/
+/web/.pnpm-store/
+/web/dist/
+/.pnpm-store/

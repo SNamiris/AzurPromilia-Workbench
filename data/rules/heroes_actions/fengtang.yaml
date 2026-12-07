@@ -1,0 +1,1153 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+hero_ids: [199008]
+actions:
+  # 19900801 p[0], 60 fps, max_frames=176, timestop_frames=0
+  a1:
+    full_duration: 0.916666667
+    cancel_to: {a: 0.466666667, f: 0.116666667, r: 0.116666667, e: 0.116666667, z: 0.116666667}
+    hits:
+      - t: 0.2
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.026881720430107527
+          level_shares: {2: 0.026829268292682926, 3: 0.026905829596412557, 4: 0.026859504132231406, 5: 0.026923076923076925,
+            7: 0.026845637583892617, 8: 0.02689873417721519, 9: 0.026865671641791045, 10: 0.026912181303116147, 12: 0.026854219948849106}
+        poise_mult: 0.0583
+      - t: 0.2
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.266666667
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.026881720430107527
+          level_shares: {2: 0.026829268292682926, 3: 0.026905829596412557, 4: 0.026859504132231406, 5: 0.026923076923076925,
+            7: 0.026845637583892617, 8: 0.02689873417721519, 9: 0.026865671641791045, 10: 0.026912181303116147, 12: 0.026854219948849106}
+        poise_mult: 0.0583
+      - t: 0.266666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.366666667
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.03225806451612903
+          level_shares: {2: 0.03219512195121951, 3: 0.03228699551569507, 4: 0.032231404958677684, 5: 0.03230769230769231,
+            7: 0.032214765100671144, 8: 0.032278481012658226, 9: 0.032238805970149255, 10: 0.03229461756373938, 12: 0.032225063938618924}
+        poise_mult: 0.0583
+      - t: 0.366666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.466666667
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.03225806451612903
+          level_shares: {2: 0.03219512195121951, 3: 0.03228699551569507, 4: 0.032231404958677684, 5: 0.03230769230769231,
+            7: 0.032214765100671144, 8: 0.032278481012658226, 9: 0.032238805970149255, 10: 0.03229461756373938, 12: 0.032225063938618924}
+        poise_mult: 0.0583
+      - t: 0.466666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+  # 19900802 p[0], 60 fps, max_frames=214, timestop_frames=0
+  a2:
+    full_duration: 1.133333333
+    cancel_to: {a: 0.716666667, f: 0.4, r: 0.4, e: 0.4, z: 0.4}
+    hits:
+      - t: 0.45
+        detached: true
+        launch_t: 0.4
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.03225806451612903
+          level_shares: {2: 0.03219512195121951, 3: 0.03228699551569507, 4: 0.032231404958677684, 5: 0.03230769230769231,
+            7: 0.032214765100671144, 8: 0.032278481012658226, 9: 0.032238805970149255, 10: 0.03229461756373938, 12: 0.032225063938618924}
+        poise_mult: 0.0583
+      - t: 0.45
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.4
+      - t: 0.566666667
+        detached: true
+        launch_t: 0.4
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.03225806451612903
+          level_shares: {2: 0.03219512195121951, 3: 0.03228699551569507, 4: 0.032231404958677684, 5: 0.03230769230769231,
+            7: 0.032214765100671144, 8: 0.032278481012658226, 9: 0.032238805970149255, 10: 0.03229461756373938, 12: 0.032225063938618924}
+        poise_mult: 0.0583
+      - t: 0.566666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.4
+      - t: 0.616666667
+        detached: true
+        launch_t: 0.4
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.03225806451612903
+          level_shares: {2: 0.03219512195121951, 3: 0.03228699551569507, 4: 0.032231404958677684, 5: 0.03230769230769231,
+            7: 0.032214765100671144, 8: 0.032278481012658226, 9: 0.032238805970149255, 10: 0.03229461756373938, 12: 0.032225063938618924}
+        poise_mult: 0.0583
+      - t: 0.616666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.4
+      - t: 0.65
+        detached: true
+        launch_t: 0.4
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.03225806451612903
+          level_shares: {2: 0.03219512195121951, 3: 0.03228699551569507, 4: 0.032231404958677684, 5: 0.03230769230769231,
+            7: 0.032214765100671144, 8: 0.032278481012658226, 9: 0.032238805970149255, 10: 0.03229461756373938, 12: 0.032225063938618924}
+        poise_mult: 0.0583
+      - t: 0.65
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.4
+      - t: 0.683333333
+        detached: true
+        launch_t: 0.4
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.03225806451612903
+          level_shares: {2: 0.03219512195121951, 3: 0.03228699551569507, 4: 0.032231404958677684, 5: 0.03230769230769231,
+            7: 0.032214765100671144, 8: 0.032278481012658226, 9: 0.032238805970149255, 10: 0.03229461756373938, 12: 0.032225063938618924}
+        poise_mult: 0.0583
+      - t: 0.683333333
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.4
+      - t: 0.716666667
+        detached: true
+        launch_t: 0.4
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.03225806451612903
+          level_shares: {2: 0.03219512195121951, 3: 0.03228699551569507, 4: 0.032231404958677684, 5: 0.03230769230769231,
+            7: 0.032214765100671144, 8: 0.032278481012658226, 9: 0.032238805970149255, 10: 0.03229461756373938, 12: 0.032225063938618924}
+        poise_mult: 0.0583
+      - t: 0.716666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.4
+  # 19900803 p[0], 60 fps, max_frames=232, timestop_frames=0
+  a3:
+    full_duration: 0.816666667
+    cancel_to: {a: 0.6, f: 0.816666667, r: 0.816666667, e: 0.816666667, z: 0.816666667}
+    hits:
+      - t: 0.183333333
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0444
+      - t: 0.183333333
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.0
+      - t: 0.25
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0444
+      - t: 0.25
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.0
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0444
+      - t: 0.316666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.0
+      - t: 0.383333333
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0444
+      - t: 0.383333333
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.0
+      - t: 0.433333333
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0444
+      - t: 0.433333333
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.0
+      - t: 0.466666667
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0444
+      - t: 0.466666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.0
+  # 19900804 p[0], 60 fps, max_frames=159, timestop_frames=0
+  a4:
+    full_duration: 1.1
+    cancel_to: {a: 1.1, f: 0.116666667, r: 0.116666667, e: 0.116666667, z: 0.116666667}
+    hits:
+      - t: 0.183333333
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0611
+      - t: 0.183333333
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.25
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0611
+      - t: 0.25
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0611
+      - t: 0.316666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.383333333
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0611
+      - t: 0.383333333
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.45
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0611
+      - t: 0.45
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.516666667
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0611
+      - t: 0.516666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.583333333
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0611
+      - t: 0.583333333
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.65
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.043010752688172046
+          level_shares: {2: 0.042926829268292686, 3: 0.04304932735426009, 4: 0.04297520661157025, 5: 0.043076923076923075,
+            7: 0.042953020134228186, 8: 0.043037974683544304, 9: 0.04298507462686567, 10: 0.04305949008498584, 12: 0.04296675191815857}
+        poise_mult: 0.0611
+      - t: 0.65
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+      - t: 0.8
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 19900801
+          display_index: 0
+          share: 0.08602150537634409
+          level_shares: {2: 0.08585365853658537, 3: 0.08609865470852018, 4: 0.0859504132231405, 5: 0.08615384615384615,
+            7: 0.08590604026845637, 8: 0.08607594936708861, 9: 0.08597014925373134, 10: 0.08611898016997167, 12: 0.08593350383631713}
+        poise_mult: 0.0611
+      - t: 0.8
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.116666667
+  # 19900810 p[0], 60 fps, max_frames=232, timestop_frames=0
+  z:
+    full_duration: 1.083333333
+    cancel_to: {a: 1.083333333, f: 1.083333333, r: 1.083333333, e: 1.083333333, z: 1.083333333}
+    hits:
+      - t: 0.701
+        detached: true
+        launch_t: 0.7
+        element: light
+        skill_ref: {skill_id: 19900801, display_index: 1, share: 0.2}
+        poise_mult: 0.1083
+      - t: 0.701
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.7
+      - t: 0.781
+        detached: true
+        launch_t: 0.7
+        element: light
+        skill_ref: {skill_id: 19900801, display_index: 1, share: 0.2}
+        poise_mult: 0.1083
+      - t: 0.781
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.7
+      - t: 0.861
+        detached: true
+        launch_t: 0.7
+        element: light
+        skill_ref: {skill_id: 19900801, display_index: 1, share: 0.2}
+        poise_mult: 0.1083
+      - t: 0.861
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.7
+      - t: 0.941
+        detached: true
+        launch_t: 0.7
+        element: light
+        skill_ref: {skill_id: 19900801, display_index: 1, share: 0.2}
+        poise_mult: 0.1083
+      - t: 0.941
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.7
+      - t: 1.021
+        detached: true
+        launch_t: 0.7
+        element: light
+        skill_ref: {skill_id: 19900801, display_index: 1, share: 0.2}
+        poise_mult: 0.1083
+      - t: 1.021
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.7
+      - t: 1.101
+        detached: true
+        launch_t: 0.7
+        element: light
+        skill_ref: {skill_id: 19900801, display_index: 1, share: 0.2}
+        poise_mult: 0.1083
+      - t: 1.101
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.7
+      - t: 1.181
+        detached: true
+        launch_t: 0.7
+        element: light
+        skill_ref: {skill_id: 19900801, display_index: 1, share: 0.2}
+        poise_mult: 0.1083
+      - t: 1.181
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.7
+      - t: 1.261
+        detached: true
+        launch_t: 0.7
+        element: light
+        skill_ref: {skill_id: 19900801, display_index: 1, share: 0.2}
+        poise_mult: 0.1083
+      - t: 1.261
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.7
+      - t: 1.341
+        detached: true
+        launch_t: 0.7
+        element: light
+        skill_ref: {skill_id: 19900801, display_index: 1, share: 0.2}
+        poise_mult: 0.1083
+      - t: 1.341
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.7
+    buff_ops:
+      - {at: cast, state_set: miaomiao_combo, duration_sec: 10}
+  # 19900812 p[0], 60 fps, max_frames=245, timestop_frames=0
+  e:
+    skill_id: 19900812
+    full_duration: 1.5
+    cancel_to: {a: 1.0, f: 1.0, r: 1.0, e: 1.0, z: 1.0, swap: 1.5}
+    replace_pending: fengtang-whirlwind
+    buff_ops:
+      - {at: cast, state_clear: fengtang_e_second}
+      - at: cast
+        condition: {has_state: fengtang_e_ready}
+        state_set: fengtang_e_second
+        duration_sec: 0.97
+      - at: cast
+        condition: {has_state: fengtang_e_second}
+        state_clear: fengtang_e_ready
+      - at: cast
+        condition: {has_state: miaomiao_combo, not_state: fengtang_e_second}
+        state_set: fengtang_e_ready
+        duration_sec: 10
+      - at: cast
+        condition: {not_state: fengtang_e_second}
+        buff: {id: fengtang-whirlwind-atk, name: 闪亮旋风·攻击力, source: '枫糖:e', target_scope: team, stat_channel: atk, stage: stage3_pct,
+          value: 0.05, duration_sec: 24}
+      - at: cast
+        condition: {has_state: miaomiao_combo, not_state: fengtang_e_second}
+        buff: {id: fengtang-spirit-light, name: 喵呜斗志, source: 喵呜斗志, target_scope: team, stat_channel: 'elem_dmg_up:8',
+          stage: stage3_flat, value: 0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
+      - at: cast
+        condition: {has_state: miaomiao_combo, not_state: fengtang_e_second}
+        buff: {id: fengtang-spirit-wood, name: 喵呜斗志, source: 喵呜斗志, target_scope: team, stat_channel: 'elem_dmg_up:4',
+          stage: stage3_flat, value: 0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
+    hits:
+      - t: 0.866666667
+        mult: 0
+        mark_add: {light: 1}
+  # 19900813 p[0], 60 fps, max_frames=304, timestop_frames=116
+  r:
+    skill_id: 19900813
+    full_duration: 1.15
+    cancel_to: {a: 1.05, f: 1.05, r: 1.05, e: 1.05, z: 1.05, swap: 1.05}
+    replace_pending: fengtang-field
+    buff_ops:
+      - at: cast
+        condition: {has_state: miaomiao_combo}
+        buff: {id: fengtang-spirit-light, name: 喵呜斗志, source: 喵呜斗志, target_scope: team, stat_channel: 'elem_dmg_up:8',
+          stage: stage3_flat, value: 0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
+      - at: cast
+        condition: {has_state: miaomiao_combo}
+        buff: {id: fengtang-spirit-wood, name: 喵呜斗志, source: 喵呜斗志, target_scope: team, stat_channel: 'elem_dmg_up:4',
+          stage: stage3_flat, value: 0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
+    hits:
+      - t: 0.0
+        mult: 0
+        mark_add: {wood: 1}
+      - t: 0.066666667
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 0, share: 0.10714285714285714}
+        poise_mult: 0.2261
+      - t: 0.066666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+      - t: 0.116666667
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 0, share: 0.10714285714285714}
+        poise_mult: 0.2261
+      - t: 0.116666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+      - t: 0.166666667
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 0, share: 0.10714285714285714}
+        poise_mult: 0.2261
+      - t: 0.166666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+      - t: 0.216666667
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 0, share: 0.10714285714285714}
+        poise_mult: 0.2261
+      - t: 0.216666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+      - t: 0.266666667
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 0, share: 0.10714285714285714}
+        poise_mult: 0.2261
+      - t: 0.266666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+      - t: 0.316666667
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 0, share: 0.10714285714285714}
+        poise_mult: 0.2261
+      - t: 0.316666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+      - t: 0.366666667
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 0, share: 0.35714285714285715}
+        poise_mult: 0.2261
+        mark_add: {light: 2}
+        buff_ops:
+          - {at: hit_last, state_set: miaomiao_combo, duration_sec: 10}
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 0.366666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+      - t: 0.55
+        detached: true
+        launch_t: 0.25
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 0.55
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.25
+      - t: 1.55
+        detached: true
+        launch_t: 0.25
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 1.55
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.25
+      - t: 2.55
+        detached: true
+        launch_t: 0.25
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 2.55
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.25
+      - t: 3.55
+        detached: true
+        launch_t: 0.25
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 3.55
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.25
+      - t: 4.55
+        detached: true
+        launch_t: 0.25
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 4.55
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.25
+      - t: 5.55
+        detached: true
+        launch_t: 0.25
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 5.55
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.25
+      - t: 6.55
+        detached: true
+        launch_t: 0.25
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 6.55
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.25
+      - t: 7.55
+        detached: true
+        launch_t: 0.25
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 7.55
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.25
+      - t: 8.55
+        detached: true
+        launch_t: 0.25
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 8.55
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.25
+      - t: 9.55
+        detached: true
+        launch_t: 0.25
+        element: light
+        skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
+        poise_mult: 0.1583
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
+      - t: 9.55
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.25
+  # 19900822 p[0], 60 fps, max_frames=200, timestop_frames=0
+  outro:
+    skill_id: 19900822
+    full_duration: 3.333333333
+    hits:
+      - t: 0.1
+        mult: 0
+        detached: true
+        mark_add: {light: 1}
+      - t: 0.25
+        detached: true
+        launch_t: 0.1
+        element: light
+        skill_ref: {skill_id: 19900822, display_index: 0, share: 0.1}
+        poise_mult: 0.05
+      - t: 0.25
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.1
+      - t: 0.666
+        detached: true
+        launch_t: 0.1
+        element: light
+        skill_ref: {skill_id: 19900822, display_index: 0, share: 0.1}
+        poise_mult: 0.05
+      - t: 0.666
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.1
+      - t: 0.85
+        detached: true
+        launch_t: 0.1
+        element: light
+        skill_ref: {skill_id: 19900822, display_index: 0, share: 0.1}
+        poise_mult: 0.05
+      - t: 0.85
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.1
+      - t: 1.266
+        detached: true
+        launch_t: 0.1
+        element: light
+        skill_ref: {skill_id: 19900822, display_index: 0, share: 0.1}
+        poise_mult: 0.05
+      - t: 1.266
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.1
+      - t: 1.45
+        detached: true
+        launch_t: 0.1
+        element: light
+        skill_ref: {skill_id: 19900822, display_index: 0, share: 0.1}
+        poise_mult: 0.05
+      - t: 1.45
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.1
+      - t: 1.866
+        detached: true
+        launch_t: 0.1
+        element: light
+        skill_ref: {skill_id: 19900822, display_index: 0, share: 0.1}
+        poise_mult: 0.05
+      - t: 1.866
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.1
+      - t: 2.05
+        detached: true
+        launch_t: 0.1
+        element: light
+        skill_ref: {skill_id: 19900822, display_index: 0, share: 0.1}
+        poise_mult: 0.05
+      - t: 2.05
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.1
+      - t: 2.466
+        detached: true
+        launch_t: 0.1
+        element: light
+        skill_ref: {skill_id: 19900822, display_index: 0, share: 0.1}
+        poise_mult: 0.05
+      - t: 2.466
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.1
+      - t: 2.65
+        detached: true
+        launch_t: 0.1
+        element: light
+        skill_ref: {skill_id: 19900822, display_index: 0, share: 0.1}
+        poise_mult: 0.05
+      - t: 2.65
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.1
+      - t: 3.066
+        detached: true
+        launch_t: 0.1
+        element: light
+        skill_ref: {skill_id: 19900822, display_index: 0, share: 0.1}
+        poise_mult: 0.05
+      - t: 3.066
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+        detached: true
+        launch_t: 0.1
+  # 19900826 p[0], 60 fps, max_frames=203, timestop_frames=0
+  f:
+    full_duration: 1.083333333
+    hits:
+      - t: 0.666666667
+        element: light
+        skill_ref: {skill_id: 19900812, display_index: 1, share: 1.0}
+        poise_mult: 0.3333
+      - t: 0.666666667
+        condition: {has_state: miaomiao_combo}
+        mult: 0.02
+        track: 'true'
+    cancel_to: {a: 1.083333333, f: 1.083333333, r: 1.083333333, e: 1.083333333, z: 1.083333333}
+transitions: []
+state_actions:
+  fengtang_e_ready:
+    # 19900812 p[1], 60 fps, max_frames=245, timestop_frames=0
+    e:
+      skill_id: 19900812
+      full_duration: 1.4
+      cancel_to: {a: 1.4, f: 1.4, r: 1.4, e: 1.4, z: 1.4, swap: 1.266666667}
+      replace_pending: fengtang-whirlwind
+      buff_ops:
+        - {at: cast, state_clear: fengtang_e_second}
+        - at: cast
+          condition: {has_state: fengtang_e_ready}
+          state_set: fengtang_e_second
+          duration_sec: 0.97
+        - at: cast
+          condition: {has_state: fengtang_e_second}
+          state_clear: fengtang_e_ready
+        - at: cast
+          condition: {has_state: miaomiao_combo, not_state: fengtang_e_second}
+          state_set: fengtang_e_ready
+          duration_sec: 10
+        - at: cast
+          condition: {not_state: fengtang_e_second}
+          buff: {id: fengtang-whirlwind-atk, name: 闪亮旋风·攻击力, source: '枫糖:e', target_scope: team, stat_channel: atk, stage: stage3_pct,
+            value: 0.05, duration_sec: 24}
+        - at: cast
+          condition: {has_state: miaomiao_combo, not_state: fengtang_e_second}
+          buff: {id: fengtang-spirit-light, name: 喵呜斗志, source: 喵呜斗志, target_scope: team, stat_channel: 'elem_dmg_up:8',
+            stage: stage3_flat, value: 0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
+        - at: cast
+          condition: {has_state: miaomiao_combo, not_state: fengtang_e_second}
+          buff: {id: fengtang-spirit-wood, name: 喵呜斗志, source: 喵呜斗志, target_scope: team, stat_channel: 'elem_dmg_up:4',
+            stage: stage3_flat, value: 0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
+      hits:
+        - t: 0.3
+          detached: true
+          condition: {has_state: fengtang_e_second}
+          element: light
+          skill_ref:
+            skill_id: 19900812
+            display_index: 0
+            share: 0.14285714285714285
+            level_shares: {2: 0.1425925925925926, 4: 0.1426332288401254, 6: 0.14266304347826086, 8: 0.14268585131894485,
+              10: 0.1427038626609442, 12: 0.14271844660194175}
+          poise_mult: 0.1904
+        - t: 0.3
+          condition:
+            state_min: {fengtang_e_second: 1, miaomiao_combo: 1}
+          mult: 0.02
+          track: 'true'
+          detached: true
+        - t: 0.383333333
+          detached: true
+          condition: {has_state: fengtang_e_second}
+          element: light
+          skill_ref:
+            skill_id: 19900812
+            display_index: 0
+            share: 0.14285714285714285
+            level_shares: {2: 0.1425925925925926, 4: 0.1426332288401254, 6: 0.14266304347826086, 8: 0.14268585131894485,
+              10: 0.1427038626609442, 12: 0.14271844660194175}
+          poise_mult: 0.1904
+        - t: 0.383333333
+          condition:
+            state_min: {fengtang_e_second: 1, miaomiao_combo: 1}
+          mult: 0.02
+          track: 'true'
+          detached: true
+        - t: 0.466666667
+          detached: true
+          condition: {has_state: fengtang_e_second}
+          element: light
+          skill_ref:
+            skill_id: 19900812
+            display_index: 0
+            share: 0.14285714285714285
+            level_shares: {2: 0.1425925925925926, 4: 0.1426332288401254, 6: 0.14266304347826086, 8: 0.14268585131894485,
+              10: 0.1427038626609442, 12: 0.14271844660194175}
+          poise_mult: 0.1904
+        - t: 0.466666667
+          condition:
+            state_min: {fengtang_e_second: 1, miaomiao_combo: 1}
+          mult: 0.02
+          track: 'true'
+          detached: true
+        - t: 0.55
+          detached: true
+          condition: {has_state: fengtang_e_second}
+          element: light
+          skill_ref:
+            skill_id: 19900812
+            display_index: 0
+            share: 0.14285714285714285
+            level_shares: {2: 0.1425925925925926, 4: 0.1426332288401254, 6: 0.14266304347826086, 8: 0.14268585131894485,
+              10: 0.1427038626609442, 12: 0.14271844660194175}
+          poise_mult: 0.1904
+        - t: 0.55
+          condition:
+            state_min: {fengtang_e_second: 1, miaomiao_combo: 1}
+          mult: 0.02
+          track: 'true'
+          detached: true
+        - t: 0.633333333
+          detached: true
+          condition: {has_state: fengtang_e_second}
+          element: light
+          skill_ref:
+            skill_id: 19900812
+            display_index: 0
+            share: 0.14285714285714285
+            level_shares: {2: 0.1425925925925926, 4: 0.1426332288401254, 6: 0.14266304347826086, 8: 0.14268585131894485,
+              10: 0.1427038626609442, 12: 0.14271844660194175}
+          poise_mult: 0.1904
+        - t: 0.633333333
+          condition:
+            state_min: {fengtang_e_second: 1, miaomiao_combo: 1}
+          mult: 0.02
+          track: 'true'
+          detached: true
+        - t: 0.716666667
+          detached: true
+          condition: {has_state: fengtang_e_second}
+          element: light
+          skill_ref:
+            skill_id: 19900812
+            display_index: 0
+            share: 0.14285714285714285
+            level_shares: {2: 0.1425925925925926, 4: 0.1426332288401254, 6: 0.14266304347826086, 8: 0.14268585131894485,
+              10: 0.1427038626609442, 12: 0.14271844660194175}
+          poise_mult: 0.1904
+        - t: 0.716666667
+          condition:
+            state_min: {fengtang_e_second: 1, miaomiao_combo: 1}
+          mult: 0.02
+          track: 'true'
+          detached: true
+        - t: 0.883333333
+          detached: true
+          condition: {has_state: fengtang_e_second}
+          element: light
+          skill_ref:
+            skill_id: 19900812
+            display_index: 0
+            share: 0.14285714285714285
+            level_shares: {2: 0.1425925925925926, 4: 0.1426332288401254, 6: 0.14266304347826086, 8: 0.14268585131894485,
+              10: 0.1427038626609442, 12: 0.14271844660194175}
+          poise_mult: 0.1904
+          buff_ops:
+            - at: hit_last
+              buff: {id: fengtang-whirlwind-dmg, name: 闪亮旋风·伤害, source: '枫糖:e', target_scope: team, stat_channel: dmg_up,
+                stage: stage3_flat, value: 0.05, duration_sec: 24}
+        - t: 0.883333333
+          condition:
+            state_min: {fengtang_e_second: 1, miaomiao_combo: 1}
+          mult: 0.02
+          track: 'true'
+          detached: true
+        - t: 0.883333333
+          mult: 0
+          mark_add: {light: 1}

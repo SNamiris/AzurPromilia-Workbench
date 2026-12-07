@@ -1,0 +1,564 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+hero_ids: [112002]
+actions:
+  # 11200201 p[0], 60 fps, max_frames=246, timestop_frames=0
+  a1:
+    full_duration: 0.333333333
+    cancel_to: {a: 0.183333333, f: 0.116666667, r: 0.116666667, e: 0.116666667, z: 0.116666667}
+    hits:
+      - t: 0.116666667
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.03597122302158273
+          level_shares: {2: 0.03594771241830065, 3: 0.03592814371257485, 4: 0.03591160220994475, 5: 0.035897435897435895,
+            6: 0.03588516746411483, 7: 0.036036036036036036, 8: 0.036016949152542374, 9: 0.036, 10: 0.03598484848484849,
+            12: 0.03595890410958904}
+        poise_mult: 0.0458
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.116666667
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.03597122302158273
+          level_shares: {2: 0.03594771241830065, 3: 0.03592814371257485, 4: 0.03591160220994475, 5: 0.035897435897435895,
+            6: 0.03588516746411483, 7: 0.036036036036036036, 8: 0.036016949152542374, 9: 0.036, 10: 0.03598484848484849,
+            12: 0.03595890410958904}
+        poise_mult: 0.0458
+  # 11200202 p[0], 60 fps, max_frames=237, timestop_frames=0
+  a2:
+    full_duration: 0.5
+    cancel_to: {a: 0.416666667, f: 0.3, r: 0.3, e: 0.3, z: 0.3}
+    hits:
+      - t: 0.4
+        detached: true
+        launch_t: 0.3
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.05755395683453238
+          level_shares: {2: 0.05751633986928104, 3: 0.05748502994011976, 4: 0.057458563535911604, 5: 0.057435897435897436,
+            6: 0.05741626794258373, 7: 0.05765765765765766, 8: 0.0576271186440678, 9: 0.0576, 10: 0.05757575757575758,
+            12: 0.057534246575342465}
+        poise_mult: 0.0694
+      - t: 0.425
+        detached: true
+        launch_t: 0.3
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.05755395683453238
+          level_shares: {2: 0.05751633986928104, 3: 0.05748502994011976, 4: 0.057458563535911604, 5: 0.057435897435897436,
+            6: 0.05741626794258373, 7: 0.05765765765765766, 8: 0.0576271186440678, 9: 0.0576, 10: 0.05757575757575758,
+            12: 0.057534246575342465}
+        poise_mult: 0.0694
+      - t: 0.45
+        detached: true
+        launch_t: 0.3
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.05755395683453238
+          level_shares: {2: 0.05751633986928104, 3: 0.05748502994011976, 4: 0.057458563535911604, 5: 0.057435897435897436,
+            6: 0.05741626794258373, 7: 0.05765765765765766, 8: 0.0576271186440678, 9: 0.0576, 10: 0.05757575757575758,
+            12: 0.057534246575342465}
+        poise_mult: 0.0694
+  # 11200203 p[0], 60 fps, max_frames=254, timestop_frames=0
+  a3:
+    full_duration: 1.683333333
+    cancel_to: {z: 1.483333333, a: 1.683333333, f: 0.816666667, r: 0.816666667, e: 0.816666667, z2: 1.483333333}
+    hits:
+      - t: 1.616666667
+        detached: true
+        launch_t: 0.816666667
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.1079136690647482
+          level_shares: {2: 0.10784313725490197, 3: 0.10778443113772455, 4: 0.10773480662983426, 5: 0.1076923076923077,
+            6: 0.1076555023923445, 7: 0.10810810810810811, 8: 0.10805084745762712, 9: 0.108, 10: 0.10795454545454546,
+            12: 0.10787671232876712}
+        poise_mult: 0.1202
+      - {t: 1.616666667, detached: true, launch_t: 0.816666667, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.691666667
+        detached: true
+        launch_t: 0.816666667
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.1079136690647482
+          level_shares: {2: 0.10784313725490197, 3: 0.10778443113772455, 4: 0.10773480662983426, 5: 0.1076923076923077,
+            6: 0.1076555023923445, 7: 0.10810810810810811, 8: 0.10805084745762712, 9: 0.108, 10: 0.10795454545454546,
+            12: 0.10787671232876712}
+        poise_mult: 0.1202
+      - {t: 1.691666667, detached: true, launch_t: 0.816666667, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.766666667
+        detached: true
+        launch_t: 0.816666667
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.1079136690647482
+          level_shares: {2: 0.10784313725490197, 3: 0.10778443113772455, 4: 0.10773480662983426, 5: 0.1076923076923077,
+            6: 0.1076555023923445, 7: 0.10810810810810811, 8: 0.10805084745762712, 9: 0.108, 10: 0.10795454545454546,
+            12: 0.10787671232876712}
+        poise_mult: 0.1202
+      - {t: 1.766666667, detached: true, launch_t: 0.816666667, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.841666667
+        detached: true
+        launch_t: 0.816666667
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.1079136690647482
+          level_shares: {2: 0.10784313725490197, 3: 0.10778443113772455, 4: 0.10773480662983426, 5: 0.1076923076923077,
+            6: 0.1076555023923445, 7: 0.10810810810810811, 8: 0.10805084745762712, 9: 0.108, 10: 0.10795454545454546,
+            12: 0.10787671232876712}
+        poise_mult: 0.1202
+      - {t: 1.841666667, detached: true, launch_t: 0.816666667, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.916666667
+        detached: true
+        launch_t: 0.816666667
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.1079136690647482
+          level_shares: {2: 0.10784313725490197, 3: 0.10778443113772455, 4: 0.10773480662983426, 5: 0.1076923076923077,
+            6: 0.1076555023923445, 7: 0.10810810810810811, 8: 0.10805084745762712, 9: 0.108, 10: 0.10795454545454546,
+            12: 0.10787671232876712}
+        poise_mult: 0.1202
+      - {t: 1.916666667, detached: true, launch_t: 0.816666667, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.991666667
+        detached: true
+        launch_t: 0.816666667
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.1079136690647482
+          level_shares: {2: 0.10784313725490197, 3: 0.10778443113772455, 4: 0.10773480662983426, 5: 0.1076923076923077,
+            6: 0.1076555023923445, 7: 0.10810810810810811, 8: 0.10805084745762712, 9: 0.108, 10: 0.10795454545454546,
+            12: 0.10787671232876712}
+        poise_mult: 0.1202
+      - {t: 1.991666667, detached: true, launch_t: 0.816666667, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 2.066666667
+        detached: true
+        launch_t: 0.816666667
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 0
+          share: 0.1079136690647482
+          level_shares: {2: 0.10784313725490197, 3: 0.10778443113772455, 4: 0.10773480662983426, 5: 0.1076923076923077,
+            6: 0.1076555023923445, 7: 0.10810810810810811, 8: 0.10805084745762712, 9: 0.108, 10: 0.10795454545454546,
+            12: 0.10787671232876712}
+        poise_mult: 0.1202
+      - {t: 2.066666667, detached: true, launch_t: 0.816666667, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+  # 11200210 p[0], 60 fps, max_frames=290, timestop_frames=0
+  z:
+    full_duration: 1.083333333
+    cancel_to: {a: 1.083333333, f: 1.083333333, r: 1.083333333, e: 1.083333333, z: 1.083333333}
+    hits:
+      - t: 0.616666667
+        detached: true
+        launch_t: 0.616666667
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 1
+          share: 0.3333333333333333
+          level_shares: {2: 0.3315068493150685, 3: 0.3341772151898734, 4: 0.3325581395348837, 5: 0.3347826086956522,
+            7: 0.3320754716981132, 8: 0.3339285714285714, 9: 0.33277310924369746, 10: 0.3344, 12: 0.33237410071942447}
+        poise_mult: 0.1805
+      - t: 0.816666667
+        detached: true
+        launch_t: 0.616666667
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 1
+          share: 0.3333333333333333
+          level_shares: {2: 0.3315068493150685, 3: 0.3341772151898734, 4: 0.3325581395348837, 5: 0.3347826086956522,
+            7: 0.3320754716981132, 8: 0.3339285714285714, 9: 0.33277310924369746, 10: 0.3344, 12: 0.33237410071942447}
+        poise_mult: 0.1805
+      - t: 1.016666667
+        detached: true
+        launch_t: 0.616666667
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 1
+          share: 0.3333333333333333
+          level_shares: {2: 0.3315068493150685, 3: 0.3341772151898734, 4: 0.3325581395348837, 5: 0.3347826086956522,
+            7: 0.3320754716981132, 8: 0.3339285714285714, 9: 0.33277310924369746, 10: 0.3344, 12: 0.33237410071942447}
+        poise_mult: 0.1805
+  # 11200210 p[1], 60 fps, max_frames=242, timestop_frames=0
+  z2:
+    full_duration: 2.633333333
+    cancel_to: {a: 2.633333333, f: 2.633333333, r: 2.633333333, e: 2.633333333, z: 2.633333333}
+    hits:
+      - t: 1.383333333
+        detached: true
+        launch_t: 0.583333333
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 1.383333333, detached: true, launch_t: 0.583333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.458333333
+        detached: true
+        launch_t: 0.583333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 1.458333333, detached: true, launch_t: 0.583333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.533333333
+        detached: true
+        launch_t: 0.583333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 1.533333333, detached: true, launch_t: 0.583333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.608333333
+        detached: true
+        launch_t: 0.583333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 1.608333333, detached: true, launch_t: 0.583333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.683333333
+        detached: true
+        launch_t: 0.583333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 1.683333333, detached: true, launch_t: 0.583333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.758333333
+        detached: true
+        launch_t: 0.583333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 1.758333333, detached: true, launch_t: 0.583333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 1.833333333
+        detached: true
+        launch_t: 0.583333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 1.833333333, detached: true, launch_t: 0.583333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 2.433333333
+        detached: true
+        launch_t: 1.633333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 2.433333333, detached: true, launch_t: 1.633333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 2.508333333
+        detached: true
+        launch_t: 1.633333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 2.508333333, detached: true, launch_t: 1.633333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 2.583333333
+        detached: true
+        launch_t: 1.633333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 2.583333333, detached: true, launch_t: 1.633333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 2.658333333
+        detached: true
+        launch_t: 1.633333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 2.658333333, detached: true, launch_t: 1.633333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 2.733333333
+        detached: true
+        launch_t: 1.633333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 2.733333333, detached: true, launch_t: 1.633333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 2.808333333
+        detached: true
+        launch_t: 1.633333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 2.808333333, detached: true, launch_t: 1.633333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+      - t: 2.883333333
+        detached: true
+        launch_t: 1.633333333
+        heal: true
+        element: light
+        skill_ref:
+          skill_id: 11200201
+          display_index: 2
+          share: 0.07142857142857142
+          level_shares: {2: 0.07154471544715447, 3: 0.07137546468401487, 4: 0.07147766323024055, 5: 0.07133757961783439,
+            7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
+        poise_mult: 0.0595
+      - {t: 2.883333333, detached: true, launch_t: 1.633333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+  # 11200212 p[0], 60 fps, max_frames=294, timestop_frames=0
+  e:
+    skill_id: 11200212
+    full_duration: 0.966666667
+    cancel_to: {f: 0.916666667, r: 0.916666667, e: 0.916666667, a: 0.966666667, swap: 0.75}
+    hits:
+      - t: 0.0
+        heal: true
+        mult: 0
+        poise_mult: 1.0
+        mark_add: {light: 1}
+      - t: 0.65
+        detached: true
+        launch_t: 0.65
+        element: light
+        skill_ref:
+          skill_id: 11200212
+          display_index: 0
+          share: 0.11029411764705882
+          level_shares: {2: 0.11, 3: 0.11042944785276074, 4: 0.11016949152542373, 5: 0.11052631578947368, 7: 0.11009174311926606,
+            8: 0.11038961038961038, 9: 0.11020408163265306, 10: 0.11046511627906977, 12: 0.11013986013986014}
+        poise_mult: 0.0916
+      - t: 1.25
+        detached: true
+        launch_t: 0.65
+        element: light
+        skill_ref:
+          skill_id: 11200212
+          display_index: 0
+          share: 0.29411764705882354
+          level_shares: {2: 0.29333333333333333, 3: 0.294478527607362, 4: 0.2937853107344633, 5: 0.29473684210526313,
+            7: 0.29357798165137616, 8: 0.2943722943722944, 9: 0.2938775510204082, 10: 0.29457364341085274, 12: 0.2937062937062937}
+        poise_mult: 0.0916
+      - t: 1.45
+        detached: true
+        launch_t: 0.65
+        element: light
+        skill_ref:
+          skill_id: 11200212
+          display_index: 0
+          share: 0.19852941176470587
+          level_shares: {2: 0.198, 3: 0.19877300613496932, 4: 0.19830508474576272, 5: 0.19894736842105262, 7: 0.1981651376146789,
+            8: 0.1987012987012987, 9: 0.1983673469387755, 10: 0.19883720930232557, 12: 0.19825174825174824}
+        poise_mult: 0.0916
+      - t: 1.54
+        detached: true
+        launch_t: 0.65
+        element: light
+        skill_ref:
+          skill_id: 11200212
+          display_index: 0
+          share: 0.19852941176470587
+          level_shares: {2: 0.198, 3: 0.19877300613496932, 4: 0.19830508474576272, 5: 0.19894736842105262, 7: 0.1981651376146789,
+            8: 0.1987012987012987, 9: 0.1983673469387755, 10: 0.19883720930232557, 12: 0.19825174825174824}
+        poise_mult: 0.0916
+      - t: 1.63
+        detached: true
+        launch_t: 0.65
+        element: light
+        skill_ref:
+          skill_id: 11200212
+          display_index: 0
+          share: 0.19852941176470587
+          level_shares: {2: 0.198, 3: 0.19877300613496932, 4: 0.19830508474576272, 5: 0.19894736842105262, 7: 0.1981651376146789,
+            8: 0.1987012987012987, 9: 0.1983673469387755, 10: 0.19883720930232557, 12: 0.19825174825174824}
+        poise_mult: 0.0916
+    buff_ops:
+      - at: cast
+        buff: {id: ainisi-discipline, name: 不许捣乱哦, source: '艾妮丝:e', target_scope: team, stat_channel: atk, stage: stage3_pct,
+          value: 0.08, duration_sec: 24}
+  # 11200213 p[0], 60 fps, max_frames=247, timestop_frames=125
+  r:
+    skill_id: 11200213
+    full_duration: 0.85
+    cancel_to: {a: 0.8, f: 0.8, r: 0.8, e: 0.8, z: 0.8, swap: 0.85}
+    replace_pending: ainisi-heal
+    hits:
+      - {t: 0.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
+      - t: 0.05
+        element: light
+        skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
+        poise_mult: 0.1802
+      - t: 0.25
+        element: light
+        skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
+        poise_mult: 0.1802
+      - t: 0.45
+        element: light
+        skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
+        poise_mult: 0.1802
+      - t: 0.65
+        element: light
+        skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
+        poise_mult: 0.1802
+      - t: 0.85
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
+        poise_mult: 0.1802
+      - t: 1.05
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
+        poise_mult: 0.1802
+      - t: 1.25
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
+        poise_mult: 0.1802
+      - t: 1.45
+        detached: true
+        launch_t: 0.0
+        element: light
+        skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
+        poise_mult: 0.1802
+        mark_consume:
+          - elements: [light, earth]
+            max_count: 1
+            trigger_overlimit: false
+        buff_ops:
+          - at: hit_last
+            condition: {marks_consumed: 1}
+            buff:
+              id: ainisi-treatment
+              name: 治疗时间到
+              source: 艾妮丝:r
+              target_scope: team
+              stat_channel: dmg_up
+              stage: stage3_flat
+              value: 0.15
+              tags: [z]
+              duration_sec: 24
+      - {t: 2.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
+      - {t: 4.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
+      - {t: 6.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
+      - {t: 8.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
+      - {t: 10.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
+      - {t: 12.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
+      - {t: 14.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
+      - {t: 16.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
+      - {t: 18.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
+  # 11200222 p[0], 60 fps, max_frames=64, timestop_frames=0
+  outro:
+    skill_id: 11200222
+    full_duration: 1.066666667
+    buff_ops:
+      - at: end
+        conversion: {id: ainisi-logistics, name: 后勤保障, source: '艾妮丝:离场', source_owner: self, source_stat: atk, base_offset: 0.08,
+          slope: 0, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
+        duration_sec: 24
+  # 11200226 p[0], 60 fps, max_frames=290, timestop_frames=0
+  f:
+    full_duration: 1.083333333
+    hits:
+      - t: 0.666666667
+        element: light
+        skill_ref: {skill_id: 11200212, display_index: 1, share: 1.0}
+        poise_mult: 0.5416
+    cancel_to: {a: 1.083333333, f: 1.083333333, r: 1.083333333, e: 1.083333333, z: 1.083333333}
+transitions:
+  - {prev: a3, next: z, override_action: z2}

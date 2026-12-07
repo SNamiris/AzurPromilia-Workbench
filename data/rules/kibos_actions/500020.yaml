@@ -1,0 +1,69 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500020
+# 50002001 p[0], 60 fps, max_frames=85, timestop_frames=0
+q:
+  skill_id: 50002001
+  full_duration: 1.416666667
+  hits:
+    - t: 0.45
+      detached: true
+      element: ice
+      tags: [q, ice]
+      skill_ref: {skill_id: 50002001, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.404
+    - t: 0.533333333
+      detached: true
+      element: ice
+      tags: [q, ice]
+      skill_ref: {skill_id: 50002001, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.404
+    - t: 0.616666667
+      detached: true
+      element: ice
+      tags: [q, ice]
+      skill_ref: {skill_id: 50002001, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.404
+small_skills:
+  - skill_id: 503011
+    full_duration: 1.75
+    hits:
+      - t: 1.466666667
+        detached: true
+        launch_t: 0.666666667
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503011, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.006
+      - t: 1.466666667
+        detached: true
+        launch_t: 0.666666667
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503011, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.006
+      - t: 1.466666667
+        detached: true
+        launch_t: 0.666666667
+        element: ice
+        tags: [qs1, ice]
+        skill_ref: {skill_id: 503011, display_index: 0, share: 0.3333333333333333}
+        poise_mult: 0.006
+  - skill_id: 503072
+    full_duration: 2.833333333
+    hits:
+      - t: 0.75
+        element: ice
+        tags: [qs2, ice]
+        skill_ref: {skill_id: 503072, display_index: 0, share: 0.14285714285714285}
+        poise_mult: 0.009
+break_skill:
+  skill_id: 50002004
+  full_duration: 1.75
+  hits:
+    - t: 0.65
+      detached: true
+      launch_t: 0.65
+      element: ice
+      tags: [f, ice]
+      skill_ref: {skill_id: 50002004, display_index: 0, share: 1.0}
+      poise_mult: 0.1

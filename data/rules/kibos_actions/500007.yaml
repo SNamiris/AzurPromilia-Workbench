@@ -1,0 +1,86 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500007
+# 50000702 p[0], 60 fps, max_frames=100, timestop_frames=0
+q:
+  skill_id: 50000702
+  full_duration: 1.666666667
+  hits:
+    - t: 0.333333333
+      detached: true
+      element: fire
+      tags: [q, fire]
+      skill_ref: {skill_id: 50000702, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.404
+    - t: 0.4
+      detached: true
+      element: fire
+      tags: [q, fire]
+      skill_ref: {skill_id: 50000702, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.404
+    - t: 0.466666667
+      detached: true
+      element: fire
+      tags: [q, fire]
+      skill_ref: {skill_id: 50000702, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.404
+small_skills:
+  - skill_id: 501052
+    full_duration: 1.333333333
+    hits:
+      - t: 0.183333333
+        detached: true
+        launch_t: 0.183333333
+        element: fire
+        tags: [qs1, fire]
+        skill_ref: {skill_id: 501052, display_index: 0, share: 1.0}
+        poise_mult: 0.01
+      - t: 0.333333333
+        detached: true
+        launch_t: 0.333333333
+        element: fire
+        tags: [qs1, fire]
+        skill_ref: {skill_id: 501052, display_index: 0, share: 1.0}
+        poise_mult: 0.01
+      - t: 0.74
+        detached: true
+        element: fire
+        skill_ref: &id001 {skill_id: 501052, display_index: 1}
+        poise_mult: 0.0343
+        tags: [qs1, fire]
+      - t: 0.78
+        detached: true
+        element: fire
+        skill_ref: *id001
+        poise_mult: 0.0343
+        tags: [qs1, fire]
+      - t: 0.87
+        detached: true
+        element: fire
+        skill_ref: *id001
+        poise_mult: 0.0343
+        tags: [qs1, fire]
+      - t: 0.91
+        detached: true
+        element: fire
+        skill_ref: *id001
+        poise_mult: 0.0343
+        tags: [qs1, fire]
+  - skill_id: 501065
+    full_duration: 1.333333333
+    hits:
+      - t: 0.167666667
+        detached: true
+        launch_t: 0.166666667
+        element: fire
+        tags: [qs2, fire]
+        skill_ref: {skill_id: 501065, display_index: 0, share: 1.0}
+        poise_mult: 0.035
+break_skill:
+  skill_id: 50000715
+  full_duration: 1.583333333
+  hits:
+    - t: 0.666666667
+      element: fire
+      tags: [f, fire]
+      skill_ref: {skill_id: 50000715, display_index: 0, share: 1.0}
+      poise_mult: 0.1

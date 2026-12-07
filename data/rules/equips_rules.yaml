@@ -1,0 +1,127 @@
+# Phase 1 equipment rules. Bare static entries take mainAttr directly from skill_entry.
+entries:
+  1001:
+    triggers:
+      - event: on_hit
+        effects: [{channel: dmg_up, value: 0.012, duration: 15, stacks: 10}]
+  1002: {kind: static}
+  1003:
+    triggers:
+      - event: on_hit
+        condition: {subject: damage_receiver}
+        effects: [{channel: atk, stage: stage3_pct, value: 0.025, duration: 15, stacks: 4}]
+  1004: {kind: static}
+  1005:
+    triggers:
+      - event: on_hit
+        condition: {subject: damage_receiver, hp_below: 0.20, cooldown_sec: 20}
+        conversions:
+          - {source_owner: self, source_stat: max_hp, slope: 0.10, target_owner: self, target_stat: shield, target_stage: special}
+  1006: {kind: static}
+  1007:
+    triggers:
+      - event: on_overlimit
+        effects: [{channel: mastery_cr, value: 0.10, duration: 15}]
+  1008: {kind: static}
+  1009: {kind: static}
+  1010: {kind: static}
+  1012: {kind: static}
+  1013: {kind: static}
+  1014:
+    kind: static
+    static: [{attr_id: 21, value: {element_id: 199999184}, tags: [a, z]}]
+  1015:
+    kind: static
+    static: [{attr_id: 21, value: {element_id: 199999185}, tags: [e, r]}]
+  1016: {kind: static}
+  1017: {kind: static}
+  1018: {kind: static}
+  1019: {kind: static}
+  1020:
+    triggers:
+      - event: on_hit
+        condition: {subject: defender, perfect_dodge: true}
+        active: false
+        notes: 纯木桩模式无闪避事件。
+        effects: [{channel: atk, stage: stage3_pct, value: {element_id: 199999167}, duration: 15, stacks: 3}]
+  1022:
+    triggers:
+      - event: on_enter
+        effects:
+          - {channel: cri, value: {element_id: 199999171}, duration: 15}
+          - {channel: cri_dmg, value: {element_id: 199999172}, duration: 15}
+  1023:
+    triggers:
+      - event: on_enter
+        effects:
+          - {channel: mastery, value: {element_id: 199999174, unit: flat}, duration: 15}
+          - {channel: mastery_cr, value: {element_id: 199999175}, duration: 15}
+  1024:
+    triggers:
+      - event: on_cast
+        condition: {action: z}
+        effects: [{channel: mastery, value: {element_id: 199999177, unit: flat}, duration: 15, stacks: 4}]
+      - event: on_cast
+        condition: {action: z, buff_stacks_after: 4}
+        effects: [{channel: mastery_cr, value: {element_id: 199999179}, duration: 15}]
+  1025:
+    triggers:
+      - event: on_crit
+        condition: {action: a}
+        effects:
+          - {channel: atk, stage: stage3_pct, value: {element_id: 199999181}, duration: 15, stacks: 5}
+          - {channel: cri_dmg, value: {element_id: 199999182}, duration: 15, stacks: 5}
+
+# The compiler loads 2pc attributes from skillsub_attrup, via accessory_set.skill.
+sets:
+  7:
+    triggers:
+      - event: on_consume_mark
+        effects: [{channel: dmg_up, value: 0.08, duration: 15, stacks: 3, tags: [overlimit]}]
+  8:
+    triggers:
+      - event: on_enter
+        effects: [{channel: mastery, stage: stage3_pct, value: 0.16, duration: 30}]
+      - event: on_overlimit
+        effects: [{channel: def_pen_pct, value: 0.08, duration: 15}]
+  9:
+    triggers:
+      - event: on_crit
+        effects: [{channel: cri_dmg, value: 0.035, duration: 15, stacks: 10}]
+  10:
+    triggers:
+      - event: on_enter
+        effects: [{channel: atk, stage: stage3_pct, value: 0.12, duration: 30}]
+      - event: on_hit
+        condition: {target_is_broken: true}
+        effects: [{channel: atk, stage: stage3_pct, value: 0.08, duration: 15}]
+  11:
+    triggers:
+      - event: on_cast
+        condition: {action: e}
+        effects: [{channel: all_elem_dmg_up, value: 0.25, duration: 30, target: team, unique: set_11_all_elem}]
+  12:
+    triggers:
+      - event: on_cast
+        condition: {action: r}
+        effects: [{channel: dmg_up, value: 0.20, duration: 30, tags: [overlimit], target: team, unique: set_12_overlimit}]
+  13:
+    triggers:
+      - event: on_cast
+        condition: {actions: [a, z]}
+        effects: [{channel: dmg_up, value: 0.025, duration: 30, stacks: 6, target: team, unique: set_13_damage}]
+  14:
+    triggers:
+      - event: on_hit
+        condition: {actions: [e, z]}
+        effects: [{channel: poise_damage_taken, value: 0.35, duration: 30, target: enemy, unique: set_14_poise_taken}]
+  15:
+    triggers:
+      - event: on_heal
+        condition: {target: healed_ally}
+        effects: [{channel: atk, stage: stage3_pct, value: 0.15, duration: 30, target: team, unique: set_15_heal_atk}]
+  16:
+    triggers:
+      - event: on_cast
+        condition: {action: e}
+        effects: [{channel: sp_get_up, value: 0.20, duration: 30, target: team, unique: set_16_energy}]

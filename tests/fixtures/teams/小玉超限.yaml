@@ -1,0 +1,204 @@
+slots:
+- hero:
+    hero_id: 101010
+    level: 100
+    rank: 12
+    rank_star_gifts:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    grade: 0
+    favorability: 10
+    skill_levels: {}
+  equips:
+    pieces:
+    - equip_id: 1468611
+      slot: 1
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1460111
+      slot: 2
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1460511
+      slot: 4
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1460211
+      slot: 3
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1460811
+      slot: 5
+      quality: 5
+      level: 15
+      star: 6
+  soulessence:
+    soulessence_id: 10122
+    level: 100
+    grade: 1
+  kibo:
+    pet_id: 500185
+    level: 100
+    potentials:
+      atk: SSS
+      def_: SSS
+      max_hp: SSS
+      mastery: SSS
+      break_value: SSS
+      cri: SSS
+    starsoul_stage: 6
+    favorability: 10
+    factors:
+      1: 536026
+      2: 533825
+      3: 533099
+      4: 533069
+      5: 533006
+      6: 533012
+      7: 533003
+      8: 533033
+    enable_factors: true
+    in_party: true
+    link_decay_ratio: 0.0
+- hero:
+    hero_id: 199008
+    level: 100
+    rank: 12
+    rank_star_gifts:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    grade: 6
+    favorability: 10
+    skill_levels: {}
+  equips:
+    pieces:
+    - equip_id: 1465711
+      slot: 5
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1465011
+      slot: 3
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1469111
+      slot: 1
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1464911
+      slot: 2
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1465311
+      slot: 4
+      quality: 5
+      level: 15
+      star: 6
+  soulessence:
+    soulessence_id: 10200
+    level: 100
+    grade: 5
+  kibo:
+    pet_id: 500370
+    level: 100
+    potentials:
+      atk: SSS
+      def_: SSS
+      max_hp: SSS
+      mastery: SSS
+      break_value: SSS
+      cri: SSS
+    starsoul_stage: 6
+    favorability: 10
+    factors:
+      1: 532076
+      2: 533817
+    enable_factors: true
+    in_party: true
+    link_decay_ratio: 0.0
+- hero:
+    hero_id: 107002
+    level: 100
+    rank: 12
+    rank_star_gifts:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    grade: 0
+    favorability: 10
+    skill_levels: {}
+  equips:
+    pieces:
+    - equip_id: 1469011
+      slot: 1
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1465911
+      slot: 2
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1466211
+      slot: 4
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1466011
+      slot: 3
+      quality: 5
+      level: 15
+      star: 6
+    - equip_id: 1466511
+      slot: 5
+      quality: 5
+      level: 15
+      star: 6
+  soulessence:
+    soulessence_id: 10146
+    level: 100
+    grade: 1
+  kibo:
+    pet_id: 500370
+    level: 100
+    potentials:
+      atk: SSS
+      def_: SSS
+      max_hp: SSS
+      mastery: SSS
+      break_value: SSS
+      cri: SSS
+    starsoul_stage: 6
+    favorability: 10
+    factors:
+      1: 532085
+      2: 533817
+    enable_factors: true
+    in_party: true
+    link_decay_ratio: 0.0
+global_bonuses:
+  enabled: false
+  totems: {}
+  kibo_iconography:
+    mode: by_species
+    default_level: 0
+    element_levels: {}
+    element_totals: {}
+    pet_overrides: {}
+  abyss_buff_ids: []
+  custom_modifiers: []

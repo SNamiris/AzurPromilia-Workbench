@@ -1,0 +1,57 @@
+# Default timings and damage where a character-specific timeline is unavailable.
+# skill_role.slot indexes hero_battle_info.skillSystem; normal attack display slot 0 is the full chain.
+q_main_duration: 0.01
+swap_duration: 0.15
+intro_duration: 0.55
+cancel_intro_duration: 0.10
+combo_duration: 1.35
+default_ai_gap_sec: 0.50
+
+actions:
+  a1:
+    full_duration: 0.44
+    cancel_to: {a: 0.31, z: 0.37, e: 0.31, r: 0.30, swap: 0.30, f: 0.30}
+    hits: [{t: 0.20, skill_role: {slot: 0, share: 0.18}, poise_mult: 0.10, tags: [a]}]
+  a2:
+    full_duration: 0.50
+    cancel_to: {a: 0.35, z: 0.40, e: 0.36, r: 0.35, swap: 0.35, f: 0.35}
+    hits: [{t: 0.22, skill_role: {slot: 0, share: 0.23}, poise_mult: 0.12, tags: [a]}]
+  a3:
+    full_duration: 0.57
+    cancel_to: {a: 0.44, z: 0.46, e: 0.40, r: 0.38, swap: 0.38, f: 0.38}
+    hits: [{t: 0.29, skill_role: {slot: 0, share: 0.25}, poise_mult: 0.14, tags: [a]}]
+  a4:
+    full_duration: 0.70
+    cancel_to: {a: 0.55, z: 0.56, e: 0.50, r: 0.48, swap: 0.48, f: 0.48}
+    hits: [{t: 0.37, skill_role: {slot: 0, share: 0.34}, poise_mult: 0.16, tags: [a]}]
+  z:
+    full_duration: 0.86
+    cancel_to: {a: 0.70, e: 0.55, r: 0.58, swap: 0.58, f: 0.58}
+    hits: [{t: 0.50, mult: 1.00, poise_mult: 0.25, tags: [z]}]
+  z2:
+    full_duration: 1.20
+    cancel_to: {e: 0.87, swap: 0.87, f: 0.87}
+    hits: [{t: 0.78, mult: 1.70, poise_mult: 0.45, tags: [z]}]
+  'a*':
+    full_duration: 0.40
+    repeat_unit_duration: 0.40
+    hits: [{t: 0.25, skill_role: {slot: 0, share: 0.23}, poise_mult: 0.10, tags: [a]}]
+  'z*':
+    full_duration: 0.81
+    repeat_unit_duration: 0.81
+    hits: [{t: 0.52, mult: 1.20, poise_mult: 0.30, tags: [z]}]
+  e:
+    full_duration: 0.96
+    cancel_to: {a: 0.68, z: 0.91, r: 0.73, swap: 0.68, f: 0.68}
+    hits: [{t: 0.53, skill_role: {slot: 1}, poise_mult: 0.60, tags: [e]}]
+  r:
+    full_duration: 1.40
+    cancel_to: {swap: 1.12, f: 1.12}
+    hits: [{t: 0.96, skill_role: {slot: 2}, poise_mult: 1.00, tags: [r]}]
+  intro:
+    full_duration: 0.55
+  outro:
+    full_duration: 0.0
+  f:
+    full_duration: 1.35
+    hits: [{t: 0.92, mult: 0.80, poise_mult: 0.30, tags: [f]}]

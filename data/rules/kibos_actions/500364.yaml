@@ -1,0 +1,329 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500364
+# 50036401 p[0], 60 fps, max_frames=160, timestop_frames=0
+q:
+  skill_id: 50036401
+  full_duration: 2.666666667
+  hits:
+    - t: 0.85
+      detached: true
+      launch_t: 0.85
+      heal: true
+      tags: [q, water]
+      mult: 0
+      poise_mult: 0.2
+small_skills:
+  - skill_id: 502051
+    full_duration: 1.75
+    hits:
+      - t: 0.916666667
+        tags: [qs1, water]
+        element: water
+        skill_ref: {skill_id: 502051, display_index: 0, share: 1.0}
+        poise_mult: 0.017
+  - skill_id: 502074
+    full_duration: 1.75
+    hits:
+      - t: 0.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 0.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 1.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 1.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 1.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 1.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 1.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 1.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 2.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 2.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 2.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 2.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 2.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 2.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 3.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 3.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 3.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 3.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 3.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 3.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 4.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 4.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 4.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 4.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 4.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 4.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 5.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 5.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 5.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 5.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 5.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 5.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 6.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 6.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 6.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 6.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 6.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 6.916666667
+        detached: true
+        launch_t: 0.916666667
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 7.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 7.25
+        detached: true
+        launch_t: 1.25
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 7.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+      - t: 7.583333333
+        detached: true
+        launch_t: 1.583333333
+        tags: [qs2, water]
+        element: water
+        skill_ref: {skill_id: 502074, display_index: 0, share: 1.0}
+        poise_mult: 0.023
+break_skill:
+  skill_id: 50036404
+  full_duration: 1.75
+  hits:
+    - t: 0.666666667
+      tags: [f, water]
+      element: water
+      skill_ref: {skill_id: 50036404, display_index: 0, share: 1.0}
+      poise_mult: 0.1

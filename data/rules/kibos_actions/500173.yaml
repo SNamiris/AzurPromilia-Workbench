@@ -1,0 +1,64 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500173
+# 50017302 p[0], 60 fps, max_frames=205, timestop_frames=0
+q:
+  skill_id: 50017302
+  full_duration: 3.416666667
+  hits:
+    - t: 0.433333333
+      detached: true
+      element: thunder
+      scaling_stat: atk
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50017302, display_index: 0, share: 1.0}
+      poise_mult: 0.646
+      mark_consume:
+        - elements: [thunder]
+          max_count: 1
+          trigger_overlimit: false
+small_skills:
+  - skill_id: 507081
+    full_duration: 1.0
+    hits:
+      - t: 0.1
+        detached: true
+        launch_t: 0.1
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507081, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.2
+        detached: true
+        launch_t: 0.1
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507081, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.3
+        detached: true
+        launch_t: 0.1
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507081, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.4
+        detached: true
+        launch_t: 0.1
+        element: thunder
+        scaling_stat: atk
+        tags: [qs1, thunder]
+        skill_ref: {skill_id: 507081, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+break_skill:
+  skill_id: 50017304
+  full_duration: 1.633333333
+  hits:
+    - t: 0.666666667
+      element: thunder
+      scaling_stat: atk
+      tags: [f, thunder]
+      skill_ref: {skill_id: 50017304, display_index: 0, share: 1.0}
+      poise_mult: 0.1

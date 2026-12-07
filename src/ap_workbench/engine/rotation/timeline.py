@@ -1,0 +1,1140 @@
+"""Run the shared rotation clock, state machine, event queue, and RNG."""
+
+import re
+from collections import defaultdict
+from dataclasses import dataclass, field, replace
+from heapq import heapify, heappop, heappush
+from math import inf, isfinite
+from random import Random
+
+from ...domain.combat import CombatantState, DamageSpec
+from ...domain.common import Element, Profession
+from ...domain.effects import BuffSpec, ConversionSpec, Stage3ModifierPool
+from ...domain.rotation import (
+    ActiveBuffView,
+    AnnotatedStep,
+    BreakSummary,
+    EnemyStepView,
+    HeroStepView,
+    KiboStepView,
+    ParallelEventRecord,
+    PoiseView,
+    RotationSummary,
+    StepSettlement,
+    StepSnapshot,
+    UnitDamageShare,
+)
+from ...domain.stats import ELEM_TAG_MAP
+from ...precision import bankers_round, f32, f32_add, f32_div, f32_mul, f32_sub
+from ..combat import enemy, reactions, settlement
+from ..stats import stage3
+from .actions import action_category, action_duration
+from .dsl import PARALLEL_KINDS
+
+ELEMENTS = tuple(element for element in Element if element != Element.NONE)
+ENEMY = (0, False)
+
+def _time(start, offset):
+    # Timeline ordering uses decimal seconds. Combat values stay single precision.
+    return round(start + float(offset), 9)
+
+
+@dataclass(frozen=True)
+class _Context:
+    unit: tuple[int, bool]
+    action: str
+    element: Element = Element.NONE
+    count: int = 0
+    starlink: str | None = None
+
+
+@dataclass
+class _Buff:
+    spec: BuffSpec
+    targets: tuple
+    stacks: int
+    until: float
+    owner: tuple
+
+
+@dataclass
+class _Actor:
+    name: str
+    level: int
+    elements: tuple[Element, ...]
+    panel: object
+    modifiers: object
+    actions: dict
+    skills: dict
+    skill_system: tuple[int, ...] = ()
+    cooldowns: dict[int, float] = field(default_factory=dict)
+    busy_until: float = 0
+
+
+@dataclass(order=True)
+class _Impact:
+    t: float
+    order: int
+    context: _Context = field(compare=False)
+    hit: dict | None = field(compare=False, default=None)
+    ops: tuple = field(compare=False, default=())
+    kind: str = field(compare=False, default="")
+    detached: bool = field(compare=False, default=False)
+    group: str | None = field(compare=False, default=None)
+
+
+class _Timeline:
+    def __init__(self, team, config, registry, static, *, damage):
+        self.config, self.registry, self.static = config, registry, static
+        self.damage = damage
+        self.timed = config.timing_mode == "timed"
+        self.t = 0.0
+        self.slot = config.initial_slot
+        self.combo = 0
+        self.previous = None
+        self.enemy = enemy.build_enemy(config.enemy, registry)
+        self.enemy_base = self.enemy.stats
+        self.broken_until = inf
+        self.last_poise_hit = 0.0
+        self.break_windows = []
+        self.spent_combos = set()
+        self.executed_combos = {}
+        self.pursuit = 0
+        self.freeze_until = 0.0
+        self.freeze_history = []
+        self.marks = dict.fromkeys(ELEMENTS, 0)
+        self.last_mark = Element.NONE
+        self.mark_history = {}
+        self.mark_threshold_drops = {}
+        self.light_ready = inf
+        self.buffs = {}
+        self.states = defaultdict(dict)
+        self.triggers = defaultdict(list)
+        self.trigger_counts = defaultdict(int)
+        self.trigger_activations = defaultdict(int)
+        self.trigger_ready = defaultdict(float)
+        self.distinct_actions = defaultdict(set)
+        self.intervals = {}
+        self.queue = []
+        self.order = 0
+        self.random = Random(0)
+        self.last_cast = {}
+        self.total = 0
+        self.break_damage = 0
+        self.attribution = defaultdict(int)
+        self.transient = []
+        self.log = []
+        self.parallel = []
+        self.settlement = StepSettlement()
+        self.first_battle_step = True
+        self.action_live = {}
+
+        actions = registry["actions"]
+        self.common = actions["common"]
+        self.actors = {}
+        for slot, (unit, cfg) in enumerate(zip(static.slots, team.slots), 1):
+            hero = unit.hero
+            hero_row = registry["heroes"]["heroes"][str(hero.hero_id)]
+            self.actors[slot, False] = _Actor(
+                hero.name, cfg.hero.level, tuple(hero.elements), unit.hero_panel.live, unit.hero_modifiers,
+                actions["heroes"].get(str(hero.hero_id), {}), dict(hero.skill_levels),
+                tuple(hero_row["forms"][0]["skillSystem"]),
+            )
+            if unit.kibo and unit.kibo.in_party:
+                kibo = unit.kibo
+                data = registry["kibos"]
+                row = data["kibos"][str(kibo.pet_id)]
+                levels = {entry["skill_id"]: max(1, entry["level"]) for entry in row["small_skills"]}
+                learned = max((item["skill_level"] for item in data["skill_unlocks"].get(str(kibo.pet_id), ())
+                               if item["pet_level"] <= cfg.kibo.level), default=1)
+                levels.update({sid: 1 + kibo.active_skill_bonus for sid in row["signature_skills"]})
+                levels.update({entry["skill_id"]: learned for entry in row["break_skills"]})
+                pet_key = str(kibo.pet_id)
+                self.actors[slot, True] = _Actor(
+                    kibo.name, cfg.kibo.level, tuple(map(Element, row["elements"])), unit.kibo_panel.live,
+                    kibo.out_modifiers, actions["kibos"].get(pet_key) or actions.get("kibo_fallbacks", {}).get(pet_key, {}),
+                    levels,
+                )
+        for trigger in static.triggers:
+            if not trigger.active:
+                continue
+            parts = trigger.source.split(":", 3)
+            owner = (int(parts[1]), parts[2] == "kibo") if parts[0] == "slot" else None
+            condition = trigger.condition or {}
+            event = trigger.event
+            if event == "always_in_combat":
+                if condition.get("observe") == "combat_start":
+                    event = "combat_start"
+                elif condition.get("observe") == "mark_acquired":
+                    event = "on_gain_mark"
+                elif interval := condition.get("interval_sec"):
+                    self.intervals[trigger.id] = (float(interval), float(interval), owner, trigger)
+                    continue
+                elif "min_marks" in condition and condition.get("persist_below_min_sec"):
+                    self.mark_threshold_drops[self._mark_requirement(condition)] = None
+            self.triggers[event].append((owner, trigger))
+
+    @property
+    def hero(self):
+        return self.slot, False
+
+    @property
+    def kibo(self):
+        return self.slot, True
+
+    def _state(self, unit, key):
+        value, expires = self.states[unit].get(key, (0, -inf))
+        return value if self._alive(expires) else 0
+
+    def _alive(self, expires):
+        return expires > self.t if self.timed else expires != -inf
+
+    def _target_elements(self, target):
+        if target == ENEMY:
+            return self.enemy.elements
+        return self.actors[target].elements if target in self.actors else ()
+
+    def _actor_blueprint(self, unit, name):
+        actions = self.actors[unit].actions
+        for state, group in actions.get("state_actions", {}).items():
+            if name in group and self._state(unit, state):
+                return group[name]
+        return actions.get("actions", {}).get(name) or self.common["actions"].get(name)
+
+    def _combo_length(self, unit):
+        names = self.actors[unit].actions.get("actions", self.common["actions"])
+        return max(int(name[1]) for name in names if len(name) == 2 and name[0] == "a" and name[1].isdigit())
+
+    def _targets(self, spec, owner):
+        scope = spec.target_scope
+        if scope == "enemy":
+            return (ENEMY,)
+        if scope == "self":
+            return (owner,)
+        if scope == "partner":
+            return ((owner[0], not owner[1]),)
+        if scope == "elem_allies":
+            elements = {ELEM_TAG_MAP[tag] for tag in spec.tags if tag in ELEM_TAG_MAP}
+            return tuple(unit for unit in self.actors if elements.intersection(self.actors[unit].elements))
+        if scope.startswith("slot_"):
+            return ((spec.slot_index, scope == "slot_kibo"),)
+        if scope in ("team_heroes", "team_kibos"):
+            return tuple(unit for unit in self.actors if unit[1] == (scope == "team_kibos"))
+        return tuple(self.actors)
+
+    def _buff_view(self, active, op):
+        spec = active.spec
+        return ActiveBuffView(id=spec.team_unique_key or spec.id, name=spec.name, source=spec.source,
+                              stat_channel=spec.stat_channel, stage=spec.stage, value=spec.value, stacks=active.stacks,
+                              remaining_sec=max(0.0, _time(active.until, -self.t))
+                              if self.timed and isfinite(active.until) else None, op=op)
+
+    def _apply_buff(self, spec, owner, *, amount=1, suffix=None):
+        targets = self._targets(spec, owner)
+        if spec.target_scope == "elem_allies":
+            spec = spec.model_copy(update={"tags": tuple(tag for tag in spec.tags if tag not in ELEM_TAG_MAP)})
+        key = (spec.team_unique_key or spec.id, suffix, targets if spec.target_scope in ("self", "partner") else ())
+        old = self.buffs.get(key)
+        if old and not self._alive(old.until):
+            old = None
+        stacked = old.stacks if old and spec.stack_rule != "refresh" else 0
+        count = min(spec.max_stacks, amount + stacked)
+        duration = spec.duration_sec
+        if self.config.kibo_auto_skill_mode == "MANUAL" and owner[1]:
+            overrides = self.config.kibo_passive_overrides.get(owner[0], {})
+            if spec.name in overrides:
+                count = min(spec.max_stacks, overrides[spec.name])
+                duration = None
+        if not count:
+            return
+        end = inf if duration is None else _time(self.t, duration)
+        active = _Buff(spec, targets, count, end, owner)
+        self.buffs[key] = active
+        op = "STACK" if old and count > old.stacks else "REFRESH" if old else "APPLY"
+        view = self._buff_view(active, op)
+        if op != "REFRESH" or view not in self.transient:
+            self.transient.append(view)
+        if spec.stage == "special":
+            self.log.append(f"{spec.name}：{spec.stat_channel} {float(spec.value):g}")
+
+    def _named_buffs(self, name, unit):
+        return [(key, active) for key, active in self.buffs.items()
+                if (unit in active.targets or unit == active.owner)
+                and name in (active.spec.id, active.spec.name, active.spec.notes, active.spec.stat_channel)
+                and self._alive(active.until)]
+
+    @staticmethod
+    def _mark_requirement(condition):
+        elements = tuple(ELEM_TAG_MAP[item] for item in condition.get("any_element_marks") or ())
+        return elements, condition["min_marks"]
+
+    def _mark_count(self, elements):
+        return max(self.marks[element] for element in elements) if elements else sum(self.marks.values())
+
+    def _conditions(self, condition, ctx, owner, *, target=None):
+        if not condition:
+            return True
+        if isinstance(condition, str):
+            return bool(self._state(owner, condition))
+        action, category = ctx.action, action_category(ctx.action)
+        element = ctx.element.name.lower()
+        actions = {action, category}
+        if ctx.starlink:
+            actions.add("starlink")
+        for key, value in condition.items():
+            if key == "action" and value not in actions or key == "actions" and not actions.intersection(value):
+                return False
+            if key == "actor_actions" and not (
+                ctx.unit == owner and actions.intersection(value.get("self", ()))
+                or ctx.unit == (owner[0], not owner[1]) and actions.intersection(value.get("partner", ()))
+            ):
+                return False
+            if key == "element" and value != element or key == "elements" and element not in value:
+                return False
+            if key == "target_is_broken" and value != self.enemy.is_broken:
+                return False
+            if key == "enemy_type" and value != self.enemy.enemy_type:
+                return False
+            if key == "target_is_frozen" and value != (self.freeze_until > (self.t if self.timed else 0)):
+                return False
+            if key == "target_has_dot" and value != any(item.kind == "fire_burn" for item in self.queue):
+                return False
+            if key == "hp_full" and not value:
+                return False
+            if key == "has_state" and not self._state(owner, value) or key == "not_state" and self._state(owner, value):
+                return False
+            if key == "state_min" and any(self._state(owner, name) < count for name, count in value.items()):
+                return False
+            if key == "marks_consumed" and ctx.count < value:
+                return False
+            if key == "min_marks":
+                elements, minimum = self._mark_requirement(condition)
+                if self._mark_count(elements) < minimum:
+                    dropped_at = self.mark_threshold_drops.get((elements, minimum))
+                    grace = condition.get("persist_below_min_sec")
+                    if dropped_at is None or not grace or not self._alive(_time(dropped_at, grace)):
+                        return False
+            if key == "has_mark" and not self.marks[ELEM_TAG_MAP[value]]:
+                return False
+            if key == "has_buff" and not self._named_buffs(value, owner):
+                return False
+            if key == "ally_element" and (target is None or ELEM_TAG_MAP[value] not in self._target_elements(target)):
+                return False
+            if key == "partner_element" and ELEM_TAG_MAP[value] not in self._target_elements((owner[0], not owner[1])):
+                return False
+            if key == "professions" and self.static.slots[ctx.unit[0] - 1].hero.profession_id not in value:
+                return False
+            if key == "starlink_type" and ctx.starlink != value or key == "on_field" and value and owner[0] != self.slot:
+                return False
+            if key == "actor" and value == "active_hero" and ctx.unit != self.hero:
+                return False
+            if key == "subject" and value in ("damage_receiver", "defender") or key in ("hp_below", "perfect_dodge", "detonates", "target_has"):
+                return False
+            if key == "after_action":
+                prior = self.last_cast.get((ctx.unit, value), -inf)
+                if prior == -inf or self.timed and self.t - prior > condition.get("within_sec", inf):
+                    return False
+            if key == "acquired_elements" and not all(
+                item in self.mark_history and (not self.timed or self.t - self.mark_history[item] <= condition["within_sec"])
+                for item in value
+            ):
+                return False
+            if key == "buff_stacks_after" and max((item.stacks for item in self.buffs.values()
+                                                    if item.owner == owner), default=0) < value:
+                return False
+        return True
+
+    def _conversion(self, spec, owner, ctx, target=None):
+        source = {"self": owner, "kibo": (owner[0], True), "partner": (owner[0], not owner[1]),
+                  "target_ally": target or self.hero}[spec.source_owner]
+        if source not in self.actors or not self._conditions(spec.condition, ctx, owner, target=target):
+            return None
+        buff = stage3.eval_conversion(spec, self.actors[source].panel)
+        if spec.target_owner == "target_ally":
+            return buff.model_copy(update={"target_scope": "slot_kibo" if target and target[1] else "slot_hero",
+                                           "slot_index": (target or self.hero)[0]})
+        return buff
+
+    def _trigger(self, trigger, owner, ctx, *, target=None):
+        condition = trigger.condition or {}
+        if not self._conditions(condition, ctx, owner, target=target):
+            return
+        if self.t < self.trigger_ready[trigger.id]:
+            return
+        limit = condition.get("max_triggers")
+        if limit is not None and self.trigger_activations[trigger.id] >= limit:
+            return
+        if (chance := condition.get("chance")) is not None:
+            if self.random.randrange(10_000) >= bankers_round(f32_mul(chance, 10_000)):
+                return
+        for key, increment in (("every_hits", 1), ("every_marks_consumed", ctx.count)):
+            if size := condition.get(key):
+                count = self.trigger_counts[trigger.id] + increment
+                amount, self.trigger_counts[trigger.id] = divmod(count, size)
+                if not amount:
+                    return
+                break
+        else:
+            amount = 1
+        if weights := condition.get("stacks_by_action"):
+            amount = weights.get(action_category(ctx.action), 0)
+            if not amount:
+                return
+        if required := condition.get("collect_distinct_actions"):
+            seen = self.distinct_actions[trigger.id]
+            seen.update(set(required) & {action_category(ctx.action)})
+            if len(seen) != len(required):
+                return
+            if condition.get("reset_on_complete"):
+                seen.clear()
+        scale = 1
+        if name := condition.get("consume_buff"):
+            candidates = self._named_buffs(name, owner)
+            available = sum(item.stacks for _, item in candidates)
+            needed = condition.get("stacks", available)
+            if not needed or available < needed:
+                return
+            scale = needed if condition.get("scale_by_consumed_stacks") else 1
+            for key, active in candidates:
+                spent = min(needed, active.stacks)
+                self.transient.append(self._buff_view(replace(active, stacks=spent), "CONSUME"))
+                active.stacks -= spent
+                needed -= spent
+                if not active.stacks:
+                    del self.buffs[key]
+                if not needed:
+                    break
+        if self.timed and (cooldown := condition.get("cooldown_sec")):
+            self.trigger_ready[trigger.id] = _time(self.t, cooldown)
+        if limit is not None:
+            self.trigger_activations[trigger.id] += 1
+        effects = (self.random.choice(trigger.effects),) if condition.get("random_one_effect") else trigger.effects
+        for spec in effects:
+            buff = self._conversion(spec, owner, ctx, target) if isinstance(spec, ConversionSpec) else spec
+            if buff is None:
+                continue
+            if condition.get("recipient") == "active_hero":
+                buff = buff.model_copy(update={"target_scope": "slot_hero", "slot_index": self.slot})
+            if scale != 1:
+                buff = buff.model_copy(update={"value": f32_mul(buff.value, scale)})
+            suffix = ctx.element if condition.get("independent_by") == "mark_element" else None
+            self._apply_buff(buff, owner, amount=amount, suffix=suffix)
+            if buff.stage == "special" and buff.stat_channel == "heal":
+                self._event("on_heal", replace(ctx, unit=owner), target=self.hero)
+            elif buff.stage == "special" and buff.stat_channel == "shield":
+                for recipient in self._targets(buff, owner):
+                    self._event("on_shield", replace(ctx, unit=owner), target=recipient)
+            elif buff.stage == "special" and buff.stat_channel == "mark_add":
+                for tag in buff.tags:
+                    if element := ELEM_TAG_MAP.get(tag):
+                        self._gain(element, int(buff.value), ctx, emit_apply=trigger.event != "on_apply_mark")
+
+    def _event(self, event, ctx, *, target=None):
+        for owner, trigger in self.triggers[event]:
+            condition = trigger.condition or {}
+            owners = (None, ctx.unit)
+            if event == "on_shield":
+                owners = (target,)
+            elif condition.get("target") == "healed_ally":
+                owners += (target,)
+            if "partner" in condition.get("actor_actions", {}):
+                owners += ((ctx.unit[0], not ctx.unit[1]),)
+            if (owner not in owners and event not in ("combat_start", "on_break")
+                    and condition.get("observe") != "mark_acquired"):
+                continue
+            self._trigger(trigger, owner or self.hero, ctx, target=target)
+
+    def _persistent(self, target, ctx):
+        seen = set()
+        for assigned, trigger in self.triggers["always_in_combat"]:
+            owner = assigned or self.hero
+            condition = trigger.condition or {}
+            if self._conditions(condition, ctx, owner, target=target):
+                for spec in trigger.effects:
+                    buff = self._conversion(spec, owner, ctx, target) if isinstance(spec, ConversionSpec) else spec
+                    if buff is not None and target in self._targets(buff, owner):
+                        if key := buff.team_unique_key:
+                            if key in seen:
+                                continue
+                            seen.add(key)
+                        yield buff
+
+    def _buffs_for(self, unit, ctx):
+        yield from self._persistent(unit, ctx)
+        for active in self.buffs.values():
+            if unit in active.targets and self._alive(active.until):
+                spec = active.spec
+                yield spec if active.stacks == 1 else spec.model_copy(update={"value": f32_mul(spec.value, active.stacks)})
+        if unit != ENEMY:
+            for element, count in self.marks.items():
+                if count:
+                    yield from reactions.MARK_EFFECTS[element](count)
+        elif self.pursuit:
+            yield BuffSpec(id="pursuit", name="乘胜追击", source="marks", target_scope="enemy",
+                           stat_channel="break_direct_dmg_up", stage="stage3_flat",
+                           value=f32_mul(self.pursuit, 0.10))
+
+    def _combatant(self, unit, ctx, tags):
+        actor = self.actors[unit]
+        stats = stage3.eval_stage3(actor.panel, buffs=tuple(self._buffs_for(unit, ctx)), stage2_tagged=actor.modifiers,
+                                 active_tags=tags, registry=self.registry)
+        return CombatantState(level=actor.level, camp="player", elements=actor.elements, stats=stats)
+
+    def _defender(self, ctx, tags):
+        buffs = tuple(self._buffs_for(ENEMY, ctx))
+        special = {buff.stat_channel: buff.value for buff in buffs
+                   if buff.stage == "special" and stage3.tags_match(buff.tags, tags)}
+        override = special.get("broken_damage_multiplier")
+        pool = Stage3ModifierPool(overrides={"break_dmg_up": f32_sub(override, 1)}) if override is not None else None
+        stats = stage3.eval_stage3(self.enemy_base, pool, buffs, active_tags=tags, registry=self.registry)
+        return self.enemy.model_copy(update={"stats": stats, "positive_restraint_override": special.get("restraint_bonus")})
+
+    def _action_ops(self, ops, at, ctx):
+        for op in ops:
+            if op["at"] != at or not self._conditions(op.get("condition"), ctx, ctx.unit):
+                continue
+            unit = ctx.unit
+            if data := op.get("buff"):
+                buff = BuffSpec.model_validate(data)
+                self._apply_buff(buff, unit)
+                if buff.stage == "special" and buff.stat_channel == "mark_add":
+                    for tag in buff.tags:
+                        if element := ELEM_TAG_MAP.get(tag):
+                            self._gain(element, int(buff.value), ctx)
+            elif data := op.get("conversion"):
+                spec = ConversionSpec.model_validate(data)
+                buff = self._conversion(spec, unit, ctx)
+                if buff is not None:
+                    stacks = op.get("max_stacks", 1)
+                    self._apply_buff(buff.model_copy(update={"duration_sec": op.get("duration_sec") or buff.duration_sec,
+                                                            "max_stacks": stacks,
+                                                            "stack_rule": "stack" if stacks > 1 else "refresh"}), unit)
+            elif key := op.get("state_clear"):
+                self.states[unit].pop(key, None)
+            else:
+                key = op.get("state_add") or op["state_set"]
+                current = self._state(unit, key)
+                value = (current if op.get("state_add") else 0) + op.get("value", 1)
+                if op.get("cap") is not None:
+                    value = min(value, op["cap"])
+                duration = op.get("duration_sec")
+                if duration is not None:
+                    expires = _time(self.t, duration)
+                else:
+                    expires = self.states[unit][key][1] if op.get("state_add") and current else inf
+                self.states[unit][key] = max(0, value), expires
+                if op.get("state_set") == "shield":
+                    self._event("on_shield", ctx, target=unit)
+
+    def _gain(self, element, amount, ctx, *, emit_apply=True):
+        was = self.marks[element]
+        count = min(amount, 5 - was)
+        self.marks[element] += count
+        self.last_mark = element
+        self.mark_history[element.name.lower()] = self.t
+        if element == Element.LIGHT and not was:
+            self.light_ready = _time(self.t, 5)
+        self.log.append(f"{element.name.lower()}印记 +{count}")
+        context = replace(ctx, element=element, count=count)
+        if count:
+            self._event("on_gain_mark", context)
+        if emit_apply:
+            self._event("on_apply_mark", context)
+
+    def _mark_add(self, hit, ctx):
+        copied = self.last_mark
+        for element, count in hit.get("mark_add", {}).items():
+            self._gain(Element(int(element)), count, ctx)
+        if copied and (count := hit.get("copy_last_mark")):
+            self._gain(copied, count, ctx)
+
+    def _record(self, ctx, breakdown):
+        if ctx.unit[1] and not self.config.include_kibo_damage:
+            return 0
+        damage = breakdown.damage
+        track = "kibo" if ctx.unit[1] else breakdown.track
+        key = f"{track}_dmg"
+        setattr(self.settlement, key, getattr(self.settlement, key) + damage)
+        self.settlement.breakdown.append(breakdown)
+        self.settlement.step_total_dmg += damage
+        self.total += damage
+        self.attribution[ctx.unit] += damage
+        if self.enemy.is_broken:
+            self.break_damage += damage
+        return damage
+
+    def _tags(self, ctx, hit):
+        action = "q" if ctx.action == "q" else action_category(ctx.action)
+        element = ctx.element.name.lower()
+        tags = hit.get("tags", ())
+        return tuple(dict.fromkeys((action, element, *(tag for tag in tags if tag not in ELEM_TAG_MAP))))
+
+    def _skill_mult(self, unit, ref):
+        actor = self.actors[unit]
+        skill_id = ref["skill_id"]
+        book = self.registry["kibos" if unit[1] else "heroes"]["skills"][str(skill_id)]
+        levels = book["levels"]
+        level = min(actor.skills.get(skill_id, 1), max(map(int, levels)))
+        text = levels[str(level)]["display_multipliers"][ref.get("display_index", 0)]
+        share = ref.get("level_shares", {}).get(str(level), ref.get("share", 1))
+        return f32_mul(f32_div(text.removesuffix("%"), 100), share)
+
+    def _mult(self, hit, ctx):
+        chosen = next((branch for branch in hit.get("branches", ())
+                       if self._conditions(branch.get("condition"), ctx, ctx.unit)), hit)
+        if chosen.get("skill_ref") is not None:
+            return self._skill_mult(ctx.unit, chosen["skill_ref"])
+        if role := chosen.get("skill_role"):
+            return self._skill_mult(ctx.unit, {**role, "skill_id": self.actors[ctx.unit].skill_system[role["slot"]]})
+        return f32(chosen["mult"])
+
+    def _crit_options(self, roll):
+        return dict(crit_mode=self.config.crit_mode, rng_int=roll if self.config.crit_mode == "random" else None,
+                    cancel_level_pressure=self.config.enemy.cancel_level_pressure)
+
+    def _reaction_damage(self, fn, ctx, count, tags, *args):
+        roll = self.random.randrange(10000)
+        if not self.damage:
+            return 0
+        attacker = self._combatant(ctx.unit, ctx, tags)
+        defender = self._defender(ctx, tags).as_combatant()
+        return self._record(ctx, fn(attacker, defender, count, *args, registry=self.registry,
+                                    **self._crit_options(roll)))
+
+    def _hit(self, hit, ctx):
+        mult = self._mult(hit, ctx)
+        if hit.get("heal"):
+            self._event("on_heal", ctx, target=self.hero)
+            return 0
+        poise_mult = hit.get("poise_mult", 0)
+        if not mult and not poise_mult:
+            return 0
+        tags = self._tags(ctx, hit)
+        track = hit.get("track", "normal")
+        # Hit-triggered effects take effect after this hit. Mark auras were applied earlier.
+        attacker = self._combatant(ctx.unit, ctx, tags)
+        defender = self._defender(ctx, tags)
+        self.action_live.setdefault((ctx.unit, ctx.action), (attacker.stats, defender.stats))
+        roll = self.random.randrange(10000)
+        damage = 0
+        if mult and self.damage:
+            spec = DamageSpec(track=track, element=ctx.element, scaling_stat=hit.get("scaling_stat", "atk"),
+                              skill_mult=mult, tags=tags, **self._crit_options(roll))
+            damage = self._record(ctx, settlement.settle_damage(attacker, defender.as_combatant(), spec, self.registry))
+        if poise_mult:
+            poise = settlement.calc_skill_poise_damage(
+                attacker, defender, poise_mult, element=ctx.element, skill_break_eff=f32_sub(attacker.stats.break_eff, 1),
+                damage_track=track, cancel_level_pressure=self.config.enemy.cancel_level_pressure, registry=self.registry,
+            ).poise_damage
+            if poise:
+                self._poise_hit(poise, ctx)
+        self._event("on_hit", ctx)
+        if track == "normal" and mult:
+            mode = "random" if self.config.crit_mode == "expected" else self.config.crit_mode
+            if settlement.calc_crit_mult(attacker.stats.cri, attacker.stats.cri_dmg, defender.stats.cri_def,
+                                   defender.stats.cri_dmg_down, mode, roll)[3]:
+                self._event("on_crit", ctx)
+        if self.timed and self.t >= self.light_ready and self.marks[Element.LIGHT]:
+            self.light_ready = _time(self.t, 5)
+            light = replace(ctx, element=Element.LIGHT)
+            damage += self._reaction_damage(reactions.calc_light_mark_periodic, light, self.marks[Element.LIGHT],
+                                            ("normal", "light"))
+            self.log.append("光印记·平和")
+        return damage
+
+    def _remove_marks(self, element, count):
+        before = {(elements, minimum): self._mark_count(elements) for elements, minimum in self.mark_threshold_drops}
+        self.marks[element] -= count
+        for (elements, minimum), previous in before.items():
+            if previous >= minimum > self._mark_count(elements):
+                self.mark_threshold_drops[elements, minimum] = self.t
+
+    def _consume(self, hit, ctx):
+        total, damage = 0, 0
+        for op in hit.get("mark_consume", ()):
+            if not self._conditions(op.get("condition"), ctx, ctx.unit):
+                continue
+            remaining = op["max_count"]
+            for raw in op["elements"]:
+                element = Element(raw)
+                count = min(remaining, self.marks[element])
+                if not count:
+                    continue
+                self._remove_marks(element, count)
+                if element == Element.LIGHT and not self.marks[element]:
+                    self.light_ready = inf
+                remaining -= count
+                total += count
+                reaction = replace(ctx, element=element, count=count)
+                name = element.name.lower()
+                self.log.append(f"消耗 {count} 枚{name}印记")
+                self._event("on_consume_mark", reaction)
+                if op.get("apply_pursuit") and self.static.slots[ctx.unit[0] - 1].hero.profession_id == Profession.BREAKER:
+                    self.pursuit = min(6, self.pursuit + count)
+                    self.log.append(f"乘胜追击 {self.pursuit} 层")
+                if op.get("trigger_overlimit", True):
+                    damage += self._reaction_damage(reactions.calc_overlimit_burst, reaction, count,
+                                                    ("overlimit", name), element)
+                    self._event("on_overlimit", reaction)
+                    damage += self._secondary(reaction)
+                if not remaining:
+                    break
+        return replace(ctx, count=total), damage
+
+    def _secondary(self, ctx):
+        element, count = ctx.element, ctx.count
+        rule = reactions.OVERLIMIT_SECONDARY[element]
+        name = element.name.lower()
+        self.log.append(f"{name}超限")
+        if element == Element.FIRE:
+            if self.timed:
+                for index in range(1, rule["ticks"] + 1):
+                    self._enqueue(_time(self.t, index * rule["tick_interval_sec"]), ctx, kind="fire_burn", detached=True)
+        elif element == Element.ICE:
+            scale = 1
+            if self.enemy.diminishing_returns:
+                self.freeze_history = [t for t in self.freeze_history if not self.timed or self.t - t < 20]
+                scale = max(0, 1 - 0.5 * len(self.freeze_history))
+                self.freeze_history.append(self.t)
+            self.freeze_until = max(self.freeze_until,
+                                    _time(self.t, f32_mul(f32_mul(count, rule["duration_sec_per_mark"]), scale)))
+        elif element == Element.LIGHT:
+            return self._reaction_damage(reactions.calc_light_overlimit_true_followup, ctx, count, ())
+        elif element == Element.WIND:
+            self.log.append(f"回能 {float(f32_mul(count, rule['per_mark'])):.3g}")
+        else:
+            target = self.hero if element == Element.THUNDER else ctx.unit
+            buff = BuffSpec(id=f"overlimit:{name}:{target[0] if element == Element.THUNDER else 0}",
+                            name=f"{name}超限", source="marks", target_scope=rule["target"],
+                            stat_channel=rule["channel"], stage=rule["stage"],
+                            value=f32_mul(count, rule["per_mark"]), duration_sec=rule["duration_sec"])
+            self._apply_buff(buff, target)
+        return 0
+
+    def _poise_hit(self, amount, ctx):
+        self.last_poise_hit = self.t
+        applied = min(self.enemy.current_poise, amount)
+        self.settlement.poise_damage += int(applied)
+        self.enemy.current_poise = max(f32(0), f32_sub(self.enemy.current_poise, applied))
+        if self.enemy.current_poise <= 0:
+            self._break(ctx)
+        elif self._poise_status() == "CRITICAL_EXECUTE":
+            self.spent_combos.add("STAGE1_70PCT")
+
+    def _break(self, ctx):
+        self.enemy.current_poise = f32(0)
+        self.enemy.break_count += 1
+        self.enemy.is_broken = True
+        self.spent_combos.update(("STAGE1_70PCT", "CRITICAL_EXECUTE"))
+        self.broken_until = _time(self.t, self.enemy.break_duration_sec)
+        self.break_windows.append((self.t, self.broken_until))
+        self.log.append(f"敌方破韧，持续 {float(self.enemy.break_duration_sec):g}s")
+        self._event("on_break", ctx)
+
+    def _poise_status(self):
+        return enemy.classify_poise_status(self.enemy.current_poise, self.enemy.max_poise,
+                                         is_broken=self.enemy.is_broken, stage1_ratio=self.enemy.stage1_combo_ratio,
+                                         critical_ratio=self.enemy.critical_break_ratio)
+
+    def _combo_window_kind(self):
+        if not self.enemy.has_poise or self.enemy.is_broken:
+            return None
+        status = self._poise_status()
+        if status == "CRITICAL_EXECUTE" and "CRITICAL_EXECUTE" not in self.spent_combos:
+            return "CRITICAL_EXECUTE"
+        if status == "STAGE1_COMBO" and "STAGE1_70PCT" not in self.spent_combos:
+            return "STAGE1_70PCT"
+        return None
+
+    def _expire(self, when):
+        previous, self.t = self.t, when
+        if not self.timed:
+            return
+        for key, active in list(self.buffs.items()):
+            if not self._alive(active.until):
+                self.transient.append(self._buff_view(active, "EXPIRE"))
+                del self.buffs[key]
+        if self.enemy.is_broken and when >= self.broken_until:
+            self.enemy.is_broken = False
+            self.pursuit = 0
+            self.spent_combos.clear()
+            self.enemy.max_poise = enemy.calc_dynamic_max_poise(
+                self.enemy.base_max_poise, self.enemy.break_count,
+                enable_dynamic_toughness=self.enemy.enable_dynamic_toughness, steps=self.enemy.dynamic_toughness_steps,
+            )
+            self.enemy.current_poise = self.enemy.max_poise
+        if not self.enemy.is_broken and self.enemy.current_poise < self.enemy.max_poise:
+            start = max(previous, _time(self.last_poise_hit, self.enemy.recovery_delay_sec))
+            if when > start:
+                recovered = f32_mul(f32_mul(self.enemy.max_poise, self.enemy.recovery_rate), when - start)
+                self.enemy.current_poise = min(self.enemy.max_poise, f32_add(self.enemy.current_poise, recovered))
+
+    def _enqueue(self, when, ctx, **values):
+        self.order += 1
+        heappush(self.queue, _Impact(when, self.order, ctx, **values))
+
+    def _cast(self, name, unit, bp, duration, *, kind="", starlink=None):
+        actor = self.actors[unit]
+        category = action_category(name)
+        ctx = _Context(unit, name, actor.elements[0], starlink=starlink)
+        ops = bp.get("buff_ops", ())
+        self._action_ops(ops, "cast", ctx)
+        self._event("on_cast", ctx)
+        self.last_cast[unit, category] = self.t
+        group = bp.get("replace_pending")
+        if group:
+            self.queue[:] = [item for item in self.queue if not (item.group == group and item.context.unit == unit)]
+            heapify(self.queue)
+        hits = [hit for hit in bp.get("hits", ()) if
+                (hit.get("launch_t") or 0) <= duration and (hit.get("detached") or hit["t"] <= duration)]
+        if not self.timed and not unit[1]:
+            hits = [hit for hit in hits if hit["t"] <= bp["full_duration"]]
+        hits.sort(key=lambda hit: hit["t"])
+        last_ops = tuple(op for op in ops if op["at"] == "hit_last")
+        for index, hit in enumerate(hits):
+            detached = hit.get("detached", False)
+            element = hit.get("element")
+            offset = hit["t"] if self.timed else 0 if unit[1] else min(hit["t"], duration)
+            self._enqueue(_time(self.t, offset), replace(ctx, element=ctx.element if element is None else Element(element)),
+                          hit=hit, ops=last_ops if index == len(hits) - 1 else (),
+                          kind=kind or ("detached_hit" if detached else ""), detached=detached, group=group)
+        end_ops = tuple(op for op in ops if op["at"] == "end")
+        if end_ops:
+            self._enqueue(_time(self.t, duration), ctx, ops=end_ops, detached=not unit[1])
+
+    def _settle_impacts(self, *, boundary_main=False):
+        events = []
+        delayed = []
+        while self.queue and self.queue[0].t == self.t:
+            event = heappop(self.queue)
+            if boundary_main and event.kind:
+                delayed.append(event)
+            elif event.hit is None or self._conditions(event.hit.get("condition"), event.context, event.context.unit):
+                events.append(event)
+        for event in delayed:
+            heappush(self.queue, event)
+        for event in events:
+            if event.hit is not None:
+                self._mark_add(event.hit, event.context)
+        impacts = []
+        for event in events:
+            if event.kind == "fire_burn":
+                damage = self._reaction_damage(reactions.calc_fire_overlimit_burn_tick, event.context, event.context.count,
+                                               ("dot", "fire"))
+            else:
+                damage = self._hit(event.hit, event.context) if event.hit is not None else 0
+            impacts.append((event, damage))
+        for event, damage in impacts:
+            ctx = event.context
+            if event.hit is not None:
+                ctx, secondary = self._consume(event.hit, ctx)
+                damage += secondary
+                for at in ("cast", "hit_last", "end"):
+                    self._action_ops(event.hit.get("buff_ops", ()), at, ctx)
+                self._action_ops(event.ops, "hit_last", ctx)
+            else:
+                self._action_ops(event.ops, "end", ctx)
+            if event.kind:
+                self.parallel.append(ParallelEventRecord(
+                    t=self.t if self.timed else None, source=self.actors[ctx.unit].name, type=event.kind,
+                    slot=ctx.unit[0], action=ctx.action, dmg=damage,
+                ))
+
+    def _small(self, actor):
+        return actor.actions.get("small_skills", ())
+
+    def _cast_kibo(self, unit, bp, name, kind):
+        actor = self.actors[unit]
+        duration = bp.get("anim_duration") or bp["full_duration"]
+        self._cast(name, unit, bp, duration, kind=kind)
+        actor.busy_until = max(actor.busy_until, _time(self.t, duration))
+        if kind in ("kibo_auto_hit", "kibo_manual_hit"):
+            skill = bp["skill_id"]
+            cooldown = self.registry["kibos"]["skills"][str(skill)]["cool_down_sec"]
+            ctx = _Context(unit, name, actor.elements[0])
+            cd_eff = self._combatant(unit, ctx, self._tags(ctx, {})).stats.skill_cd_down
+            if cd_eff > 0:
+                cooldown = float(f32_div(cooldown, f32_add(1, cd_eff)))
+            actor.cooldowns[skill] = _time(self.t, cooldown)
+            self.log.append(f"{actor.name} 小技能 {self.registry['kibos']['skills'][str(skill)]['name']}")
+
+    def _next_auto(self):
+        actor = self.actors.get(self.kibo)
+        if not actor or not self.timed or self.config.kibo_auto_skill_mode != "AUTO_CD":
+            return inf, None, None
+        ready = [(max(self.t, actor.cooldowns.get(bp["skill_id"], 0),
+                      _time(actor.busy_until, self.config.ai_gap_sec)), index, bp)
+                 for index, bp in enumerate(self._small(actor))]
+        if not ready:
+            return inf, None, None
+        when, index, bp = min(ready)
+        return when, f"qs{index + 1}", bp
+
+    def _advance(self, end, *, include_boundary=False):
+        while True:
+            hit_time = self.queue[0].t if self.queue else inf
+            auto_time, auto_name, auto_bp = self._next_auto()
+            interval_time = min((item[0] for item in self.intervals.values()), default=inf) if self.timed else inf
+            when = min(hit_time, auto_time, interval_time)
+            if when > end or when == end and not include_boundary:
+                break
+            if auto_time == when:
+                previous = self.t
+                self.t = when
+                self._cast_kibo(self.kibo, auto_bp, auto_name, "kibo_auto_hit")
+                self.t = previous
+            self._expire(when)
+            if interval_time == when:
+                for key, (due, interval, owner, trigger) in self.intervals.items():
+                    if due == when:
+                        self._trigger(trigger, owner or self.hero, _Context(owner or self.hero, "interval"))
+                        self.intervals[key] = _time(when, interval), interval, owner, trigger
+            self._settle_impacts()
+        self._expire(end)
+
+    def _transition(self, unit, previous, following):
+        if previous is None or following is None:
+            return {}
+        return next((item for item in self.actors[unit].actions.get("transitions", ())
+                     if item["prev"] in (previous, action_category(previous)) and item["next"] == following
+                     and (not item.get("require_state") or self._state(unit, item["require_state"]))), {})
+
+    def _resolve_following(self, commands, index, bp_full):
+        skip_combo = not self.enemy.has_poise or (
+            self.enemy.is_broken and (not self.timed or self.broken_until > _time(self.t, bp_full))
+        )
+        for command in commands[index:]:
+            if command.token.kind in PARALLEL_KINDS:
+                continue
+            if skip_combo and command.name == "f":
+                continue
+            return command.category if command.token.kind in ("swap", "wait") else command.name
+        return None
+
+    def _swap(self, token, commands, index):
+        outgoing, start = self.hero, self.t
+        self._event("on_exit", _Context(outgoing, "outro", starlink="lingering"))
+        # Lingering starlink effects reach the team after the incoming hero takes the field.
+        self.slot = token.target_slot
+        if outro := self._actor_blueprint(outgoing, "outro"):
+            self._cast("outro", outgoing, outro, outro["full_duration"], starlink="lingering")
+        self.queue[:] = [item for item in self.queue if item.context.unit != (outgoing[0], True) or item.detached]
+        heapify(self.queue)
+        self.combo = 0
+        self.previous = None
+        end_swap = _time(start, self.common["swap_duration"])
+        self._advance(end_swap)
+        self._event("on_enter", _Context(self.hero, "intro", starlink="entry"))
+        if token.cancel_intro:
+            return _time(end_swap, self.common["cancel_intro_duration"]), "swap.cancel_intro"
+        intro = self._actor_blueprint(self.hero, "intro")
+        following = self._resolve_following(commands, index, intro["full_duration"])
+        transition = self._transition(self.hero, "intro", following)
+        duration, reason = action_duration(intro, "intro", following, transition, False)
+        self._cast("intro", self.hero, intro, duration, starlink="entry")
+        self.previous = "intro"
+        return _time(end_swap, duration), reason
+
+    def _kibo_skill(self, unit, name):
+        actor = self.actors.get(unit)
+        if not actor:
+            return
+        if name.startswith("qs"):
+            if self.config.kibo_auto_skill_mode != "MANUAL":
+                return
+            skills = self._small(actor)
+            index = int(name[-1]) - 1
+            if index < len(skills):
+                self._cast_kibo(unit, skills[index], name, "kibo_manual_hit")
+        elif bp := actor.actions.get("q"):
+            self._cast_kibo(unit, bp, "q", "kibo_hit")
+        else:
+            self._event("on_cast", _Context(unit, "q", actor.elements[0]))
+
+    def _actor_action(self, command, commands, index):
+        name = command.name
+        category = action_category(name)
+        unit = self.hero
+        transition = self._transition(unit, self.previous, name)
+        name = transition.get("override_action") or name
+        if name == "a":
+            name = f"a{self.combo % self._combo_length(unit) + 1}"
+        bp = self._actor_blueprint(unit, name)
+        if bp is None and re.fullmatch(r"a[1-6]", name):
+            name = f"a{(int(name[1]) - 1) % self._combo_length(unit) + 1}"
+            bp = self._actor_blueprint(unit, name)
+        if bp is None:
+            raise ValueError(f"{self.actors[unit].name}缺少动作 {name}")
+        combo_kind = None
+        if name == "f":
+            combo_kind = self._combo_window_kind()
+            if combo_kind is None:
+                if not self.enemy.has_poise:
+                    reason, message = "f.skipped_no_poise", "合击未触发：敌方无架势条，不计入计算"
+                elif self.enemy.is_broken or self._poise_status() == "BROKEN":
+                    reason, message = "f.skipped_broken", "合击未触发：敌方架势条已消失（破韧态），不计入计算"
+                elif self._poise_status() == "NORMAL":
+                    reason, message = "f.skipped_normal", "合击未触发：敌方架势未达合击阈值，不计入计算"
+                else:
+                    reason, message = "f.skipped_spent", "合击未触发：本管架势一阶段合击已消耗或被覆盖，不计入计算"
+                self.log.append(message)
+                return name, self.t, reason
+        if len(name) == 2 and name[0] == "a" and name[1].isdigit():
+            self.combo = int(name[1])
+        elif category in ("z", "e", "r", "f") and not bp.get("preserve_combo"):
+            self.combo = 0
+        ctx = _Context(unit, name, self.actors[unit].elements[0])
+        following = self._resolve_following(commands, index, bp["full_duration"])
+        after = self._transition(unit, name, following)
+        duration, reason = action_duration(bp, name, after.get("override_action") or following, after,
+                                          command.repeated, transition.get("next_duration_override"), cancel=name != "f")
+        repetitions = 1 if command.repeated else bp.get("default_repeat_count", 1)
+        if repetitions > 1:
+            reason = f"{name}.repeat_unit_duration"
+            unit_duration = bp.get("repeat_unit_duration") or duration
+            for _ in range(repetitions - 1):
+                self._cast(name, unit, bp, unit_duration)
+                self._advance(_time(self.t, unit_duration), include_boundary=True)
+            duration = unit_duration
+        self._cast(name, unit, bp, duration)
+        if name == "f":
+            self.executed_combos[index] = (self.enemy.break_count, combo_kind)
+            if combo_kind == "CRITICAL_EXECUTE":
+                self._poise_hit(self.enemy.current_poise, ctx)
+            else:
+                self.spent_combos.add("STAGE1_70PCT")
+            if self.kibo in self.actors and (kibo_combo := self.actors[self.kibo].actions.get("break_skill")):
+                self._cast_kibo(self.kibo, kibo_combo, "f", "kibo_combo_hit")
+        self.previous = name
+        return name, _time(self.t, duration), reason
+
+    def _poise_view(self):
+        enemy = self.enemy
+        return PoiseView(current=enemy.current_poise, max=enemy.max_poise,
+                         pct=100 * float(f32_div(enemy.current_poise, enemy.max_poise)) if enemy.max_poise else 0,
+                         status=self._poise_status(), break_count=enemy.break_count,
+                         break_rem_sec=max(0.0, self.broken_until - self.t)
+                         if self.timed and enemy.is_broken else None)
+
+    def _marks_view(self):
+        return {element.name.lower(): count for element, count in self.marks.items()}
+
+    def _carried(self, unit):
+        ctx = _Context(unit, self.previous or "idle", self.actors[unit].elements[0])
+        persistent = [_Buff(spec, (unit,), 1, inf, unit) for spec in self._persistent(unit, ctx)]
+        active = [item for item in self.buffs.values() if unit in item.targets and self._alive(item.until)]
+        return [self._buff_view(item, "CARRIED") for item in (*persistent, *active)]
+
+    def _snapshot(self, step, command, annotated):
+        actor = self.actors[self.hero]
+        slot = self.static.slots[self.slot - 1]
+        ctx = _Context(self.hero, annotated.action, actor.elements[0])
+        tags = self._tags(ctx, {})
+        actual = self.action_live.get((self.hero, annotated.action))
+        if command.token.kind == "swap":
+            actual = self.action_live.get((self.hero, "intro"))
+        stats = actual[0] if actual else self._combatant(self.hero, ctx, tags).stats
+        hero = HeroStepView(name=actor.name, stage1_base=slot.stage1, stage2_panel=actor.panel, stage3_live=stats,
+                            carried_buffs=annotated.carried_buffs, triggered_buffs=annotated.triggered_buffs,
+                            states={key: value for key in self.states[self.hero]
+                                    if (value := self._state(self.hero, key))})
+        kibo_view = None
+        if kibo := self.actors.get(self.kibo):
+            kibo_action = "q" if command.token.kind == "kibo" else annotated.action
+            kibo_ctx = _Context(self.kibo, kibo_action, kibo.elements[0])
+            kibo_stats = next((panels[0] for (unit, _), panels in self.action_live.items() if unit == self.kibo), None)
+            cds = {}
+            for bp in self._small(kibo):
+                sid = bp["skill_id"]
+                name = self.registry["kibos"]["skills"][str(sid)]["name"]
+                cds[name] = max(0.0, kibo.cooldowns.get(sid, 0) - self.t)
+            kibo_view = KiboStepView(
+                active_kibo=kibo.name, stage3_live=kibo_stats or self._combatant(
+                    self.kibo, kibo_ctx, self._tags(kibo_ctx, {}),
+                ).stats,
+                active_factors_and_skills=[self.registry["kibos"]["factors"][str(factor["dna_id"])]["name"]
+                                           for factor in slot.kibo.factors.values()] + list(cds),
+                auto_skill_mode=self.config.kibo_auto_skill_mode, auto_skill_cds=cds,
+                pending_parallel_hits=sum(item.context.unit == self.kibo and item.hit is not None for item in self.queue),
+                passive_stacks={item.spec.name: item.stacks for item in self.buffs.values() if item.owner == self.kibo},
+            )
+        defender = self._defender(ctx, tags).as_combatant()
+        target_stats = actual[1] if actual else defender.stats
+        effective_def = settlement.calc_effective_def(target_stats.def_, stats.def_pen_flat, stats.def_pen_pct)
+        enemy = EnemyStepView(
+            name=self.enemy.name, hp_damage_taken_total=self.total, poise=annotated.enemy_poise_after,
+            effective_def=effective_def, pursuit_stacks=self.pursuit,
+            active_debuffs=[self._buff_view(item, "CARRIED") for item in self.buffs.values() if ENEMY in item.targets],
+            freeze_remaining_sec=max(0.0, self.freeze_until - self.t) if self.timed else None,
+            pending_burn_ticks=sum(item.kind == "fire_burn" for item in self.queue),
+        )
+        return StepSnapshot(
+            step_index=step, original_step=command.token.step, time_range=annotated.time_range,
+            duration_reason=annotated.duration_reason, active_slot=self.slot, action=annotated.action,
+            combo_step_after=self.combo, parallel_events_settled=self.parallel, events_log=self.log,
+            active_hero_state=hero, kibo_state=kibo_view, enemy_state=enemy,
+            team_marks_after=annotated.team_marks_after, step_settlement=self.settlement,
+        )
+
+    def run(self, commands):
+        rows, snapshots, eligible = [], [], []
+        for index, command in enumerate(commands, 1):
+            token, name = command.token, command.name
+            start = self.t
+            target = (token.target_slot, False) if token.kind == "swap" else self.hero
+            carried = self._carried(target)
+            self.transient, self.log, self.parallel, self.settlement = [], [], [], StepSettlement()
+            self.action_live.clear()
+            if self.first_battle_step:
+                ctx = _Context(self.hero, "intro", starlink="entry")
+                self._event("combat_start", ctx)
+                self._event("on_enter", ctx)
+                if self.config.kibo_auto_skill_mode == "MANUAL":
+                    for owner, trigger in self.triggers["on_hit"]:
+                        if owner and owner[1] and owner[0] in self.config.kibo_passive_overrides:
+                            for spec in trigger.effects:
+                                if isinstance(spec, BuffSpec) and spec.name in self.config.kibo_passive_overrides[owner[0]]:
+                                    self._apply_buff(spec.model_copy(update={"duration_sec": None}), owner)
+                self.first_battle_step = False
+            if token.kind == "swap":
+                end, reason = self._swap(token, commands, index)
+            elif token.kind in PARALLEL_KINDS:
+                self._kibo_skill((token.target_slot, True), name)
+                end, reason = _time(start, self.common["q_main_duration"]), "q_fixed_0.01"
+            elif token.kind == "wait":
+                end, reason = _time(start, token.seconds) if self.timed else start, "wait"
+                self.previous = None
+                self.combo = 0
+            else:
+                name, end, reason = self._actor_action(command, commands, index)
+            self._advance(end, include_boundary=index == len(commands))
+            if index != len(commands):
+                self._settle_impacts(boundary_main=True)
+            annotated = AnnotatedStep(
+                step=index, original_step=token.step, time_range=(start, end) if self.timed else None,
+                actor=f"{self.slot}:{self.actors[self.hero].name}", action=name, duration_reason=reason,
+                carried_buffs=carried, triggered_buffs=self.transient, enemy_poise_after=self._poise_view(),
+                team_marks_after=self._marks_view(), parallel_events_settled=self.parallel, events_log=self.log,
+            )
+            rows.append(annotated)
+            eligible.append(set(self.spent_combos))
+            if self.damage:
+                snapshots.append(self._snapshot(index, command, annotated))
+        return rows, snapshots, eligible
+
+    def summary(self, commands, snapshots):
+        duration = self.t if self.timed else None
+        tracks = {key: sum(getattr(step.step_settlement, key) for step in snapshots)
+                  for key in ("normal_dmg", "overlimit_dmg", "true_dmg", "kibo_dmg")}
+        shares = [UnitDamageShare(slot=unit[0], kind="kibo" if unit[1] else "hero", name=actor.name,
+                                  damage=self.attribution[unit], ratio=self.attribution[unit] / self.total if self.total else 0)
+                  for unit, actor in self.actors.items()]
+        breaks = BreakSummary(
+            first_break_sec=self.break_windows[0][0] if self.timed and self.break_windows else None,
+            break_count=self.enemy.break_count, combo_insertions=sorted(self.executed_combos),
+            break_damage=self.break_damage, break_damage_ratio=self.break_damage / self.total if self.total else 0,
+            windows=self.break_windows if self.timed else [],
+        )
+        return RotationSummary(total_damage=self.total, duration_sec=duration,
+                               dps=self.total / duration if duration else None, break_summary=breaks,
+                               damage_shares=shares, **tracks)

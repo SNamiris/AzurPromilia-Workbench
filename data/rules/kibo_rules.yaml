@@ -1,0 +1,2238 @@
+# Self-only permanent stats are compiled from skillsub_attrup. These rules
+# encode combat timing, targets, and PDF §1.1/§7.4 exceptions.
+factor_families:
+  532038: # 勇敢
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: cri, value: {element_suffix: 1}, tags: [q]}]
+  532041:
+    triggers:
+      - event: on_hit
+        effects: [{channel: atk, stage: stage3_pct, value: {element_suffix: 2}, duration: 16, stacks: 20}]
+  532044: # 愉快
+    triggers:
+      - event: always_in_combat
+        condition: {target_is_broken: true}
+        effects: [{channel: mastery, stage: stage3_pct, value: {element_suffix: 1}}]
+  532047:
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: cri, tags: [q], value: {element_suffix: 1}}
+          - {channel: cri_dmg, tags: [q], value: {element_suffix: 2}}
+  532050: # 凌厉
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, stage: stage3_pct, value: {element_suffix: 2}, duration: 8}]
+  532053:
+    triggers:
+      - event: always_in_combat
+        condition: {observe: mark_acquired}
+        effects: [{channel: mastery, stage: stage3_pct, value: {element_suffix: 2}, duration: 15}]
+  532059:
+    triggers:
+      - event: on_hit
+        condition: {every_hits: 10}
+        effects: [{channel: atk, stage: stage3_pct, value: {element_suffix: 2}, duration: 8}]
+  532062:
+    triggers:
+      - event: always_in_combat
+        condition: {interval_sec: 10}
+        effects:
+          - {channel: atk, stage: stage3_pct, value: {element_suffix: 2}, duration: 5}
+          - {channel: def_, stage: stage3_pct, value: {element_suffix: 3}, duration: 5}
+  532068:
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: energy_restore_ratio, stage: special, value: {element_suffix: 2}}]
+  532071:
+    triggers:
+      - event: always_in_combat
+        condition: {observe: combat_start}
+        effects: [{channel: cri, target: team, value: {element_suffix: 2}, duration: 10}]
+  532074: # 协调
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: mastery, stage: stage3_pct, target: team, value: {element_suffix: 2}, duration: 30, stacks: 3}]
+  532077:
+    triggers:
+      - event: always_in_combat
+        condition: {interval_sec: 20}
+        effects: [{channel: energy_restore, stage: special, value: {element_suffix: 2, unit: flat}}]
+  532080: # 开朗
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: atk, stage: stage3_pct, target: team, value: {element_suffix: 1}}
+          - {channel: cri, target: team, value: {element_suffix: 2}}
+          - {channel: cri_dmg, target: team, value: {element_suffix: 3}}
+  532083: # 啦啦队
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: mastery, stage: stage3_pct, target: team, value: {element_suffix: 2}, duration: 10}
+          - {channel: mastery_cr, target: team, value: {element_suffix: 3}, duration: 10}
+  533034: {kind: static} # 斗士，实表 7.1/10.7/14.3%
+  533067: {kind: static} # 执著，实表 100/200/300 超限
+  533097: {kind: static} # 洞察力，另一因子脉系
+  533810: # 突发奇想
+    kind: hybrid
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: skill_cooldown_delta, stage: special, value: {element_suffix: 2}}]
+  533818: {kind: static} # 大力士，实表 +10% 攻 / +170 超限
+  533825: {kind: static} # 超凡，实表含 +300 超限
+
+  531019: # 心理阴影
+    triggers:
+      - event: on_hit
+        effects: [{channel: all_elem_dmg_up, value: {element_id: 53101903}, duration: 8, stacks: 5}]
+  531035: # 和平主义
+    triggers:
+      - event: always_in_combat
+        condition: {hp_full: true}
+        effects: [{channel: cri, value: {element_id: 53103502}}]
+  531067: # 用力过猛
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, stage: stage3_pct, value: {element_id: 53106702}, duration: 8}]
+  531068: # 后遗症
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: all_elem_dmg_up, value: {element_id: 53106803}, duration: 8}]
+  531069: # 脱力
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: cri, value: {element_id: 53106902}, duration: 8}]
+  531096: # 节能模式
+    triggers:
+      - event: on_hit
+        condition: {on_kill: true}
+        active: false # 木桩模式无击杀
+        effects: [{channel: all_elem_dmg_up, value: {element_id: 53109603}}]
+  531123: # 恐惧
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: atk, stage: stage3_pct, value: {element_id: 53112301}}]
+  531124: # 虚张声势
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: all_elem_dmg_up, value: {element_id: 53112402}}]
+  532086: # 温柔
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: heal_up, tags: [q], value: {element_suffix: 1}}]
+  532089: # 理性
+    triggers:
+      - event: on_hit
+        condition: {subject: damage_receiver, hp_below: 0.50, max_triggers: 1}
+        conversions:
+          - {source_owner: self, source_stat: max_hp, slope: {element_suffix: 2}, target_owner: team, target_stat: heal, target_stage: special}
+  532095: # 不屈不挠
+    triggers:
+      - event: always_in_combat
+        condition: {hp_below: 0.50}
+        effects: [{channel: heal_up, value: {element_suffix: 2}}]
+  532098: # 耐心
+    triggers:
+      - event: on_cast
+        effects: [{channel: heal_up, value: {element_suffix: 2}, duration: 10, stacks: 5}]
+  532101: # 博爱
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: self, source_stat: max_hp, slope: {element_suffix: 2}, target_owner: team, target_stat: heal, target_stage: special}
+  533802: # 捣蛋鬼，ele_value 残留旧值 -70/-200/-100
+    triggers:
+      - event: always_in_combat
+        condition: {interval_sec: 10, random_one_effect: true}
+        effects:
+          - {channel: def_, target: enemy, value: -480, duration: 16, unique: dna_533802_def}
+          - {channel: atk, target: enemy, value: -260, duration: 16, unique: dna_533802_atk}
+          - {channel: all_elem_dmg_down, target: enemy, value: -0.10, duration: 16, unique: dna_533802_vuln}
+  533803: # 元气满满
+    triggers:
+      - event: always_in_combat
+        condition: {interval_sec: 8}
+        conversions:
+          - {source_owner: self, source_stat: max_hp, slope: {element_suffix: 2}, target_owner: self, target_stat: heal, target_stage: special}
+          - {source_owner: partner, source_stat: max_hp, slope: {element_suffix: 2}, target_owner: partner, target_stat: heal, target_stage: special}
+  533804: # 迎难而上，ele_value 残留旧值 500
+    triggers:
+      - event: always_in_combat
+        condition: {enemy_type: 1}
+        effects: [{channel: break_eff, value: 0.52}]
+  533805: # 影响力，ele_value 残留旧值 -400/300
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: skill_cd_down, target: team_kibos, value: 0.10, unique: dna_533805_cd}
+          - {channel: dmg_up, target: team_kibos, tags: [q], value: 0.20, unique: dna_533805_q_dmg}
+  533806: # 慧眼无双，ele_value 残留旧值 360/720
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: cri, target: team_kibos, value: 0.08, unique: dna_533806_cri}
+          - {channel: cri_dmg, target: team_kibos, value: 0.20, unique: dna_533806_cri_dmg}
+  533807: # 第六感
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: all_elem_dmg_up, target: team_kibos, value: {element_suffix: 1}, unique: dna_533807_up}
+          - {channel: all_elem_dmg_down, target: team_kibos, value: {element_suffix: 10}, unique: dna_533807_down}
+  533808: # 领袖风范，ele_value 残留旧值 140/200
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: atk, stage: stage3_pct, target: team_kibos, value: 0.09, unique: dna_533808_atk}
+          - {channel: dmg_up, target: team_kibos, value: 0.125, unique: dna_533808_dmg}
+  533809: # 干脆利落
+    kind: static
+    static: [{attr_id: 118, value: 1000}, {attr_id: 105, value: 1100}]
+  533811: # 遇强则强，ele_value 残留旧值 1000
+    triggers:
+      - event: always_in_combat
+        condition: {enemy_type: 1}
+        effects: [{channel: dmg_up, value: 0.25}]
+  533812: # 狂野心性，特技增伤 ele_value 残留旧值 1500
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: dmg_up, tags: [q], value: 0.375}]
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: hp_cost_current_ratio, stage: special, value: {element_suffix: 2}}]
+  533813: # 幸运星，ele_value 残留旧值 1000
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: mastery, stage: stage3_flat, value: 59, duration: 10}]
+  533817: # 灵巧聪慧
+    triggers:
+      - event: on_hit
+        effects: [{channel: all_elem_dmg_down, target: enemy, value: {element_suffix: 2}, duration: 10, unique: dna_533817_vuln}]
+  533820: # 越战越勇，ele_value 残留旧值 120
+    triggers:
+      - event: on_cast
+        effects: [{channel: cri_dmg, target: partner, value: 0.10, duration: 10, stacks: 5}]
+  533823: # 心急如焚
+    kind: static
+    static: [{attr_id: 118, value: 2100}]
+  533824: # 幸运
+    triggers:
+      - event: on_cast
+        condition: {chance: 0.30}
+        effects:
+          - {channel: mastery, stage: stage3_pct, value: {element_suffix: 2}, duration: 10}
+          - {channel: cri_dmg, value: {element_suffix: 3}, duration: 10}
+  536001: # 星光引力
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: sp_get_up, value: {element_suffix: 2}, duration: 16}]
+  536003: # 狡黠如风
+    triggers:
+      - event: on_hit
+        condition: {chance: 0.05}
+        effects: [{channel: def_, stage: stage3_pct, target: enemy, value: {element_suffix: 2}, duration: 10, unique: dna_536003_def_down}]
+  536005: # 萌萌甜心
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: cri, value: {element_suffix: 2}, duration: 30, stacks: 5}]
+  536006: # 好运常在
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: cri_dmg, target: team, value: {element_suffix: 2}, unique: dna_536006_cri_dmg}]
+  536009: # 应天而行，ele_value 残留旧值 100
+    triggers:
+      - event: always_in_combat
+        condition: {has_weather: true}
+        active: false # 木桩模式无天气
+        effects: [{channel: atk, stage: stage3_pct, value: 0.20}]
+  536012: # 丰穗仁心
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: suffer_heal_up, target: team, value: {element_suffix: 1}, unique: dna_536012_suffer_heal}]
+  536013: # 逐冬
+    triggers:
+      - event: always_in_combat
+        condition: {target_is_frozen: true}
+        effects: [{channel: dmg_up, value: {element_suffix: 2}}]
+  536014: # 恋雪，ele_value 残留旧值 -5000
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: 'elem_dmg_down:5', target: enemy, value: -0.20, duration: 16, unique: dna_536014_ice_vuln}]
+  536016: # 雷暴使者
+    triggers:
+      - event: always_in_combat
+        condition: {observe: mark_acquired, element: thunder}
+        effects: [{channel: atk, stage: stage3_pct, value: {element_suffix: 1}, duration: 16}]
+  536017: # 无拘无束
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: 'elem_dmg_up:2', value: {element_suffix: 1}}
+          - {channel: 'elem_dmg_up:2', target: partner, value: {element_suffix: 1}}
+  536019: # 伺机而动
+    triggers:
+      - event: always_in_combat
+        condition: {target_has_dot: true}
+        effects: [{channel: dmg_up, value: {element_suffix: 1}}]
+  536020: # 炽阳
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: 'elem_dmg_up:1', target: team, value: {element_suffix: 1}, unique: dna_536020_fire}
+          - {channel: cri, target: team, value: {element_suffix: 2}, unique: dna_536020_cri}
+          - {channel: atk, stage: stage3_pct, target: team, value: {element_suffix: 3}, unique: dna_536020_atk}
+  536021: # 冰火交融，ele_value 残留旧值 500/500
+    triggers:
+      - event: always_in_combat
+        condition: {has_mark: fire}
+        effects: [{channel: cri, value: 0.07}]
+      - event: always_in_combat
+        condition: {has_mark: ice}
+        effects: [{channel: atk, stage: stage3_pct, value: 0.07}]
+  536022: # 月华，ele_value 残留旧值 1000
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: 'elem_dmg_up:8', target: team, value: 0.20, unique: dna_536022_light}]
+  536027: # 无坚不摧
+    triggers:
+      - event: on_hit
+        effects: [{channel: break_eff, value: {element_suffix: 2}, duration: 10, stacks: 5}]
+  536028: # 顽强斗志
+    triggers:
+      - event: always_in_combat
+        condition: {hp_below: 0.50}
+        effects: [{channel: atk, stage: stage3_pct, value: {element_suffix: 2}}]
+
+factors:
+  531053: # 鲁莽（开场）
+    triggers:
+      - event: always_in_combat
+        condition: {observe: combat_start}
+        effects: [{channel: def_, stage: stage3_flat, value: {element_id: 53105301, unit: flat}, duration: 15}]
+  531054: # 冲动（开场）
+    triggers:
+      - event: always_in_combat
+        condition: {observe: combat_start}
+        effects: [{channel: def_, stage: stage3_flat, value: {element_id: 53105401, unit: flat}, duration: 15}]
+  531159: # 鲁莽（常驻）
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: def_, stage: stage3_flat, value: {element_id: 53115901, unit: flat}}]
+  531160: # 冲动（常驻）
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: def_, stage: stage3_flat, value: {element_id: 53116001, unit: flat}}]
+  532056: # 利落·普通
+    triggers:
+      - event: always_in_combat
+        condition: {observe: combat_start}
+        effects:
+          - {channel: atk, stage: stage3_pct, value: {element_suffix: 2}, duration: 15}
+          - {channel: def_, stage: stage3_pct, value: {element_suffix: 3}, duration: 15}
+  532057: # 利落·优良
+    triggers:
+      - event: always_in_combat
+        condition: {observe: combat_start}
+        effects:
+          - {channel: atk, stage: stage3_pct, value: {element_suffix: 3}, duration: 15}
+          - {channel: def_, stage: stage3_pct, value: {element_suffix: 4}, duration: 15}
+  532058: # 利落·卓越
+    triggers:
+      - event: always_in_combat
+        condition: {observe: combat_start}
+        effects:
+          - {channel: atk, stage: stage3_pct, value: {element_suffix: 3}, duration: 15}
+          - {channel: def_, stage: stage3_pct, value: {element_suffix: 4}, duration: 15}
+  532065: # 无私·普通
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: cri, value: {element_suffix: 1}}
+          - {channel: mastery_cr, value: {element_suffix: 2}}
+          - {channel: break_eff, target: team, value: {element_suffix: 3}}
+  532066: # 无私·优良，实表缺自身双暴减益
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: cri, value: -0.02}
+          - {channel: mastery_cr, value: -0.02}
+          - {channel: break_eff, target: team, value: {element_suffix: 1}}
+  532067: # 无私·卓越，实表缺自身双暴减益
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: cri, value: -0.02}
+          - {channel: mastery_cr, value: -0.02}
+          - {channel: break_eff, target: team, value: {element_suffix: 1}}
+  532092: # 坚韧·普通
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: suffer_heal_up, target: team, value: {element_suffix: 3}}]
+  532093: # 坚韧·优良
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: suffer_heal_up, target: team, value: {element_suffix: 3}}]
+  532094: # 坚韧·卓越
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: suffer_heal_up, target: team, value: {element_suffix: 1}}]
+  533040: # 灵巧·普通
+    kind: static
+    static: [{attr_id: 118, value: 840}]
+  533041: # 灵巧·优良
+    kind: static
+    static: [{attr_id: 118, value: 1260}]
+  533042: # 灵巧·卓越
+    kind: static
+    static: [{attr_id: 118, value: 1680}]
+
+intrinsic_skills:
+  5101309: # 磐岩护甲。PDF §7.4.5 使用受益地属性友方自己的二阶防御。
+    triggers:
+      - event: always_in_combat
+        condition: {ally_element: earth}
+        conversions:
+          - {source_owner: target_ally, source_stat: def_, slope: {element_id: 510130901}, target_owner: target_ally, target_stat: atk, target_stage: stage3_flat}
+  5101311: # 驮驮龙·折光表皮
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: mastery, stage: stage3_pct, target: team, tags: [light], value: {element_id: 510131101}}]
+  50004401: # 浮蝶磷粉
+    triggers:
+      - event: on_cast
+        condition: {action: q, partner_element: wind}
+        conversions:
+          - source_owner: kibo
+            source_stat: mastery
+            base_offset: {element_id: 500044001, key: 8}
+            slope: {element_id: 500044001, unit: bp_per_bp}
+            cap: {element_id: 500044001, key: 2}
+            target_owner: partner
+            target_stat: mastery
+            target_stage: stage3_pct
+            duration_sec: 16
+  5101607: # 阿玛尔蒂亚·层浪
+    triggers:
+      - event: on_hit
+        effects:
+          - {channel: dmg_up, target: elem_allies, tags: [water, light], value: {element_id: 510160702}, duration: 5, stacks: 10}
+  50036401: # 阿玛尔蒂亚·辉光甘泉
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - &spring
+            source_owner: kibo
+            source_stat: max_hp
+            slope: {element_id: 500364011, unit: bp_per_bp}
+            base_offset: {element_id: 500364011, key: 8}
+            cap: {element_id: 500364011, key: 2}
+            target_owner: team
+            target_stat: 'elem_dmg_up:6'
+            target_stage: stage3_flat
+            duration_sec: 16
+          - <<: *spring
+            slope: {element_id: 500364015, unit: bp_per_bp}
+            base_offset: {element_id: 500364015, key: 8}
+            cap: {element_id: 500364015, key: 2}
+            target_stat: 'elem_dmg_up:8'
+  50020601: # 驮驮龙·震地回响
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - source_owner: kibo
+            source_stat: max_hp
+            slope: {element_id: 500206013, unit: bp_per_bp}
+            base_offset: {element_id: 500206013, key: 8}
+            cap: {element_id: 500206013, key: 2}
+            target_owner: team
+            target_stat: atk
+            target_stage: stage3_pct
+            duration_sec: 8
+  5101317: # 黑白无安·幽火
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: cri, target: team, value: {element_id: 510131701}}]
+  50055801: # 黑白无安·摄灵领域
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - source_owner: kibo
+            source_stat: cri
+            slope: {element_id: 500558019}
+            base_offset: {element_id: 500558019, key: 8}
+            cap: {element_id: 500558019, key: 2}
+            target_owner: team
+            target_stat: cri_dmg
+            target_stage: stage3_flat
+            duration_sec: 16
+  5101111: # 萝冠灵狐·华贵皮毛
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: cri_dmg, target: team, value: {element_id: 510111102}, duration: 15}
+          - {channel: mastery_cr, target: team, value: {element_id: 510111103}, duration: 15}
+  50026001: # 萝冠灵狐·萝冠之息
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - source_owner: kibo
+            source_stat: cri
+            slope: {element_id: 500260029}
+            base_offset: {element_id: 500260029, key: 8}
+            cap: {element_id: 500260029, key: 2}
+            target_owner: team
+            target_stat: cri
+            target_stage: stage3_flat
+            duration_sec: 16
+  50016801: # 霆羽兽·雷霆闪击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: dmg_down, target: enemy, value: -0.04, duration: 16, unique: enemy:dmg_taken:large}]
+  50004202: # 角斗蜥·角斗重锤
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - &hammer
+            source_owner: kibo
+            source_stat: atk
+            slope: {element_id: 500042224, unit: bp_per_bp}
+            base_offset: {element_id: 500042224, key: 8}
+            cap: {element_id: 500042224, key: 2}
+            target_owner: self
+            target_stat: atk
+            target_stage: stage3_pct
+            duration_sec: 16
+      - event: on_cast
+        condition: {action: q, partner_element: earth}
+        conversions:
+          - <<: *hammer
+            target_owner: partner
+  50013402: # 加杜·援护之域
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - source_owner: kibo
+            source_stat: def_
+            slope: {element_id: 500134003, unit: bp_per_bp}
+            base_offset: {element_id: 500134003, key: 8}
+            cap: {element_id: 500134003, key: 2}
+            target_owner: team
+            target_stat: def_
+            target_stage: stage3_pct
+            duration_sec: 15
+
+  # 固有特性
+  520168: # 蓄力燃烧
+    triggers:
+      - event: always_in_combat
+        condition: {interval_sec: 20, max_triggers: 1}
+        effects: [{channel: cri, value: {element_id: 520168003}}]
+      - event: always_in_combat
+        condition: {interval_sec: 40, max_triggers: 1}
+        effects: [{channel: cri, value: {element_id: 520168003}}]
+  520169: # 龙炎
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: dmg_up, tags: [q], value: {element_id: 520169002}}]
+      - event: on_cast
+        # 仅特技使用增幅，在下一次施放前结算上一次的衰减。
+        condition: {action: q, after_action: q, max_triggers: 3}
+        effects: [{channel: dmg_up, tags: [q], value: {element_id: 520169004}, stacks: 3}]
+  520171: # 神圣惩戒
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: 'elem_dmg_down:8', target: enemy, value: {element_id: 520171002}, duration: 24, stacks: 10, unique: kibo_skill_520171_light_vuln}]
+  520173: # 落星猫·星光
+    triggers:
+      - event: always_in_combat
+        condition: {interval_sec: 20}
+        active: false
+        notes: 每20秒蓄1层，最多2层。特技消耗全部层数，每层增加6枚星光弹。当前特技弹数固定。
+  520174: # 梦华九尾／涂山小玉·缘聚
+    triggers:
+      - event: on_cast
+        condition: {actions: [q, qs1, qs2, f]}
+        # 转化无法逐层累加，先结算每层固定的0.3%。
+        effects: [{channel: 'elem_dmg_up:1', target: team, value: {element_id: 520174002, key: 8}, duration: 16, stacks: 9, unique: kibo_skill_520174_yuan}]
+      - &yuan_scaling
+        event: on_cast
+        condition: {actions: [q, qs1, qs2, f]}
+        active: false
+        notes: 每层额外按赋予者每100基础超限强度增加0.2%，每层最多3%。9层时额外增加5%火伤。当前规则无法对指定转化层数求值。
+  520180: # 小星喵·星光
+    triggers:
+      - event: always_in_combat
+        condition: {interval_sec: 20}
+        active: false
+        notes: 每20秒蓄1层，最多2层。特技消耗全部层数，每层增加3枚星光弹。当前特技弹数固定。
+  520181: # 流光烬灭星喵·星光
+    triggers:
+      - event: always_in_combat
+        condition: {interval_sec: 20}
+        active: false
+        notes: 每20秒蓄1层，最多2层。特技消耗全部层数，每层增加6枚星光弹。当前特技弹数固定。
+  520184: # 黄金永恒
+    triggers:
+      - event: on_hit
+        condition: {subject: damage_receiver, hp_below: 0, max_triggers: 1}
+        active: false
+        notes: 搭档被击败时复起。木桩不结算友方死亡。
+        conversions:
+          - {source_owner: self, source_stat: max_hp, slope: {element_id: 520184008}, target_owner: partner, target_stat: heal, target_stage: special}
+  520189: # 绮华灵狐·缘聚
+    triggers:
+      - event: on_cast
+        condition: {actions: [q, qs1, qs2, f]}
+        # 实表缺参数，文案与梦华九尾相同。
+        effects: [{channel: 'elem_dmg_up:1', target: team, value: 0.003, duration: 16, stacks: 9, unique: kibo_skill_520174_yuan}]
+      - *yuan_scaling
+  520190: # 青华幼狐·缘聚
+    triggers:
+      - event: on_cast
+        condition: {actions: [q, qs1, qs2, f]}
+        # 实表缺参数，文案与梦华九尾相同。
+        effects: [{channel: 'elem_dmg_up:1', target: team, value: 0.003, duration: 16, stacks: 9, unique: kibo_skill_520174_yuan}]
+      - *yuan_scaling
+  520201: # 绒心布里尼·弹跳甜心
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: atk, stage: stage3_pct, value: {element_id: 520201004}, duration: 16, stacks: 20}]
+  536018: # 澄澈如水，固有技能行无 ele_value，文案固定20%。
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: 'elem_dmg_up:6', value: 0.20}]
+  5101102: # 燃火外壳
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: def_, stage: stage3_pct, value: {element_id: 510110202}}]
+      - event: on_hit
+        condition: {subject: damage_receiver, chance: 0.10}
+        active: false
+        notes: 受击时触发燃烧，每秒造成4%攻击力的火伤，持续16秒。木桩无受击事件。
+  5101103: # 元素亲和，同方向的各属性参数均为700。
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: all_elem_dmg_up, value: {element_id: 510110301}}
+          - {channel: all_elem_dmg_down, value: {element_id: 510110302}}
+  5101105: # 厚实毛发，全属性参数与火、雷叠加后为 -6%。
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: all_elem_dmg_down, value: {element_id: 510110503}}
+          - {channel: 'elem_dmg_down:1', value: -0.26}
+          - {channel: 'elem_dmg_down:7', value: -0.26}
+  5101107: # 岩甲
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: def_, stage: stage3_pct, value: {element_id: 510110701}}]
+  5101109: # 积层角质，木桩中自身生命始终高于80%。
+    triggers:
+      - event: always_in_combat
+        condition: {hp_full: true}
+        effects: [{channel: dmg_down, value: {element_id: 510110901}}]
+  5101201: # 龙族血脉
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: atk, stage: stage3_pct, value: {element_id: 510120101}}
+          - {channel: def_, stage: stage3_pct, value: {element_id: 510120102}}
+          - {channel: max_hp, stage: stage3_pct, value: {element_id: 510120103}}
+  5101204: # 撕裂之爪
+    triggers:
+      - event: on_hit
+        condition: {chance: 0.20}
+        active: false
+        notes: 命中时额外造成46%攻击力的无属性伤害。当前规则无法派发额外伤害段。
+  5101206: # 钢尾
+    triggers:
+      - event: on_crit
+        active: false
+        notes: 暴击赋予裂伤，每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。
+  5101208: # 锋芒毕露
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: def_pen_pct, value: {element_id: 510120801}}]
+  5101209: # 猎手嗅觉
+    triggers:
+      - event: always_in_combat
+        condition: {target_has_dot: true}
+        effects: [{channel: dmg_up, value: {element_id: 510120901}}]
+  5101210: # 野性撕咬
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: lifesteal, value: {element_id: 510121001}}]
+  5101211: # 獠牙
+    triggers:
+      - event: always_in_combat
+        condition: {target_is_broken: true}
+        effects: [{channel: cri_dmg, value: {element_id: 510121101}}]
+  5101213: # 温暖绒毛
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: dmg_up, tags: [q, qs1, qs2, f], value: {element_id: 510121301}}]
+  5101218: # 铁蹄
+    triggers:
+      - event: on_crit
+        effects: [{channel: break_eff, value: {element_id: 510121802}, duration: 5}]
+  5101219: # 大叶植物
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, stage: stage3_pct, value: {element_id: 510121902}, duration: 6}]
+        conversions:
+          - {source_owner: self, source_stat: max_hp, slope: {element_id: 510121903}, target_owner: self, target_stat: heal, target_stage: special}
+  5101220: # 鹰眼
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: cri, value: {element_id: 510122001}}
+          - {channel: break_eff, value: {element_id: 510122002}}
+  5101221: # 元素之角，各属性实表数值一致。
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: all_elem_dmg_up, value: {element_id: 510122101}}]
+  5101222: # 绒心布里尼·辉瞳
+    triggers:
+      - event: always_in_combat
+        active: false
+        notes: 对暗属性敌方增伤14%。现有条件可查询本次伤害元素，无法查询敌方元素。
+        effects: [{channel: dmg_up, value: {element_id: 510122201}}]
+  5101225: # 蓄水喉
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: 'elem_dmg_up:6', value: {element_id: 510122501}}]
+  5101226: # 引火体质
+    triggers:
+      - event: on_hit
+        condition: {chance: 0.10}
+        active: false
+        notes: 命中时赋予燃烧，每秒造成4%攻击力的火伤，持续16秒。当前规则无法派发燃烧跳伤。
+  5101302: # 能量体
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: sp_get_up, value: {element_id: 510130201}}
+          - {channel: sp_get_up, target: partner, value: {element_id: 510130201}}
+  5101303: # 导电体
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: 'elem_dmg_up:7', target: elem_allies, tags: [thunder], value: {element_id: 510130301}, unique: kibo_skill_5101303_thunder}]
+  5101304: # 蓄能结晶
+    triggers:
+      - event: on_cast
+        condition: {actions: [q, qs1, qs2, f]}
+        effects: [{channel: mastery, stage: stage3_pct, target: team, value: {element_id: 510130402}, duration: 30, stacks: 10, unique: kibo_skill_5101304_team_mastery}]
+  5101305: # 资深猎手
+    triggers:
+      - event: always_in_combat
+        condition: {target_is_broken: true}
+        effects: [{channel: atk, stage: stage3_pct, value: {element_id: 510130501}}]
+  5101306: # 先制之牙
+    triggers:
+      - event: always_in_combat
+        condition: {observe: combat_start}
+        effects: [{channel: def_pen_pct, value: {element_id: 510130601}, duration: 16}]
+  5101307: # 森林祝福
+    triggers:
+      - event: always_in_combat
+        condition: {observe: mark_acquired, element: wood}
+        effects: [{channel: mastery_cr, target: elem_allies, tags: [wood], value: {element_id: 510130702}, duration: 20, unique: kibo_skill_5101307_wood_mastery_cr}]
+  5101308: # 水花四溅
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: 'elem_dmg_up:6', target: team, value: {element_id: 510130802}, stacks: 10, unique: kibo_skill_5101308_water}]
+  5101312: # 幽暗氛围
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: 'elem_dmg_up:9', value: {element_id: 510131202}, duration: 15}
+          - {channel: 'elem_dmg_up:9', target: partner, value: {element_id: 510131202}, duration: 15}
+  5101313: # 音霸蛙系·演奏家
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 510131302}, duration: 24, stacks: 2, unique: kibo_skill_5101313_atk}]
+  5101314: # 逆向转化
+    triggers:
+      - event: on_hit
+        condition: {subject: damage_receiver}
+        active: false
+        notes: 仅自身被附加持续伤害效果时触发，木桩无此事件。
+        effects: [{channel: atk, stage: stage3_pct, value: {element_id: 510131401}, duration: 15}]
+  5101316: # 心眼
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: cri_dmg, value: {element_id: 510131601}}]
+  5101318: # 岚音花系·花灵
+    triggers:
+      - event: always_in_combat
+        effects:
+          - {channel: cri_dmg, value: {element_id: 510131801}}
+          - {channel: mastery, stage: stage3_pct, value: {element_id: 510131802}}
+          - {channel: mastery, stage: stage3_pct, target: partner, value: {element_id: 510131802}}
+  5101319: # 强酸体液
+    triggers:
+      - event: on_hit
+        condition: {chance: 0.30}
+        active: false
+        notes: 诅咒仅同时存在1个，每2秒造成4%攻击力的无属性伤害，持续10秒，结束追加12%。当前规则无法派发诅咒跳伤。
+  5101322: # 摩空球／雪绒花／风翼狮鹫·风压
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: 'elem_dmg_up:2', value: {element_id: 510132202}, duration: 8}
+          - {channel: 'elem_dmg_up:2', target: partner, value: {element_id: 510132202}, duration: 8}
+  5101401: # 光合叶片
+    triggers:
+      - event: always_in_combat
+        condition: {interval_sec: 1, on_field: true}
+        effects:
+          - {channel: atk, stage: stage3_pct, value: {element_id: 510140101}, stacks: 40, notes: 光合叶片攻击}
+          - {channel: def_, stage: stage3_pct, value: {element_id: 510140103}, stacks: 40, notes: 光合叶片防御}
+      - event: on_exit
+        condition: {actor_actions: {partner: [outro]}, consume_buff: 光合叶片攻击}
+      - event: on_exit
+        condition: {actor_actions: {partner: [outro]}, consume_buff: 光合叶片防御}
+  5101402: # 暖绒绒
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: suffer_heal_up, target: team, value: {element_id: 510140201}, unique: kibo_skill_5101402_suffer_heal}]
+  5101403: # 治愈微光
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: self, source_stat: atk, slope: {element_id: 510140302}, target_owner: team, target_stat: heal, target_stage: special}
+  5101404: # 自清洁
+    triggers:
+      - event: always_in_combat
+        condition: {interval_sec: 20}
+        active: false
+        notes: 每20秒分别移除自身和搭档的1个持续伤害效果。木桩不对友方施加持续伤害。
+  5101405: # 振奋谷粒
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: cri, value: {element_id: 510140502}, duration: 5}
+          - {channel: cri, target: partner, value: {element_id: 510140502}, duration: 5}
+        conversions:
+          - {source_owner: self, source_stat: max_hp, slope: {element_id: 510140503}, target_owner: self, target_stat: heal, target_stage: special}
+          - {source_owner: partner, source_stat: max_hp, slope: {element_id: 510140503}, target_owner: partner, target_stat: heal, target_stage: special}
+  5101502: # 聚能花纹
+    triggers:
+      - event: always_in_combat
+        condition: {observe: mark_acquired}
+        effects: [{channel: energy_restore, stage: special, value: {element_id: 510150202, unit: flat}}]
+  5101512: # 驭水天赋，ele_value 缺失，文案固定1%攻击、3%破韧。
+    triggers:
+      - event: always_in_combat
+        condition: {observe: mark_acquired, element: water}
+        effects:
+          - {channel: atk, stage: stage3_pct, value: 0.01, duration: 16, stacks: 5}
+          - {channel: break_eff, value: 0.03, duration: 16, stacks: 5}
+  5101514: # 森彩灵蝶等·机灵可爱，伴战奇波随搭档入场。
+    triggers:
+      - event: on_enter
+        condition: {actor_actions: {partner: [intro]}}
+        effects:
+          - {channel: atk, stage: stage3_pct, value: {element_id: 510151401}, duration: 16}
+          - {channel: break_eff, value: {element_id: 510151402}, duration: 16}
+  5101515: # 植物毒素
+    triggers:
+      - event: on_hit
+        condition: {element: wood, chance: 0.15}
+        active: false
+        notes: 中毒每秒造成0.4%攻击力的无视防御伤害，持续30秒，最多9层。当前规则无法派发中毒跳伤。
+  5101516: # 蓄变电芯
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: cri_dmg, target: elem_allies, tags: [thunder], value: {element_id: 510151602}, duration: 16, unique: kibo_skill_5101516_thunder_cri_dmg}]
+  5101601: # 森彩灵蝶系·活性磷粉
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: atk, stage: stage3_pct, value: {element_id: 510160102}, duration: 30, stacks: 6}
+          - {channel: atk, stage: stage3_pct, target: partner, value: {element_id: 510160102}, duration: 30, stacks: 6}
+  5101602: # 远古血脉
+    triggers:
+      - event: always_in_combat
+        active: false
+        notes: 全队免疫裂伤与中毒。木桩不向友方施加异常。
+  5101604: # 混沌星云
+    triggers:
+      - event: on_cast
+        condition: {action: q, chance: 0.20}
+        active: false
+        notes: 从中毒、裂伤、冰冻、麻痹中随机赋予敌方1种。当前规则无法派发这些异常。
+  5101609: # 暗焰侵蚀
+    triggers:
+      - event: on_hit
+        effects:
+          - {channel: atk, stage: stage3_pct, value: {element_id: 510160902}, duration: 10, stacks: 10}
+          - {channel: 'elem_dmg_down:9', target: enemy, value: {element_id: 510160903}, duration: 10, stacks: 10, unique: kibo_skill_5101609_dark_vuln}
+          - {channel: 'elem_dmg_down:1', target: enemy, value: {element_id: 510160904}, duration: 10, stacks: 10, unique: kibo_skill_5101609_fire_vuln}
+  5101614: # 角斗者
+    triggers:
+      - event: always_in_combat
+        condition: {enemy_type: 1}
+        effects: [{channel: atk, stage: stage3_pct, value: {element_id: 510161401}}]
+  5101615: # 影舞
+    triggers:
+      - event: always_in_combat
+        active: false
+        notes: 仅敌方具有裂伤时增伤。当前持续伤害条件只能识别超限燃烧。
+        effects: [{channel: cri_dmg, value: {element_id: 510161502}}]
+  5101616: # 幽剑，每枚现存印记贡献一层，最多十层。
+    triggers:
+      - &ghost_sword
+        event: always_in_combat
+        condition: {min_marks: 1}
+        effects: [{channel: cri_dmg, value: {element_id: 510161602}}]
+      - {<<: *ghost_sword, condition: {min_marks: 2}}
+      - {<<: *ghost_sword, condition: {min_marks: 3}}
+      - {<<: *ghost_sword, condition: {min_marks: 4}}
+      - {<<: *ghost_sword, condition: {min_marks: 5}}
+      - {<<: *ghost_sword, condition: {min_marks: 6}}
+      - {<<: *ghost_sword, condition: {min_marks: 7}}
+      - {<<: *ghost_sword, condition: {min_marks: 8}}
+      - {<<: *ghost_sword, condition: {min_marks: 9}}
+      - {<<: *ghost_sword, condition: {min_marks: 10}}
+  5101617: # 天空领主
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: def_pen_pct, value: {element_id: 510161704}, duration: 16}]
+  5101620: # 快速充电
+    triggers:
+      - event: always_in_combat
+        condition: {observe: mark_acquired, element: thunder}
+        effects: [{channel: cri, value: {element_id: 510162001}, duration: 20, stacks: 3}]
+  5101639: # 狼神降临
+    triggers:
+      - event: always_in_combat
+        effects: [{channel: def_pen_pct, value: {element_id: 510163903}}]
+      - event: always_in_combat
+        condition: {observe: mark_acquired, element: ice}
+        effects: [{channel: atk, stage: stage3_pct, value: {element_id: 510163902}, duration: 40, stacks: 6}]
+  5101642: # 聪慧眼神，概率以文案20%为准。
+    triggers:
+      - event: on_cast
+        condition: {action: q, consume_buff: 超级智慧}
+      - event: on_cast
+        condition: {action: q, chance: 0.20}
+        effects: [{channel: dmg_up, tags: [q], value: {element_id: 510164205}, notes: 超级智慧}]
+  5101643: # 玉鳞玄龙·极寒王威
+    triggers:
+      # 各层由上一层开启。先判断高层，使同一命中只增加一层。
+      - event: on_hit
+        condition: {has_buff: 寒冰威压·4}
+        effects: [{channel: 'elem_dmg_down:5', target: enemy, value: {element_id: 520201028, key: 8}, duration: 16, unique: kibo_skill_5101643_ice_vuln_5, notes: 寒冰威压·5}]
+      - event: on_hit
+        condition: {has_buff: 寒冰威压·3}
+        effects: [{channel: 'elem_dmg_down:5', target: enemy, value: {element_id: 520201028, key: 8}, duration: 16, unique: kibo_skill_5101643_ice_vuln_4, notes: 寒冰威压·4}]
+      - event: on_hit
+        condition: {has_buff: 寒冰威压·2}
+        effects: [{channel: 'elem_dmg_down:5', target: enemy, value: {element_id: 520201028, key: 8}, duration: 16, unique: kibo_skill_5101643_ice_vuln_3, notes: 寒冰威压·3}]
+      - event: on_hit
+        condition: {has_buff: 寒冰威压·1}
+        effects: [{channel: 'elem_dmg_down:5', target: enemy, value: {element_id: 520201028, key: 8}, duration: 16, unique: kibo_skill_5101643_ice_vuln_2, notes: 寒冰威压·2}]
+      - event: on_hit
+        effects: [{channel: 'elem_dmg_down:5', target: enemy, value: {element_id: 520201028, key: 8}, duration: 16, unique: kibo_skill_5101643_ice_vuln_1, notes: 寒冰威压·1}]
+      # 伤害公式以攻击方冰增伤减敌方冰抗。转化不能向上截断负值，
+      # 因此各层冰易伤的可变部分作为等价的正值在攻击方封顶。
+      - &ice_pressure_scaling
+        event: always_in_combat
+        condition: {has_buff: 寒冰威压·1}
+        conversions:
+          # ele_value 的换算约0.1467%/100点，文案为0.2%/100点。
+          - {source_owner: kibo, source_stat: mastery, slope: 0.00002, cap: 0.022, target_owner: team, target_stat: 'elem_dmg_up:5', target_stage: stage3_flat}
+      - {<<: *ice_pressure_scaling, condition: {has_buff: 寒冰威压·2}}
+      - {<<: *ice_pressure_scaling, condition: {has_buff: 寒冰威压·3}}
+      - {<<: *ice_pressure_scaling, condition: {has_buff: 寒冰威压·4}}
+      - {<<: *ice_pressure_scaling, condition: {has_buff: 寒冰威压·5}}
+      - event: on_hit
+        condition: {has_buff: 寒冰威压·5, cooldown_sec: 30}
+        active: false
+        notes: 叠满5层时冰冻2秒，同一目标冷却30秒，现有规则无法派发冰冻。
+
+  # 特技附加效果。治疗事件时序归动作蓝图，下面保留对应的治疗转化参数。
+  50000202: # 水灵仔·水灵涟漪，受治疗提高缺参数或残留旧值，取各级显示的4%
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: suffer_heal_up, value: 0.04, duration: 16, target: elem_allies, tags: [water], unique: kibo_skill_50000202_water_suffer_heal}]
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "全队瞬时治疗由动作蓝图派发。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500002002}, target_owner: team, target_stat: heal, target_stage: special}
+  50000302: # 水灵偶·灵偶涟漪，受治疗提高缺参数或残留旧值，取各级显示的4%
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: suffer_heal_up, value: 0.04, duration: 16, target: elem_allies, tags: [water], unique: kibo_skill_50000302_water_suffer_heal}]
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "全队瞬时治疗由动作蓝图派发。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500003002}, target_owner: team, target_stat: heal, target_stage: special}
+  50000404: # 汐灵偶·潮汐涟漪，受治疗提高缺参数或残留旧值，取各级显示的4%
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: suffer_heal_up, value: 0.04, duration: 16, target: elem_allies, tags: [water], unique: kibo_skill_50000404_water_suffer_heal}]
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "全队瞬时治疗与自身每2秒一次的治疗由动作蓝图派发，后者持续10秒。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500004023}, target_owner: team, target_stat: heal, target_stage: special}
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500004025}, target_owner: self, target_stat: heal, target_stage: special}
+  50000602: # 火灵偶·灵偶火环
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500006075, unit: bp_per_bp}, base_offset: {element_id: 500006075, key: 8}, cap: {element_id: 500006075, key: 2}, target_owner: team, target_stat: "elem_dmg_up:1", target_stage: stage3_flat, duration_sec: 16}
+  50000702: # 焰灵偶·灼焰火环
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500007082, unit: bp_per_bp}, base_offset: {element_id: 500007082, key: 8}, cap: {element_id: 500007082, key: 2}, target_owner: team, target_stat: "elem_dmg_up:1", target_stage: stage3_flat, duration_sec: 16}
+  50002504: # 拉加野猪·拉加冲锋
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500025022, unit: bp_per_bp}, base_offset: {element_id: 500025022, key: 8}, cap: {element_id: 500025022, key: 2}, target_owner: team, target_stat: "elem_dmg_up:7", target_stage: stage3_flat, duration_sec: 16}
+  50002616: # 碧羽灵龙·碧灵激流，木桩按生命高于80%结算，破韧参数缺失或旧值，取显示值
+    triggers:
+      - event: on_cast
+        condition: {action: q, hp_full: true}
+        effects: [{channel: break_eff, value: 0.25, duration: 16}]
+  50003503: # 叶冠驼·治愈守护
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "嘲讽敌方10秒，木桩无敌方行动。"
+      - event: on_hit
+        condition: {action: q, subject: damage_receiver, cooldown_sec: 0.5}
+        active: false
+        notes: "施放后10秒内每次受击恢复3.3%自身生命值上限，冷却0.5秒，木桩无受击事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500035022}, target_owner: self, target_stat: heal, target_stage: special}
+  50003801: # 尾火羊·火焰踏击，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: fire}
+        effects: [{channel: mastery, value: 0.045, duration: 16, stage: stage3_pct}]
+  50003901: # 炎灼角羊·爆炎踏击，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: fire}
+        effects: [{channel: mastery, value: 0.045, duration: 16, stage: stage3_pct}]
+  50004501: # 幻蝶·幻蝶磷粉
+    triggers:
+      - event: on_cast
+        condition: {action: q, partner_element: wind}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500045026, unit: bp_per_bp}, base_offset: {element_id: 500045026, key: 8}, cap: {element_id: 500045026, key: 2}, target_owner: partner, target_stat: mastery, target_stage: stage3_pct, duration_sec: 16}
+  50004604: # 木灵苞·木苞生长
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "领域持续10秒，每2秒恢复一次友方生命。动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500046008}, target_owner: team, target_stat: heal, target_stage: special}
+  50004705: # 木灵朵·灵朵绽放
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "领域持续10秒，每2秒恢复一次友方生命。动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500047006}, target_owner: team, target_stat: heal, target_stage: special}
+  50004805: # 蔓音花·蔓音回响
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500048019}, target_owner: team, target_stat: shield, target_stage: special, duration_sec: 10}
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "木能领域持续10秒，每2秒恢复一次友方生命。动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500048003}, target_owner: team, target_stat: heal, target_stage: special}
+  50005102: # 岩甲蜥·岩甲突击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500051010, unit: bp_per_bp}, base_offset: {element_id: 500051010, key: 8}, cap: {element_id: 500051010, key: 2}, target_owner: team, target_stat: def_, target_stage: stage3_pct, duration_sec: 16}
+  50005202: # 穿甲蜥·穿甲突击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500052010, unit: bp_per_bp}, base_offset: {element_id: 500052010, key: 8}, cap: {element_id: 500052010, key: 2}, target_owner: team, target_stat: def_, target_stage: stage3_pct, duration_sec: 16}
+  50005302: # 钻山蜥·钻山猛击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500053001, unit: bp_per_bp}, base_offset: {element_id: 500053001, key: 8}, cap: {element_id: 500053001, key: 2}, target_owner: team, target_stat: def_, target_stage: stage3_pct, duration_sec: 16}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "命中范围内的敌方后嘲讽8秒，木桩无敌方行动。"
+  50005504: # 小狮鹫·暴风翎羽，暴击参数与文案不符，各级取显示值
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: cri, value: 0.025, duration: 16}
+          - {channel: cri, value: 0.025, duration: 16, target: partner}
+  50005601: # 风翼狮鹫·疾风圣羽，暴击参数与文案不符，各级取显示值
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects:
+          - {channel: cri, value: 0.05, duration: 16}
+          - {channel: cri, value: 0.05, duration: 16, target: partner}
+  50005701: # 猪古力·猪突猛进
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500057005, unit: bp_per_bp}, base_offset: {element_id: 500057005, key: 8}, cap: {element_id: 500057005, key: 2}, target_owner: team, target_stat: "elem_dmg_up:7", target_stage: stage3_flat, duration_sec: 16}
+  50006401: # 柔风鹰·柔风飞刃，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.125, duration: 16}]
+  50006501: # 风剪鹰·风锐翼展，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.125, duration: 16}]
+  50006901: # 导电螳·稚气回旋
+    triggers:
+      - event: on_cast
+        condition: {action: q, partner_element: thunder}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500069012, unit: bp_per_bp}, base_offset: {element_id: 500069012, key: 8}, cap: {element_id: 500069012, key: 2}, target_owner: partner, target_stat: mastery_cr, target_stage: stage3_flat, duration_sec: 16}
+  50007001: # 电锯螳·雷暴旋风
+    triggers:
+      - event: on_cast
+        condition: {action: q, partner_element: thunder}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500070013, unit: bp_per_bp}, base_offset: {element_id: 500070013, key: 8}, cap: {element_id: 500070013, key: 2}, target_owner: partner, target_stat: mastery_cr, target_stage: stage3_flat, duration_sec: 16}
+  50007201: # 乌尔·极寒冲刺，穿透参数缺行，各级取显示的4%
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: def_pen_pct, value: 0.04, duration: 16}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "冲刺命中施加冰冻，持续4秒，木桩无移动或行动过程。"
+  50007903: # 雪球·雪言，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.125, duration: 16, target: elem_allies, tags: [ice], unique: kibo_skill_50007903_ice_break_eff}]
+  50008003: # 绒耳·雪咒，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.125, duration: 16, target: elem_allies, tags: [ice], unique: kibo_skill_50008003_ice_break_eff}]
+  50008102: # 碎冰兔·雪律，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.25, duration: 16, target: elem_allies, tags: [ice], unique: kibo_skill_50008102_ice_break_eff}]
+  50008303: # 滚地犰·火热跃击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: def_, slope: {element_id: 500083043, unit: bp_per_bp}, base_offset: {element_id: 500083043, key: 8}, cap: {element_id: 500083043, key: 2}, target_owner: team, target_stat: def_, target_stage: stage3_pct, duration_sec: 16}
+  50008403: # 覆甲犰·炎火跃击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: def_, slope: {element_id: 500084043, unit: bp_per_bp}, base_offset: {element_id: 500084043, key: 8}, cap: {element_id: 500084043, key: 2}, target_owner: team, target_stat: def_, target_stage: stage3_pct, duration_sec: 16}
+  50008503: # 熔岩犰·炽火陨星
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: def_, slope: {element_id: 500085050, unit: bp_per_bp}, base_offset: {element_id: 500085050, key: 8}, cap: {element_id: 500085050, key: 2}, target_owner: team, target_stat: def_, target_stage: stage3_pct, duration_sec: 16}
+  50009101: # 拱拱·猪突猛进
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500091006, unit: bp_per_bp}, base_offset: {element_id: 500091006, key: 8}, cap: {element_id: 500091006, key: 2}, target_owner: team, target_stat: "elem_dmg_up:7", target_stage: stage3_flat, duration_sec: 16}
+  50009305: # 目绒兔·紧急治疗
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "每秒为全队治疗一次，持续5秒。动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500093004}, target_owner: team, target_stat: heal, target_stage: special}
+  50009501: # 雾粘蛙·烟雾毒舌
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500095005, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50009501_elem_dmg_down_9}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500095005, unit: bp_per_bp}, base_offset: {element_id: 500095005, key: 8}, cap: {element_id: 500095005, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16}
+  50009601: # 雾球蛙·雾球毒舌
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500096006, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50009601_elem_dmg_down_9}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500096006, unit: bp_per_bp}, base_offset: {element_id: 500096006, key: 8}, cap: {element_id: 500096006, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16}
+  50009701: # 水岩灵·水波冲击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: def_, value: 0, duration: 16, target: team_heroes, unique: kibo_skill_50009701_aura, notes: kibo_skill_50009701_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50009701_aura, ally_element: water}
+        conversions:
+          - {source_owner: kibo, source_stat: def_, slope: {element_id: 500097007, unit: bp_per_bp}, base_offset: {element_id: 500097007, key: 8}, cap: {element_id: 500097007, key: 2}, target_owner: target_ally, target_stat: def_, target_stage: stage3_pct}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "命中后嘲讽10秒，木桩无敌方行动。"
+  50009801: # 水岩卫·水波奔涌
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: def_, value: 0, duration: 16, target: team_heroes, unique: kibo_skill_50009801_aura, notes: kibo_skill_50009801_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50009801_aura, ally_element: water}
+        conversions:
+          - {source_owner: kibo, source_stat: def_, slope: {element_id: 500098015, unit: bp_per_bp}, base_offset: {element_id: 500098015, key: 8}, cap: {element_id: 500098015, key: 2}, target_owner: target_ally, target_stat: def_, target_stage: stage3_pct}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "命中后嘲讽10秒，木桩无敌方行动。"
+  50011001: # 宝蓝雏龙·灵龙漩水，木桩按生命高于80%结算，破韧参数缺失或旧值，取显示值
+    triggers:
+      - event: on_cast
+        condition: {action: q, hp_full: true}
+        effects: [{channel: break_eff, value: 0.125, duration: 16}]
+  50011101: # 碧空幼龙·碧蓝奔流，木桩按生命高于80%结算，破韧参数缺失或旧值，取显示值
+    triggers:
+      - event: on_cast
+        condition: {action: q, hp_full: true}
+        effects: [{channel: break_eff, value: 0.125, duration: 16}]
+  50011502: # 冰灵偶·冰灵寒气，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:5", value: -0.045, duration: 16, target: enemy, unique: kibo_skill_50011502_ice_vuln}]
+  50011602: # 霜灵偶·霜灵寒域，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:5", value: -0.045, duration: 16, target: enemy, unique: kibo_skill_50011602_ice_vuln}]
+  50011701: # 小星喵·星光迸发
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "消耗全部星光，每层额外发射3枚星光弹。当前规则无法改变动作蓝图弹数。"
+  50011801: # 落星猫·星光璀璨
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "消耗全部星光，每层额外发射6枚星光弹。当前规则无法改变动作蓝图弹数。"
+  50012302: # 风灵苞·飞绒风苞
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500123001, unit: bp_per_bp}, base_offset: {element_id: 500123001, key: 8}, cap: {element_id: 500123001, key: 2}, target_owner: team, target_stat: "elem_dmg_up:2", target_stage: stage3_flat, duration_sec: 10}
+  50012402: # 风灵朵·飞绒风域，风场范围按木桩中在场友方处理
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500124001, unit: bp_per_bp}, base_offset: {element_id: 500124001, key: 8}, cap: {element_id: 500124001, key: 2}, target_owner: team, target_stat: "elem_dmg_up:2", target_stage: stage3_flat, duration_sec: 8}
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "风场每2秒赋予一层、单层持续4秒、最多3层。现有规则不能定时补层，活动规则保留风场期间的一层数值。"
+  50012502: # 岚音花·飞绒漫舞，风场范围按木桩中在场友方处理
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500125001, unit: bp_per_bp}, base_offset: {element_id: 500125001, key: 8}, cap: {element_id: 500125001, key: 2}, target_owner: team, target_stat: "elem_dmg_up:2", target_stage: stage3_flat, duration_sec: 8}
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "风场每2秒赋予一层、单层持续4秒、最多3层。现有规则不能定时补层，活动规则保留风场期间的一层数值。"
+  50012602: # 风灵仔·烈风
+    triggers:
+      - &gale_pull
+        event: on_cast
+        condition: {action: q}
+        active: false
+        notes: 烈风区域牵引附近敌方。木桩不计算位移。
+  50012702: # 风灵偶·灵偶烈风
+    triggers: [*gale_pull]
+  50012802: # 岚灵偶·激岚烈风
+    triggers: [*gale_pull]
+  50013001: # 环尾猴·连抓带扫，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: cri_dmg, value: 0.045, duration: 16}]
+  50013101: # 环影猴·环影连击，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: cri_dmg, value: 0.045, duration: 16}]
+  50013302: # 加多利·援护之助
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: def_, slope: {element_id: 500133009, unit: bp_per_bp}, base_offset: {element_id: 500133009, key: 8}, cap: {element_id: 500133009, key: 2}, target_owner: team, target_stat: def_, target_stage: stage3_pct, duration_sec: 15}
+  50013501: # 普隆·护甲冲撞，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.125, duration: 16}]
+  50013701: # 磐甲兽·护甲冲锋，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.25, duration: 16}]
+  50013801: # 红宝虫·宝石飞射
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: mastery, value: 0, duration: 16, target: team_heroes, unique: kibo_skill_50013801_aura, notes: kibo_skill_50013801_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50013801_aura, ally_element: fire}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500138008, unit: bp_per_bp}, base_offset: {element_id: 500138008, key: 8}, cap: {element_id: 500138008, key: 2}, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+  50013901: # 赤晶甲·赤晶飞射
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: mastery, value: 0, duration: 16, target: team_heroes, unique: kibo_skill_50013901_aura, notes: kibo_skill_50013901_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50013901_aura, ally_element: fire}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500139014, unit: bp_per_bp}, base_offset: {element_id: 500139014, key: 8}, cap: {element_id: 500139014, key: 2}, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+  50014001: # 炎晶甲·炎晶爆袭
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: mastery, value: 0, duration: 16, target: team_heroes, unique: kibo_skill_50014001_aura, notes: kibo_skill_50014001_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50014001_aura, ally_element: fire}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500140018, unit: bp_per_bp}, base_offset: {element_id: 500140018, key: 8}, cap: {element_id: 500140018, key: 2}, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+  50014701: # 木灵仔·枝蔓
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: wood}
+        active: false
+        notes: "木印记消耗后施加束缚，持续1秒，木桩无移动或行动过程。"
+  50014801: # 木灵偶·突袭枝蔓
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: wood}
+        active: false
+        notes: "木印记消耗后施加束缚，持续1.5秒，木桩无移动或行动过程。"
+  50014901: # 蔓灵偶·繁生枝蔓
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: wood}
+        active: false
+        notes: "木印记消耗后施加束缚，持续3秒，木桩无移动或行动过程。"
+  50016402: # 雷灵苞·雷灵旋律，转化目标仅能选单个搭档或全队，取搭档保持施术者排除
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500164008, unit: bp_per_bp}, base_offset: {element_id: 500164008, key: 8}, cap: {element_id: 500164008, key: 2}, target_owner: partner, target_stat: "elem_dmg_up:7", target_stage: stage3_flat, duration_sec: 16}
+  50016502: # 雷灵朵·雷鸣协奏，转化目标仅能选单个搭档或全队，取搭档保持施术者排除
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500165007, unit: bp_per_bp}, base_offset: {element_id: 500165007, key: 8}, cap: {element_id: 500165007, key: 2}, target_owner: partner, target_stat: "elem_dmg_up:7", target_stage: stage3_flat, duration_sec: 16}
+  50016602: # 电音花·雷音乐章，转化目标仅能选单个搭档或全队，取搭档保持施术者排除
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500166010, unit: bp_per_bp}, base_offset: {element_id: 500166010, key: 8}, cap: {element_id: 500166010, key: 2}, target_owner: partner, target_stat: "elem_dmg_up:7", target_stage: stage3_flat, duration_sec: 16}
+  50016701: # 幼雷爪翼·引雷，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: dmg_down, value: -0.02, duration: 16, target: enemy, unique: kibo_skill_50016701_vuln}]
+  50017302: # 雷灵仔·雷环
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: thunder}
+        active: false
+        notes: "消耗雷印记后对首个目标赋予10层触电，麻痹持续9秒，每3秒打断一次。木桩无敌方行动。"
+  50017402: # 雷灵偶·灵偶雷环
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: thunder}
+        active: false
+        notes: "消耗雷印记后对首个目标赋予10层触电，麻痹持续9秒，每3秒打断一次。木桩无敌方行动。"
+  50017502: # 电灵偶·惊骇雷环
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: thunder}
+        active: false
+        notes: "消耗雷印记后对首个目标赋予10层触电，麻痹持续9秒，每3秒打断一次。木桩无敌方行动。"
+  50017901: # 竖耳蝠·音波
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, value: 0, duration: 16, target: team_heroes, unique: kibo_skill_50017901_aura, notes: kibo_skill_50017901_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50017901_aura, ally_element: dark}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500179005, unit: bp_per_bp}, base_offset: {element_id: 500179005, key: 8}, cap: {element_id: 500179005, key: 2}, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
+  50018001: # 嘻哈蝠·喧哗音波
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, value: 0, duration: 16, target: team_heroes, unique: kibo_skill_50018001_aura, notes: kibo_skill_50018001_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50018001_aura, ally_element: dark}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500180007, unit: bp_per_bp}, base_offset: {element_id: 500180007, key: 8}, cap: {element_id: 500180007, key: 2}, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
+  50018101: # 笑面蝠·汹涌音波
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, value: 0, duration: 16, target: team_heroes, unique: kibo_skill_50018101_aura, notes: kibo_skill_50018101_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50018101_aura, ally_element: dark}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500181014, unit: bp_per_bp}, base_offset: {element_id: 500181014, key: 8}, cap: {element_id: 500181014, key: 2}, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
+  50018502: # 森彩灵蝶·幻惑之风
+    triggers:
+      - event: on_cast
+        condition: {action: q, partner_element: wind}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500185021, unit: bp_per_bp}, base_offset: {element_id: 500185021, key: 8}, cap: {element_id: 500185021, key: 2}, target_owner: partner, target_stat: mastery, target_stage: stage3_pct, duration_sec: 16}
+  50018602: # 布鲁达·激浪旋冲，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.125, duration: 16}]
+  50018702: # 蓝羽西格尼·羽舞旋击，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.25, duration: 16}]
+  50020701: # 棕木鹿·林木之力
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, value: 0, duration: 8, target: team_heroes, unique: kibo_skill_50020701_aura, notes: kibo_skill_50020701_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50020701_aura, ally_element: wood}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500207004, unit: bp_per_bp}, base_offset: {element_id: 500207004, key: 8}, cap: {element_id: 500207004, key: 2}, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
+  50020801: # 松野鹿·森野囚笼
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, value: 0, duration: 8, target: team_heroes, unique: kibo_skill_50020801_aura, notes: kibo_skill_50020801_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50020801_aura, ally_element: wood}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500208004, unit: bp_per_bp}, base_offset: {element_id: 500208004, key: 8}, cap: {element_id: 500208004, key: 2}, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "命中施加束缚，持续5秒，木桩无移动或行动过程。"
+  50020901: # 森境鹿·森境束缚
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, value: 0, duration: 8, target: team_heroes, unique: kibo_skill_50020901_aura, notes: kibo_skill_50020901_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50020901_aura, ally_element: wood}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500209010, unit: bp_per_bp}, base_offset: {element_id: 500209010, key: 8}, cap: {element_id: 500209010, key: 2}, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "命中施加束缚，持续5秒，木桩无移动或行动过程。"
+  50021101: # 火岩灵·火岩护盾
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "施放反击护盾。盾量与持续时间未给出，敌方接触盾面才触发反击，木桩无碰撞过程。"
+  50021201: # 火岩卫·爆岩护盾
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "施放反击护盾。盾量与持续时间未给出，敌方接触盾面才触发反击，木桩无碰撞过程。"
+  50021301: # 菇噜噜·菇噜噜噜
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500213017, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50021301_elem_dmg_down_9}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500213017, unit: bp_per_bp}, base_offset: {element_id: 500213017, key: 8}, cap: {element_id: 500213017, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "命中后敌方移动速度降低10%，持续5秒。木桩无移动。"
+  50022001: # 星云伊欧·星云连射，黑暗星云参数缺行，各级每层易伤为0.8／1／1.2／1.4／1.6%
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: atk, value: 0, duration: 16, target: team_heroes, unique: kibo_skill_50022001_aura, notes: kibo_skill_50022001_aura}]
+      - event: always_in_combat
+        condition: {has_buff: kibo_skill_50022001_aura, ally_element: dark}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500220029, unit: bp_per_bp}, base_offset: {element_id: 500220029, key: 8}, cap: {element_id: 500220029, key: 2}, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:9", value: -0.008, duration: 12, target: enemy, unique: kibo_skill_50022001_elem_dmg_down_9, stacks: 10}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "黑暗星云由黑暗漩涡施加，现有规则无法按特技子段或等级选择字面量。暂以Lv1数值按特技命中叠层。"
+  50023101: # 断牙铁鬃霸主／铁鬃霸主·霸主奔袭
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500231012, unit: bp_per_bp}, base_offset: {element_id: 500231012, key: 8}, cap: {element_id: 500231012, key: 2}, target_owner: team, target_stat: "elem_dmg_up:7", target_stage: stage3_flat, duration_sec: 16}
+  50024401: # 焰哞哞·焰哞冲击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500244017, unit: bp_per_bp}, base_offset: {element_id: 500244017, key: 8}, cap: {element_id: 500244017, key: 2}, target_owner: self, target_stat: atk, target_stage: stage3_pct, duration_sec: 16}
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500244017, unit: bp_per_bp}, base_offset: {element_id: 500244017, key: 8}, cap: {element_id: 500244017, key: 2}, target_owner: partner, target_stat: atk, target_stage: stage3_pct, duration_sec: 16}
+  50024501: # 焰牛牛·焰牛冲击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500245020, unit: bp_per_bp}, base_offset: {element_id: 500245020, key: 8}, cap: {element_id: 500245020, key: 2}, target_owner: self, target_stat: atk, target_stage: stage3_pct, duration_sec: 16}
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500245020, unit: bp_per_bp}, base_offset: {element_id: 500245020, key: 8}, cap: {element_id: 500245020, key: 2}, target_owner: partner, target_stat: atk, target_stage: stage3_pct, duration_sec: 16}
+  50024601: # 烈焰角牛·烈焰冲击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500246115, unit: bp_per_bp}, base_offset: {element_id: 500246115, key: 8}, cap: {element_id: 500246115, key: 2}, target_owner: self, target_stat: atk, target_stage: stage3_pct, duration_sec: 16}
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500246115, unit: bp_per_bp}, base_offset: {element_id: 500246115, key: 8}, cap: {element_id: 500246115, key: 2}, target_owner: partner, target_stat: atk, target_stage: stage3_pct, duration_sec: 16}
+  50025401: # 稚牙虎·冰牙连刺，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: cri, value: 0.025, duration: 16}]
+  50025501: # 尖牙虎·冰牙爆袭，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: cri, value: 0.025, duration: 16}]
+  50025601: # 利牙虎·冰牙横扫，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: cri, value: 0.025, duration: 16}]
+  50025801: # 小芽狐·芽之息
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: cri, slope: {element_id: 500258019}, base_offset: {element_id: 500258019, key: 8}, cap: {element_id: 500258019, key: 2}, target_owner: team, target_stat: cri, target_stage: stage3_flat, duration_sec: 16}
+  50025901: # 蓬尾狐·蓬尾之息
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: cri, slope: {element_id: 500259021}, base_offset: {element_id: 500259021, key: 8}, cap: {element_id: 500259021, key: 2}, target_owner: team, target_stat: cri, target_stage: stage3_flat, duration_sec: 16}
+  50026102: # 河狸仔·狸仔击，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.125, duration: 16}]
+  50026202: # 波河狸·波波狸击，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.125, duration: 16}]
+  50026302: # 河狸大师·大师狸击，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.25, duration: 16}]
+  50029301: # 爆爆鲨·潜行爆鲨
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "高热时将撞击替换成火属性伤害，爆爆鲨替换跳击，烈猛鲨与猎燃狂鲨替换最后一段。暴击由520168结算，动作条件无法替换本段元素。"
+  50029401: # 烈猛鲨·潜行烈鲨
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "高热时将撞击替换成火属性伤害，爆爆鲨替换跳击，烈猛鲨与猎燃狂鲨替换最后一段。暴击由520168结算，动作条件无法替换本段元素。"
+  50029501: # 猎燃狂鲨·潜行狂鲨
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "高热时将撞击替换成火属性伤害，爆爆鲨替换跳击，烈猛鲨与猎燃狂鲨替换最后一段。暴击由520168结算，动作条件无法替换本段元素。"
+  50029601: # 帕莫拉·雷霆穿梭，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.125, duration: 16}]
+  50030401: # 库库·风旋
+    triggers:
+      - &vortex_pull
+        event: on_cast
+        condition: {action: q}
+        active: false
+        notes: 风暴区域持续牵引敌方。木桩不计算位移。
+  50030501: # 库库尔·大风旋
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: atk, value: {element_id: 500305010}, duration: 16, stage: stage3_pct, stacks: 10}]
+      - *vortex_pull
+  50030601: # 库库尔克·与风共舞
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: atk, value: {element_id: 500306010}, duration: 16, stage: stage3_pct, stacks: 15}]
+      - *vortex_pull
+  50031901: # 笑般若·鬼火吐息
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_poise_taken_mult:9", value: {element_id: 500319008}, duration: 16, target: enemy, unique: kibo_skill_50031901_elem_poise_taken_mult_9}]
+  50032001: # 嗔怨坊·狱火爆发
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_poise_taken_mult:9", value: {element_id: 500320007}, duration: 16, target: enemy, unique: kibo_skill_50032001_elem_poise_taken_mult_9}]
+  50032101: # 狱鬼面·狱火一闪
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_poise_taken_mult:9", value: {element_id: 500321010}, duration: 16, target: enemy, unique: kibo_skill_50032101_elem_poise_taken_mult_9}]
+  50035301: # 旋风鹰·旋风突击，破韧参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: break_eff, value: 0.125, duration: 16}]
+  50035401: # 小暮鸮·下压
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500354003, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50035401_elem_dmg_down_9}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "每100点基础超限强度额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500354003, unit: bp_per_bp}, base_offset: {element_id: 500354003, key: 8}, cap: {element_id: 500354003, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16}
+  50035501: # 夜猫鸮·暗影下压
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500355012, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50035501_elem_dmg_down_9}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "每100点基础超限强度额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500355012, unit: bp_per_bp}, base_offset: {element_id: 500355012, key: 8}, cap: {element_id: 500355012, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16}
+  50035601: # 乌尔·狼神降临·冰锥风暴，冰伤参数缺行，取显示4.5%，按同级增益取16秒
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: "elem_dmg_up:5", value: 0.045, duration: 16}
+          - {channel: "elem_dmg_up:5", value: 0.045, duration: 16, target: partner}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "大冰锥命中施加冰冻，持续5秒，木桩无移动或行动过程。"
+  50035701: # 啵啵丁·迅愈之风
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "对周围友方治疗一次，动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500357002}, target_owner: team, target_stat: heal, target_stage: special}
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "使周围友方移动速度提高5%，持续16秒。木桩无移动。"
+  50035801: # 绒绒云·风绒守护
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "对周围友方治疗三次，动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500358004}, target_owner: team, target_stat: heal, target_stage: special}
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "使周围友方移动速度提高10%，持续16秒。木桩无移动。"
+  50036001: # 怯影之翼·暗影爪袭
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500360330, unit: bp_per_bp}, base_offset: {element_id: 500360330, key: 8}, cap: {element_id: 500360330, key: 2}, target_owner: self, target_stat: cri, target_stage: stage3_flat, duration_sec: 16}
+      - event: on_cast
+        condition: {action: q, partner_element: dark}
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500360330, unit: bp_per_bp}, base_offset: {element_id: 500360330, key: 8}, cap: {element_id: 500360330, key: 2}, target_owner: partner, target_stat: cri, target_stage: stage3_flat, duration_sec: 16}
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "俯冲后恢复自身生命，动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500360329}, target_owner: self, target_stat: heal, target_stage: special}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+  50036503: # 萤萤·萤萤之舞
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500365003}, target_owner: team, target_stat: shield, target_stage: special, duration_sec: 10}
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "每秒治疗1次，持续4秒，舞毕附加1次治疗。动作蓝图派发这些治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500365001}, target_owner: team, target_stat: heal, target_stage: special}
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500365002}, target_owner: team, target_stat: heal, target_stage: special}
+  50036603: # 闪闪萤·闪萤之舞
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500366003}, target_owner: team, target_stat: shield, target_stage: special, duration_sec: 10}
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "每秒治疗1次，持续4秒，舞毕附加1次治疗。动作蓝图派发这些治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500366001}, target_owner: team, target_stat: heal, target_stage: special}
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500366002}, target_owner: team, target_stat: heal, target_stage: special}
+  50036703: # 晶晶萤·晶萤之舞
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500367006}, target_owner: team, target_stat: shield, target_stage: special, duration_sec: 10}
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "每秒治疗1次，持续4秒，舞毕附加1次治疗。动作蓝图派发这些治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500367001}, target_owner: team, target_stat: heal, target_stage: special}
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500367002}, target_owner: team, target_stat: heal, target_stage: special}
+  50036801: # 小音浮·符之乐声
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        effects: [{channel: energy_restore, value: {element_id: 500368000}, target: elem_allies, stage: special, tags: [wind]}]
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "演奏治疗两次，动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500368007}, target_owner: team, target_stat: heal, target_stage: special}
+  50036901: # 乐乐蛙·呱乐演奏
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        effects: [{channel: energy_restore, value: {element_id: 500369000}, target: elem_allies, stage: special, tags: [wind]}]
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "演奏治疗七次，动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500369007}, target_owner: team, target_stat: heal, target_stage: special}
+  50037001: # 音霸蛙·风暴音域，回能的 Lv2 实表1000误录，显示每跳0.8／1／1.2／1.4／1.6，字面量取Lv1
+    triggers:
+      - event: on_heal
+        condition: {action: q, cooldown_sec: 0.9}
+        effects: [{channel: energy_restore, value: 0.8, target: elem_allies, stage: special, tags: [wind]}]
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "每秒恢复全队本奇波生命上限的一定比例，持续5秒，终场额外恢复一次。动作蓝图派发五次治疗及终场治疗。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500370017}, target_owner: team, target_stat: heal, target_stage: special}
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500370018}, target_owner: team, target_stat: heal, target_stage: special}
+  50037101: # 摩空球·摩空速运
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500371014, unit: bp_per_bp}, base_offset: {element_id: 500371014, key: 8}, cap: {element_id: 500371014, key: 2}, target_owner: team, target_stat: mastery, target_stage: stage3_pct, duration_sec: 16}
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "全队瞬时治疗由动作蓝图派发。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500371015}, target_owner: team, target_stat: heal, target_stage: special}
+  50039901: # 浮云·绽源之云
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "领域持续10秒，每2秒恢复一次友方生命。动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500399001}, target_owner: team, target_stat: heal, target_stage: special}
+  50041901: # 粒粒蜥·美味麦种
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "发射1粒麦种。回能和治疗取决于拾取者，木桩无拾取交互。能量按每粒计算。"
+        effects: [{channel: energy_restore, value: {element_id: 500419000}, stage: special}]
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500419001}, target_owner: target_ally, target_stat: heal, target_stage: special}
+  50042001: # 粒扎德·精选麦种
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "发射3粒麦种。回能和治疗取决于拾取者，木桩无拾取交互。能量按每粒计算。"
+        effects: [{channel: energy_restore, value: {element_id: 500420000}, stage: special}]
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500420001}, target_owner: target_ally, target_stat: heal, target_stage: special}
+  50042101: # 粒粒大王·播种季节
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "麦种放出5秒后成熟，成熟与未成熟麦种采用不同数值。回能和治疗取决于拾取者，木桩无拾取交互。能量按每粒计算。"
+        effects:
+          - {channel: energy_restore, value: {element_id: 500421000}, stage: special}
+          - {channel: energy_restore, value: {element_id: 500421002}, stage: special}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500421001}, target_owner: target_ally, target_stat: heal, target_stage: special}
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500421003}, target_owner: target_ally, target_stat: heal, target_stage: special}
+  50046701: # 小岩蹄·震踪踏击，易损参数缺行，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_poise_taken_mult:3", value: 0.125, duration: 16, target: enemy, unique: kibo_skill_50046701_elem_poise_taken_mult_3}]
+  50046801: # 重岩蹄·震袭连踏，易损参数缺行，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_poise_taken_mult:3", value: 0.25, duration: 16, target: enemy, unique: kibo_skill_50046801_elem_poise_taken_mult_3}]
+  50047001: # 秋日守望者·镰舞风暴，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:3", value: -0.045, duration: 16, target: enemy, unique: kibo_skill_50047001_earth_vuln}]
+  50051601: # 木兜兜·种子飞射，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: wood}
+        effects: [{channel: cri_dmg, value: 0.045, duration: 16}]
+  50051701: # 林蓬蓬·荆棘生长，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: wood}
+        effects: [{channel: cri_dmg, value: 0.09, duration: 16}]
+  50051801: # 森浮浮·荆棘领域，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_consume_mark
+        condition: {action: q, element: wood}
+        effects: [{channel: cri_dmg, value: 0.09, duration: 16}]
+  50053701: # 兰香子／柯瑞夏·丰收领域
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500537004, unit: bp_per_bp}, base_offset: {element_id: 500537004, key: 8}, cap: {element_id: 500537004, key: 2}, target_owner: team, target_stat: atk, target_stage: stage3_pct, duration_sec: 7.5}
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500537009, unit: bp_per_bp}, base_offset: {element_id: 500537009, key: 8}, cap: {element_id: 500537009, key: 2}, target_owner: team, target_stat: def_, target_stage: stage3_pct, duration_sec: 7.5}
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "丰收领域持续7.5秒，每0.5秒治疗范围内友方。动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500537002}, target_owner: team, target_stat: heal, target_stage: special}
+  50054401: # 雪绒花·羽翼攻击
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "友方全体移动速度提高5%，持续16秒。木桩无移动。"
+  50055701: # 小黑小白·恶灵吸取
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: cri, slope: {element_id: 500557008}, base_offset: {element_id: 500557008, key: 8}, cap: {element_id: 500557008, key: 2}, target_owner: team, target_stat: cri_dmg, target_stage: stage3_flat, duration_sec: 12}
+  50057401: # 夜蝠·暗夜袭
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "自身治疗随命中由动作蓝图派发。"
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500574011}, target_owner: self, target_stat: heal, target_stage: special}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+  50057501: # 影蝠·暗影袭
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "自身治疗随命中由动作蓝图派发。"
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500575004}, target_owner: self, target_stat: heal, target_stage: special}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+  50059903: # 咩嗷仔·十字爪击
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+  50060003: # 咩呜狼·十字利刃
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+  50060103: # 羊面悍狼·十字强袭
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+  50060201: # 宝箱怪·幽幽雾气
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500602018, key: 8}, duration: 5, target: enemy, unique: kibo_skill_50060201_elem_dmg_down_9}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500602018, unit: bp_per_bp}, base_offset: {element_id: 500602018, key: 8}, cap: {element_id: 500602018, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 5}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "雾气赋予中毒，每秒造成0.4%攻击力的无视防御伤害，持续30秒，最多9层。当前规则无法派发中毒跳伤。"
+  50060502: # 长尾啾·治愈粉尘
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "在搭档周围最多治疗三次，动作蓝图派发治疗事件。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500605005, key: 3}, target_owner: team, target_stat: heal, target_stage: special}
+  50060602: # 飞信雀·医疗快递
+    triggers:
+      - event: on_heal
+        condition: {action: q}
+        active: false
+        notes: "搭档拾取医疗包后每秒治疗一次，持续5秒，医疗包存在10秒。木桩无拾取交互，动作蓝图近似治疗时序。"
+        conversions:
+          - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500606011}, target_owner: partner, target_stat: heal, target_stage: special}
+  50060901: # 青华幼狐·桃华灵焰，缘参数缺行，各级取显示的每层0.3%
+    triggers:
+      - event: on_cast
+        condition: {action: q, stacks_by_action: {q: 3}}
+        effects: [{channel: "elem_dmg_up:1", value: 0.003, duration: 16, target: team, stacks: 9, unique: kibo_skill_520174_yuan}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "命中后叠加三层缘，同一次特技只赋予一次，活动规则在施放时结算。缘聚生效后追加2团灵狐火焰，当前规则无法根据缘层数派发伤害。"
+  50061001: # 涂山小玉／绮华灵狐·绮芳缘火，缘参数缺行，各级取显示的每层0.3%
+    triggers:
+      - event: on_cast
+        condition: {action: q, stacks_by_action: {q: 3}}
+        effects: [{channel: "elem_dmg_up:1", value: 0.003, duration: 16, target: team, stacks: 9, unique: kibo_skill_520174_yuan}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "命中后叠加三层缘，同一次特技只赋予一次，活动规则在施放时结算。缘聚生效后追加2团灵狐火焰和1团强化灵狐火焰，当前规则无法根据缘层数派发伤害。"
+  50061101: # 梦华九尾·绯霞炽炎，缘参数缺行，各级取显示的每层0.3%
+    triggers:
+      - event: on_cast
+        condition: {action: q, stacks_by_action: {q: 3}}
+        effects: [{channel: "elem_dmg_up:1", value: 0.003, duration: 16, target: team, stacks: 9, unique: kibo_skill_520174_yuan}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "命中后叠加三层缘，同一次特技只赋予一次，活动规则在施放时结算。缘聚生效后追加3团强化灵狐火焰，当前规则无法根据缘层数派发伤害。"
+  50071401: # 蓝角刺·蓝角旋转
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: atk, value: {element_id: 500714006, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50071401_atk, stage: stage3_pct}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "只有冰刺命中赋予蓝结晶，且每100点基础攻击额外降低敌方攻击。当前规则无法选择命中子段，负向转化无法正确封顶。"
+  50071501: # 蓝晶刺·蓝晶旋转
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: atk, value: {element_id: 500715021, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50071501_atk, stage: stage3_pct}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "只有冰刺命中赋予蓝结晶，且每100点基础攻击额外降低敌方攻击。当前规则无法选择命中子段，负向转化无法正确封顶。"
+  50074702: # 小火球·啾啾火球，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_cast
+        condition: {action: q, hp_full: true}
+        effects: [{channel: cri, value: 0.025, duration: 16}]
+  50074801: # 糖啾啾·呼朋引伴，火易伤参数缺行，各级取显示的4.5%
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:1", value: -0.045, duration: 16, target: enemy, unique: kibo_skill_50074801_elem_dmg_down_1}]
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "糖葫芦在后续特技召来同伴，最多4次，每次造成面板倍率对应的火伤。当前规则无法派发同伴追加伤害。"
+  50075001: # 大白大黑·恶灵摄取，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: atk, value: -0.025, duration: 16, target: enemy, stage: stage3_pct, unique: kibo_skill_50075001_atk_down}]
+  50075101: # 莱朵斯·森境祝福
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500751006, unit: bp_per_bp}, base_offset: {element_id: 500751006, key: 8}, cap: {element_id: 500751006, key: 2}, target_owner: team, target_stat: "elem_dmg_up:4", target_stage: stage3_flat, duration_sec: 16}
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "施放时解除友方全体持续伤害，木桩不向友方施加持续伤害。"
+  50075201: # 盖娅·彩虹之雨，受治疗提高缺一致参数，各级取显示4%
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: suffer_heal_up, value: 0.04, duration: 10, target: team, unique: kibo_skill_50075201_suffer_heal}]
+        conversions:
+          - {source_owner: kibo, source_stat: def_, slope: {element_id: 500752008, unit: bp_per_bp}, base_offset: {element_id: 500752008, key: 8}, cap: {element_id: 500752008, key: 2}, target_owner: team, target_stat: def_, target_stage: stage3_pct, duration_sec: 10}
+  50075301: # 流光烬灭星喵·流光烬灭，参数缺行或与文案不符，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: def_, value: -0.016, duration: 16, target: enemy, stage: stage3_pct, stacks: 10, notes: "当前规则按全部特技命中叠层，技能文案仅限星光弹命中。", unique: kibo_skill_50075301_def_down}]
+  50075401: # 木钉·木钉援护
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        conversions:
+          - {source_owner: kibo, source_stat: def_, slope: {element_id: 500754001}, target_owner: team, target_stat: shield, target_stage: special, duration_sec: 15}
+  50075503: # 丝绒·绒心光线
+    triggers:
+      - event: on_cast
+        condition: {action: q, consume_buff: 绒心光线攻击}
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: atk, value: 0.018, stage: stage3_pct, stacks: 20, tags: [q], notes: 绒心光线攻击}]
+  50076601: # 燎焰炽龙·龙炎降世
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: cri, value: {element_id: 500766065}, duration: 16}
+          - {channel: cri_dmg, value: {element_id: 500766066}, duration: 16}
+      - event: on_cast
+        condition: {action: q, partner_element: fire}
+        effects:
+          - {channel: cri, value: {element_id: 500766065}, duration: 16, target: partner}
+          - {channel: cri_dmg, value: {element_id: 500766066}, duration: 16, target: partner}
+  50081301: # 灼加野猪·烈火奔袭，易损参数缺行，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: poise_taken_mult, value: 0.125, duration: 16, target: enemy, unique: kibo_skill_50081301_poise_taken_mult}]
+  50081401: # 炎鬃霸主·烈焰滚滚，易损参数缺行，各级取显示值。
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: poise_taken_mult, value: 0.25, duration: 16, target: enemy, unique: kibo_skill_50081401_poise_taken_mult}]
+  50081701: # 椒鸡·太燃了
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:1", value: {element_id: 500817005, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50081701_elem_dmg_down_1}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "每100点基础超限强度额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500817005, unit: bp_per_bp}, base_offset: {element_id: 500817005, key: 8}, cap: {element_id: 500817005, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:1", target_stage: stage3_flat, duration_sec: 16}
+  50081801: # 辣鸡·燃尽了
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:1", value: {element_id: 500818014, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50081801_elem_dmg_down_1}]
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: "每100点基础超限强度额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        conversions:
+          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500818014, unit: bp_per_bp}, base_offset: {element_id: 500818014, key: 8}, cap: {element_id: 500818014, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:1", target_stage: stage3_flat, duration_sec: 16}
+  50081901: # 噼啪丁·噼啪种子
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:7", value: {element_id: 500819003, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50081901_elem_dmg_down_7}]
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500819003, unit: bp_per_bp}, base_offset: {element_id: 500819003, key: 8}, cap: {element_id: 500819003, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:7", target_stage: stage3_flat, duration_sec: 16}
+  50082001: # 雷雷云·雷云种子
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects: [{channel: "elem_dmg_down:7", value: {element_id: 500820008, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50082001_elem_dmg_down_7}]
+      - event: on_cast
+        condition: {action: q}
+        active: false
+        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        conversions:
+          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500820008, unit: bp_per_bp}, base_offset: {element_id: 500820008, key: 8}, cap: {element_id: 500820008, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:7", target_stage: stage3_flat, duration_sec: 16}
+  50089601: # 蒜绒·蒜香四溢，烟雾范围按木桩中在场双方处理
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects:
+          - {channel: dmg_down, value: {element_id: 500896003}, duration: 5, target: enemy, unique: kibo_skill_50089601_dmg_down}
+          - {channel: break_eff, value: {element_id: 500896004, key: 8}, duration: 5, target: team, unique: kibo_skill_50089601_team_break}
+          - {channel: break_eff, value: -0.075, duration: 5}
+        conversions:
+          - {source_owner: kibo, source_stat: break_value, slope: {element_id: 500896004, unit: bp_per_bp}, base_offset: {element_id: 500896004, key: 8}, cap: {element_id: 500896004, key: 2}, target_owner: self, target_stat: break_eff, target_stage: stage3_flat, duration_sec: 5}
+  50089701: # 蒜鸟·充分入味，烟雾范围按木桩中在场双方处理
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects:
+          - {channel: dmg_down, value: {element_id: 500897005}, duration: 5, target: enemy, unique: kibo_skill_50089701_dmg_down}
+          - {channel: break_eff, value: {element_id: 500897006, key: 8}, duration: 5, target: team, unique: kibo_skill_50089701_team_break}
+          - {channel: break_eff, value: -0.075, duration: 5}
+        conversions:
+          - {source_owner: kibo, source_stat: break_value, slope: {element_id: 500897006, unit: bp_per_bp}, base_offset: {element_id: 500897006, key: 8}, cap: {element_id: 500897006, key: 2}, target_owner: self, target_stat: break_eff, target_stage: stage3_flat, duration_sec: 5}
+  50093201: # 耶罗达·耶罗冲刺，增益缺实表参数，文案固定15%
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: "elem_dmg_up:8", value: 0.15, duration: 16, target: self}
+          - {channel: cri_dmg, value: 0.15, duration: 16, target: self}
+          - {channel: "elem_dmg_up:8", value: 0.15, duration: 16, target: partner}
+          - {channel: cri_dmg, value: 0.15, duration: 16, target: partner}
+  50093301: # 黄羽阿尔比·睿智勾拳，增益缺实表参数，文案固定15%
+    triggers:
+      - event: on_cast
+        condition: {action: q}
+        effects:
+          - {channel: "elem_dmg_up:8", value: 0.15, duration: 16, target: self}
+          - {channel: cri_dmg, value: 0.15, duration: 16, target: self}
+          - {channel: "elem_dmg_up:8", value: 0.15, duration: 16, target: partner}
+          - {channel: cri_dmg, value: 0.15, duration: 16, target: partner}
+      - event: on_hit
+        condition: {action: q}
+        active: false
+        notes: 上勾拳将敌方击飞。木桩不计算位移。

@@ -1,0 +1,67 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500293
+# 50029301 p[0], 60 fps, max_frames=225, timestop_frames=0
+q:
+  skill_id: 50029301
+  full_duration: 3.75
+  hits:
+    - t: 0.433333333
+      mult: 0
+      detached: true
+      mark_add: {water: 1}
+    - t: 1.366666667
+      detached: true
+      element: water
+      scaling_stat: atk
+      tags: [q, water]
+      skill_ref: {skill_id: 50029301, display_index: 0, share: 0.3333333333333333}
+      poise_mult: 0.359
+small_skills:
+  - skill_id: 502012
+    full_duration: 1.75
+    hits:
+      - t: 0.916666667
+        detached: true
+        launch_t: 0.916666667
+        element: water
+        scaling_stat: atk
+        tags: [qs1, water]
+        skill_ref: {skill_id: 502012, display_index: 0, share: 1.0}
+        poise_mult: 0.035
+  - skill_id: 502091
+    full_duration: 1.75
+    hits:
+      - t: 0.916666667
+        detached: true
+        launch_t: 0.916666667
+        element: water
+        scaling_stat: atk
+        tags: [qs2, water]
+        skill_ref: {skill_id: 502091, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+      - t: 1.116666667
+        detached: true
+        launch_t: 0.916666667
+        element: water
+        scaling_stat: atk
+        tags: [qs2, water]
+        skill_ref: {skill_id: 502091, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+      - t: 1.316666667
+        detached: true
+        launch_t: 0.916666667
+        element: water
+        scaling_stat: atk
+        tags: [qs2, water]
+        skill_ref: {skill_id: 502091, display_index: 0, share: 1.0}
+        poise_mult: 0.006
+break_skill:
+  skill_id: 50029304
+  full_duration: 1.983333333
+  hits:
+    - t: 0.666666667
+      element: water
+      scaling_stat: atk
+      tags: [f, water]
+      skill_ref: {skill_id: 50029304, display_index: 0, share: 1.0}
+      poise_mult: 0.1

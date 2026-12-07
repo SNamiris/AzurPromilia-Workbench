@@ -1,0 +1,48 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500419
+# 50041901 p[0], 60 fps, max_frames=130, timestop_frames=0
+q:
+  skill_id: 50041901
+  full_duration: 2.166666667
+  hits:
+    - t: 0.833333333
+      detached: true
+      launch_t: 0.833333333
+      element: wood
+      scaling_stat: max_hp
+      heal: true
+      tags: [q, wood]
+      mult: 0
+      poise_mult: 0.0
+small_skills:
+  - skill_id: 505031
+    full_duration: 3.1
+    hits:
+      - t: 0.716666667
+        detached: true
+        element: wood
+        scaling_stat: atk
+        tags: [qs1, wood]
+        skill_ref: {skill_id: 505031, display_index: 0, share: 0.08333333333333333}
+        poise_mult: 0.003
+  - skill_id: 506021
+    full_duration: 1.6
+    hits:
+      - t: 1.093333333
+        detached: true
+        launch_t: 0.683333333
+        element: earth
+        scaling_stat: atk
+        tags: [qs2, earth]
+        skill_ref: {skill_id: 506021, display_index: 0, share: 1.0}
+        poise_mult: 0.017
+break_skill:
+  skill_id: 50041903
+  full_duration: 1.5
+  hits:
+    - t: 0.666666667
+      element: wood
+      scaling_stat: atk
+      tags: [f, wood]
+      skill_ref: {skill_id: 50041903, display_index: 0, share: 1.0}
+      poise_mult: 0.1

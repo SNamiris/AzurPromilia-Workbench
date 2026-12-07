@@ -1,0 +1,6 @@
+slots:
+  - hero: {hero_id: 101003, level: 100, rank: 12, rank_star_gifts: [1, 2, 3, 4, 5], favorability: 10}
+    equips:
+      pieces:
+        - {equip_id: 1469611, slot: 1, level: 15, quality: 5, star: 0}
+    soulessence: {soulessence_id: 10241, level: 100, grade: 1}

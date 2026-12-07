@@ -1,0 +1,376 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+pet_id: 500124
+# 50012402 p[0], 60 fps, max_frames=99, timestop_frames=0
+q:
+  skill_id: 50012402
+  full_duration: 1.65
+  hits: []
+small_skills:
+  - skill_id: 504066
+    full_duration: 1.566666667
+    hits:
+      - t: 0.666666667
+        detached: true
+        launch_t: 0.666666667
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504066, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.666666667
+        detached: true
+        launch_t: 0.666666667
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504066, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+      - t: 0.666666667
+        detached: true
+        launch_t: 0.666666667
+        element: wind
+        tags: [qs1, wind]
+        skill_ref: {skill_id: 504066, display_index: 0, share: 1.0}
+        poise_mult: 0.004
+  - skill_id: 504062
+    full_duration: 1.333333333
+    hits:
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.332666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.332666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.498666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.498666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.51
+        detached: true
+        element: wind
+        skill_ref: &id001 {skill_id: 504062, display_index: 1, share: 0.05}
+        poise_mult: 0.0217
+        tags: [qs2, wind]
+      - t: 0.664666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.664666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.830666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.830666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.996666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 0.996666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.11
+        detached: true
+        element: wind
+        skill_ref: *id001
+        poise_mult: 0.0217
+        tags: [qs2, wind]
+      - t: 1.162666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.162666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.328666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.328666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.494666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.494666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.660666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.660666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.71
+        detached: true
+        element: wind
+        skill_ref: *id001
+        poise_mult: 0.0217
+        tags: [qs2, wind]
+      - t: 1.826666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.826666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.992666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 1.992666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.158666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.158666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.31
+        detached: true
+        element: wind
+        skill_ref: *id001
+        poise_mult: 0.0217
+        tags: [qs2, wind]
+      - t: 2.324666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.324666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.490666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.490666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.656666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.656666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.822666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.822666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.988666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 2.988666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 3.154666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 3.154666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 3.320666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 3.320666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 3.486666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 3.486666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 3.652666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+      - t: 3.652666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        tags: [qs2, wind]
+        skill_ref: {skill_id: 504062, display_index: 0, share: 0.125}
+        poise_mult: 0.003
+break_skill:
+  skill_id: 50012404
+  full_duration: 1.666666667
+  hits:
+    - t: 0.666666667
+      element: wind
+      tags: [f, wind]
+      skill_ref: {skill_id: 50012404, display_index: 0, share: 1.0}
+      poise_mult: 0.1

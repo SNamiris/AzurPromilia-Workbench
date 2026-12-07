@@ -1,0 +1,420 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+hero_ids: [107003]
+actions:
+  # 10700301 p[0], 60 fps, max_frames=250, timestop_frames=0
+  a1:
+    full_duration: 0.583333333
+    cancel_to: {a: 0.45, f: 0.366666667, r: 0.366666667, e: 0.366666667, z: 0.366666667}
+    hits:
+      - t: 0.15
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.055762081784386616
+          level_shares: {2: 0.05574324324324324, 3: 0.05572755417956656, 4: 0.055714285714285716, 5: 0.05570291777188329,
+            6: 0.055693069306930694, 7: 0.05581395348837209, 8: 0.05579868708971553, 9: 0.05578512396694215, 10: 0.05577299412915851,
+            12: 0.05575221238938053}
+        poise_mult: 0.0861
+      - t: 0.35
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.03717472118959108
+          level_shares: {2: 0.037162162162162164, 3: 0.03715170278637771, 4: 0.037142857142857144, 5: 0.03713527851458886,
+            6: 0.03712871287128713, 7: 0.037209302325581395, 8: 0.037199124726477024, 9: 0.0371900826446281, 10: 0.03718199608610567,
+            12: 0.03716814159292035}
+        poise_mult: 0.0861
+      - t: 0.366666667
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.03717472118959108
+          level_shares: {2: 0.037162162162162164, 3: 0.03715170278637771, 4: 0.037142857142857144, 5: 0.03713527851458886,
+            6: 0.03712871287128713, 7: 0.037209302325581395, 8: 0.037199124726477024, 9: 0.0371900826446281, 10: 0.03718199608610567,
+            12: 0.03716814159292035}
+        poise_mult: 0.0861
+  # 10700302 p[0], 60 fps, max_frames=237, timestop_frames=0
+  a2:
+    full_duration: 1.05
+    cancel_to: {f: 0.416666667, z: 0.416666667, a: 0.566666667, r: 0.55, e: 0.55, z2: 0.416666667}
+    hits:
+      - t: 0.15
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.01858736059479554
+          level_shares: {2: 0.018581081081081082, 3: 0.018575851393188854, 4: 0.018571428571428572, 5: 0.01856763925729443,
+            6: 0.018564356435643563, 7: 0.018604651162790697, 8: 0.018599562363238512, 9: 0.01859504132231405, 10: 0.018590998043052837,
+            12: 0.018584070796460177}
+        poise_mult: 0.043
+      - t: 0.216666667
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.01858736059479554
+          level_shares: {2: 0.018581081081081082, 3: 0.018575851393188854, 4: 0.018571428571428572, 5: 0.01856763925729443,
+            6: 0.018564356435643563, 7: 0.018604651162790697, 8: 0.018599562363238512, 9: 0.01859504132231405, 10: 0.018590998043052837,
+            12: 0.018584070796460177}
+        poise_mult: 0.043
+      - t: 0.283333333
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.026022304832713755
+          level_shares: {2: 0.026013513513513515, 3: 0.026006191950464396, 4: 0.026, 5: 0.0259946949602122, 6: 0.02599009900990099,
+            7: 0.026046511627906978, 8: 0.026039387308533918, 9: 0.02603305785123967, 10: 0.026027397260273973, 12: 0.026017699115044247}
+        poise_mult: 0.043
+      - t: 0.383333333
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.01858736059479554
+          level_shares: {2: 0.018581081081081082, 3: 0.018575851393188854, 4: 0.018571428571428572, 5: 0.01856763925729443,
+            6: 0.018564356435643563, 7: 0.018604651162790697, 8: 0.018599562363238512, 9: 0.01859504132231405, 10: 0.018590998043052837,
+            12: 0.018584070796460177}
+        poise_mult: 0.043
+      - t: 0.466666667
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.01858736059479554
+          level_shares: {2: 0.018581081081081082, 3: 0.018575851393188854, 4: 0.018571428571428572, 5: 0.01856763925729443,
+            6: 0.018564356435643563, 7: 0.018604651162790697, 8: 0.018599562363238512, 9: 0.01859504132231405, 10: 0.018590998043052837,
+            12: 0.018584070796460177}
+        poise_mult: 0.043
+      - t: 0.55
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.026022304832713755
+          level_shares: {2: 0.026013513513513515, 3: 0.026006191950464396, 4: 0.026, 5: 0.0259946949602122, 6: 0.02599009900990099,
+            7: 0.026046511627906978, 8: 0.026039387308533918, 9: 0.02603305785123967, 10: 0.026027397260273973, 12: 0.026017699115044247}
+        poise_mult: 0.043
+  # 10700303 p[0], 60 fps, max_frames=270, timestop_frames=0
+  a3:
+    full_duration: 1.483333333
+    cancel_to: {f: 0.4, z: 0.416666667, a: 0.616666667, r: 0.4, e: 0.4, z3: 0.416666667}
+    hits:
+      - t: 0.283333333
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.07434944237918216
+          level_shares: {2: 0.07432432432432433, 3: 0.07430340557275542, 4: 0.07428571428571429, 5: 0.07427055702917772,
+            6: 0.07425742574257425, 7: 0.07441860465116279, 8: 0.07439824945295405, 9: 0.0743801652892562, 10: 0.07436399217221135,
+            12: 0.0743362831858407}
+        poise_mult: 0.0972
+      - t: 0.35
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.07434944237918216
+          level_shares: {2: 0.07432432432432433, 3: 0.07430340557275542, 4: 0.07428571428571429, 5: 0.07427055702917772,
+            6: 0.07425742574257425, 7: 0.07441860465116279, 8: 0.07439824945295405, 9: 0.0743801652892562, 10: 0.07436399217221135,
+            12: 0.0743362831858407}
+        poise_mult: 0.0972
+      - t: 0.4
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.14869888475836432
+          level_shares: {2: 0.14864864864864866, 3: 0.14860681114551083, 4: 0.14857142857142858, 5: 0.14854111405835543,
+            6: 0.1485148514851485, 7: 0.14883720930232558, 8: 0.1487964989059081, 9: 0.1487603305785124, 10: 0.1487279843444227,
+            12: 0.1486725663716814}
+        poise_mult: 0.0972
+  # 10700304 p[0], 60 fps, max_frames=192, timestop_frames=0
+  a4:
+    full_duration: 0.883333333
+    cancel_to: {f: 0.433333333, z: 0.616666667, a: 0.883333333, r: 0.433333333, e: 0.433333333, z3: 0.616666667}
+    hits:
+      - t: 0.333333333
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.22304832713754646
+          level_shares: {2: 0.22297297297297297, 3: 0.22291021671826625, 4: 0.22285714285714286, 5: 0.22281167108753316,
+            6: 0.22277227722772278, 7: 0.22325581395348837, 8: 0.22319474835886213, 9: 0.2231404958677686, 10: 0.22309197651663404,
+            12: 0.22300884955752212}
+        poise_mult: 0.2208
+      - t: 0.433333333
+        element: water
+        skill_ref:
+          skill_id: 10700301
+          display_index: 0
+          share: 0.22304832713754646
+          level_shares: {2: 0.22297297297297297, 3: 0.22291021671826625, 4: 0.22285714285714286, 5: 0.22281167108753316,
+            6: 0.22277227722772278, 7: 0.22325581395348837, 8: 0.22319474835886213, 9: 0.2231404958677686, 10: 0.22309197651663404,
+            12: 0.22300884955752212}
+        poise_mult: 0.2208
+  # 10700310 p[0], 60 fps, max_frames=160, timestop_frames=0
+  z:
+    full_duration: 1.216666667
+    cancel_to: {a: 1.216666667, f: 1.216666667, r: 1.216666667, e: 1.216666667, z: 1.216666667, swap: 1.216666667}
+    hits:
+      - t: 0.533333333
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 1, share: 0.25}
+        poise_mult: 0.152
+      - t: 0.583333333
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 1, share: 0.25}
+        poise_mult: 0.152
+      - t: 0.633333333
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 1, share: 0.25}
+        poise_mult: 0.152
+      - t: 0.683333333
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 1, share: 0.25}
+        poise_mult: 0.152
+    buff_ops:
+      - at: hit_last
+        buff: {id: abi-dragon-breath, name: 灵龙之息, source: '阿比:蓄力', target_scope: enemy, stat_channel: poise_taken_mult,
+          stage: stage3_flat, value: 0.3, duration_sec: 24}
+  # 10700310 p[1], 60 fps, max_frames=237, timestop_frames=0
+  z2:
+    full_duration: 1.116666667
+    cancel_to: {a: 1.116666667, f: 1.116666667, r: 1.116666667, e: 1.116666667, z: 1.116666667, swap: 1.0}
+    hits:
+      - t: 0.466666667
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 2, share: 0.25}
+        poise_mult: 0.1083
+      - t: 0.55
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 2, share: 0.25}
+        poise_mult: 0.1083
+      - t: 0.633333333
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 2, share: 0.25}
+        poise_mult: 0.1083
+      - t: 0.716666667
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 2, share: 0.25}
+        poise_mult: 0.1083
+    buff_ops:
+      - at: hit_last
+        buff: {id: abi-dragon-breath, name: 灵龙之息, source: '阿比:蓄力', target_scope: enemy, stat_channel: poise_taken_mult,
+          stage: stage3_flat, value: 0.3, duration_sec: 24}
+  # 10700310 p[2], 60 fps, max_frames=416, timestop_frames=0
+  z3:
+    full_duration: 4.25
+    cancel_to: {a: 4.25, f: 4.25, r: 4.25, e: 4.25, z: 4.25, swap: 3.75}
+    hits:
+      - t: 0.433333333
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 3, share: 0.1}
+        poise_mult: 0.1062
+      - t: 2.133333333
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 4, share: 0.16666666666666666}
+        poise_mult: 0.1062
+      - t: 3.483333333
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
+        poise_mult: 0.1062
+      - t: 3.516666667
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
+        poise_mult: 0.1062
+      - t: 3.55
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
+        poise_mult: 0.1062
+        mark_consume:
+          - elements: [water, wood]
+            max_count: 2
+            apply_pursuit: true
+    buff_ops:
+      - at: hit_last
+        buff: {id: abi-dragon-breath, name: 灵龙之息, source: '阿比:蓄力', target_scope: enemy, stat_channel: poise_taken_mult,
+          stage: stage3_flat, value: 0.3, duration_sec: 24}
+  # 10700312 p[0], 60 fps, max_frames=308, timestop_frames=0
+  e:
+    skill_id: 10700312
+    full_duration: 2.333333333
+    cancel_to: {z: 1.85, a: 2.333333333, f: 2.333333333, r: 2.333333333, e: 2.333333333, z2: 1.85, swap: 2.033333333}
+    hits:
+      - t: 0.35
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700312, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.1148
+        mark_add: {water: 2}
+      - t: 0.583333333
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700312, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.1148
+      - t: 0.733333333
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700312, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.1148
+      - t: 0.916666667
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700312, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.1148
+      - t: 1.05
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700312, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.1148
+      - t: 1.566666667
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700312, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.1148
+      - t: 1.633333333
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700312, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.1148
+      - t: 1.716666667
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700312, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.1148
+      - t: 1.8
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700312, display_index: 0, share: 0.1111111111111111}
+        poise_mult: 0.1148
+  # 10700313 p[0], 60 fps, max_frames=438, timestop_frames=151
+  r:
+    skill_id: 10700313
+    full_duration: 1.983333333
+    cancel_to: {a: 1.983333333, f: 1.983333333, r: 1.983333333, e: 1.983333333, z: 1.983333333, swap: 1.966666667}
+    hits:
+      - t: 0.0
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+      - t: 0.1
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+      - t: 0.216666667
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+      - t: 0.333333333
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+      - t: 0.466666667
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+      - t: 0.6
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+      - t: 0.7
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+      - t: 0.816666667
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+      - t: 0.9
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+      - t: 1.016666667
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+      - t: 1.116666667
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
+        poise_mult: 0.184
+        mark_consume:
+          - elements: [water, wood]
+            max_count: 2
+            apply_pursuit: true
+    buff_ops:
+      - at: hit_last
+        buff: {id: abi-dragon-breath-vulnerability, name: 饿龙吐息, source: '阿比:r', target_scope: enemy, stat_channel: dmg_down,
+          stage: stage3_flat, value: -0.3, duration_sec: 20}
+  # 10700321 p[0], 60 fps, max_frames=266, timestop_frames=55
+  intro:
+    skill_id: 10700321
+    full_duration: 0.533333333
+    hits:
+      - t: 0.05
+        element: water
+        skill_ref:
+          skill_id: 10700321
+          display_index: 0
+          share: 0.4
+          level_shares: {2: 0.39855072463768115, 4: 0.3987730061349693, 6: 0.39893617021276595, 8: 0.39906103286384975,
+            10: 0.39915966386554624, 12: 0.39923954372623577}
+        poise_mult: 0.1562
+      - t: 0.133333333
+        element: water
+        skill_ref:
+          skill_id: 10700321
+          display_index: 0
+          share: 0.2
+          level_shares: {2: 0.19927536231884058, 4: 0.19938650306748465, 6: 0.19946808510638298, 8: 0.19953051643192488,
+            10: 0.19957983193277312, 12: 0.19961977186311788}
+        poise_mult: 0.1562
+      - t: 0.216666667
+        element: water
+        skill_ref:
+          skill_id: 10700321
+          display_index: 0
+          share: 0.2
+          level_shares: {2: 0.19927536231884058, 4: 0.19938650306748465, 6: 0.19946808510638298, 8: 0.19953051643192488,
+            10: 0.19957983193277312, 12: 0.19961977186311788}
+        poise_mult: 0.1562
+      - t: 0.3
+        element: water
+        skill_ref:
+          skill_id: 10700321
+          display_index: 0
+          share: 0.2
+          level_shares: {2: 0.19927536231884058, 4: 0.19938650306748465, 6: 0.19946808510638298, 8: 0.19953051643192488,
+            10: 0.19957983193277312, 12: 0.19961977186311788}
+        poise_mult: 0.1562
+    cancel_to: {z: 0.35, a: 0.533333333, f: 0.533333333, r: 0.533333333, e: 0.533333333, swap: 0.35}
+  # 10700326 p[0], 60 fps, max_frames=192, timestop_frames=0
+  f:
+    full_duration: 0.816666667
+    hits:
+      - t: 0.666666667
+        element: water
+        skill_ref: {skill_id: 10700312, display_index: 1, share: 1.0}
+        poise_mult: 0.4416
+    cancel_to: {a: 0.816666667, f: 0.816666667, r: 0.816666667, e: 0.816666667, z: 0.816666667}
+transitions:
+  - {prev: a2, next: z, override_action: z2}
+  - {prev: a3, next: z, override_action: z3}
+  - {prev: a4, next: z, override_action: z3}
+  - {prev: e, next: z, override_action: z2}
+  - {prev: intro, next: z, override_action: z3}

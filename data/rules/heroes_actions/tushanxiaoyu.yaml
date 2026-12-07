@@ -1,0 +1,1689 @@
+# 客户端动作时序。运行 backfill_actions.py 可复核映射。
+hero_ids: [101010]
+actions:
+  # 10101001 p[0], 60 fps, max_frames=215, timestop_frames=0
+  a1:
+    full_duration: 1.066666667
+    cancel_to: {a: 0.333333333, f: 0.2, r: 0.2, e: 0.2, z: 0.2}
+    hits:
+      - t: 0.2
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.055865921787709494
+          level_shares: {2: 0.05583756345177665, 3: 0.05581395348837209, 4: 0.05591397849462366, 5: 0.05588822355289421,
+            7: 0.055846422338568937, 8: 0.05582922824302135, 9: 0.055900621118012424, 10: 0.05588235294117647, 12: 0.05585106382978723}
+        poise_mult: 0.1666
+  # 10101002 p[0], 60 fps, max_frames=285, timestop_frames=0
+  a2:
+    full_duration: 1.0
+    cancel_to: {a: 0.583333333, f: 0.55, r: 0.55, e: 0.55, z: 0.55}
+    hits:
+      - t: 0.2
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.055865921787709494
+          level_shares: {2: 0.05583756345177665, 3: 0.05581395348837209, 4: 0.05591397849462366, 5: 0.05588822355289421,
+            7: 0.055846422338568937, 8: 0.05582922824302135, 9: 0.055900621118012424, 10: 0.05588235294117647, 12: 0.05585106382978723}
+        poise_mult: 0.0729
+      - t: 0.383333333
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.027932960893854747
+          level_shares: {2: 0.027918781725888325, 3: 0.027906976744186046, 4: 0.02795698924731183, 5: 0.027944111776447105,
+            7: 0.027923211169284468, 8: 0.027914614121510674, 9: 0.027950310559006212, 10: 0.027941176470588237, 12: 0.027925531914893616}
+        poise_mult: 0.0729
+      - t: 0.466666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.027932960893854747
+          level_shares: {2: 0.027918781725888325, 3: 0.027906976744186046, 4: 0.02795698924731183, 5: 0.027944111776447105,
+            7: 0.027923211169284468, 8: 0.027914614121510674, 9: 0.027950310559006212, 10: 0.027941176470588237, 12: 0.027925531914893616}
+        poise_mult: 0.0729
+      - t: 0.55
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.027932960893854747
+          level_shares: {2: 0.027918781725888325, 3: 0.027906976744186046, 4: 0.02795698924731183, 5: 0.027944111776447105,
+            7: 0.027923211169284468, 8: 0.027914614121510674, 9: 0.027950310559006212, 10: 0.027941176470588237, 12: 0.027925531914893616}
+        poise_mult: 0.0729
+  # 10101003 p[0], 60 fps, max_frames=305, timestop_frames=0
+  a3:
+    full_duration: 1.666666667
+    cancel_to: {a: 0.783333333, f: 0.3, r: 0.3, e: 0.3, z: 0.3}
+    hits:
+      - t: 0.3
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0223463687150838
+          level_shares: {2: 0.02233502538071066, 3: 0.022325581395348838, 4: 0.022365591397849462, 5: 0.022355289421157686,
+            7: 0.022338568935427575, 8: 0.02233169129720854, 9: 0.02236024844720497, 10: 0.02235294117647059, 12: 0.022340425531914895}
+        poise_mult: 0.0391
+      - t: 0.38
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0223463687150838
+          level_shares: {2: 0.02233502538071066, 3: 0.022325581395348838, 4: 0.022365591397849462, 5: 0.022355289421157686,
+            7: 0.022338568935427575, 8: 0.02233169129720854, 9: 0.02236024844720497, 10: 0.02235294117647059, 12: 0.022340425531914895}
+        poise_mult: 0.0391
+      - t: 0.46
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0223463687150838
+          level_shares: {2: 0.02233502538071066, 3: 0.022325581395348838, 4: 0.022365591397849462, 5: 0.022355289421157686,
+            7: 0.022338568935427575, 8: 0.02233169129720854, 9: 0.02236024844720497, 10: 0.02235294117647059, 12: 0.022340425531914895}
+        poise_mult: 0.0391
+      - t: 0.54
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0223463687150838
+          level_shares: {2: 0.02233502538071066, 3: 0.022325581395348838, 4: 0.022365591397849462, 5: 0.022355289421157686,
+            7: 0.022338568935427575, 8: 0.02233169129720854, 9: 0.02236024844720497, 10: 0.02235294117647059, 12: 0.022340425531914895}
+        poise_mult: 0.0391
+      - t: 0.62
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0223463687150838
+          level_shares: {2: 0.02233502538071066, 3: 0.022325581395348838, 4: 0.022365591397849462, 5: 0.022355289421157686,
+            7: 0.022338568935427575, 8: 0.02233169129720854, 9: 0.02236024844720497, 10: 0.02235294117647059, 12: 0.022340425531914895}
+        poise_mult: 0.0391
+      - t: 0.7
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0223463687150838
+          level_shares: {2: 0.02233502538071066, 3: 0.022325581395348838, 4: 0.022365591397849462, 5: 0.022355289421157686,
+            7: 0.022338568935427575, 8: 0.02233169129720854, 9: 0.02236024844720497, 10: 0.02235294117647059, 12: 0.022340425531914895}
+        poise_mult: 0.0391
+      - t: 0.78
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0223463687150838
+          level_shares: {2: 0.02233502538071066, 3: 0.022325581395348838, 4: 0.022365591397849462, 5: 0.022355289421157686,
+            7: 0.022338568935427575, 8: 0.02233169129720854, 9: 0.02236024844720497, 10: 0.02235294117647059, 12: 0.022340425531914895}
+        poise_mult: 0.0391
+      - t: 0.86
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0223463687150838
+          level_shares: {2: 0.02233502538071066, 3: 0.022325581395348838, 4: 0.022365591397849462, 5: 0.022355289421157686,
+            7: 0.022338568935427575, 8: 0.02233169129720854, 9: 0.02236024844720497, 10: 0.02235294117647059, 12: 0.022340425531914895}
+        poise_mult: 0.0391
+      - t: 0.94
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0223463687150838
+          level_shares: {2: 0.02233502538071066, 3: 0.022325581395348838, 4: 0.022365591397849462, 5: 0.022355289421157686,
+            7: 0.022338568935427575, 8: 0.02233169129720854, 9: 0.02236024844720497, 10: 0.02235294117647059, 12: 0.022340425531914895}
+        poise_mult: 0.0391
+      - t: 1.02
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0223463687150838
+          level_shares: {2: 0.02233502538071066, 3: 0.022325581395348838, 4: 0.022365591397849462, 5: 0.022355289421157686,
+            7: 0.022338568935427575, 8: 0.02233169129720854, 9: 0.02236024844720497, 10: 0.02235294117647059, 12: 0.022340425531914895}
+        poise_mult: 0.0391
+  # 10101004 p[0], 60 fps, max_frames=225, timestop_frames=0
+  a4:
+    full_duration: 1.133333333
+    cancel_to: {a: 0.5, f: 0.366666667, r: 0.366666667, e: 0.366666667, z: 0.366666667}
+    hits:
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.055865921787709494
+          level_shares: {2: 0.05583756345177665, 3: 0.05581395348837209, 4: 0.05591397849462366, 5: 0.05588822355289421,
+            7: 0.055846422338568937, 8: 0.05582922824302135, 9: 0.055900621118012424, 10: 0.05588235294117647, 12: 0.05585106382978723}
+        poise_mult: 0.0625
+      - t: 0.233333333
+        detached: true
+        launch_t: 0.233333333
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.055865921787709494
+          level_shares: {2: 0.05583756345177665, 3: 0.05581395348837209, 4: 0.05591397849462366, 5: 0.05588822355289421,
+            7: 0.055846422338568937, 8: 0.05582922824302135, 9: 0.055900621118012424, 10: 0.05588235294117647, 12: 0.05585106382978723}
+        poise_mult: 0.0625
+      - t: 0.3
+        detached: true
+        launch_t: 0.3
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.055865921787709494
+          level_shares: {2: 0.05583756345177665, 3: 0.05581395348837209, 4: 0.05591397849462366, 5: 0.05588822355289421,
+            7: 0.055846422338568937, 8: 0.05582922824302135, 9: 0.055900621118012424, 10: 0.05588235294117647, 12: 0.05585106382978723}
+        poise_mult: 0.0625
+      - t: 0.366666667
+        detached: true
+        launch_t: 0.366666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.055865921787709494
+          level_shares: {2: 0.05583756345177665, 3: 0.05581395348837209, 4: 0.05591397849462366, 5: 0.05588822355289421,
+            7: 0.055846422338568937, 8: 0.05582922824302135, 9: 0.055900621118012424, 10: 0.05588235294117647, 12: 0.05585106382978723}
+        poise_mult: 0.0625
+  # 10101005 p[0], 60 fps, max_frames=240, timestop_frames=0
+  a5:
+    full_duration: 1.833333333
+    cancel_to: {z: 1.683333333, a: 1.333333333, f: 0.483333333, r: 0.483333333, e: 0.483333333, z2: 0.616666667}
+    hits:
+      - t: 0.516666667
+        detached: true
+        launch_t: 0.483333333
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0446927374301676
+          level_shares: {2: 0.04467005076142132, 3: 0.044651162790697675, 4: 0.044731182795698925, 5: 0.04471057884231537,
+            7: 0.04467713787085515, 8: 0.04466338259441708, 9: 0.04472049689440994, 10: 0.04470588235294118, 12: 0.04468085106382979}
+        poise_mult: 0.0385
+        mark_add: {wind: 1}
+      - t: 0.616666667
+        detached: true
+        launch_t: 0.483333333
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0446927374301676
+          level_shares: {2: 0.04467005076142132, 3: 0.044651162790697675, 4: 0.044731182795698925, 5: 0.04471057884231537,
+            7: 0.04467713787085515, 8: 0.04466338259441708, 9: 0.04472049689440994, 10: 0.04470588235294118, 12: 0.04468085106382979}
+        poise_mult: 0.0385
+      - t: 0.716666667
+        detached: true
+        launch_t: 0.483333333
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0446927374301676
+          level_shares: {2: 0.04467005076142132, 3: 0.044651162790697675, 4: 0.044731182795698925, 5: 0.04471057884231537,
+            7: 0.04467713787085515, 8: 0.04466338259441708, 9: 0.04472049689440994, 10: 0.04470588235294118, 12: 0.04468085106382979}
+        poise_mult: 0.0385
+      - t: 0.816666667
+        detached: true
+        launch_t: 0.483333333
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0446927374301676
+          level_shares: {2: 0.04467005076142132, 3: 0.044651162790697675, 4: 0.044731182795698925, 5: 0.04471057884231537,
+            7: 0.04467713787085515, 8: 0.04466338259441708, 9: 0.04472049689440994, 10: 0.04470588235294118, 12: 0.04468085106382979}
+        poise_mult: 0.0385
+      - t: 0.916666667
+        detached: true
+        launch_t: 0.483333333
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0446927374301676
+          level_shares: {2: 0.04467005076142132, 3: 0.044651162790697675, 4: 0.044731182795698925, 5: 0.04471057884231537,
+            7: 0.04467713787085515, 8: 0.04466338259441708, 9: 0.04472049689440994, 10: 0.04470588235294118, 12: 0.04468085106382979}
+        poise_mult: 0.0385
+      - t: 1.016666667
+        detached: true
+        launch_t: 0.483333333
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0446927374301676
+          level_shares: {2: 0.04467005076142132, 3: 0.044651162790697675, 4: 0.044731182795698925, 5: 0.04471057884231537,
+            7: 0.04467713787085515, 8: 0.04466338259441708, 9: 0.04472049689440994, 10: 0.04470588235294118, 12: 0.04468085106382979}
+        poise_mult: 0.0385
+      - t: 1.116666667
+        detached: true
+        launch_t: 0.483333333
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0446927374301676
+          level_shares: {2: 0.04467005076142132, 3: 0.044651162790697675, 4: 0.044731182795698925, 5: 0.04471057884231537,
+            7: 0.04467713787085515, 8: 0.04466338259441708, 9: 0.04472049689440994, 10: 0.04470588235294118, 12: 0.04468085106382979}
+        poise_mult: 0.0385
+      - t: 1.216666667
+        detached: true
+        launch_t: 0.483333333
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 0
+          share: 0.0446927374301676
+          level_shares: {2: 0.04467005076142132, 3: 0.044651162790697675, 4: 0.044731182795698925, 5: 0.04471057884231537,
+            7: 0.04467713787085515, 8: 0.04466338259441708, 9: 0.04472049689440994, 10: 0.04470588235294118, 12: 0.04468085106382979}
+        poise_mult: 0.0385
+  # 10101010 p[0], 60 fps, max_frames=310, timestop_frames=0
+  z:
+    full_duration: 1.666666667
+    repeat_unit_duration: 1.25
+    cancel_to: {a: 1.25, z: 1.25, f: 1.666666667, r: 1.666666667, e: 1.666666667}
+    hits:
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.2413793103448276
+          level_shares: {2: 0.240625, 4: 0.24074074074074073, 6: 0.2408256880733945, 8: 0.2408906882591093, 10: 0.24094202898550723,
+            12: 0.24098360655737705}
+        poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+      - t: 0.35
+        detached: true
+        launch_t: 0.35
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.2413793103448276
+          level_shares: {2: 0.240625, 4: 0.24074074074074073, 6: 0.2408256880733945, 8: 0.2408906882591093, 10: 0.24094202898550723,
+            12: 0.24098360655737705}
+        poise_mult: 0.0892
+      - t: 0.716666667
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.10344827586206896
+          level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
+            12: 0.10327868852459017}
+        poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+      - t: 0.8
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.10344827586206896
+          level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
+            12: 0.10327868852459017}
+        poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+      - t: 0.883333333
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.10344827586206896
+          level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
+            12: 0.10327868852459017}
+        poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+      - t: 0.966666667
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.10344827586206896
+          level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
+            12: 0.10327868852459017}
+        poise_mult: 0.0892
+      - t: 1.05
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.10344827586206896
+          level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
+            12: 0.10327868852459017}
+        poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+    buff_ops:
+      - {at: cast, state_clear: yujun_bound_heavy}
+      - at: cast
+        condition: {has_state: yujun_jieyuan}
+        state_set: yujun_bound_heavy
+        duration_sec: 1.06
+      - at: cast
+        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
+          max_stacks: 4, stack_rule: stack}
+  # 10101010 p[0], 60 fps, max_frames=310, timestop_frames=0
+  z*:
+    full_duration: 1.666666667
+    repeat_unit_duration: 1.25
+    cancel_to: {a: 1.25, z: 1.25, f: 1.666666667, r: 1.666666667, e: 1.666666667}
+    hits:
+      - t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.2413793103448276
+          level_shares: {2: 0.240625, 4: 0.24074074074074073, 6: 0.2408256880733945, 8: 0.2408906882591093, 10: 0.24094202898550723,
+            12: 0.24098360655737705}
+        poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+      - t: 0.35
+        detached: true
+        launch_t: 0.35
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.2413793103448276
+          level_shares: {2: 0.240625, 4: 0.24074074074074073, 6: 0.2408256880733945, 8: 0.2408906882591093, 10: 0.24094202898550723,
+            12: 0.24098360655737705}
+        poise_mult: 0.0892
+      - t: 0.716666667
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.10344827586206896
+          level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
+            12: 0.10327868852459017}
+        poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+      - t: 0.8
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.10344827586206896
+          level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
+            12: 0.10327868852459017}
+        poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+      - t: 0.883333333
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.10344827586206896
+          level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
+            12: 0.10327868852459017}
+        poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+      - t: 0.966666667
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.10344827586206896
+          level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
+            12: 0.10327868852459017}
+        poise_mult: 0.0892
+      - t: 1.05
+        condition: {not_state: yujun_bound_heavy}
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 2
+          share: 0.10344827586206896
+          level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
+            12: 0.10327868852459017}
+        poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+    buff_ops:
+      - {at: cast, state_clear: yujun_bound_heavy}
+      - at: cast
+        condition: {has_state: yujun_jieyuan}
+        state_set: yujun_bound_heavy
+        duration_sec: 1.06
+      - at: cast
+        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
+          max_stacks: 4, stack_rule: stack}
+  # 10101042 p[0], 60 fps, max_frames=280, timestop_frames=0
+  z2:
+    full_duration: 2.0
+    cancel_to: {f: 1.5, r: 1.5, e: 1.5, z: 1.5, a: 1.5, swap: 1.416666667}
+    hits:
+      - t: 0.883333333
+        detached: true
+        launch_t: 0.883333333
+        element: wind
+        skill_ref: {skill_id: 10101001, display_index: 4, share: 0.125}
+        poise_mult: 0.0927
+      - t: 1.083333333
+        detached: true
+        launch_t: 0.883333333
+        element: wind
+        skill_ref: {skill_id: 10101001, display_index: 4, share: 0.125}
+        poise_mult: 0.0927
+      - t: 1.283333333
+        detached: true
+        launch_t: 0.883333333
+        element: wind
+        skill_ref: {skill_id: 10101001, display_index: 4, share: 0.125}
+        poise_mult: 0.0927
+      - t: 1.483333333
+        detached: true
+        launch_t: 0.883333333
+        element: wind
+        skill_ref: {skill_id: 10101001, display_index: 4, share: 0.125}
+        poise_mult: 0.0927
+      - t: 1.683333333
+        detached: true
+        launch_t: 0.883333333
+        element: wind
+        skill_ref: {skill_id: 10101001, display_index: 4, share: 0.125}
+        poise_mult: 0.0927
+      - t: 1.783333333
+        detached: true
+        launch_t: 0.883333333
+        element: wind
+        skill_ref: {skill_id: 10101001, display_index: 4, share: 0.125}
+        poise_mult: 0.0927
+        mark_consume:
+          - elements: [wind]
+            max_count: 1
+      - t: 1.863333333
+        detached: true
+        launch_t: 0.883333333
+        element: wind
+        skill_ref: {skill_id: 10101001, display_index: 4, share: 0.125}
+        poise_mult: 0.0927
+      - t: 1.943333333
+        detached: true
+        launch_t: 0.883333333
+        element: wind
+        skill_ref: {skill_id: 10101001, display_index: 4, share: 0.125}
+        poise_mult: 0.0927
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 40
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
+    buff_ops:
+      - at: cast
+        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
+          max_stacks: 4, stack_rule: stack}
+  # 10101042 p[1], 60 fps, max_frames=205, timestop_frames=0
+  z3:
+    full_duration: 1.65
+    cancel_to: {f: 1.016666667, r: 1.016666667, e: 1.016666667, z: 1.016666667, a: 1.65, a3: 1.0, swap: 1.0}
+    hits:
+      - t: 0.516666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+      - t: 0.666666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+      - t: 0.816666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+      - t: 0.966666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+      - t: 1.116666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+      - t: 1.266666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+      - t: 1.416666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+      - t: 1.666666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+        mark_consume:
+          - elements: [wind]
+            max_count: 1
+      - t: 1.746666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+      - t: 1.826666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+      - t: 1.906666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+      - t: 1.986666667
+        detached: true
+        launch_t: 0.516666667
+        element: wind
+        skill_ref:
+          skill_id: 10101001
+          display_index: 5
+          share: 0.08333333333333333
+          level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+            7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+        poise_mult: 0.0416
+    buff_ops:
+      - at: cast
+        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
+          max_stacks: 4, stack_rule: stack}
+  # 10101012 p[0], 60 fps, max_frames=260, timestop_frames=0
+  e:
+    skill_id: 10101012
+    full_duration: 2.0
+    cancel_to: {f: 1.433333333, r: 1.433333333, e: 1.433333333, a: 2.0, z: 2.0, z2: 1.433333333, z3: 1.433333333, swap: 1.333333333}
+    hits:
+      - t: 0.25
+        detached: true
+        element: wind
+        skill_ref: {skill_id: 10101012, display_index: 0, share: 0.16666666666666666}
+        poise_mult: 0.0895
+      - t: 0.35
+        detached: true
+        element: wind
+        skill_ref: {skill_id: 10101012, display_index: 0, share: 0.16666666666666666}
+        poise_mult: 0.0895
+      - t: 0.45
+        detached: true
+        element: wind
+        skill_ref: {skill_id: 10101012, display_index: 0, share: 0.16666666666666666}
+        poise_mult: 0.0895
+      - t: 0.833333333
+        detached: true
+        element: wind
+        skill_ref: {skill_id: 10101012, display_index: 0, share: 0.1}
+        poise_mult: 0.0895
+        mark_consume:
+          - elements: [light]
+            max_count: 1
+      - t: 0.916666667
+        detached: true
+        element: wind
+        skill_ref: {skill_id: 10101012, display_index: 0, share: 0.1}
+        poise_mult: 0.0895
+      - t: 1.0
+        detached: true
+        element: wind
+        skill_ref: {skill_id: 10101012, display_index: 0, share: 0.1}
+        poise_mult: 0.0895
+      - t: 1.083333333
+        detached: true
+        element: wind
+        skill_ref: {skill_id: 10101012, display_index: 0, share: 0.1}
+        poise_mult: 0.0895
+      - t: 1.166666667
+        detached: true
+        element: wind
+        skill_ref: {skill_id: 10101012, display_index: 0, share: 0.1}
+        poise_mult: 0.0895
+  # 10101013 p[0], 60 fps, max_frames=455, timestop_frames=134
+  r:
+    skill_id: 10101013
+    full_duration: 3.25
+    cancel_to: {a: 2.683333333, z: 2.683333333, f: 2.683333333, r: 2.683333333, e: 2.683333333, z3: 2.683333333, swap: 2.766666667}
+    hits:
+      - t: 0.033333333
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1909
+      - t: 0.183333333
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1909
+      - t: 0.283333333
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1909
+      - t: 0.383333333
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1909
+      - t: 0.483333333
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.05263157894736842}
+        poise_mult: 0.1909
+      - t: 1.416666667
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.10526315789473684}
+        poise_mult: 0.1909
+        mark_consume:
+          - elements: [wind]
+            max_count: 1
+      - t: 1.516666667
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.10526315789473684}
+        poise_mult: 0.1909
+        mark_consume:
+          - elements: [wind]
+            max_count: 1
+      - t: 1.616666667
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.10526315789473684}
+        poise_mult: 0.1909
+        mark_consume:
+          - elements: [wind]
+            max_count: 1
+      - t: 1.716666667
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.10526315789473684}
+        poise_mult: 0.1909
+      - t: 2.3
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.10526315789473684}
+        poise_mult: 0.1909
+        mark_consume:
+          - elements: [light]
+            max_count: 1
+      - t: 2.3
+        mult: 0
+        mark_add: {wind: 2}
+        buff_ops:
+          - {at: hit_last, state_set: yujun_jieyuan, duration_sec: 10}
+          - at: hit_last
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - {at: hit_last, state_clear: yuanjie}
+      - t: 2.4
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.10526315789473684}
+        poise_mult: 0.1909
+        mark_consume:
+          - elements: [light]
+            max_count: 1
+      - t: 2.5
+        element: wind
+        skill_ref: {skill_id: 10101013, display_index: 0, share: 0.10526315789473684}
+        poise_mult: 0.1909
+        mark_consume:
+          - elements: [light]
+            max_count: 1
+    buff_ops:
+      - at: cast
+        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
+          max_stacks: 4, stack_rule: stack}
+  # 10101021 p[0], 60 fps, max_frames=295, timestop_frames=60
+  intro:
+    skill_id: 10101021
+    full_duration: 1.166666667
+    cancel_to: {a: 0.583333333, f: 0.583333333, r: 0.583333333, e: 0.583333333, z: 0.583333333, swap: 0.666666667}
+    hits:
+      - t: 0.0
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10101021, display_index: 0, share: 0.125}
+        poise_mult: 0.0989
+      - t: 0.116666667
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10101021, display_index: 0, share: 0.125}
+        poise_mult: 0.0989
+      - t: 0.316666667
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10101021, display_index: 0, share: 0.125}
+        poise_mult: 0.0989
+      - t: 0.516666667
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10101021, display_index: 0, share: 0.125}
+        poise_mult: 0.0989
+      - t: 0.716666667
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10101021, display_index: 0, share: 0.125}
+        poise_mult: 0.0989
+      - t: 0.816666667
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10101021, display_index: 0, share: 0.125}
+        poise_mult: 0.0989
+        mark_consume:
+          - elements: [wind]
+            max_count: 1
+      - t: 0.896666667
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10101021, display_index: 0, share: 0.125}
+        poise_mult: 0.0989
+      - t: 0.976666667
+        detached: true
+        launch_t: 0.0
+        element: wind
+        skill_ref: {skill_id: 10101021, display_index: 0, share: 0.125}
+        poise_mult: 0.0989
+    buff_ops:
+      - at: cast
+        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
+          max_stacks: 4, stack_rule: stack}
+  # 10101026 p[0], 60 fps, max_frames=200, timestop_frames=0
+  f:
+    full_duration: 1.0
+    hits:
+      - t: 0.666666667
+        element: wind
+        skill_ref: {skill_id: 10101012, display_index: 1, share: 1.0}
+        poise_mult: 0.5
+    cancel_to: {a: 1.0, f: 1.0, r: 1.0, e: 1.0, z: 1.0}
+transitions:
+  - {prev: a3, next: a, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: a5, next: a, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: e, next: a, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: r, next: a, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: a3, next: z, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: a5, next: z, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: e, next: z, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: r, next: z, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: a5, next: z, override_action: z2}
+  - {prev: e, next: z, override_action: z2}
+  - {prev: z2, next: a, override_action: a3}
+  - {prev: z3, next: a, override_action: a1, require_state: yujun_jieyuan}
+  - {prev: z3, next: a, override_action: a3}
+  - {prev: a3, next: z*, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: a5, next: z*, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: e, next: z*, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: r, next: z*, override_action: z3, require_state: yujun_jieyuan}
+  - {prev: a5, next: z*, override_action: z2}
+  - {prev: e, next: z*, override_action: z2}
+  - {prev: z*, next: z*, override_action: a1, require_state: yujun_jieyuan}
+  - {prev: z2, next: z*, override_action: a3, require_state: yujun_jieyuan}
+  - {prev: z3, next: z*, override_action: a1, require_state: yujun_jieyuan}
+  - {prev: a1, next: z*, override_action: a2, require_state: yujun_jieyuan}
+  - {prev: a2, next: z*, override_action: a3, require_state: yujun_jieyuan}
+state_actions:
+  yujun_jieyuan:
+    # 10101001 p[1], 60 fps, max_frames=216, timestop_frames=0
+    a1:
+      full_duration: 1.75
+      cancel_to: {a: 1.2, f: 1.083333333, r: 1.083333333, e: 1.083333333, z: 1.083333333, a2: 1.2}
+      hits:
+        - t: 0.216666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.02631578947368421}
+          poise_mult: 0.0666
+        - t: 0.3
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.02631578947368421}
+          poise_mult: 0.0666
+        - t: 0.383333333
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.02631578947368421}
+          poise_mult: 0.0666
+        - t: 0.466666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.02631578947368421}
+          poise_mult: 0.0666
+        - t: 0.55
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.02631578947368421}
+          poise_mult: 0.0666
+        - t: 0.633333333
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.02631578947368421}
+          poise_mult: 0.0666
+        - t: 0.916666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.05263157894736842}
+          poise_mult: 0.0666
+        - t: 1.0
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.05263157894736842}
+          poise_mult: 0.0666
+        - t: 1.083333333
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.05263157894736842}
+          poise_mult: 0.0666
+    # 10101004 p[1], 60 fps, max_frames=270, timestop_frames=0
+    a2:
+      full_duration: 1.966666667
+      cancel_to: {a: 1.25, f: 0.916666667, r: 0.916666667, e: 0.916666667, z: 0.916666667, a3: 1.25}
+      hits:
+        - t: 0.133333333
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.07894736842105263}
+          poise_mult: 0.052
+        - t: 0.216666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.07894736842105263}
+          poise_mult: 0.052
+        - t: 0.45
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.07894736842105263}
+          poise_mult: 0.052
+        - t: 0.533333333
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.07894736842105263}
+          poise_mult: 0.052
+        - t: 0.95
+          detached: true
+          launch_t: 0.916666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.013157894736842105}
+          poise_mult: 0.052
+        - t: 1.05
+          detached: true
+          launch_t: 0.916666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.013157894736842105}
+          poise_mult: 0.052
+        - t: 1.15
+          detached: true
+          launch_t: 0.916666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.013157894736842105}
+          poise_mult: 0.052
+        - t: 1.25
+          detached: true
+          launch_t: 0.916666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.013157894736842105}
+          poise_mult: 0.052
+        - t: 1.35
+          detached: true
+          launch_t: 0.916666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.013157894736842105}
+          poise_mult: 0.052
+        - t: 1.45
+          detached: true
+          launch_t: 0.916666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.013157894736842105}
+          poise_mult: 0.052
+        - t: 1.55
+          detached: true
+          launch_t: 0.916666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.013157894736842105}
+          poise_mult: 0.052
+        - t: 1.65
+          detached: true
+          launch_t: 0.916666667
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.013157894736842105}
+          poise_mult: 0.052
+    # 10101005 p[1], 60 fps, max_frames=190, timestop_frames=0
+    a3:
+      full_duration: 1.2
+      cancel_to: {a: 0.666666667, z: 0.666666667, f: 0.483333333, r: 0.483333333, e: 0.483333333, z3: 0.666666667}
+      hits:
+        - t: 0.533333333
+          detached: true
+          launch_t: 0.483333333
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.05263157894736842}
+          poise_mult: 0.0666
+        - t: 0.633333333
+          detached: true
+          launch_t: 0.483333333
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.05263157894736842}
+          poise_mult: 0.0666
+        - t: 0.733333333
+          detached: true
+          launch_t: 0.483333333
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.05263157894736842}
+          poise_mult: 0.0666
+        - t: 0.833333333
+          detached: true
+          launch_t: 0.483333333
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.05263157894736842}
+          poise_mult: 0.0666
+        - t: 0.933333333
+          detached: true
+          launch_t: 0.483333333
+          element: wind
+          skill_ref: {skill_id: 10101001, display_index: 1, share: 0.05263157894736842}
+          poise_mult: 0.0666
+    # 10101010 p[2], 60 fps, max_frames=250, timestop_frames=0
+    z:
+      full_duration: 1.333333333
+      repeat_unit_duration: 1.066666667
+      cancel_to: {a: 1.066666667, f: 1.333333333, r: 1.333333333, e: 1.333333333, a1: 1.066666667}
+      hits:
+        - t: 0.333333333
+          condition: {has_state: yujun_bound_heavy}
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 3
+            share: 0.2
+            level_shares: {2: 0.19932885906040268, 4: 0.19943181818181818, 6: 0.19950738916256158, 8: 0.19956521739130434,
+              10: 0.19961089494163425, 12: 0.19964788732394367}
+          poise_mult: 0.1066
+        - t: 0.516666667
+          condition: {has_state: yujun_bound_heavy}
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 3
+            share: 0.2
+            level_shares: {2: 0.19932885906040268, 4: 0.19943181818181818, 6: 0.19950738916256158, 8: 0.19956521739130434,
+              10: 0.19961089494163425, 12: 0.19964788732394367}
+          poise_mult: 0.1066
+        - t: 0.6
+          condition: {has_state: yujun_bound_heavy}
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 3
+            share: 0.2
+            level_shares: {2: 0.19932885906040268, 4: 0.19943181818181818, 6: 0.19950738916256158, 8: 0.19956521739130434,
+              10: 0.19961089494163425, 12: 0.19964788732394367}
+          poise_mult: 0.1066
+        - t: 0.683333333
+          condition: {has_state: yujun_bound_heavy}
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 3
+            share: 0.2
+            level_shares: {2: 0.19932885906040268, 4: 0.19943181818181818, 6: 0.19950738916256158, 8: 0.19956521739130434,
+              10: 0.19961089494163425, 12: 0.19964788732394367}
+          poise_mult: 0.1066
+        - t: 0.766666667
+          condition: {has_state: yujun_bound_heavy}
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 3
+            share: 0.2
+            level_shares: {2: 0.19932885906040268, 4: 0.19943181818181818, 6: 0.19950738916256158, 8: 0.19956521739130434,
+              10: 0.19961089494163425, 12: 0.19964788732394367}
+          poise_mult: 0.1066
+      buff_ops:
+        - {at: cast, state_clear: yujun_bound_heavy}
+        - at: cast
+          condition: {has_state: yujun_jieyuan}
+          state_set: yujun_bound_heavy
+          duration_sec: 1.06
+        - at: cast
+          buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
+            max_stacks: 4, stack_rule: stack}
+    # 10101010 p[2], 60 fps, max_frames=250, timestop_frames=0
+    z*:
+      full_duration: 1.333333333
+      repeat_unit_duration: 1.066666667
+      cancel_to: {a: 1.066666667, f: 1.333333333, r: 1.333333333, e: 1.333333333, a1: 1.066666667}
+      hits:
+        - t: 0.333333333
+          condition: {has_state: yujun_bound_heavy}
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 3
+            share: 0.2
+            level_shares: {2: 0.19932885906040268, 4: 0.19943181818181818, 6: 0.19950738916256158, 8: 0.19956521739130434,
+              10: 0.19961089494163425, 12: 0.19964788732394367}
+          poise_mult: 0.1066
+        - t: 0.516666667
+          condition: {has_state: yujun_bound_heavy}
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 3
+            share: 0.2
+            level_shares: {2: 0.19932885906040268, 4: 0.19943181818181818, 6: 0.19950738916256158, 8: 0.19956521739130434,
+              10: 0.19961089494163425, 12: 0.19964788732394367}
+          poise_mult: 0.1066
+        - t: 0.6
+          condition: {has_state: yujun_bound_heavy}
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 3
+            share: 0.2
+            level_shares: {2: 0.19932885906040268, 4: 0.19943181818181818, 6: 0.19950738916256158, 8: 0.19956521739130434,
+              10: 0.19961089494163425, 12: 0.19964788732394367}
+          poise_mult: 0.1066
+        - t: 0.683333333
+          condition: {has_state: yujun_bound_heavy}
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 3
+            share: 0.2
+            level_shares: {2: 0.19932885906040268, 4: 0.19943181818181818, 6: 0.19950738916256158, 8: 0.19956521739130434,
+              10: 0.19961089494163425, 12: 0.19964788732394367}
+          poise_mult: 0.1066
+        - t: 0.766666667
+          condition: {has_state: yujun_bound_heavy}
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 3
+            share: 0.2
+            level_shares: {2: 0.19932885906040268, 4: 0.19943181818181818, 6: 0.19950738916256158, 8: 0.19956521739130434,
+              10: 0.19961089494163425, 12: 0.19964788732394367}
+          poise_mult: 0.1066
+      buff_ops:
+        - {at: cast, state_clear: yujun_bound_heavy}
+        - at: cast
+          condition: {has_state: yujun_jieyuan}
+          state_set: yujun_bound_heavy
+          duration_sec: 1.06
+        - at: cast
+          buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
+            max_stacks: 4, stack_rule: stack}
+    # 10101042 p[1], 60 fps, max_frames=205, timestop_frames=0, hold_attack_frames=6 -> a1@60f
+    z3:
+      full_duration: 1.65
+      cancel_to: {f: 1.016666667, r: 1.016666667, e: 1.016666667, z: 1.016666667, a: 1.65, a1: 1.0, swap: 1.0}
+      hits:
+        - t: 0.516666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+        - t: 0.666666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+        - t: 0.816666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+        - t: 0.966666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+        - t: 1.116666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+        - t: 1.266666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+        - t: 1.416666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+        - t: 1.666666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+          mark_consume:
+            - elements: [wind]
+              max_count: 1
+        - t: 1.746666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+        - t: 1.826666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+        - t: 1.906666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+        - t: 1.986666667
+          detached: true
+          launch_t: 0.516666667
+          element: wind
+          skill_ref:
+            skill_id: 10101001
+            display_index: 5
+            share: 0.08333333333333333
+            level_shares: {2: 0.08319327731092437, 3: 0.0833976833976834, 4: 0.08327402135231317, 5: 0.08344370860927153,
+              7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
+          poise_mult: 0.0416
+      buff_ops:
+        - at: cast
+          buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
+            max_stacks: 4, stack_rule: stack}
