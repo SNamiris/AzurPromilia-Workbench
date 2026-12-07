@@ -42,7 +42,9 @@ python scripts/run_workbench.py serve --open
 
 开发验证运行 `python -m pip install ".[server,dev]"`、`python -m pytest -v`、`python scripts/check_registry.py` 和 `pnpm --dir web check:api`。
 
-## 许可
+## 版权声明与许可
 
-本项目源码基于 [MIT](LICENSE) 许可发布。
+- **开源协议**：本项目源码基于 [MIT](LICENSE) 许可发布。
+- **游戏素材版权**：所使用的游戏图片、动画、音频及原文文本，其版权均属于上海蛮啾网络科技有限公司。
+- **免责声明**：本项目为免费、非官方开源学习与辅助工具，不提供任何形式担保，不保证账号安全；请自行了解并遵守游戏用户协议。
 
