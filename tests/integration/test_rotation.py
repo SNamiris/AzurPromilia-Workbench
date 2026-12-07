@@ -104,6 +104,21 @@ def test_cut_late_attached_preserve_detached_and_boundary_cast(registry):
     assert result.steps[1].parallel_events_settled[0].t == 0.4
 
 
+def test_terminal_xiaoyu_heavy_settles_launched_tail(registry):
+    party = team(101010)
+    terminal = run(registry, "r z", party)
+    cutoff = run(registry, "r z w(0)", party)
+    waited = run(registry, "r z w(0.35)", party)
+
+    heavy = terminal.steps[-1]
+    assert heavy.action == "z3"
+    assert heavy.duration_reason == "z3.full.detached_tail"
+    assert heavy.time_range[1] - heavy.time_range[0] == pytest.approx(1.986666667)
+    assert heavy.step_settlement.overlimit_dmg > 0
+    assert terminal.summary.total_damage == waited.summary.total_damage > cutoff.summary.total_damage
+    assert cutoff.steps[-1].time_range[1] - heavy.time_range[0] == pytest.approx(1.65)
+
+
 def test_q_cast_buff_applies_immediately(registry):
     party = team(109002, kibo=500364)
     reg = configure(registry, e=action(0.5, hit(0, element=6)))
@@ -468,6 +483,39 @@ def test_xiaoyu_full_rotation_marks_overlimit_and_starlinks(registry):
 
     hyy_r = registry["actions"]["heroes"]["101003"]["actions"]["r"]
     assert [hit["mark_add"] for hit in hyy_r["hits"] if hit.get("mark_add")] == [{"1": 1}, {"1": 1}, {"1": 1}]
+
+
+@pytest.mark.parametrize(("grade", "skill_level", "reduction", "stacks"), [
+    (0, 4, 0.13, 1), (0, 11, 0.20, 1), (1, 11, 0.20, 2),
+])
+def test_misha_thorns_use_attack_skill_level_and_grade(registry, grade, skill_level, reduction, stacks):
+    party = team(107002)
+    party.slots[0].hero.grade = grade
+    party.slots[0].hero.skill_levels[10700201] = skill_level
+    result = run(registry, "a4 w(0.2) z a1", party)
+    first, = [buff for buff in result.steps[1].enemy_state.active_debuffs if buff.name == "荆棘"]
+    assert first.value == pytest.approx(-reduction)
+    assert first.stacks == 1
+    enemy = result.steps[-1].enemy_state
+    thorns, = [buff for buff in enemy.active_debuffs if buff.name == "荆棘"]
+    assert thorns.value == pytest.approx(-reduction)
+    assert thorns.stacks == stacks
+    assert enemy.effective_def == pytest.approx(1000 * (1 - stacks * reduction))
+
+
+def test_misha_wood_and_wind_buffs_use_base_hp(registry):
+    path = Path(__file__).resolve().parents[1] / "fixtures" / "teams" / "小玉超限.yaml"
+    party = TeamBuildConfig.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    last = run(registry, "r e w(1) a1", party, initial_slot=3).steps[-1]
+    assert last.active_hero_state.stage1_base.max_hp == 10383
+    assert last.active_hero_state.stage2_panel.max_hp > 24000
+    buffs = {(buff.name, buff.stat_channel): buff for buff in last.active_hero_state.carried_buffs}
+    for channel in ("elem_dmg_up:2", "elem_dmg_up:4"):
+        prayer = buffs["森之祈愿", channel]
+        seeds = buffs["育树之风", channel]
+        assert prayer.value == pytest.approx(0.26383)
+        assert seeds.stacks == 4
+        assert seeds.value * seeds.stacks == pytest.approx(0.26383)
 
 
 def test_all_heroes_and_kibos_simulate_cleanly(registry):

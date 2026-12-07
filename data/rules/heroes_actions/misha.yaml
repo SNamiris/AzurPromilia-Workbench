@@ -88,12 +88,14 @@ actions:
         heal: true
         buff_ops:
           - at: hit_last
-            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
-            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
@@ -316,10 +318,12 @@ actions:
           level_shares: {2: 0.04219948849104859, 4: 0.04220779220779221, 6: 0.04221388367729831, 8: 0.042218543046357616,
             10: 0.042222222222222223, 12: 0.04222520107238606}
         poise_mult: 0.0888
-        buff_ops:
+        buff_ops: &misha-thorns-ops
           - at: hit_last
-            buff: {id: misha-thorns, name: 荆棘, source: 轻语, target_scope: enemy, stat_channel: def_, stage: stage3_pct,
-              value: -0.1, duration_sec: 24}
+            buff: {id: misha-thorns, name: 荆棘, source: 轻语, target_scope: enemy, stat_channel: def_,
+              stage: stage3_pct, value: -1, duration_sec: 24, stack_rule: stack}
+            buff_value_ref: {skill_id: 10700201, display_index: 1}
+            hero_grade_stack_caps: {1: 2}
   # 10700210 p[0], 60 fps, max_frames=330, timestop_frames=0
   z:
     full_duration: 1.6
@@ -388,10 +392,7 @@ actions:
           level_shares: {2: 0.14224137931034483, 4: 0.14233576642335766, 6: 0.14240506329113925, 8: 0.1424581005586592,
             10: 0.1425, 12: 0.1425339366515837}
         poise_mult: 0.1142
-        buff_ops:
-          - at: hit_last
-            buff: {id: misha-thorns, name: 荆棘, source: 轻语, target_scope: enemy, stat_channel: def_, stage: stage3_pct,
-              value: -0.1, duration_sec: 24}
+        buff_ops: *misha-thorns-ops
   # 10700212 p[0], 60 fps, max_frames=336, timestop_frames=0
   e:
     skill_id: 10700212
@@ -475,12 +476,14 @@ actions:
         mult: 0
         buff_ops: &id001
           - at: hit_last
-            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
-            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
@@ -563,12 +566,14 @@ actions:
         buff_ops:
           - at: hit_last
             condition: {marks_consumed: 1}
-            conversion: {id: misha-prayer-wood, name: 森之祈愿, source: '米砂:r', source_owner: self, source_stat: max_hp,
+            conversion: {id: misha-prayer-wood, name: 森之祈愿, source: '米砂:r', source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base,
               base_offset: 0.16, slope: 1.0e-05, cap: 0.32, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
           - at: hit_last
             condition: {marks_consumed: 1}
-            conversion: {id: misha-prayer-wind, name: 森之祈愿, source: '米砂:r', source_owner: self, source_stat: max_hp,
+            conversion: {id: misha-prayer-wind, name: 森之祈愿, source: '米砂:r', source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base,
               base_offset: 0.16, slope: 1.0e-05, cap: 0.32, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
       - t: 0.7
@@ -607,12 +612,14 @@ actions:
         mult: 0
         buff_ops: &id002
           - at: hit_last
-            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
-            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
@@ -668,22 +675,26 @@ actions:
         poise_mult: 0.0
         buff_ops:
           - at: hit_last
-            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
-            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
-            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
-            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
@@ -710,12 +721,14 @@ actions:
         poise_mult: 0.0
         buff_ops:
           - at: hit_last
-            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
-            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self, source_stat: max_hp, base_offset: 0.04,
+            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
+              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
               slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4

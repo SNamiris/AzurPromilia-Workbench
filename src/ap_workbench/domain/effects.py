@@ -36,7 +36,7 @@ class ConversionSpec(Model):
     source: str
     source_owner: Literal["self", "kibo", "partner", "target_ally"]
     source_stat: str
-    source_stage: Literal["stage2_live"] = "stage2_live"
+    source_stage: Literal["stage1_base", "stage2_live"] = "stage2_live"
     base_offset: Float32 = 0
     slope: Float32
     cap: Float32 | None = None

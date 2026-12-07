@@ -11,6 +11,7 @@ from ...domain.stats import (
     STAGE2_TAG_GROUPS,
     STAGE3_ATTRS,
     PanelStats,
+    Stage1Bucket,
     Stage2Modifiers,
     Stage3Stats,
 )
@@ -64,10 +65,17 @@ def _tagged_values(stage2_tagged, active_tags):
                         yield attr, value
 
 
-def eval_conversion(spec: ConversionSpec, source_stage2_live: PanelStats) -> BuffSpec:
+def eval_conversion(
+    spec: ConversionSpec, source_stage2_live: PanelStats, *, source_stage1: Stage1Bucket | None = None,
+) -> BuffSpec:
     if isinstance(source_stage2_live, Stage3Stats):
         raise ValueError("属性转化须读取二阶实时面板")
-    value = f32_add(spec.base_offset, f32_mul(getattr(source_stage2_live, spec.source_stat), spec.slope))
+    source = source_stage2_live
+    if spec.source_stage == "stage1_base":
+        if source_stage1 is None:
+            raise ValueError("基础属性转化须提供一阶面板")
+        source = source_stage1
+    value = f32_add(spec.base_offset, f32_mul(getattr(source, spec.source_stat), spec.slope))
     if spec.cap is not None:
         value = min(value, spec.cap)
     target = {"kibo": "partner", "target_ally": "self"}.get(spec.target_owner, spec.target_owner)

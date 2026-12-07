@@ -53,6 +53,10 @@ class ActionBuffOp(Model):
     at: Literal["cast", "hit_last", "end"]
     condition: Condition = None
     buff: BuffSpec | None = None
+    buff_value_ref: SkillRef | None = Field(default=None, exclude_if=lambda ref: ref is None)
+    hero_grade_stack_caps: dict[Annotated[int, Field(ge=1, le=6)], Annotated[int, Field(ge=1)]] = Field(
+        default_factory=dict, exclude_if=lambda caps: not caps,
+    )
     conversion: ConversionSpec | None = None
     state_set: str | None = None
     state_add: str | None = None
@@ -68,6 +72,8 @@ class ActionBuffOp(Model):
             self.buff, self.conversion, self.state_set, self.state_add, self.state_clear,
         )) != 1:
             raise ValueError("Buff 操作须指定一个增益、转化或状态动作")
+        if self.buff is None and (self.buff_value_ref is not None or self.hero_grade_stack_caps):
+            raise ValueError("技能倍率及弦数叠层上限须用于增益")
         return self
 
 
@@ -106,6 +112,7 @@ class ActionBlueprint(Model):
     full_duration: Nonnegative
     skill_id: int | None = Field(default=None, gt=0)
     anim_duration: Positive | None = None
+    settle_detached_tail: bool = Field(default=False, exclude_if=lambda value: not value)
     cancel_to: dict[ActionName, Nonnegative] = Field(default_factory=dict)
     preserve_combo: bool = False
     repeat_unit_duration: Positive | None = None

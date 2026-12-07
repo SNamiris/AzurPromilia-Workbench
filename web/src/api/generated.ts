@@ -567,9 +567,9 @@ export interface components {
             /**
              * Source Stage
              * @default stage2_live
-             * @constant
+             * @enum {string}
              */
-            source_stage: "stage2_live";
+            source_stage: "stage1_base" | "stage2_live";
             /** Source Stat */
             source_stat: string;
             /**

@@ -33,6 +33,8 @@ from .dsl import PARALLEL_KINDS
 
 ELEMENTS = tuple(element for element in Element if element != Element.NONE)
 ENEMY = (0, False)
+MIAOMIAO_COMBO = "miaomiao_combo"
+MIAOMIAO_GRADE_2 = "miaomiao_combo_grade_2"
 
 def _time(start, offset):
     # Timeline ordering uses decimal seconds. Combat values stay single precision.
@@ -109,6 +111,8 @@ class _Timeline:
         self.light_ready = inf
         self.buffs = {}
         self.states = defaultdict(dict)
+        self.miaomiao_sources = {}
+        self.miaomiao_rules = defaultdict(dict)
         self.triggers = defaultdict(list)
         self.trigger_counts = defaultdict(int)
         self.trigger_activations = defaultdict(int)
@@ -161,6 +165,12 @@ class _Timeline:
             parts = trigger.source.split(":", 3)
             owner = (int(parts[1]), parts[2] == "kibo") if parts[0] == "slot" else None
             condition = trigger.condition or {}
+            if trigger.effects and all(isinstance(spec, BuffSpec) and spec.stat_channel in (
+                "miaomiao_duration_sec", "miaomiao_true_damage_bonus", "miaomiao_extra_true_hit_atk_ratio",
+            ) for spec in trigger.effects):
+                for spec in trigger.effects:
+                    self.miaomiao_rules[owner][spec.stat_channel] = (spec, trigger)
+                continue
             event = trigger.event
             if event == "always_in_combat":
                 if condition.get("observe") == "combat_start":
@@ -188,6 +198,20 @@ class _Timeline:
 
     def _alive(self, expires):
         return expires > self.t if self.timed else expires != -inf
+
+    def _miaomiao_source(self, holder):
+        source = self.miaomiao_sources.get(holder)
+        return source if source is not None and self._state(holder, MIAOMIAO_COMBO) else None
+
+    def _grant_miaomiao(self, owner, duration):
+        for holder, source in tuple(self.miaomiao_sources.items()):
+            if source == owner:
+                self.states[holder].pop(MIAOMIAO_COMBO, None)
+                del self.miaomiao_sources[holder]
+        if override := self.miaomiao_rules.get(owner, {}).get("miaomiao_duration_sec"):
+            duration = override[0].value
+        self.miaomiao_sources[owner] = owner
+        self.states[owner][MIAOMIAO_COMBO] = 1, _time(self.t, duration)
 
     def _target_elements(self, target):
         if target == ENEMY:
@@ -230,6 +254,9 @@ class _Timeline:
                               if self.timed and isfinite(active.until) else None, op=op)
 
     def _apply_buff(self, spec, owner, *, amount=1, suffix=None):
+        if spec.stage == "special" and spec.stat_channel == MIAOMIAO_COMBO:
+            self._grant_miaomiao(owner, spec.duration_sec)
+            return
         targets = self._targets(spec, owner)
         if spec.target_scope == "elem_allies":
             spec = spec.model_copy(update={"tags": tuple(tag for tag in spec.tags if tag not in ELEM_TAG_MAP)})
@@ -303,6 +330,8 @@ class _Timeline:
                 return False
             if key == "has_state" and not self._state(owner, value) or key == "not_state" and self._state(owner, value):
                 return False
+            if key == "miaomiao_combo_holder" and self._miaomiao_source(target) != owner:
+                return False
             if key == "state_min" and any(self._state(owner, name) < count for name, count in value.items()):
                 return False
             if key == "marks_consumed" and ctx.count < value:
@@ -349,7 +378,9 @@ class _Timeline:
                   "target_ally": target or self.hero}[spec.source_owner]
         if source not in self.actors or not self._conditions(spec.condition, ctx, owner, target=target):
             return None
-        buff = stage3.eval_conversion(spec, self.actors[source].panel)
+        slot = self.static.slots[source[0] - 1]
+        base = slot.kibo.stage1 if source[1] else slot.stage1
+        buff = stage3.eval_conversion(spec, self.actors[source].panel, source_stage1=base)
         if spec.target_owner == "target_ally":
             return buff.model_copy(update={"target_scope": "slot_kibo" if target and target[1] else "slot_hero",
                                            "slot_index": (target or self.hero)[0]})
@@ -496,6 +527,13 @@ class _Timeline:
             unit = ctx.unit
             if data := op.get("buff"):
                 buff = BuffSpec.model_validate(data)
+                if ref := op.get("buff_value_ref"):
+                    buff = buff.model_copy(update={"value": f32_mul(buff.value, self._skill_mult(unit, ref))})
+                if (caps := op.get("hero_grade_stack_caps")) and not unit[1]:
+                    grades = self.static.slots[unit[0] - 1].hero.grades
+                    cap = next((caps[str(grade["grade"])] for grade in reversed(grades)
+                                if grade["active"] and str(grade["grade"]) in caps), buff.max_stacks)
+                    buff = buff.model_copy(update={"max_stacks": cap})
                 self._apply_buff(buff, unit)
                 if buff.stage == "special" and buff.stat_channel == "mark_add":
                     for tag in buff.tags:
@@ -601,6 +639,37 @@ class _Timeline:
         return self._record(ctx, fn(attacker, defender, count, *args, registry=self.registry,
                                     **self._crit_options(roll)))
 
+    def _miaomiao_followups(self, ctx, attacker):
+        source = self._miaomiao_source(ctx.unit)
+        if source is None:
+            return
+        rules = self.miaomiao_rules.get(source, {})
+        bonus = rules.get("miaomiao_true_damage_bonus")
+        credit = replace(ctx, unit=source)
+        defender = self._defender(ctx, ()).as_combatant()
+        ratio = f32_mul(0.02, f32_add(1, bonus[0].value)) if bonus else 0.02
+        damage = self._settle_miaomiao(credit, attacker, defender, ratio, MIAOMIAO_COMBO)
+        self.parallel.append(ParallelEventRecord(
+            t=self.t if self.timed else None, source=self.actors[source].name, type="hero_followup",
+            slot=source[0], action=MIAOMIAO_COMBO, dmg=damage,
+        ))
+        if extra := rules.get("miaomiao_extra_true_hit_atk_ratio"):
+            spec, trigger = extra
+            if self.t < self.trigger_ready[trigger.id]:
+                return
+            condition = trigger.condition
+            self.trigger_ready[trigger.id] = _time(self.t, condition["cooldown_sec"]) if self.timed else inf
+            followup = _Context(source, MIAOMIAO_GRADE_2)
+            frames = condition["hit_frames"]
+            hit = {"mult": f32_div(spec.value, len(frames))}
+            for frame in frames:
+                offset = frame / condition["frames_per_sec"] if self.timed else 0
+                self._enqueue(_time(self.t, offset), followup, hit=hit, kind="hero_followup", detached=True)
+
+    def _settle_miaomiao(self, ctx, attacker, defender, ratio, action):
+        spec = DamageSpec(track="true", skill_mult=ratio, tags=(action,))
+        return self._record(ctx, settlement.settle_damage(attacker, defender, spec, self.registry))
+
     def _hit(self, hit, ctx):
         mult = self._mult(hit, ctx)
         if hit.get("heal"):
@@ -630,6 +699,8 @@ class _Timeline:
                 self._poise_hit(poise, ctx)
         self._event("on_hit", ctx)
         if track == "normal" and mult:
+            if self.damage and not ctx.unit[1]:
+                self._miaomiao_followups(ctx, attacker)
             mode = "random" if self.config.crit_mode == "expected" else self.config.crit_mode
             if settlement.calc_crit_mult(attacker.stats.cri, attacker.stats.cri_dmg, defender.stats.cri_def,
                                    defender.stats.cri_dmg_down, mode, roll)[3]:
@@ -821,6 +892,11 @@ class _Timeline:
             if event.kind == "fire_burn":
                 damage = self._reaction_damage(reactions.calc_fire_overlimit_burn_tick, event.context, event.context.count,
                                                ("dot", "fire"))
+            elif event.context.action == MIAOMIAO_GRADE_2:
+                ctx = event.context
+                attacker = self._combatant(ctx.unit, ctx, ())
+                defender = self._defender(ctx, ()).as_combatant()
+                damage = self._settle_miaomiao(ctx, attacker, defender, event.hit["mult"], MIAOMIAO_GRADE_2)
             else:
                 damage = self._hit(event.hit, event.context) if event.hit is not None else 0
             impacts.append((event, damage))
@@ -916,6 +992,10 @@ class _Timeline:
         self._event("on_exit", _Context(outgoing, "outro", starlink="lingering"))
         # Lingering starlink effects reach the team after the incoming hero takes the field.
         self.slot = token.target_slot
+        source = self._miaomiao_source(outgoing)
+        if "miaomiao_duration_sec" in self.miaomiao_rules.get(source, {}):
+            self.states[self.hero][MIAOMIAO_COMBO] = self.states[outgoing].pop(MIAOMIAO_COMBO)
+            self.miaomiao_sources[self.hero] = self.miaomiao_sources.pop(outgoing)
         if outro := self._actor_blueprint(outgoing, "outro"):
             self._cast("outro", outgoing, outro, outro["full_duration"], starlink="lingering")
         self.queue[:] = [item for item in self.queue if item.context.unit != (outgoing[0], True) or item.detached]
@@ -996,7 +1076,14 @@ class _Timeline:
                 self._cast(name, unit, bp, unit_duration)
                 self._advance(_time(self.t, unit_duration), include_boundary=True)
             duration = unit_duration
+        previous_order = self.order
         self._cast(name, unit, bp, duration)
+        end = _time(self.t, duration)
+        if self.timed and index == len(commands) and bp.get("settle_detached_tail"):
+            tail_end = max((event.t for event in self.queue
+                            if event.order > previous_order and event.detached and event.hit is not None), default=end)
+            if tail_end > end:
+                end, reason = tail_end, f"{reason}.detached_tail"
         if name == "f":
             self.executed_combos[index] = (self.enemy.break_count, combo_kind)
             if combo_kind == "CRITICAL_EXECUTE":
@@ -1006,7 +1093,7 @@ class _Timeline:
             if self.kibo in self.actors and (kibo_combo := self.actors[self.kibo].actions.get("break_skill")):
                 self._cast_kibo(self.kibo, kibo_combo, "f", "kibo_combo_hit")
         self.previous = name
-        return name, _time(self.t, duration), reason
+        return name, end, reason
 
     def _poise_view(self):
         enemy = self.enemy

@@ -46,11 +46,13 @@ def action_blueprint(context, action, label, allowed, skills, roles=None):
     for op in (*action.buff_ops, *(op for hit in action.hits for op in hit.buff_ops)):
         if op.buff and op.buff.stage != "special":
             action_channel(context, op.buff.stat_channel)
+        if ref := op.buff_value_ref:
+            multiplier(skill_record(ref.skill_id), ref.display_index)
         if op.conversion:
             action_channel(context, op.conversion.target_stat)
             require(op.conversion.source_stat in PanelStats.model_fields
                     and op.conversion.source_stat not in ("other", "elem_dmg_up", "elem_dmg_down"),
-                    f"{label}: 转化来源须为二阶数值属性")
+                    f"{label}: 转化来源须为数值属性")
 
 def has_damage_multiplier(skill, index):
     rows = [row["display_multipliers"] for row in skill["levels"].values() if "display_multipliers" in row]
@@ -136,6 +138,9 @@ def actions(context, heroes, kibos):
                                *(action for group in shared["state_actions"].values() for action in group.values())):
                     if action["skill_id"] is not None:
                         action["skill_id"] += 100
+                    for op in (*action["buff_ops"], *(op for hit in action["hits"] for op in hit["buff_ops"])):
+                        if ref := op.get("buff_value_ref"):
+                            ref["skill_id"] += 100
                     for hit in action["hits"]:
                         for part in (hit, *hit["branches"]):
                             if part["skill_ref"] is not None:
