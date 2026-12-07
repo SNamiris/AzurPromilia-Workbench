@@ -426,7 +426,8 @@ def test_removed_preset_routes_and_unknown_kind(client):
 @pytest.mark.parametrize("script", [
     "3 e q r 2 e z q r f 1 q r a a a z2",
     "3 e q r 2 e z q r F 1 q r a a a z2",
-    "2!e qa*a*12 z*4 a1-6 qs1 qs2 w(0.5) # 校验\n1r",
+    "2!e qa*a*12 z*4 a1-6 w(0.5) # 校验\n1r",
+    " # 前导注释\n@3 e q r",
 ])
 def test_rotation_valid(client, script):
     response = client.post("/api/rotation/validate", json={"script": script})
@@ -434,6 +435,7 @@ def test_rotation_valid(client, script):
     report = response.json()
     assert report["valid"] is True and report["engine_ready"] is True
     assert report["tokens"][0]["active_slot"] != 1
+    assert report["initial_slot"] == (3 if "@3" in script else 1)
     active_skills = [token for token in report["tokens"] if token["kind"] == "kibo"]
     assert active_skills
     assert all(token["text"] == "q" and token["target_slot"] == token["active_slot"]
@@ -445,6 +447,10 @@ def test_rotation_valid(client, script):
     ("3 e", 2, 1, "超出"), ("0", 3, 1, "超出"),
     ("q1", 3, 1, "奇波主动技仅支持 q"), ("q2", 3, 1, "奇波主动技仅支持 q"),
     ("q3", 3, 1, "奇波主动技仅支持 q"),
+    ("qs1", 3, 2, "不支持"), ("qs2", 3, 2, "不支持"),
+    ("@4 e", 3, 0, "须为 @1～@3"), ("e @2 q", 3, 0, "仅可写在脚本开头"),
+    ("@1 @2 e", 3, 0, "只能指定一个初始站场前缀"), ("@3 3 e", 3, 1, "重复切人"),
+    ("# 标题\n@3 e", 2, 0, "初始槽位 3 超出编队人数 2"),
     ("a7", 3, 1, "普攻"), ("z*0", 3, 1, "正整数"),
     ("w(-0.2)", 3, 1, "非负"), ("d", 3, 1, "不支持"), ("c", 3, 1, "不支持"),
 ])
@@ -472,6 +478,17 @@ def test_rotation_endpoints(client):
     body["config"]["script"] = "1"
     invalid = client.post("/api/rotation/preprocess", json=body)
     assert invalid.status_code == 422 and "重复切人" in invalid.json()["detail"]
+
+
+@pytest.mark.parametrize(("config", "message"), [
+    ({"kibo_auto_skill_mode": "MANUAL"}, "奇波伴战小技能"),
+    ({"kibo_passive_overrides": {"1": {"层浪": 10}}}, "不支持该字段"),
+])
+def test_rotation_rejects_removed_kibo_settings(client, config, message):
+    result = client.post("/api/rotation/simulate", json={
+        "team": preset("swift_wolf_bond_case"), "config": {"script": "q", **config},
+    })
+    assert result.status_code == 422 and message in result.json()["detail"]
 
 
 def test_rotation_combo_insertions_and_real_enemy(client):
@@ -535,6 +552,125 @@ def test_expanded_rotation_roundtrips(client, script, party, resolved_action):
     ]
 
 
+@pytest.mark.parametrize(("config", "message"), [
+    ({}, "slot_count"), ({"slot_count": 4}, "编队人数"),
+    ({"slot_count": 2, "script": "@3 a"}, "超出编队人数"),
+    ({"slot_count": 3, "script": "@3 3 a"}, "重复切人"),
+    ({"slot_count": 1, "combo_insertions": [2]}, "合击插入步位超出原始轴"),
+    ({"slot_count": 1, "enemy": {"enemy_id": -1}}, "敌人"),
+    ({"slot_count": 1, "enemy": {"pack_id": -1}}, "未找到关卡编组"),
+])
+def test_rotation_save_validation_does_not_create_files(client, config, message):
+    response = client.put("/api/presets/rotations/invalid", json={"config": {"script": "@1 e", **config}})
+    assert response.status_code == 422 and message in response.json()["detail"]
+    assert client.get("/api/presets/rotations/invalid").status_code == 404
+
+
+def test_rotation_presets_group_and_require_matching_team_size(client):
+    party = preset("xiaer_break_6gold")
+    for size in (1, 2, 3):
+        response = client.put(f"/api/presets/rotations/Rotation{size}", json={"config": {
+            "script": " # 开场\n e q", "initial_slot": size, "slot_count": size,
+        }})
+        assert response.status_code == 200, response.json()
+        saved = response.json()
+        assert saved["config"]["script"] == f" # 开场\n @{size} e q"
+        assert yaml.safe_load(saved["yaml_text"])["slot_count"] == size
+        summary = saved["summary"]
+        assert (summary["slot_count"], summary["initial_slot"], summary["step_count"]) == (size, size, 2)
+        assert summary["combo_count"] == 0 and not summary["has_combo"]
+        assert summary["script_preview"] == f"@{size} e q"
+        config = client.get(f"/api/presets/rotations/Rotation{size}").json()["config"]
+        response = client.post("/api/rotation/simulate", json={"team": {"slots": party["slots"][:size]}, "config": config})
+        assert response.status_code == 200, response.json()
+        assert response.json()["summary"]["enemy_poise_profile"] == summary["enemy_poise_profile"]
+
+    assert [item["slot_count"] for item in client.get("/api/presets/rotations").json()] == [1, 2, 3]
+    for rotation_size, team_size in ((2, 3), (3, 2)):
+        config = client.get(f"/api/presets/rotations/Rotation{rotation_size}").json()["config"]
+        body = {"team": {"slots": party["slots"][:team_size]}, "config": config}
+        invalid = client.post("/api/rotation/simulate", json=body)
+        assert invalid.status_code == 422
+        assert invalid.json()["detail"] == f"该轴为 {rotation_size} 人轴，不能用于 {team_size} 人编队"
+
+
+def test_rotation_preset_roundtrip_replays_single_combo_and_reports_target_change(client):
+    team = preset("xiaer_break_6gold")
+    config = {"script": "@3 e q r 2 e q r 1 q r z2 e z2 a a z2", "initial_slot": 1, "slot_count": 3,
+              "enemy": {"enemy_id": 310054, "stage_poise_mult": 0.55}}
+    body = {"team": team, "config": config}
+    candidates = client.post("/api/rotation/preprocess", json=body).json()["combo_windows"]
+    step = next(window["valid_insert_after_steps"][0] for window in candidates if window["kind"] == "CRITICAL_EXECUTE")
+    config["combo_insertions"] = [step]
+    plan = client.post("/api/rotation/preprocess", json=body).json()
+    expanded = config | {"script": plan["expanded_script"], "combo_insertions": []}
+    original_profile = None
+    settled = []
+    for name, saved_config in (("insertions", config), ("expanded", expanded)):
+        path = f"/api/presets/rotations/{name}"
+        response = client.put(path, json={"config": saved_config})
+        assert response.status_code == 200, response.json()
+        document = client.get(path).json()
+        assert document["config"]["initial_slot"] == 3
+        summary = document["summary"]
+        assert summary["has_combo"] and summary["combo_count"] == 1
+        assert summary["enemy_name"] == "雷冠牦" and summary["enemy_level"] == 100
+        assert summary["enemy_poise_profile"]["has_poise"] and summary["enemy_poise_profile"]["diminishing_returns"]
+        original_profile = summary["enemy_poise_profile"]
+        result = client.post("/api/rotation/simulate", json=body | {"config": document["config"]}).json()
+        assert result["expanded_script"].startswith("@3 ")
+        assert result["summary"]["break_summary"]["combo_insertions"] == [step + 1]
+        assert result["summary"]["break_summary"]["skipped_combos"] == []
+        settled.append(result["summary"])
+    assert settled[0] == settled[1]
+
+    enemy = {"enemy_type": 3, "level": 85, "enable_dynamic_toughness": True}
+    profile_response = client.post("/api/rotation/enemy-profile", json=enemy)
+    assert profile_response.status_code == 200
+    profile = profile_response.json()["enemy_poise_profile"]
+    assert original_profile != profile
+    assert not profile["has_poise"] and profile["enable_dynamic_toughness"]
+    overwritten = client.post("/api/rotation/simulate", json=body | {"config": config | {"enemy": enemy}})
+    assert overwritten.status_code == 200
+    summary = overwritten.json()["summary"]
+    assert summary["enemy_poise_profile"] == profile
+    skipped, = summary["break_summary"]["skipped_combos"]
+    assert (skipped["step_index"], skipped["original_step"], skipped["reason"]) == (step + 1, step, "f.skipped_no_poise")
+    assert "无架势条" in skipped["message"]
+
+
+def test_rotation_variants_use_saved_team_factors_and_match_direct_pass2(client, tmp_path):
+    teams = {
+        "WithFactors": preset("xiaer_break_6gold") | {"enable_factors": True},
+        "WithoutFactors": preset("xiaer_break_6gold") | {"enable_factors": False},
+    }
+    rotations = {
+        "Timed": {"slot_count": 3, "script": "@1 e q r", "timing_mode": "timed"},
+        "Step": {"slot_count": 3, "script": "@1 e q r a", "timing_mode": "step"},
+    }
+    for kind, configs in (("teams", teams), ("rotations", rotations)):
+        for name, config in configs.items():
+            response = client.put(f"/api/presets/{kind}/{name}", json={"config": config})
+            assert response.status_code == 200, response.json()
+    broken = tmp_path / "rotations" / "Broken.yaml"
+    broken.write_text("script: [", encoding="utf-8")
+    items = client.get("/api/presets/rotations").json()
+    assert "YAML 格式错误" in next(item for item in items if item["name"] == "Broken")["error"]
+    assert client.get("/api/presets/rotations/Broken").status_code == 422
+
+    for rotation_name, team_name in (("Timed", "WithFactors"), ("Timed", "WithoutFactors"), ("Step", "WithFactors")):
+        direct = {"team": teams[team_name], "config": rotations[rotation_name]}
+        saved = {"team": client.get(f"/api/presets/teams/{team_name}").json()["config"],
+                 "config": client.get(f"/api/presets/rotations/{rotation_name}").json()["config"]}
+        original = client.post("/api/rotation/simulate", json=direct)
+        reloaded = client.post("/api/rotation/simulate", json=saved)
+        assert original.status_code == reloaded.status_code == 200
+        assert original.json() == reloaded.json()
+        summary = reloaded.json()["summary"]
+        assert summary["total_damage"] > 0
+        assert (summary["dps"] is None) == (summary["duration_sec"] is None) == (rotation_name == "Step")
+
+
 def test_static_hosting(tmp_path: Path):
     assets = tmp_path / "assets"
     assets.mkdir()
@@ -543,6 +679,7 @@ def test_static_hosting(tmp_path: Path):
     client = TestClient(create_app(web_dist_dir=tmp_path))
     assert client.get("/api/health").json()["frontend_built"] is True
     assert client.get("/").text == client.get("/rotation").text
+    assert client.get("/").text == client.get("/compare").text
     global_page = client.get("/global")
     assert global_page.status_code == 200 and global_page.text == client.get("/").text
     assert client.get("/assets/index.js").text == "export {}"

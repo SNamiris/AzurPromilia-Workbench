@@ -75,7 +75,7 @@ def preprocess_rotation(team: TeamBuildConfig, config: RotationConfig, registry=
         annotated, _, _ = rerun.run(alternative)
         return rerun, annotated
 
-    return PreprocessReport(expanded_script=_expanded(commands), annotated_steps=rows,
+    return PreprocessReport(expanded_script=_expanded(commands, config.initial_slot), annotated_steps=rows,
                             combo_windows=_combo_windows(commands, rows, eligible, timeline, replay),
                             warnings=static.warnings)
 
@@ -87,8 +87,8 @@ def simulate_rotation(team: TeamBuildConfig, config: RotationConfig, registry=No
     static = build_team(team, registry)
     timeline = _Timeline(team, config, registry, static, damage=True)
     _, snapshots, _ = timeline.run(commands)
-    return RotationResult(expanded_script=_expanded(commands), steps=snapshots,
-                          summary=timeline.summary(commands, snapshots), warnings=static.warnings)
+    return RotationResult(expanded_script=_expanded(commands, config.initial_slot), steps=snapshots,
+                          summary=timeline.summary(snapshots), warnings=static.warnings)
 
 
 def compare_rotation_factors(team: TeamBuildConfig, config: RotationConfig, registry=None) -> RotationFactorComparison:

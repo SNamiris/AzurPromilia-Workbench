@@ -14,6 +14,7 @@ from ap_workbench.server.app import create_app
     ("heroes", {"hero": {"hero_id": 101003}}, {"hero": {"hero_id": 101003, "level": 40}}),
     ("kibos", {"pet_id": 500001}, {"pet_id": 500001, "level": 40}),
     ("globals", {"enabled": True}, {"enabled": False}),
+    ("rotations", {"script": "@1 a", "slot_count": 1}, {"script": "@2 e", "slot_count": 2}),
 ])
 def test_preset_layers_merge_and_protect_all_kinds(tmp_path, kind, builtin, user):
     builtin_root, user_root = tmp_path / "builtin", tmp_path / "custom"

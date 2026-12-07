@@ -1,9 +1,9 @@
 """Enemy templates, HP bars, and poise thresholds."""
 
 from collections.abc import Sequence
-from math import floor
+from math import floor, isfinite
 
-from ...domain.combat import EnemyBuildConfig, EnemyState, PoiseStatus
+from ...domain.combat import EnemyBuildConfig, EnemyPoiseProfile, EnemyState, PoiseStatus
 from ...domain.common import Element, Float32
 from ...domain.stats import ELEM_CHANNELS, Stage3Stats
 from ...precision import bp_to_f32, f32, f32_add, f32_div, f32_mul
@@ -50,6 +50,12 @@ COOP_SCALING = {
 }
 
 
+def _stat_floor(value):
+    if not isfinite(value):
+        raise ValueError("敌方倍率结算结果须为有限数")
+    return floor(value)
+
+
 def build_enemy(config: EnemyBuildConfig, registry=None) -> EnemyState:
     registry = registry if registry is not None else load_registry()
     records = registry["enemies"]
@@ -61,7 +67,9 @@ def build_enemy(config: EnemyBuildConfig, registry=None) -> EnemyState:
         if species is None:
             raise ValueError(f"敌人 {enemy_id} 缺少物种模板")
         enemy_type = row["enemy_type"]
-    pack = records["packs"][str(config.pack_id)] if config.pack_id is not None else None
+    pack = records["packs"].get(str(config.pack_id)) if config.pack_id is not None else None
+    if config.pack_id is not None and pack is None:
+        raise ValueError(f"未找到关卡编组 {config.pack_id}")
     group = f"{config.difficulty_group}:{enemy_type}"
     curve = records["difficulty_curves"].get(group, {}).get(str(config.level))
     if curve is None:
@@ -71,7 +79,7 @@ def build_enemy(config: EnemyBuildConfig, registry=None) -> EnemyState:
 
     def scaled(attr, stage, coop):
         base = floor(f32_mul(curve[attr], bp_to_f32(species.get(attr, 10_000))))
-        return floor(f32_mul(floor(f32_mul(base, stage)), coop))
+        return _stat_floor(f32_mul(_stat_floor(f32_mul(base, stage)), coop))
 
     defense_ratio = (bp_to_f32(species.get("3", 10_000))
                      if config.def_ratio_override is None else config.def_ratio_override)
@@ -80,7 +88,7 @@ def build_enemy(config: EnemyBuildConfig, registry=None) -> EnemyState:
     base_max_poise = scaled("201", config.stage_poise_mult, poise_coop)
     max_poise = base_max_poise if has_poise else 0
     stats = Stage3Stats(
-        atk=scaled("1", config.stage_atk_mult, atk_coop), def_=floor(f32_mul(curve["3"], defense_ratio)),
+        atk=scaled("1", config.stage_atk_mult, atk_coop), def_=_stat_floor(f32_mul(curve["3"], defense_ratio)),
         max_hp=max_hp, cri=bp_to_f32(species.get("7", 0)), cri_dmg=bp_to_f32(species.get("8", 15_000)),
         mastery=f32_mul(curve.get("229", 1), bp_to_f32(species.get("229", 0))),
         break_value=f32_mul(curve.get("230", 1), bp_to_f32(species.get("230", 0))),
@@ -111,4 +119,13 @@ def build_enemy(config: EnemyBuildConfig, registry=None) -> EnemyState:
         level_pressure_enabled=not config.cancel_level_pressure and (not pack or pack["level_pressure_type"] == 1),
         enable_dynamic_toughness=dynamic, dynamic_toughness_steps=steps,
         diminishing_returns=row["diminishing_returns"] if row else False,
+    )
+
+
+def poise_profile(state: EnemyState) -> EnemyPoiseProfile:
+    return EnemyPoiseProfile(
+        has_poise=state.has_poise, base_max_poise=state.base_max_poise,
+        poise_taken_mult=state.stats.poise_taken_mult, stage1_combo_ratio=state.stage1_combo_ratio,
+        critical_break_ratio=state.critical_break_ratio, break_duration_sec=state.break_duration_sec,
+        enable_dynamic_toughness=state.enable_dynamic_toughness, diminishing_returns=state.diminishing_returns,
     )

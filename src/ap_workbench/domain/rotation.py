@@ -1,22 +1,28 @@
 """Rotation configuration, tokens, previews, and results."""
 
+import re
 from typing import Literal
 
 from pydantic import Field, model_validator
 
-from .combat import CritMode, DamageBreakdown, EnemyBuildConfig, PoiseStatus
+from .combat import CritMode, DamageBreakdown, EnemyBuildConfig, EnemyPoiseProfile, PoiseStatus
 from .common import BattleStage, Float32, Model
 from .stats import PanelStats, Stage1Bucket, Stage3Stats
 
 TimingMode = Literal["timed", "step"]
-KiboAutoSkillMode = Literal["AUTO_CD", "OFF", "MANUAL"]
+KiboAutoSkillMode = Literal["AUTO_CD", "OFF"]
+SlotCount = Literal[1, 2, 3]
+TokenKind = Literal["swap", "attack", "heavy", "kibo", "skill", "combo", "wait", "unknown"]
 ComboKind = Literal["STAGE1_70PCT", "CRITICAL_EXECUTE"]
 TimeRange = tuple[float, float]
+LEADING_TRIVIA = re.compile(r"(?:\s|#[^\n]*(?=\n|\Z))*")
+INITIAL_SLOT_PREFIX = re.compile(r"@([1-3])(?=[\s#@]|\Z)")
 
 
 class RotationConfig(Model):
     script: str = Field(max_length=16_000)
     initial_slot: int = Field(default=1, ge=1, le=3)
+    slot_count: SlotCount | None = None
     enemy: EnemyBuildConfig = Field(default_factory=EnemyBuildConfig)
     timing_mode: TimingMode = "timed"
     kibo_auto_skill_mode: KiboAutoSkillMode = "AUTO_CD"
@@ -24,7 +30,15 @@ class RotationConfig(Model):
     include_kibo_damage: bool = True
     crit_mode: CritMode = "expected"
     combo_insertions: list[int] = Field(default_factory=list)
-    kibo_passive_overrides: dict[int, dict[str, int]] = Field(default_factory=dict)
+
+    @model_validator(mode="before")
+    @classmethod
+    def sync_initial_slot(cls, values):
+        if isinstance(values, dict) and isinstance(script := values.get("script"), str):
+            prefix = INITIAL_SLOT_PREFIX.match(script, LEADING_TRIVIA.match(script).end())
+            if prefix:
+                return {**values, "initial_slot": int(prefix[1])}
+        return values
 
     @model_validator(mode="after")
     def validate_rotation_settings(self):
@@ -32,9 +46,6 @@ class RotationConfig(Model):
             raise ValueError("奇波行动间隔须为有限非负数")
         if any(step < 1 for step in self.combo_insertions) or len(set(self.combo_insertions)) != len(self.combo_insertions):
             raise ValueError("合击插入步位须为不重复的正整数")
-        if any(not 1 <= slot <= 3 or any(count < 0 for count in counts.values())
-               for slot, counts in self.kibo_passive_overrides.items()):
-            raise ValueError("奇波常驻覆写须使用 1～3 号槽位和非负层数")
         return self
 
 
@@ -45,7 +56,7 @@ class RotationToken(Model):
     start: int
     end: int
     text: str
-    kind: str
+    kind: TokenKind
     active_slot: int
     target_slot: int | None = None
     cancel_intro: bool = False
@@ -178,6 +189,13 @@ class StepSnapshot(Model):
     step_settlement: StepSettlement
 
 
+class SkippedCombo(Model):
+    step_index: int
+    original_step: int
+    reason: Literal["f.skipped_no_poise", "f.skipped_broken", "f.skipped_normal", "f.skipped_spent"]
+    message: str
+
+
 class BreakSummary(Model):
     first_break_sec: float | None
     break_count: int
@@ -185,6 +203,7 @@ class BreakSummary(Model):
     break_damage: int
     break_damage_ratio: float
     windows: list[TimeRange]
+    skipped_combos: list[SkippedCombo] = Field(default_factory=list)
 
 
 class UnitDamageShare(Model):
@@ -205,6 +224,7 @@ class RotationSummary(Model):
     dps: float | None
     damage_shares: list[UnitDamageShare]
     break_summary: BreakSummary
+    enemy_poise_profile: EnemyPoiseProfile
 
 
 class RotationResult(Model):

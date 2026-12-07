@@ -23,7 +23,7 @@ def test_offline_openapi_describes_every_json_response(monkeypatch):
         for routes in schema["paths"].values()
         for verb, endpoint in routes.items()
     ]
-    assert len(operations) == 13
+    assert len(operations) == 14
     for verb, operation in operations:
         selected = "204" if verb == "delete" else "200"
         assert selected in operation["responses"]
@@ -42,7 +42,12 @@ def test_offline_openapi_describes_every_json_response(monkeypatch):
     assert "attribute" in models["SoulRecord"]["properties"]
     assert "slot_extras" in models["PanelResponse"]["properties"]
     assert {"enabled", "disabled", "slot_extras"} <= models["ComparisonResponse"]["properties"].keys()
-    assert {"valid", "errors", "engine_ready"} <= models["RotationValidationResponse"]["properties"].keys()
+    assert {"valid", "initial_slot", "errors", "engine_ready"} <= models["RotationValidationResponse"]["properties"].keys()
+    assert "enemy_poise_profile" in models["RotationPresetSummary"]["properties"]
+    assert "enemy_poise_profile" in models["RotationSummary"]["properties"]
+    assert "skipped_combos" in models["BreakSummary"]["properties"]
+    assert models["RotationConfig-Input"]["properties"]["kibo_auto_skill_mode"]["enum"] == ["AUTO_CD", "OFF"]
+    assert "kibo_passive_overrides" not in models["RotationConfig-Input"]["properties"]
     evaluate = schema["paths"]["/api/panel/evaluate"]["post"]
     assert any(parameter["name"] == "include_offline" for parameter in evaluate["parameters"])
 

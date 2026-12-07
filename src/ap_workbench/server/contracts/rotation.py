@@ -4,6 +4,7 @@ from typing import Literal
 
 from pydantic import Field
 
+from ap_workbench.domain.combat import EnemyPoiseProfile
 from ap_workbench.domain.common import Model
 from ap_workbench.domain.rotation import RotationConfig, RotationToken
 from ap_workbench.domain.team import TeamBuildConfig
@@ -20,14 +21,12 @@ class RotationRequest(Model):
     config: RotationConfig
 
 
-class ValidationToken(RotationToken):
-    kind: Literal["swap", "attack", "heavy", "kibo", "kibo_small", "skill", "combo", "wait", "unknown"]
-
-
 class RotationIssue(Model):
     step: int
     line: int
     column: int
+    start: int
+    end: int
     text: str
     message: str
 
@@ -41,7 +40,15 @@ class RotationValidationSummary(Model):
 
 class RotationValidationResponse(Model):
     valid: bool
-    tokens: list[ValidationToken]
+    initial_slot: int
+    tokens: list[RotationToken]
     errors: list[RotationIssue]
     summary: RotationValidationSummary
     engine_ready: bool
+
+
+class RotationEnemyResponse(Model):
+    name: str
+    level: int
+    enemy_type: Literal[1, 2, 3]
+    enemy_poise_profile: EnemyPoiseProfile

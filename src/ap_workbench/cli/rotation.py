@@ -53,7 +53,8 @@ def _print_rotation_summary(enabled, disabled=None):
 
 
 def run_rotation(args, team, registry):
-    config = RotationConfig(script=args.script, timing_mode=args.timing, kibo_auto_skill_mode=args.auto_skills,
+    config = RotationConfig(script=args.script, initial_slot=args.initial_slot,
+                            timing_mode=args.timing, kibo_auto_skill_mode=args.auto_skills,
                             combo_insertions=args.insert_f, include_kibo_damage=not args.no_kibo_dmg)
     if args.pass1_only:
         result = preprocess_rotation(team, config, registry)

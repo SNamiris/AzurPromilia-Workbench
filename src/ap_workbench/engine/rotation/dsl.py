@@ -4,17 +4,16 @@ import re
 from bisect import bisect_right
 from math import isfinite
 
-from ...domain.rotation import RotationToken
+from ...domain.rotation import INITIAL_SLOT_PREFIX, LEADING_TRIVIA, RotationToken
 
 LEXEME = re.compile(
-    r"(?P<space>\s+)|(?P<comment>#[^\n]*)|(?P<swap>[0-9]!?)|"
+    r"(?P<space>\s+)|(?P<comment>#[^\n]*)|(?P<prefix>@[^\s#@]*)|(?P<swap>[0-9]!?)|"
     r"(?P<attack>a(?:\*[0-9]*|[0-9]+(?:-[0-9]+)?)?)|"
-    r"(?P<heavy>z(?:\*[0-9]*|[0-9]+)?)|(?P<kibo_small>qs[0-9]*)|(?P<kibo>q[0-9]*)|"
+    r"(?P<heavy>z(?:\*[0-9]*|[0-9]+)?)|(?P<kibo>q[0-9]*)|"
     r"(?P<skill>[er])|(?P<combo>[fF])|(?P<wait>w\([^\n)]*\)|w)|(?P<unknown>[^\s#])"
 )
 SECONDS = re.compile(r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)")
 ACTION_RANGE = re.compile(r"a([1-6])-([1-6])")
-PARALLEL_KINDS = {"kibo", "kibo_small"}
 
 class RotationValidationError(ValueError):
     def __init__(self, errors):
@@ -22,19 +21,38 @@ class RotationValidationError(ValueError):
         super().__init__("；".join(error["message"] for error in errors))
 
 def validate_rotation(script: str, initial_slot: int = 1, slot_count: int = 3) -> dict:
+    leading = LEADING_TRIVIA.match(script).end()
+    prefix = INITIAL_SLOT_PREFIX.match(script, leading)
+    if prefix:
+        initial_slot = int(prefix[1])
     active = initial_slot
     tokens, errors = [], []
     summary = dict(step_count=0, q_count=0, combo_count=0, swap_count=0)
     newlines = [-1, *(m.start() for m in re.finditer("\n", script))]
-    if not 1 <= active <= slot_count:
-        errors.append({"step": 0, "line": 1, "column": 1, "text": "",
-                       "message": f"初始槽位 {active} 超出编队人数 {slot_count}"})
+    seen_prefix = False
+
+    def issue(step, start, end, message):
+        line = bisect_right(newlines, start - 1)
+        errors.append(dict(step=step, line=line, column=start - newlines[line - 1], start=start, end=end,
+                           text=script[start:end], message=message))
+
+    if not 1 <= active <= slot_count and (prefix or script[leading:leading + 1] != "@"):
+        issue(0, *(prefix.span() if prefix else (0, 0)), f"初始槽位 {active} 超出编队人数 {slot_count}")
 
     for match in LEXEME.finditer(script):
         kind, raw = match.lastgroup, match[0]
         if kind in ("space", "comment"):
             continue
         start, end = match.span()
+        if kind == "prefix":
+            if not INITIAL_SLOT_PREFIX.fullmatch(raw):
+                issue(0, start, end, "初始站场前缀须为 @1～@3")
+            elif seen_prefix:
+                issue(0, start, end, "只能指定一个初始站场前缀")
+            elif tokens:
+                issue(0, start, end, "@N 仅可写在脚本开头")
+            seen_prefix = True
+            continue
         line = bisect_right(newlines, start - 1)
         token = RotationToken(step=len(tokens) + 1, line=line, column=start - newlines[line - 1],
                               start=start, end=end, text=raw, kind=kind, active_slot=active)
@@ -55,10 +73,6 @@ def validate_rotation(script: str, initial_slot: int = 1, slot_count: int = 3) -
             else:
                 token.target_slot, token.seconds = active, 0.01
                 summary["q_count"] += 1
-        elif kind == "kibo_small":
-            token.target_slot = active
-            if raw not in ("qs1", "qs2"):
-                error = "奇波小技能仅支持 qs1、qs2"
         elif kind in ("attack", "heavy"):
             argument = raw[1:]
             if argument.startswith("*"):
@@ -87,14 +101,23 @@ def validate_rotation(script: str, initial_slot: int = 1, slot_count: int = 3) -
         token.valid = error is None
         tokens.append(token)
         if error:
-            errors.append(dict(step=token.step, line=token.line, column=token.column, text=raw, message=error))
+            issue(token.step, start, end, error)
 
     following = None
     for token in reversed(tokens):
         if token.kind == "swap" and token.valid:
             token.cancel_intro |= following is not None and following.text == "r"
-        if token.kind not in PARALLEL_KINDS:
+        if token.kind != "kibo":
             following = token
     summary["step_count"] = len(tokens)
-    return {"valid": not errors, "tokens": [t.model_dump() for t in tokens], "errors": errors,
+    return {"valid": not errors, "initial_slot": initial_slot, "tokens": [t.model_dump() for t in tokens], "errors": errors,
             "summary": summary, "engine_ready": True}
+
+
+def validate_rotation_config(config, slot_count):
+    parsed = validate_rotation(config.script, config.initial_slot, slot_count)
+    if parsed["errors"]:
+        raise RotationValidationError(parsed["errors"])
+    if any(step > parsed["summary"]["step_count"] for step in config.combo_insertions):
+        raise ValueError("合击插入步位超出原始轴")
+    return parsed

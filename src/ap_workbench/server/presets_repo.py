@@ -10,7 +10,10 @@ import yaml
 from fastapi import HTTPException
 from pydantic import ValidationError
 
+from ap_workbench.domain.rotation import INITIAL_SLOT_PREFIX, LEADING_TRIVIA, RotationConfig
 from ap_workbench.domain.team import GlobalBonusConfig, HeroPresetConfig, KiboBuildConfig, TeamBuildConfig
+from ap_workbench.engine.combat.enemy import build_enemy, poise_profile
+from ap_workbench.engine.rotation.dsl import validate_rotation_config
 from ap_workbench.engine.stats.equip import build_equip
 from ap_workbench.engine.stats.global_bonuses import validate_global_ids
 from ap_workbench.engine.stats.hero import build_hero
@@ -26,6 +29,7 @@ from .contracts.presets import (
     PresetInput,
     PresetKind,
     PresetResponse,
+    RotationPresetDocument,
     TeamPresetDocument,
 )
 from .errors import validation_detail
@@ -35,12 +39,14 @@ PRESET_MODELS = {
     "heroes": HeroPresetConfig,
     "kibos": KiboBuildConfig,
     "globals": GlobalBonusConfig,
+    "rotations": RotationConfig,
 }
 PRESET_DOCUMENTS = {
     "teams": TeamPresetDocument,
     "heroes": HeroPresetDocument,
     "kibos": KiboPresetDocument,
     "globals": GlobalPresetDocument,
+    "rotations": RotationPresetDocument,
 }
 PRESET_NAME = re.compile(r"[A-Za-z0-9_\-\u4e00-\u9fa5]{1,64}")
 DEVICE_NAME = re.compile(r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", re.I)
@@ -93,18 +99,15 @@ def _parse_yaml(text, model):
         raise ValueError(f"YAML 格式错误{location}") from exc
 
 
-def _read_preset(path: Path, kind: PresetKind) -> PresetResponse:
+def _read_preset(path: Path, kind: PresetKind):
     try:
         text = path.read_text(encoding="utf-8-sig")
     except FileNotFoundError as exc:
         raise HTTPException(404, "预设不存在") from exc
-    config = _parse_yaml(text, PRESET_MODELS[kind])
-    return PRESET_DOCUMENTS[kind](name=path.stem, config=config, yaml_text=text)
+    return _parse_yaml(text, PRESET_MODELS[kind]), text
 
 
-def _write_preset(path: Path, kind: PresetKind, config) -> PresetResponse:
-    text = _dump_preset(config)
-    document = PRESET_DOCUMENTS[kind](name=path.stem, config=config, yaml_text=text)
+def _write_preset(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = None
     try:
@@ -115,7 +118,13 @@ def _write_preset(path: Path, kind: PresetKind, config) -> PresetResponse:
     finally:
         if temp is not None:
             temp.unlink(missing_ok=True)
-    return document
+
+
+def _preset_metadata(path: Path, protected=False, conflict=False):
+    return {
+        "name": path.stem, "updated_at": datetime.fromtimestamp(path.stat().st_mtime, timezone.utc),
+        "source": "builtin" if protected else "user", "protected": protected, "conflict": conflict,
+    }
 
 
 class PresetRepository:
@@ -133,16 +142,11 @@ class PresetRepository:
                 path = builtin.get(key) or user[key]
                 protected = key in builtin
                 try:
-                    updated = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
+                    item = _preset_metadata(path, protected, protected and key in user)
                 except FileNotFoundError:
                     continue
-                item = {
-                    "name": path.stem, "updated_at": updated,
-                    "source": "builtin" if protected else "user",
-                    "protected": protected, "conflict": protected and key in user,
-                }
                 try:
-                    config = _read_preset(path, kind).config
+                    config, _ = _read_preset(path, kind)
                     item.update(PRESET_SUMMARIES[kind](config, registry))
                 except HTTPException as exc:
                     if exc.status_code == 404:
@@ -155,17 +159,25 @@ class PresetRepository:
                 results.append(item)
             return results
 
-    def read(self, kind: PresetKind, name: str) -> PresetResponse:
+    def read(self, kind: PresetKind, name: str, require_registry) -> PresetResponse:
         _check_name(name)
         with self._lock:
             key = name.casefold()
             directory = _safe_directory(self.builtin_root, kind)
             path = _scan(directory).get(key)
+            protected = path is not None
             if path is None:
                 directory = _safe_directory(self.user_root, kind)
                 path = _scan(directory).get(key) or _safe_file(directory, name)
             try:
-                return _read_preset(path, kind)
+                config, text = _read_preset(path, kind)
+                if kind == "rotations":
+                    conflict = protected and self.user_root != self.builtin_root and key in _scan(
+                        _safe_directory(self.user_root, kind),
+                    )
+                    summary = _preset_metadata(path, protected, conflict) | _rotation_preset_summary(config, require_registry())
+                    return RotationPresetDocument(name=path.stem, config=config, yaml_text=text, summary=summary)
+                return PRESET_DOCUMENTS[kind](name=path.stem, config=config, yaml_text=text)
             except OSError as exc:
                 raise HTTPException(503, f"读取预设失败：{exc}") from exc
 
@@ -178,9 +190,16 @@ class PresetRepository:
             model = PRESET_MODELS[kind]
             config = model.model_validate(body.config) if body.config is not None else _parse_yaml(body.yaml_text, model)
             validate = build_team if kind == "teams" else PRESET_SUMMARIES[kind]
-            validate(config, require_registry())
+            summary = validate(config, require_registry())
+            text = _dump_preset(config)
+            if kind == "rotations":
+                config = _parse_yaml(text, model)
             try:
-                return _write_preset(path, kind, config)
+                _write_preset(path, text)
+                if kind == "rotations":
+                    return RotationPresetDocument(name=path.stem, config=config, yaml_text=text,
+                                                  summary=_preset_metadata(path) | summary)
+                return PRESET_DOCUMENTS[kind](name=path.stem, config=config, yaml_text=text)
             except OSError as exc:
                 raise HTTPException(503, f"写入预设失败：{exc}") from exc
 
@@ -251,8 +270,26 @@ def _global_preset_summary(config, registry):
     }
 
 
+def _rotation_preset_summary(config, registry):
+    if config.slot_count not in (1, 2, 3):
+        raise ValueError("保存轴预设须指定 1～3 人编队人数（slot_count）")
+    parsed = validate_rotation_config(config, config.slot_count)
+    target = build_enemy(config.enemy, registry)
+    steps = parsed["summary"]
+    combo_count = steps["combo_count"] + len(config.combo_insertions)
+    script = " ".join([f"@{config.initial_slot}", *(token["text"] for token in parsed["tokens"])])
+    return {
+        "slot_count": config.slot_count, "initial_slot": config.initial_slot, "step_count": steps["step_count"],
+        "combo_count": combo_count, "has_combo": combo_count > 0, "enemy_id": target.enemy_id,
+        "enemy_name": target.name, "enemy_type": target.enemy_type, "enemy_level": target.level,
+        "enemy_poise_profile": poise_profile(target), "timing_mode": config.timing_mode, "crit_mode": config.crit_mode,
+        "kibo_auto_skill_mode": config.kibo_auto_skill_mode, "include_kibo_damage": config.include_kibo_damage,
+        "script_preview": script[:120] + ("…" if len(script) > 120 else ""),
+    }
+
+
 PRESET_SUMMARIES = {"teams": _team_preset_summary, "heroes": _hero_preset_summary,
-                    "kibos": _kibo_preset_summary, "globals": _global_preset_summary}
+                    "kibos": _kibo_preset_summary, "globals": _global_preset_summary, "rotations": _rotation_preset_summary}
 
 
 def _integer_hero_keys(slot):
@@ -287,6 +324,14 @@ def _dump_preset(config):
         _integer_hero_keys(data)
     elif isinstance(config, KiboBuildConfig):
         _integer_kibo_keys(data)
+    elif isinstance(config, RotationConfig):
+        script = config.script
+        start = LEADING_TRIVIA.match(script).end()
+        if not INITIAL_SLOT_PREFIX.match(script, start):
+            if start == len(script) and "#" in script.rsplit("\n", 1)[-1]:
+                script += "\n"
+                start += 1
+            data["script"] = f"{script[:start]}@{config.initial_slot} {script[start:]}"
     else:
         _integer_global_keys(data)
     return yaml.safe_dump(data, allow_unicode=True, sort_keys=False)

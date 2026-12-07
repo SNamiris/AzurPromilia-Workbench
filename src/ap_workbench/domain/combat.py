@@ -30,6 +30,17 @@ class EnemyBuildConfig(Model):
     enable_dynamic_toughness: bool | None = None
 
 
+class EnemyPoiseProfile(Model):
+    has_poise: bool
+    base_max_poise: Float32
+    poise_taken_mult: Float32
+    stage1_combo_ratio: Float32 | None
+    critical_break_ratio: Float32
+    break_duration_sec: Float32
+    enable_dynamic_toughness: bool
+    diminishing_returns: bool
+
+
 class EnemyState(Model):
     enemy_id: int | None
     name: str

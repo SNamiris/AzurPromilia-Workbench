@@ -20,6 +20,7 @@ from ...domain.rotation import (
     ParallelEventRecord,
     PoiseView,
     RotationSummary,
+    SkippedCombo,
     StepSettlement,
     StepSnapshot,
     UnitDamageShare,
@@ -29,7 +30,6 @@ from ...precision import bankers_round, f32, f32_add, f32_div, f32_mul, f32_sub
 from ..combat import enemy, reactions, settlement
 from ..stats import stage3
 from .actions import action_category, action_duration
-from .dsl import PARALLEL_KINDS
 
 ELEMENTS = tuple(element for element in Element if element != Element.NONE)
 ENEMY = (0, False)
@@ -101,6 +101,7 @@ class _Timeline:
         self.break_windows = []
         self.spent_combos = set()
         self.executed_combos = {}
+        self.skipped_combos = []
         self.pursuit = 0
         self.freeze_until = 0.0
         self.freeze_history = []
@@ -267,11 +268,6 @@ class _Timeline:
         stacked = old.stacks if old and spec.stack_rule != "refresh" else 0
         count = min(spec.max_stacks, amount + stacked)
         duration = spec.duration_sec
-        if self.config.kibo_auto_skill_mode == "MANUAL" and owner[1]:
-            overrides = self.config.kibo_passive_overrides.get(owner[0], {})
-            if spec.name in overrides:
-                count = min(spec.max_stacks, overrides[spec.name])
-                duration = None
         if not count:
             return
         end = inf if duration is None else _time(self.t, duration)
@@ -924,7 +920,7 @@ class _Timeline:
         duration = bp.get("anim_duration") or bp["full_duration"]
         self._cast(name, unit, bp, duration, kind=kind)
         actor.busy_until = max(actor.busy_until, _time(self.t, duration))
-        if kind in ("kibo_auto_hit", "kibo_manual_hit"):
+        if kind == "kibo_auto_hit":
             skill = bp["skill_id"]
             cooldown = self.registry["kibos"]["skills"][str(skill)]["cool_down_sec"]
             ctx = _Context(unit, name, actor.elements[0])
@@ -980,7 +976,7 @@ class _Timeline:
             self.enemy.is_broken and (not self.timed or self.broken_until > _time(self.t, bp_full))
         )
         for command in commands[index:]:
-            if command.token.kind in PARALLEL_KINDS:
+            if command.token.kind == "kibo":
                 continue
             if skip_combo and command.name == "f":
                 continue
@@ -1015,18 +1011,11 @@ class _Timeline:
         self.previous = "intro"
         return _time(end_swap, duration), reason
 
-    def _kibo_skill(self, unit, name):
+    def _kibo_skill(self, unit):
         actor = self.actors.get(unit)
         if not actor:
             return
-        if name.startswith("qs"):
-            if self.config.kibo_auto_skill_mode != "MANUAL":
-                return
-            skills = self._small(actor)
-            index = int(name[-1]) - 1
-            if index < len(skills):
-                self._cast_kibo(unit, skills[index], name, "kibo_manual_hit")
-        elif bp := actor.actions.get("q"):
+        if bp := actor.actions.get("q"):
             self._cast_kibo(unit, bp, "q", "kibo_hit")
         else:
             self._event("on_cast", _Context(unit, "q", actor.elements[0]))
@@ -1057,6 +1046,9 @@ class _Timeline:
                     reason, message = "f.skipped_normal", "合击未触发：敌方架势未达合击阈值，不计入计算"
                 else:
                     reason, message = "f.skipped_spent", "合击未触发：本管架势一阶段合击已消耗或被覆盖，不计入计算"
+                self.skipped_combos.append(SkippedCombo(
+                    step_index=index, original_step=command.token.step, reason=reason, message=message,
+                ))
                 self.log.append(message)
                 return name, self.t, reason
         if len(name) == 2 and name[0] == "a" and name[1].isdigit():
@@ -1176,17 +1168,11 @@ class _Timeline:
                 ctx = _Context(self.hero, "intro", starlink="entry")
                 self._event("combat_start", ctx)
                 self._event("on_enter", ctx)
-                if self.config.kibo_auto_skill_mode == "MANUAL":
-                    for owner, trigger in self.triggers["on_hit"]:
-                        if owner and owner[1] and owner[0] in self.config.kibo_passive_overrides:
-                            for spec in trigger.effects:
-                                if isinstance(spec, BuffSpec) and spec.name in self.config.kibo_passive_overrides[owner[0]]:
-                                    self._apply_buff(spec.model_copy(update={"duration_sec": None}), owner)
                 self.first_battle_step = False
             if token.kind == "swap":
                 end, reason = self._swap(token, commands, index)
-            elif token.kind in PARALLEL_KINDS:
-                self._kibo_skill((token.target_slot, True), name)
+            elif token.kind == "kibo":
+                self._kibo_skill((token.target_slot, True))
                 end, reason = _time(start, self.common["q_main_duration"]), "q_fixed_0.01"
             elif token.kind == "wait":
                 end, reason = _time(start, token.seconds) if self.timed else start, "wait"
@@ -1209,7 +1195,7 @@ class _Timeline:
                 snapshots.append(self._snapshot(index, command, annotated))
         return rows, snapshots, eligible
 
-    def summary(self, commands, snapshots):
+    def summary(self, snapshots):
         duration = self.t if self.timed else None
         tracks = {key: sum(getattr(step.step_settlement, key) for step in snapshots)
                   for key in ("normal_dmg", "overlimit_dmg", "true_dmg", "kibo_dmg")}
@@ -1220,8 +1206,8 @@ class _Timeline:
             first_break_sec=self.break_windows[0][0] if self.timed and self.break_windows else None,
             break_count=self.enemy.break_count, combo_insertions=sorted(self.executed_combos),
             break_damage=self.break_damage, break_damage_ratio=self.break_damage / self.total if self.total else 0,
-            windows=self.break_windows if self.timed else [],
+            windows=self.break_windows if self.timed else [], skipped_combos=self.skipped_combos,
         )
         return RotationSummary(total_damage=self.total, duration_sec=duration,
                                dps=self.total / duration if duration else None, break_summary=breaks,
-                               damage_shares=shares, **tracks)
+                               damage_shares=shares, enemy_poise_profile=enemy.poise_profile(self.enemy), **tracks)

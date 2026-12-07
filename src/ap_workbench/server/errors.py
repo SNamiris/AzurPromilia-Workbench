@@ -17,7 +17,7 @@ FIELD_LABELS = {
     "difficulty_group": "难度组", "pack_id": "关卡编组", "timing_mode": "时间模式",
     "kibo_auto_skill_mode": "奇波伴战小技能", "ai_gap_sec": "奇波行动间隔（秒）",
     "include_kibo_damage": "计入奇波伤害", "crit_mode": "暴击口径", "combo_insertions": "合击插入步位",
-    "kibo_passive_overrides": "奇波常驻叠层覆写", "stage_atk_mult": "关卡攻击倍率",
+    "stage_atk_mult": "关卡攻击倍率",
     "stage_hp_mult": "关卡生命倍率", "stage_poise_mult": "关卡架势倍率",
     "coop_players": "联机人数", "coop_tier": "联机档位", "def_ratio_override": "防御倍率覆写",
     "elements_override": "敌方属性覆写", "cancel_level_pressure": "取消等级压制",

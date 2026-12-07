@@ -4,7 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from ...domain.rotation import RotationToken
-from .dsl import ACTION_RANGE, RotationValidationError, validate_rotation
+from .dsl import ACTION_RANGE, validate_rotation_config
 
 ValidatorHook = Callable[[RotationToken], None]
 
@@ -30,9 +30,9 @@ class _Command:
 
 
 def _commands(config, slot_count, validator):
-    parsed = validate_rotation(config.script, config.initial_slot, slot_count)
-    if parsed["errors"]:
-        raise RotationValidationError(parsed["errors"])
+    if config.slot_count is not None and config.slot_count != slot_count:
+        raise ValueError(f"该轴为 {config.slot_count} 人轴，不能用于 {slot_count} 人编队")
+    parsed = validate_rotation_config(config, slot_count)
     commands = []
     for values in parsed["tokens"]:
         token = RotationToken.model_validate(values)
@@ -50,10 +50,6 @@ def _commands(config, slot_count, validator):
             names, repeated = [token.text], False
         commands.extend(_Command(token, name, index, index == len(names) - 1, repeated)
                         for index, name in enumerate(names))
-    if set(config.combo_insertions) - set(range(1, len(parsed["tokens"]) + 1)):
-        raise ValueError("合击插入步位超出原始轴")
-    if any(slot > slot_count for slot in config.kibo_passive_overrides):
-        raise ValueError("奇波常驻覆写槽位超出编队")
     return _insert(commands, set(config.combo_insertions))
 
 
@@ -81,7 +77,7 @@ def action_duration(bp, name, following, transition, repeated, override=None, *,
                 return windows[target], f"{name}.cancel_to.{target}"
     return full, f"{name}.full"
 
-def _expanded(commands):
+def _expanded(commands, initial_slot):
     # Preserve the input actions so transitions are replayed from valid DSL tokens.
     parts = []
     for command in commands:
@@ -91,4 +87,4 @@ def _expanded(commands):
         elif command.token.kind == "swap" and command.token.cancel_intro:
             name = f"{command.token.target_slot}!"
         parts.append(name)
-    return " ".join(parts)
+    return f"@{initial_slot} " + " ".join(parts)

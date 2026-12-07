@@ -33,10 +33,11 @@ def _parser():
     rotation = commands.add_parser("rotation", help="预处理或结算木桩排轴")
     _team_arguments(rotation)
     rotation.add_argument("--script", required=True)
+    rotation.add_argument("--initial-slot", type=int, choices=(1, 2, 3), default=1, help="脚本未指定 @N 时的初始槽位")
     rotation.add_argument("--format", choices=("text", "json"), default="text")
     rotation.add_argument("--insert-f", type=int, action="append", default=[], metavar="STEP",
                           help="在指定原始步位后插入合击 f（可重复指定）")
-    rotation.add_argument("--auto-skills", choices=("AUTO_CD", "OFF", "MANUAL"), default="AUTO_CD")
+    rotation.add_argument("--auto-skills", choices=("AUTO_CD", "OFF"), default="AUTO_CD")
     rotation.add_argument("--timing", choices=("timed", "step"), default="timed")
     rotation.add_argument("--no-kibo-dmg", action="store_true", help="总伤不计奇波自身伤害")
     rotation_mode = rotation.add_mutually_exclusive_group()

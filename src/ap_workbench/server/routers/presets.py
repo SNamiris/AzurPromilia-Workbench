@@ -20,7 +20,7 @@ def list_presets(kind: PresetKind, state: State):
 
 @router.get("/{kind}/{name:path}", response_model=PresetResponse, responses=NOT_FOUND)
 def get_preset(kind: PresetKind, name: str, state: State):
-    document = state.presets.read(kind, name)
+    document = state.presets.read(kind, name, state.require_registry)
     if kind == "globals":
         validate_global_ids(document.config, state.require_registry()["globals"])
     return document

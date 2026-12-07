@@ -1,18 +1,20 @@
-"""Wire models shared by the four preset collections."""
+"""Wire models shared by the preset collections."""
 
 from datetime import datetime
 from typing import Annotated, Generic, Literal, TypeVar
 
 from pydantic import BeforeValidator, Field, SkipValidation
 
+from ap_workbench.domain.combat import CritMode, EnemyPoiseProfile
 from ap_workbench.domain.common import Model
+from ap_workbench.domain.rotation import KiboAutoSkillMode, RotationConfig, SlotCount, TimingMode
 from ap_workbench.domain.team import GlobalBonusConfig, HeroPresetConfig, IconographyMode, KiboBuildConfig, TeamBuildConfig
 
 from .common import CrownAptitude
 
-PresetKind = Literal["teams", "heroes", "kibos", "globals"]
+PresetKind = Literal["teams", "heroes", "kibos", "globals", "rotations"]
 PresetSource = Literal["builtin", "user"]
-PresetConfig = TeamBuildConfig | HeroPresetConfig | KiboBuildConfig | GlobalBonusConfig
+PresetConfig = TeamBuildConfig | HeroPresetConfig | KiboBuildConfig | GlobalBonusConfig | RotationConfig
 Config = TypeVar("Config", bound=Model)
 
 
@@ -56,9 +58,6 @@ class KiboPresetDocument(PresetDocument[KiboBuildConfig]):
 
 class GlobalPresetDocument(PresetDocument[GlobalBonusConfig]):
     pass
-
-
-PresetResponse = TeamPresetDocument | HeroPresetDocument | KiboPresetDocument | GlobalPresetDocument
 
 
 class PresetSummary(Model):
@@ -112,4 +111,29 @@ class GlobalPresetSummary(PresetSummary):
     custom_count: int
 
 
-PresetSummaryResponse = TeamPresetSummary | HeroPresetSummary | KiboPresetSummary | GlobalPresetSummary | PresetErrorSummary
+class RotationPresetSummary(PresetSummary):
+    slot_count: SlotCount
+    initial_slot: int
+    step_count: int
+    combo_count: int
+    has_combo: bool
+    enemy_id: int | None
+    enemy_name: str
+    enemy_type: Literal[1, 2, 3]
+    enemy_level: int
+    enemy_poise_profile: EnemyPoiseProfile
+    timing_mode: TimingMode
+    crit_mode: CritMode
+    kibo_auto_skill_mode: KiboAutoSkillMode
+    include_kibo_damage: bool
+    script_preview: str
+
+
+class RotationPresetDocument(PresetDocument[RotationConfig]):
+    summary: RotationPresetSummary
+
+
+PresetResponse = TeamPresetDocument | HeroPresetDocument | KiboPresetDocument | GlobalPresetDocument | RotationPresetDocument
+PresetSummaryResponse = (
+    TeamPresetSummary | HeroPresetSummary | KiboPresetSummary | GlobalPresetSummary | RotationPresetSummary | PresetErrorSummary
+)

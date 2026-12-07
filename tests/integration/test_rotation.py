@@ -7,6 +7,7 @@ from random import Random
 import pytest
 import yaml
 
+from ap_workbench.cli.main import main
 from ap_workbench.domain.combat import CombatantState, DamageSpec
 from ap_workbench.domain.common import Element
 from ap_workbench.domain.effects import TriggerSpec
@@ -57,15 +58,13 @@ def run(registry, script, build=None, **settings):
 
 
 def test_dsl_modes_comments_and_insertion_validation(registry):
-    parsed = validate_rotation("a1-6 a*12 z2 z*4 q qs1 qs2 w(.2) # 注释\n2 q r 1!")
+    parsed = validate_rotation("a1-6 a*12 z2 z*4 q w(.2) # 注释\n2 q r 1!")
     assert parsed["valid"]
     tokens = parsed["tokens"]
     assert [item["text"] for item in tokens if item["cancel_intro"]] == ["2", "1!"]
     assert next(token["seconds"] for token in tokens if token["kind"] == "wait") == 0.2
     assert [(token["text"], token["target_slot"], token["seconds"]) for token in tokens
             if token["kind"] == "kibo"] == [("q", 1, 0.01), ("q", 2, 0.01)]
-    assert [(token["text"], token["target_slot"]) for token in tokens
-            if token["kind"] == "kibo_small"] == [("qs1", 1), ("qs2", 1)]
     with pytest.raises(RotationValidationError):
         run(registry, "11")
     with pytest.raises(ValueError, match="原始轴"):
@@ -73,6 +72,40 @@ def test_dsl_modes_comments_and_insertion_validation(registry):
     result = run(registry, "a1-6 a*12 z*4 w(0.5)")
     assert [row.action for row in result.steps[:6]] == [f"a{i}" for i in range(1, 7)]
     assert len(result.steps) == 23
+
+
+def test_initial_slot_prefix_does_not_cast_swap_actions(registry):
+    party = team(109002, 112001, 101014)
+    reg = configure(registry, 109002, outro=action(0.5, hit(detached=True)))
+    reg = configure(reg, 101014, intro=action(0.5, hit(detached=True)))
+    direct = run(reg, "@3 e q r", party, initial_slot=2)
+    switched = run(reg, "@1 3 e q r", party)
+    legacy = run(reg, "3 e q r", party)
+    assert direct.steps[0].active_slot == 3 and direct.steps[0].action == "e"
+    assert switched == legacy
+    assert direct.summary.duration_sec < switched.summary.duration_sec
+    assert {event.action for event in switched.steps[0].parallel_events_settled} == {"intro", "outro"}
+    assert all(event.action not in {"intro", "outro"} for step in direct.steps for event in step.parallel_events_settled)
+    assert direct.expanded_script == "@3 e q r"
+    assert run(reg, direct.expanded_script, party) == direct
+
+
+@pytest.mark.parametrize(("team_size", "rotation_size"), [(2, 3), (3, 2)])
+def test_rotation_engine_enforces_preset_size(registry, team_size, rotation_size):
+    party = team(*(109002, 112001, 101014)[:team_size])
+    config = RotationConfig(script="@1 e", slot_count=rotation_size)
+    for rotate in (preprocess_rotation, simulate_rotation, compare_rotation_factors):
+        with pytest.raises(ValueError, match=f"该轴为 {rotation_size} 人轴，不能用于 {team_size} 人编队"):
+            rotate(party, config, registry)
+
+
+def test_rotation_cli_initial_slot_roundtrips(capsys):
+    command = ["rotation", "--example", "xiaer_break_6gold", "--format", "json", "--pass1-only"]
+    assert main([*command, "--script", "e q r", "--initial-slot", "3"]) == 0
+    result = capsys.readouterr().out
+    assert '"expanded_script": "@3 e q r"' in result
+    assert main([*command, "--script", "@3 e q r", "--initial-slot", "1"]) == 0
+    assert capsys.readouterr().out == result
 
 
 def test_combo_and_q_transitions(registry):
@@ -128,7 +161,7 @@ def test_q_cast_buff_applies_immediately(registry):
     assert first.steps[1].step_settlement.normal_dmg > second.steps[0].step_settlement.normal_dmg
 
 
-def test_kibo_scheduler_and_manual_passive_override(registry):
+def test_kibo_auto_scheduler_preserves_detached_hits_after_swap(registry):
     party = team(109002, 112001, kibo=500364)
     automatic = run(registry, "w(10)", party, kibo_auto_skill_mode="AUTO_CD")
     disabled = run(registry, "w(10)", party)
@@ -137,18 +170,13 @@ def test_kibo_scheduler_and_manual_passive_override(registry):
     assert events[0].t == pytest.approx(0.50 + 55 / 60)
     assert any(event.action == "qs1" and event.t == pytest.approx(5 + 55 / 60) for event in events)
     assert any(view.name == "层浪" and view.stacks > 1 for view in automatic.steps[0].active_hero_state.triggered_buffs)
-    manual = run(registry, "qs2 w(2)", party, kibo_auto_skill_mode="MANUAL",
-                 kibo_passive_overrides={1: {"层浪": 10}})
-    assert manual.steps[-1].kibo_state.passive_stacks["层浪"] == 10
-    assert any(event.type == "kibo_manual_hit" for event in manual.steps[-1].parallel_events_settled)
-    assert all(event.type != "kibo_auto_hit" for row in manual.steps for event in row.parallel_events_settled)
-    clipped = run(registry, "qs2 2! w(2)", party, kibo_auto_skill_mode="MANUAL")
-    uninterrupted = run(registry, "qs2 w(2.25)", party, kibo_auto_skill_mode="MANUAL")
-    clipped_hits = [event.t for row in clipped.steps for event in row.parallel_events_settled
-                    if event.type == "kibo_manual_hit"]
-    assert clipped_hits[0] == pytest.approx(55 / 60)
-    assert clipped_hits == pytest.approx([event.t for row in uninterrupted.steps for event in row.parallel_events_settled
-                                          if event.type == "kibo_manual_hit"])
+    swapped = run(registry, "w(3.75) 2! w(2)", party, kibo_auto_skill_mode="AUTO_CD")
+    sustained = run(registry, "w(6)", party, kibo_auto_skill_mode="AUTO_CD")
+    outgoing_hits = [event.t for row in swapped.steps[1:] for event in row.parallel_events_settled
+                     if event.type == "kibo_auto_hit" and event.action == "qs2" and event.slot == 1]
+    assert swapped.steps[1].active_slot == 2 and outgoing_hits
+    assert outgoing_hits == pytest.approx([event.t for event in sustained.steps[0].parallel_events_settled
+                                          if event.action == "qs2" and event.t >= 3.75])
     no_damage = run(registry, "w(10)", party, kibo_auto_skill_mode="AUTO_CD", include_kibo_damage=False)
     assert no_damage.summary.kibo_dmg == 0 and no_damage.steps[0].parallel_events_settled
     assert no_damage.steps[0].enemy_state.poise == automatic.steps[0].enemy_state.poise
@@ -277,14 +305,19 @@ def test_combo_stage_override_and_skipped_after_poise_gone(registry):
     second_f = double.steps[15]
     assert second_f.action == "f" and second_f.duration_reason == "f.skipped_broken"
     assert second_f.step_settlement.step_total_dmg == 0 and second_f.time_range[0] == second_f.time_range[1]
+    skipped_combo, = double.summary.break_summary.skipped_combos
+    assert (skipped_combo.step_index, skipped_combo.original_step, skipped_combo.reason) == (16, 14, "f.skipped_broken")
+    assert skipped_combo.message in second_f.events_log
 
     # 无架势杂兵与未达阈值的普通架势态同样跳过合击不计入计算
     no_poise = simulate_rotation(party, RotationConfig(script="3 e f", enemy={"enemy_type": 3}), registry)
     assert no_poise.steps[-1].duration_reason == "f.skipped_no_poise"
     assert no_poise.steps[-1].step_settlement.step_total_dmg == 0
+    assert no_poise.summary.break_summary.skipped_combos[0].reason == "f.skipped_no_poise"
     normal_poise = simulate_rotation(party, RotationConfig(script="3 e f"), registry)
     assert normal_poise.steps[-1].duration_reason == "f.skipped_normal"
     assert normal_poise.steps[-1].step_settlement.step_total_dmg == 0
+    assert normal_poise.summary.break_summary.skipped_combos[0].reason == "f.skipped_normal"
 
 
 def test_team_unique_gear_applies_once_and_timed_vs_step(registry):
