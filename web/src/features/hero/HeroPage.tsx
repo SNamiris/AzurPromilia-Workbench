@@ -219,7 +219,7 @@ function EquipmentSlot({ catalog, type, piece, result, update, stale }: {
   update: (piece?: PieceBuild) => void; stale: boolean;
 }) {
   const [set, setSet] = useState('')
-  const [rarity, setRarity] = useState('')
+  const [rarity, setRarity] = useState('4') // Catalog rarity 4 is displayed as 5★.
   const [entry, setEntry] = useState('')
   const equip = named(catalog.equips, piece?.equip_id)
   const items = catalog.equips.filter(item => item.type === type)
