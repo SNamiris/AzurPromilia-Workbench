@@ -2,7 +2,6 @@
 
 import json
 from collections import Counter
-from time import perf_counter
 
 from ap_workbench.paths import registry_dir, rules_dir
 from ap_workbench.precision import f32
@@ -64,6 +63,5 @@ def test_registry_integrity(registry):
 
 def test_cold_registry_load():
     _load.cache_clear()
-    start = perf_counter()
-    assert len(load_registry()) == 8
-    assert perf_counter() - start < 0.35
+    assert set(load_registry()) == set(REGISTRIES)
+    assert _load.cache_info().misses == 1

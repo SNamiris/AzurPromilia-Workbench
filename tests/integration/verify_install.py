@@ -74,7 +74,8 @@ def verify_profile(wheel, external, server):
     cli = bin_dir / ("ap-workbench.exe" if windows else "ap-workbench")
     env = {key: value for key, value in os.environ.items()
            if not key.startswith("APW_") and key not in {"PYTHONPATH", "PYTHONHOME"}}
-    env.update(PYTHONUTF8="1", LOCALAPPDATA=str(work / "user-data"), XDG_DATA_HOME=str(work / "user-data"))
+    user_data = work / "user-data"
+    env.update(PYTHONUTF8="1", LOCALAPPDATA=str(user_data), XDG_DATA_HOME=str(user_data))
 
     profile = "[server]" if server else ""
     subprocess.run([python, "-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir",
@@ -107,7 +108,7 @@ print(json.dumps({'builtin': str(builtin_presets_dir()), 'registry': str(registr
     assert environment in builtin_root.parents
     user_root = Path(paths["user"])
     assert paths["server"] == server
-    assert user_root.is_relative_to(work / "user-data") and not user_root.exists()
+    assert user_root.resolve().is_relative_to(user_data.resolve()) and not user_root.exists()
     if server:
         verify_service(cli, work, env)
         assert (user_root / "teams" / "installed-user.yaml").is_file()
