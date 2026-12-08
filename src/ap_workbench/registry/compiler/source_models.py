@@ -5,7 +5,7 @@ from typing import Any, Literal
 from pydantic import Field, model_validator
 
 from ...domain.common import CustomTarget, Element, Model, Profession, TargetScope, TriggerEvent
-from ..action_schema import ActionBlueprint, ActionName, HeroActions, KiboActions
+from ..action_schema import ActionBlueprint, ActionName, HeroActions, KiboActionBranches, KiboActions
 
 
 class HeroMeta(Model):
@@ -94,3 +94,8 @@ class HeroActionSource(HeroActions):
 
 class KiboActionSource(KiboActions):
     pet_id: int
+
+
+class KiboBranchSource(KiboActionBranches):
+    pet_ids: list[int] = Field(min_length=1)
+    base: ActionBlueprint

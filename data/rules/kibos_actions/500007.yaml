@@ -41,30 +41,34 @@ small_skills:
         tags: [qs1, fire]
         skill_ref: {skill_id: 501052, display_index: 0, share: 1.0}
         poise_mult: 0.01
-      - t: 0.74
+      - t: 0.685333333
         detached: true
+        launch_t: 0.183333333
         element: fire
-        skill_ref: &id001 {skill_id: 501052, display_index: 1}
-        poise_mult: 0.0343
         tags: [qs1, fire]
-      - t: 0.78
+        skill_ref: {skill_id: 501052, display_index: 1, share: 1.0}
+        poise_mult: 0.007
+      - t: 0.685333333
         detached: true
+        launch_t: 0.183333333
         element: fire
-        skill_ref: *id001
-        poise_mult: 0.0343
         tags: [qs1, fire]
-      - t: 0.87
+        skill_ref: {skill_id: 501052, display_index: 1, share: 1.0}
+        poise_mult: 0.007
+      - t: 0.834333333
         detached: true
+        launch_t: 0.333333333
         element: fire
-        skill_ref: *id001
-        poise_mult: 0.0343
         tags: [qs1, fire]
-      - t: 0.91
+        skill_ref: {skill_id: 501052, display_index: 1, share: 1.0}
+        poise_mult: 0.007
+      - t: 0.834333333
         detached: true
+        launch_t: 0.333333333
         element: fire
-        skill_ref: *id001
-        poise_mult: 0.0343
         tags: [qs1, fire]
+        skill_ref: {skill_id: 501052, display_index: 1, share: 1.0}
+        poise_mult: 0.007
   - skill_id: 501065
     full_duration: 1.333333333
     hits:

@@ -28,11 +28,13 @@ def test_registry_integrity(registry):
                 assert envelope.source_hashes[source] == sha256(rules_dir() / source.removeprefix("yaml/"))
         if name == "actions":
             assert "yaml/common_actions.yaml" in envelope.source_hashes
+            assert "yaml/kibo_action_branches.yaml" in envelope.source_hashes
             assert sum(source.startswith("yaml/heroes_actions/") for source in envelope.source_hashes) == 22
             assert sum(source.startswith("yaml/kibos_actions/") for source in envelope.source_hashes) == 221
     assert set(REGISTRIES) == set(registry)
     actions = registry["actions"]
     assert len(actions["kibos"]) == 221
+    assert sum(len(kibo.get("branches", {})) for kibo in actions["kibos"].values()) == 18
     traveler_f, traveler_m = (actions["heroes"][key] for key in ("199001", "199002"))
     assert traveler_f["actions"].keys() == traveler_m["actions"].keys()
     assert traveler_f["transitions"] == traveler_m["transitions"]
@@ -54,7 +56,7 @@ def test_registry_integrity(registry):
     kibo = registry["kibos"]
     assert len(kibo["factors"]) == 234
     assert all(f["classification"] != "descriptive" for f in kibo["factors"].values())
-    assert len(kibo["intrinsic_skills"]) == 242
+    assert len(kibo["intrinsic_skills"]) == 239
     assert sum(map(len, kibo["starsoul"].values())) == 126
     assert Counter(r["talentDnaType"] for r in kibo["factors"].values()) == {1: 96, 2: 138}
     assert kibo["factors"]["531019"]["gradeScore"] == -42

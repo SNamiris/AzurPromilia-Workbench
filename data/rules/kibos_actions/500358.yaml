@@ -33,34 +33,13 @@ small_skills:
   - skill_id: 504053
     full_duration: 4.066666667
     hits:
-      - t: 0.45
-        detached: true
-        element: wind
-        scaling_stat: atk
-        skill_ref: &id001 {skill_id: 504053, display_index: 0}
-        tags: &id002 [qs1, wind]
-        poise_mult: 0.0375
-      - t: 0.72
-        detached: true
-        element: wind
-        scaling_stat: atk
-        skill_ref: *id001
-        tags: *id002
-        poise_mult: 0.0375
-      - t: 0.99
-        detached: true
-        element: wind
-        scaling_stat: atk
-        skill_ref: *id001
-        tags: *id002
-        poise_mult: 0.0375
       - t: 1.133333333
         detached: true
         launch_t: 0.833333333
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 1.266333333
         detached: true
@@ -68,7 +47,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 1.399333333
         detached: true
@@ -76,7 +55,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 1.583333333
         detached: true
@@ -84,7 +63,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 1.716333333
         detached: true
@@ -92,7 +71,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 1.849333333
         detached: true
@@ -100,7 +79,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 2.033333333
         detached: true
@@ -108,7 +87,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 2.166333333
         detached: true
@@ -116,7 +95,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 2.299333333
         detached: true
@@ -124,7 +103,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 2.483333333
         detached: true
@@ -132,7 +111,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 2.616333333
         detached: true
@@ -140,7 +119,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 2.749333333
         detached: true
@@ -148,7 +127,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 2.933333333
         detached: true
@@ -156,7 +135,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 3.066333333
         detached: true
@@ -164,7 +143,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 3.199333333
         detached: true
@@ -172,7 +151,7 @@ small_skills:
         element: wind
         scaling_stat: atk
         tags: [qs1, wind]
-        skill_ref: {skill_id: 504053, display_index: 1, share: 0.2}
+        skill_ref: {skill_id: 504053, display_index: 0, share: 1.0}
         poise_mult: 0.003
       - t: 4.166666667
         detached: true

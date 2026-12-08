@@ -2029,33 +2029,7 @@ intrinsic_skills:
         notes: "搭档拾取医疗包后每秒治疗一次，持续5秒，医疗包存在10秒。木桩无拾取交互，动作蓝图近似治疗时序。"
         conversions:
           - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500606011}, target_owner: partner, target_stat: heal, target_stage: special}
-  50060901: # 青华幼狐·桃华灵焰，缘参数缺行，各级取显示的每层0.3%
-    triggers:
-      - event: on_cast
-        condition: {action: q, stacks_by_action: {q: 3}}
-        effects: [{channel: "elem_dmg_up:1", value: 0.003, duration: 16, target: team, stacks: 9, unique: kibo_skill_520174_yuan}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "命中后叠加三层缘，同一次特技只赋予一次，活动规则在施放时结算。缘聚生效后追加2团灵狐火焰，当前规则无法根据缘层数派发伤害。"
-  50061001: # 涂山小玉／绮华灵狐·绮芳缘火，缘参数缺行，各级取显示的每层0.3%
-    triggers:
-      - event: on_cast
-        condition: {action: q, stacks_by_action: {q: 3}}
-        effects: [{channel: "elem_dmg_up:1", value: 0.003, duration: 16, target: team, stacks: 9, unique: kibo_skill_520174_yuan}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "命中后叠加三层缘，同一次特技只赋予一次，活动规则在施放时结算。缘聚生效后追加2团灵狐火焰和1团强化灵狐火焰，当前规则无法根据缘层数派发伤害。"
-  50061101: # 梦华九尾·绯霞炽炎，缘参数缺行，各级取显示的每层0.3%
-    triggers:
-      - event: on_cast
-        condition: {action: q, stacks_by_action: {q: 3}}
-        effects: [{channel: "elem_dmg_up:1", value: 0.003, duration: 16, target: team, stacks: 9, unique: kibo_skill_520174_yuan}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "命中后叠加三层缘，同一次特技只赋予一次，活动规则在施放时结算。缘聚生效后追加3团强化灵狐火焰，当前规则无法根据缘层数派发伤害。"
+  # 50060901、50061001、50061101 的缘叠层和派生段由 kibo_action_branches.yaml 按动作帧结算。
   50071401: # 蓝角刺·蓝角旋转
     triggers:
       - event: on_hit

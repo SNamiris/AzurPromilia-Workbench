@@ -22,6 +22,13 @@ class SkillRef(Model):
     display_index: int = Field(default=0, ge=0)
     share: Nonnegative = 1.0
     level_shares: dict[Annotated[int, Field(ge=1)], Nonnegative] = Field(default_factory=dict)
+    element_id: int | None = Field(default=None, gt=0, exclude_if=lambda value: value is None)
+
+    @model_validator(mode="after")
+    def validate_ratio_source(self):
+        if self.element_id is not None and (self.display_index or self.share != 1 or self.level_shares):
+            raise ValueError("实表元素倍率不能同时配置显示倍率分配")
+        return self
 
 
 class SkillRole(Model):
@@ -64,6 +71,7 @@ class ActionBuffOp(Model):
     at: Literal["cast", "hit_start", "hit_last", "end"]
     condition: Condition = None
     buff: BuffSpec | None = None
+    buff_amount: int = Field(default=1, ge=1, exclude_if=lambda value: value == 1)
     buff_value_ref: SkillRef | None = Field(default=None, exclude_if=lambda ref: ref is None)
     defer_until: Literal["break"] | None = Field(default=None, exclude_if=lambda value: value is None)
     window_sec: Positive | None = Field(default=None, exclude_if=lambda value: value is None)
@@ -88,6 +96,8 @@ class ActionBuffOp(Model):
             raise ValueError("Buff 操作须指定一个增益、转化或状态动作")
         if self.buff is None and (self.buff_value_ref is not None or self.hero_grade_stack_caps):
             raise ValueError("技能倍率及弦数叠层上限须用于增益")
+        if self.buff_amount != 1 and (self.buff is None or self.defer_until):
+            raise ValueError("批量叠层须用于即时增益")
         if (self.defer_until and self.buff is None) or (self.window_sec is not None and not self.defer_until):
             raise ValueError("延迟操作须指定增益和触发事件，监听时长可选")
         return self
@@ -182,10 +192,37 @@ class HeroActions(Model):
     state_actions: dict[str, dict[ActionName, ActionBlueprint]] = Field(default_factory=dict)
     transitions: list[TransitionOverride] = Field(default_factory=list)
 
+
+class KiboCastVariant(Model):
+    every: int | None = Field(default=None, ge=2, exclude_if=lambda value: value is None)
+    buff_stacks: dict[str, Annotated[int, Field(ge=1)]] = Field(
+        default_factory=dict, exclude_if=lambda value: not value,
+    )
+    additive: bool = Field(default=False, exclude_if=lambda value: not value)
+    action: ActionBlueprint
+
+    @model_validator(mode="after")
+    def validate_trigger(self):
+        if (self.every is None) == (not self.buff_stacks):
+            raise ValueError("奇波派生动作须指定一个触发条件")
+        return self
+
+
+class KiboHitFollowup(Model):
+    hit_index: int = Field(ge=0)
+    action: ActionBlueprint
+
+
+class KiboActionBranches(Model):
+    variants: list[KiboCastVariant] = Field(default_factory=list, exclude_if=lambda value: not value)
+    on_hit: KiboHitFollowup | None = Field(default=None, exclude_if=lambda value: value is None)
+
+
 class KiboActions(Model):
     q: ActionBlueprint
     small_skills: list[ActionBlueprint] = Field(min_length=1, max_length=2)
     break_skill: ActionBlueprint
+    branches: dict[int, KiboActionBranches] = Field(default_factory=dict, exclude_if=lambda value: not value)
 
 class KiboFallbackActions(Model):
     q: ActionBlueprint | None

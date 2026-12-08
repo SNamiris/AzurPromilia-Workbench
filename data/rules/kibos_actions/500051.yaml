@@ -33,13 +33,14 @@ small_skills:
   - skill_id: 506061
     full_duration: 1.6
     hits:
-      - t: 0.42
-        detached: true
-        element: earth
-        skill_ref: {skill_id: 506061, display_index: 0}
-        poise_mult: 0.12
-        tags: [qs1, earth]
       - t: 0.683333333
+        detached: true
+        launch_t: 0.683333333
+        element: earth
+        tags: [qs1, earth]
+        skill_ref: {skill_id: 506061, display_index: 0, share: 1.0}
+        poise_mult: 0.009
+      - t: 1.883333333
         detached: true
         launch_t: 0.683333333
         element: earth

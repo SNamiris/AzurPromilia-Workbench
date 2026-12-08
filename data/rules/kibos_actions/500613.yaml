@@ -17,43 +17,36 @@ q:
       element: thunder
       scaling_stat: atk
       tags: [q, thunder]
-      skill_ref: {skill_id: 50023101, display_index: 0, share: 1.0}
+      skill_ref: {skill_id: 50023101, display_index: 1, share: 0.2}
       poise_mult: 0.202
-    - t: 0.54
+    - t: 0.616666667
       detached: true
       element: thunder
       scaling_stat: atk
-      skill_ref: &id001 {skill_id: 50023101, display_index: 1, share: 0.2}
-      tags: &id002 [q, thunder]
-      poise_mult: 0.1
-    - t: 0.72
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50023101, display_index: 1, share: 0.2}
+      poise_mult: 0.202
+    - t: 0.816666667
       detached: true
       element: thunder
       scaling_stat: atk
-      skill_ref: *id001
-      tags: *id002
-      poise_mult: 0.1
-    - t: 0.9
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50023101, display_index: 1, share: 0.2}
+      poise_mult: 0.202
+    - t: 1.016666667
       detached: true
       element: thunder
       scaling_stat: atk
-      skill_ref: *id001
-      tags: *id002
-      poise_mult: 0.1
-    - t: 1.08
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50023101, display_index: 1, share: 0.2}
+      poise_mult: 0.202
+    - t: 1.216666667
       detached: true
       element: thunder
       scaling_stat: atk
-      skill_ref: *id001
-      tags: *id002
-      poise_mult: 0.1
-    - t: 1.26
-      detached: true
-      element: thunder
-      scaling_stat: atk
-      skill_ref: *id001
-      tags: *id002
-      poise_mult: 0.1
+      tags: [q, thunder]
+      skill_ref: {skill_id: 50023101, display_index: 1, share: 0.2}
+      poise_mult: 0.202
 small_skills:
   - skill_id: 507002
     full_duration: 1.166666667

@@ -57,6 +57,57 @@ def run(registry, script, build=None, **settings):
     return simulate_rotation(build or team(109002), RotationConfig(script=script, **settings), registry)
 
 
+@pytest.mark.parametrize(("pet_id", "slot", "counts"), [
+    (500115, 1, [3, 3, 5, 3, 3, 5]),
+    (500045, 2, [8, 8, 8, 8, 4, 8]),
+    (500125, 2, [9, 9, 9, 9, 5, 9]),
+    (500175, 1, [8, 8, 8, 8, 8, 13, 8]),
+    (500313, 1, [4, 4, 4, 4, 4, 4, 10, 4]),
+    (500320, 1, [3, 3, 3, 9, 3]),
+    (500220, 2, [4, 4, 13, 4, 4, 24, 4]),
+])
+def test_kibo_cast_phases_repeat_with_the_skill(registry, pet_id, slot, counts):
+    build = team(109002, kibo=pet_id)
+    config = RotationConfig(script="w(0)", kibo_auto_skill_mode="OFF")
+    timeline = _Timeline(build, config, registry, build_team(build, registry), damage=True)
+    unit = (1, True)
+    bp = timeline.actors[unit].actions["small_skills"][slot - 1]
+    for expected in counts:
+        timeline.parallel.clear()
+        timeline._cast_kibo(unit, bp, f"qs{slot}", "kibo_auto_hit")
+        timeline._advance(timeline.t + 5)
+        assert len(timeline.parallel) == expected
+        assert all(event.dmg > 0 for event in timeline.parallel)
+
+
+@pytest.mark.parametrize(("pet_id", "regular", "enhanced"), [
+    (500609, 1, 3), (500610, 3, 7), (500640, 3, 7), (500611, 9, 12),
+])
+def test_fox_selects_phase_from_existing_yuan_and_respects_expiration(registry, pet_id, regular, enhanced):
+    unit = team(109002, kibo=pet_id)
+    result = run(registry, "q w(6.1) q w(6.1) q w(6.1) q w(6.1) w(16) q w(6.1)", unit)
+    q_hits = [
+        sum(event.type == "kibo_hit" and event.dmg > 0 for event in step.parallel_events_settled)
+        for step in result.steps if step.action.startswith("w(")
+    ]
+    assert q_hits == [regular, regular, regular, enhanced, 0, regular]
+
+
+def test_armor_charge_followup_starts_after_the_hit_and_replaces_the_pending_phase(registry):
+    armor = team(109002, kibo=500137)
+    result = run(registry, "q w(4)", armor).steps[-1]
+    hits = [event.t for event in result.parallel_events_settled if event.type == "kibo_hit" and event.dmg > 0]
+    assert hits == pytest.approx([frame / 60 for frame in [62, 76, 80, 84, 178, 190, 202, 216, 220, 227, 234]])
+    assert result.team_marks_after["earth"] == 1
+
+    actions = deepcopy(registry["actions"])
+    actions["kibos"]["500137"]["q"]["hits"][0]["condition"] = "missed_charge_test"
+    result = run({**registry, "actions": actions}, "q w(4)", armor).steps[-1]
+    hits = [event.t for event in result.parallel_events_settled if event.type == "kibo_hit" and event.dmg > 0]
+    assert hits == pytest.approx([frame / 60 for frame in [126, 130, 134]])
+    assert result.team_marks_after["earth"] == 0
+
+
 def test_dsl_modes_comments_and_insertion_validation(registry):
     parsed = validate_rotation("a1-6 a*12 z2 z*4 q w(.2) # 注释\n2 q r 1!")
     assert parsed["valid"]

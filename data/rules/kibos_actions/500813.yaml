@@ -119,27 +119,6 @@ small_skills:
   - skill_id: 501023
     full_duration: 2.116666667
     hits:
-      - t: 0.61
-        detached: true
-        element: fire
-        scaling_stat: atk
-        skill_ref: &id001 {skill_id: 501023, display_index: 1}
-        tags: &id002 [qs1, fire]
-        poise_mult: 0.06
-      - t: 0.71
-        detached: true
-        element: fire
-        scaling_stat: atk
-        skill_ref: *id001
-        tags: *id002
-        poise_mult: 0.06
-      - t: 0.81
-        detached: true
-        element: fire
-        scaling_stat: atk
-        skill_ref: *id001
-        tags: *id002
-        poise_mult: 0.06
       - t: 0.834333333
         detached: true
         launch_t: 0.833333333
@@ -148,13 +127,102 @@ small_skills:
         tags: [qs1, fire]
         skill_ref: {skill_id: 501023, display_index: 0, share: 1.0}
         poise_mult: 0.01
-      - t: 0.91
+      - t: 0.884333333
         detached: true
+        launch_t: 0.833333333
         element: fire
         scaling_stat: atk
-        skill_ref: *id001
-        tags: *id002
-        poise_mult: 0.06
+        tags: [qs1, fire]
+        skill_ref:
+          skill_id: 501023
+          display_index: 1
+          share: 0.6257309941520468
+          level_shares: {2: 0.624390243902439, 3: 0.625, 4: 0.6254071661237784, 5: 0.624633431085044}
+        poise_mult: 0.007
+      - t: 0.944333333
+        detached: true
+        launch_t: 0.833333333
+        element: fire
+        scaling_stat: atk
+        tags: [qs1, fire]
+        skill_ref:
+          skill_id: 501023
+          display_index: 1
+          share: 0.6257309941520468
+          level_shares: {2: 0.624390243902439, 3: 0.625, 4: 0.6254071661237784, 5: 0.624633431085044}
+        poise_mult: 0.007
+      - t: 0.984333333
+        detached: true
+        launch_t: 0.833333333
+        element: fire
+        scaling_stat: atk
+        tags: [qs1, fire]
+        skill_ref:
+          skill_id: 501023
+          display_index: 1
+          share: 0.3742690058479532
+          level_shares: {2: 0.375609756097561, 3: 0.375, 4: 0.3745928338762215, 5: 0.375366568914956}
+        poise_mult: 0.004
+      - t: 1.004333333
+        detached: true
+        launch_t: 0.833333333
+        element: fire
+        scaling_stat: atk
+        tags: [qs1, fire]
+        skill_ref:
+          skill_id: 501023
+          display_index: 1
+          share: 0.6257309941520468
+          level_shares: {2: 0.624390243902439, 3: 0.625, 4: 0.6254071661237784, 5: 0.624633431085044}
+        poise_mult: 0.007
+      - t: 1.044333333
+        detached: true
+        launch_t: 0.833333333
+        element: fire
+        scaling_stat: atk
+        tags: [qs1, fire]
+        skill_ref:
+          skill_id: 501023
+          display_index: 1
+          share: 0.3742690058479532
+          level_shares: {2: 0.375609756097561, 3: 0.375, 4: 0.3745928338762215, 5: 0.375366568914956}
+        poise_mult: 0.004
+      - t: 1.064333333
+        detached: true
+        launch_t: 0.833333333
+        element: fire
+        scaling_stat: atk
+        tags: [qs1, fire]
+        skill_ref:
+          skill_id: 501023
+          display_index: 1
+          share: 0.6257309941520468
+          level_shares: {2: 0.624390243902439, 3: 0.625, 4: 0.6254071661237784, 5: 0.624633431085044}
+        poise_mult: 0.007
+      - t: 1.104333333
+        detached: true
+        launch_t: 0.833333333
+        element: fire
+        scaling_stat: atk
+        tags: [qs1, fire]
+        skill_ref:
+          skill_id: 501023
+          display_index: 1
+          share: 0.3742690058479532
+          level_shares: {2: 0.375609756097561, 3: 0.375, 4: 0.3745928338762215, 5: 0.375366568914956}
+        poise_mult: 0.004
+      - t: 1.164333333
+        detached: true
+        launch_t: 0.833333333
+        element: fire
+        scaling_stat: atk
+        tags: [qs1, fire]
+        skill_ref:
+          skill_id: 501023
+          display_index: 1
+          share: 0.3742690058479532
+          level_shares: {2: 0.375609756097561, 3: 0.375, 4: 0.3745928338762215, 5: 0.375366568914956}
+        poise_mult: 0.004
   - skill_id: 506031
     full_duration: 1.6
     hits:

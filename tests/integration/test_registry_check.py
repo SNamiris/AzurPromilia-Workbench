@@ -11,7 +11,7 @@ def test_check_registry_cli(tmp_path):
     result = subprocess.run([sys.executable, "-X", "utf8", str(CHECK)], cwd=tmp_path,
                             encoding="utf-8", capture_output=True)
     assert result.returncode == 0, result.stderr
-    assert "8 份注册表与 249 份 YAML 规则" in result.stdout
+    assert "8 份注册表与 250 份 YAML 规则" in result.stdout
 
 
 def test_check_registry_detects_changed_rule_bytes(tmp_path):

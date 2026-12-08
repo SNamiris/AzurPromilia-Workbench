@@ -3,128 +3,143 @@ pet_id: 500537
 # 50053701 p[0], 60 fps, max_frames=830, timestop_frames=99
 q:
   skill_id: 50053701
-  full_duration: 13.833333333
+  full_duration: 12.183333333
   hits:
-    - t: 0.5
+    - t: 0.883333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: &id001 [q, light]
-    - t: 1.0
+    - t: 1.383333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 1.5
+    - t: 1.883333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 2.0
+    - t: 2.383333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 2.5
+    - t: 2.883333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 3.0
+    - t: 3.383333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 3.5
+    - t: 3.883333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 4.0
+    - t: 4.383333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 4.5
+    - t: 4.883333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 5.0
+    - t: 5.383333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 5.5
+    - t: 5.883333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 6.0
+    - t: 6.383333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 6.5
+    - t: 6.883333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 7.0
+    - t: 7.383333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 7.5
+    - t: 7.883333333
       detached: true
+      launch_t: 0.383333333
       element: light
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, light]
+      mult: 0
       poise_mult: 0
-      tags: *id001
 small_skills:
   - skill_id: 508003
     full_duration: 2.316666667

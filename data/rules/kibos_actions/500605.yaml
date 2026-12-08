@@ -5,30 +5,30 @@ q:
   skill_id: 50060502
   full_duration: 5.05
   hits:
-    - t: 0.48
+    - t: 0.0
       detached: true
       element: wind
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, wind]
+      mult: 0
       poise_mult: 0
-      tags: &id001 [q, wind]
-    - t: 1.03
+    - t: 1.1
       detached: true
       element: wind
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, wind]
+      mult: 0
       poise_mult: 0
-      tags: *id001
-    - t: 1.58
+    - t: 2.2
       detached: true
       element: wind
       scaling_stat: max_hp
-      mult: 0
       heal: true
+      tags: [q, wind]
+      mult: 0
       poise_mult: 0
-      tags: *id001
 small_skills:
   - skill_id: 504012
     full_duration: 0.833333333

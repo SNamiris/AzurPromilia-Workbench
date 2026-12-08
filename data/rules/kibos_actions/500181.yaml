@@ -161,31 +161,7 @@ small_skills:
         tags: [qs1, dark, dot]
         skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
         poise_mult: 0.002
-      - t: 1.766666667
-        detached: true
-        launch_t: 0.666666667
-        element: dark
-        scaling_stat: atk
-        tags: [qs1, dark, dot]
-        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
-        poise_mult: 0.002
       - t: 2.766666667
-        detached: true
-        launch_t: 0.666666667
-        element: dark
-        scaling_stat: atk
-        tags: [qs1, dark, dot]
-        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
-        poise_mult: 0.002
-      - t: 2.766666667
-        detached: true
-        launch_t: 0.666666667
-        element: dark
-        scaling_stat: atk
-        tags: [qs1, dark, dot]
-        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
-        poise_mult: 0.002
-      - t: 3.766666667
         detached: true
         launch_t: 0.666666667
         element: dark
@@ -209,14 +185,6 @@ small_skills:
         tags: [qs1, dark, dot]
         skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
         poise_mult: 0.002
-      - t: 4.766666667
-        detached: true
-        launch_t: 0.666666667
-        element: dark
-        scaling_stat: atk
-        tags: [qs1, dark, dot]
-        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
-        poise_mult: 0.002
       - t: 5.766666667
         detached: true
         launch_t: 0.666666667
@@ -225,21 +193,14 @@ small_skills:
         tags: [qs1, dark, dot]
         skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
         poise_mult: 0.002
-      - t: 5.766666667
+      - t: 6.766666667
         detached: true
         launch_t: 0.666666667
         element: dark
         scaling_stat: atk
         tags: [qs1, dark, dot]
-        skill_ref: {skill_id: 509017, display_index: 1, share: 1.0}
-        poise_mult: 0.002
-      - t: 6.68
-        detached: true
-        element: dark
-        scaling_stat: atk
-        skill_ref: {skill_id: 509017, display_index: 2}
-        poise_mult: 0
-        tags: [qs1, dark, dot]
+        skill_ref: {skill_id: 509017, display_index: 2, share: 1.0}
+        poise_mult: 0.003
   - skill_id: 509005
     full_duration: 2.15
     hits:

@@ -1,0 +1,433 @@
+# 3292500 客户端技能时序与技能文案。投射物落点按单目标首个可用接触估算。
+
+# 第 3 次替换为 p[1]。爆裂以投射物首个可命中时点估算。
+503122:
+  pet_ids: [500115, 500116]
+  base:
+    full_duration: 0.833333333
+    hits:
+    - {t: 0.483333333, element: ice, detached: true, launch_t: 0.483333333, skill_ref: {skill_id: 503122, element_id: 50312202},
+      poise_mult: 0.003}
+    - {t: 0.583333333, element: ice, detached: true, launch_t: 0.583333333, skill_ref: {skill_id: 503122, element_id: 50312202},
+      poise_mult: 0.003}
+    - {t: 0.683333333, element: ice, detached: true, launch_t: 0.683333333, skill_ref: {skill_id: 503122, element_id: 50312202},
+      poise_mult: 0.003}
+  variants:
+  - every: 3
+    action:
+      full_duration: 0.833333333
+      hits:
+      - {t: 0.933333333, element: ice, detached: true, launch_t: 0.433333333, skill_ref: {skill_id: 503122, element_id: 50312203},
+        poise_mult: 0.01}
+      - {t: 1.383333333, element: ice, detached: true, launch_t: 0.433333333, skill_ref: {skill_id: 503122, element_id: 50312204},
+        poise_mult: 0.003}
+      - {t: 1.533333333, element: ice, detached: true, launch_t: 0.433333333, skill_ref: {skill_id: 503122, element_id: 50312204},
+        poise_mult: 0.003}
+      - {t: 1.683333333, element: ice, detached: true, launch_t: 0.433333333, skill_ref: {skill_id: 503122, element_id: 50312204},
+        poise_mult: 0.003}
+      - {t: 1.833333333, element: ice, detached: true, launch_t: 0.433333333, skill_ref: {skill_id: 503122, element_id: 50312204},
+        poise_mult: 0.003}
+
+# 第 5 次替换为 p[1]。常态取面板上限 8 击的最早碰撞点。
+504062:
+  pet_ids: [500045, 500124]
+  base:
+    full_duration: 1.333333333
+    hits:
+    - {t: 0.166666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406204},
+      poise_mult: 0.003}
+    - {t: 0.166666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406204},
+      poise_mult: 0.003}
+    - {t: 0.332666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406204},
+      poise_mult: 0.003}
+    - {t: 0.332666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406204},
+      poise_mult: 0.003}
+    - {t: 0.498666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406204},
+      poise_mult: 0.003}
+    - {t: 0.498666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406204},
+      poise_mult: 0.003}
+    - {t: 0.664666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406204},
+      poise_mult: 0.003}
+    - {t: 0.664666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406204},
+      poise_mult: 0.003}
+  variants:
+  - every: 5
+    action:
+      full_duration: 1.333333333
+      hits:
+      - {t: 0.166666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406205},
+        poise_mult: 0.016}
+      - {t: 0.299666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406205},
+        poise_mult: 0.016}
+      - {t: 0.432666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406205},
+        poise_mult: 0.016}
+      - {t: 0.565666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504062, element_id: 50406205},
+        poise_mult: 0.016}
+
+# 第 5 次替换为 p[1]。常态取面板上限 9 击的最早碰撞点。
+504063:
+  pet_ids: [500125]
+  base:
+    full_duration: 1.333333333
+    hits:
+    - {t: 0.166666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406305},
+      poise_mult: 0.005}
+    - {t: 0.166666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406305},
+      poise_mult: 0.005}
+    - {t: 0.166666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406305},
+      poise_mult: 0.005}
+    - {t: 0.332666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406305},
+      poise_mult: 0.005}
+    - {t: 0.332666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406305},
+      poise_mult: 0.005}
+    - {t: 0.332666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406305},
+      poise_mult: 0.005}
+    - {t: 0.498666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406305},
+      poise_mult: 0.005}
+    - {t: 0.498666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406305},
+      poise_mult: 0.005}
+    - {t: 0.498666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406305},
+      poise_mult: 0.005}
+  variants:
+  - every: 5
+    action:
+      full_duration: 1.333333333
+      hits:
+      - {t: 0.166666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406306},
+        poise_mult: 0.019}
+      - {t: 0.266666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406306},
+        poise_mult: 0.019}
+      - {t: 0.366666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406306},
+        poise_mult: 0.019}
+      - {t: 0.466666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406306},
+        poise_mult: 0.019}
+      - {t: 0.566666667, element: wind, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 504063, element_id: 50406306},
+        poise_mult: 0.019}
+
+# 第 6 次替换为 p[6]。环射只用环阵配置。大雷球取已配置的一次注入。
+507082:
+  pet_ids: [500175, 500249, 500819]
+  base:
+    full_duration: 1.0
+    hits:
+    - {t: 0.166666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+      poise_mult: 0.004}
+    - {t: 0.166666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+      poise_mult: 0.004}
+    - {t: 0.166666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+      poise_mult: 0.004}
+    - {t: 0.166666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+      poise_mult: 0.004}
+    - {t: 0.316666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+      poise_mult: 0.004}
+    - {t: 0.316666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+      poise_mult: 0.004}
+    - {t: 0.316666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+      poise_mult: 0.004}
+    - {t: 0.316666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+      poise_mult: 0.004}
+  variants:
+  - every: 6
+    action:
+      full_duration: 1.0
+      hits:
+      - {t: 0.166666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.266666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.266666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.266666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.296666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.296666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.296666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.326666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.326666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.326666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.356666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.356666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+      - {t: 0.356666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
+        poise_mult: 0.004}
+
+# 第 7 次替换为 p[1]。12 个路径候选取文案 10 道的最早发射时点。
+508029:
+  pet_ids: [500313, 500366, 500755]
+  base:
+    full_duration: 1.0
+    hits:
+    - {t: 0.166666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802901},
+      poise_mult: 0.009}
+    - {t: 0.266666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802901},
+      poise_mult: 0.009}
+    - {t: 0.466666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802901},
+      poise_mult: 0.009}
+    - {t: 0.466666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802901},
+      poise_mult: 0.009}
+  variants:
+  - every: 7
+    action:
+      full_duration: 1.0
+      hits:
+      - {t: 2.616666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
+      - {t: 2.616666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
+      - {t: 3.016666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
+      - {t: 3.016666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
+      - {t: 3.416666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
+      - {t: 3.416666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
+      - {t: 3.616666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
+      - {t: 3.816666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
+      - {t: 3.916666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
+      - {t: 4.216666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
+
+# 第 4 次追加 p[1]。509002142 的元素体缺失，当前仅结算有元素体的轨道。
+509021:
+  pet_ids: [500320]
+  base:
+    full_duration: 0.833333333
+    hits:
+    - {t: 0.1, element: dark, detached: true, launch_t: 0.1, skill_ref: {skill_id: 509021, element_id: 50902102}, poise_mult: 0.009}
+    - {t: 0.3, element: dark, detached: true, launch_t: 0.1, skill_ref: {skill_id: 509021, element_id: 50902102}, poise_mult: 0.009}
+    - {t: 0.5, element: dark, detached: true, launch_t: 0.1, skill_ref: {skill_id: 509021, element_id: 50902102}, poise_mult: 0.009}
+  variants:
+  - every: 4
+    additive: true
+    action:
+      full_duration: 1.183333333
+      hits:
+      - {t: 0.6, element: dark, detached: true, launch_t: 0.6, skill_ref: {skill_id: 509021, element_id: 50902103}, poise_mult: 0.009}
+      - {t: 1.15, element: dark, detached: true, launch_t: 0.6, skill_ref: {skill_id: 509021, element_id: 509002143}, poise_mult: 0.005}
+      - {t: 1.15, element: dark, detached: true, launch_t: 0.6, skill_ref: {skill_id: 509021, element_id: 509002143}, poise_mult: 0.005}
+      - {t: 1.15, element: dark, detached: true, launch_t: 0.6, skill_ref: {skill_id: 509021, element_id: 509002143}, poise_mult: 0.005}
+      - {t: 1.15, element: dark, detached: true, launch_t: 0.6, skill_ref: {skill_id: 509021, element_id: 509002143}, poise_mult: 0.005}
+      - {t: 1.15, element: dark, detached: true, launch_t: 0.6, skill_ref: {skill_id: 509021, element_id: 509002143}, poise_mult: 0.005}
+
+# 第 3 次追加 p[1]，第 6 次同时追加 p[2]。末段按面板上限取 5 枚碎星。
+509023:
+  pet_ids: [500220]
+  base:
+    full_duration: 0.833333333
+    hits:
+    - {t: 0.1, element: dark, detached: true, launch_t: 0.1, skill_ref: {skill_id: 509023, element_id: 50902503}, poise_mult: 0.01}
+    - {t: 0.25, element: dark, detached: true, launch_t: 0.1, skill_ref: {skill_id: 509023, element_id: 50902503}, poise_mult: 0.01}
+    - {t: 0.4, element: dark, detached: true, launch_t: 0.1, skill_ref: {skill_id: 509023, element_id: 50902503}, poise_mult: 0.01}
+    - {t: 0.55, element: dark, detached: true, launch_t: 0.1, skill_ref: {skill_id: 509023, element_id: 50902503}, poise_mult: 0.01}
+  variants:
+  - every: 3
+    additive: true
+    action:
+      full_duration: 1.383333333
+      hits:
+      - {t: 0.733333333, element: dark, detached: true, launch_t: 0.633333333, skill_ref: {skill_id: 509023, element_id: 509002311},
+        poise_mult: 0.005}
+      - {t: 0.733333333, element: dark, detached: true, launch_t: 0.633333333, skill_ref: {skill_id: 509023, element_id: 509002311},
+        poise_mult: 0.005}
+      - {t: 0.833333333, element: dark, detached: true, launch_t: 0.633333333, skill_ref: {skill_id: 509023, element_id: 509002311},
+        poise_mult: 0.005}
+      - {t: 0.833333333, element: dark, detached: true, launch_t: 0.633333333, skill_ref: {skill_id: 509023, element_id: 509002311},
+        poise_mult: 0.005}
+      - {t: 0.933333333, element: dark, detached: true, launch_t: 0.633333333, skill_ref: {skill_id: 509023, element_id: 509002311},
+        poise_mult: 0.005}
+      - {t: 0.933333333, element: dark, detached: true, launch_t: 0.633333333, skill_ref: {skill_id: 509023, element_id: 509002311},
+        poise_mult: 0.005}
+      - {t: 1.033333333, element: dark, detached: true, launch_t: 0.633333333, skill_ref: {skill_id: 509023, element_id: 509002311},
+        poise_mult: 0.005}
+      - {t: 1.033333333, element: dark, detached: true, launch_t: 0.633333333, skill_ref: {skill_id: 509023, element_id: 509002311},
+        poise_mult: 0.005}
+      - {t: 1.3, element: dark, detached: true, launch_t: 1.3, skill_ref: {skill_id: 509023, element_id: 50902506}, poise_mult: 0.021}
+  - every: 6
+    additive: true
+    action:
+      full_duration: 1.35
+      hits:
+      - {t: 0.75, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002314}, poise_mult: 0.016}
+      - {t: 0.75, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002316}, poise_mult: 0.016}
+      - {t: 0.75, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002312}, poise_mult: 0.005}
+      - {t: 0.75, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002313}, poise_mult: 0.008}
+      - {t: 0.95, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002312}, poise_mult: 0.005}
+      - {t: 0.95, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002313}, poise_mult: 0.008}
+      - {t: 1.3, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002315}, poise_mult: 0.005}
+      - {t: 1.31, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002315}, poise_mult: 0.005}
+      - {t: 1.32, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002315}, poise_mult: 0.005}
+      - {t: 1.33, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002315}, poise_mult: 0.005}
+      - {t: 1.34, element: dark, detached: true, launch_t: 0.75, skill_ref: {skill_id: 509023, element_id: 509002315}, poise_mult: 0.005}
+
+# 62f 命中由 500137002 转入 50013707。后者与 p[1] 命中同帧，动画为 286f。
+50013701:
+  pet_ids: [500137]
+  base:
+    full_duration: 3.766666667
+    hits:
+    - {t: 1.033333333, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137001}, poise_mult: 0.162}
+    - {t: 2.1, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137005}, poise_mult: 0.108}
+    - {t: 2.166666667, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137005}, poise_mult: 0.108}
+    - {t: 2.233333333, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137005}, poise_mult: 0.108}
+  on_hit:
+    hit_index: 0
+    action:
+      full_duration: 4.766666667
+      hits:
+      - {t: 0.0, element: earth, detached: true, mult: 0, mark_add: {earth: 1}}
+      - {t: 0.233333333, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137005}, poise_mult: 0.108}
+      - {t: 0.3, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137005}, poise_mult: 0.108}
+      - {t: 0.366666667, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137005}, poise_mult: 0.108}
+      - {t: 1.933333333, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137009}, poise_mult: 0.108}
+      - {t: 2.133333333, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137009}, poise_mult: 0.108}
+      - {t: 2.333333333, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137009}, poise_mult: 0.108}
+      - {t: 2.566666667, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137010}, poise_mult: 0.323}
+      - {t: 2.633333333, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137013}, poise_mult: 0.162}
+      - {t: 2.75, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137013}, poise_mult: 0.162}
+      - {t: 2.866666667, element: earth, detached: true, skill_ref: {skill_id: 50013701, element_id: 500137013}, poise_mult: 0.162}
+
+# 施放前已有 9 层缘时选择 p[1]。40f 对全队叠 3 层。
+50060901:
+  pet_ids: [500609]
+  base:
+    full_duration: 4.05
+    hits:
+    - &id001
+      t: 0.666666667
+      element: fire
+      detached: true
+      mult: 0
+      buff_ops:
+      - &id002
+        at: hit_start
+        buff_amount: 3
+        buff:
+          id: kibo_skill_520174_yuan
+          name: 缘
+          source: kibo_action
+          target_scope: team
+          stat_channel: elem_dmg_up:1
+          stage: stage3_flat
+          value: 0.003
+          max_stacks: 9
+          duration_sec: 16
+          stack_rule: unique_team_source
+          team_unique_key: kibo_skill_520174_yuan
+    - {t: 1.533333333, element: fire, detached: true, launch_t: 1.533333333, skill_ref: {skill_id: 50060901, element_id: 500609000},
+      poise_mult: 0.404}
+  variants:
+  - buff_stacks: {kibo_skill_520174_yuan: 9}
+    action:
+      full_duration: 4.05
+      hits:
+      - *id001
+      - {t: 1.533333333, element: fire, detached: true, launch_t: 1.533333333, skill_ref: {skill_id: 50060901, element_id: 500609000},
+        poise_mult: 0.404}
+      - {t: 1.633333333, element: fire, detached: true, launch_t: 1.633333333, skill_ref: {skill_id: 50060901, element_id: 500609000},
+        poise_mult: 0.404}
+      - {t: 1.633333333, element: fire, detached: true, launch_t: 1.633333333, skill_ref: {skill_id: 50060901, element_id: 500609000},
+        poise_mult: 0.404}
+
+# 施放前已有 9 层缘时选择 p[1]。55f 对全队叠 3 层。次级伤害 500611000 取元素默认倍率。
+50061001:
+  pet_ids: [500610, 500640]
+  base:
+    full_duration: 3.4
+    hits:
+    - &id003
+      t: 0.916666667
+      element: fire
+      detached: true
+      mult: 0
+      buff_ops:
+      - *id002
+      mark_add: {fire: 1}
+    - {t: 1.866666667, element: fire, detached: true, launch_t: 1.866666667, skill_ref: {skill_id: 50061001, element_id: 500610002},
+      poise_mult: 0.323}
+    - {t: 2.0, element: fire, detached: true, launch_t: 2.0, skill_ref: {skill_id: 50061001, element_id: 500610002}, poise_mult: 0.323}
+    - {t: 2.0, element: fire, detached: true, launch_t: 2.0, skill_ref: {skill_id: 50061001, element_id: 500610002}, poise_mult: 0.323}
+  variants:
+  - buff_stacks: {kibo_skill_520174_yuan: 9}
+    action:
+      full_duration: 3.733333333
+      hits:
+      - *id003
+      - {t: 1.866666667, element: fire, detached: true, launch_t: 1.866666667, skill_ref: {skill_id: 50061001, element_id: 500610002},
+        poise_mult: 0.323}
+      - {t: 2.0, element: fire, detached: true, launch_t: 2.0, skill_ref: {skill_id: 50061001, element_id: 500610002}, poise_mult: 0.323}
+      - {t: 2.0, element: fire, detached: true, launch_t: 2.0, skill_ref: {skill_id: 50061001, element_id: 500610002}, poise_mult: 0.323}
+      - {t: 2.133333333, element: fire, detached: true, launch_t: 2.133333333, skill_ref: {skill_id: 50061001, element_id: 500610002},
+        poise_mult: 0.323}
+      - {t: 2.133333333, element: fire, detached: true, launch_t: 2.133333333, skill_ref: {skill_id: 50061001, element_id: 500610002},
+        poise_mult: 0.323}
+      - {t: 2.916666667, element: fire, detached: true, launch_t: 2.916666667, mult: 0.35, poise_mult: 0.108}
+      - {t: 2.916666667, element: fire, detached: true, launch_t: 2.916666667, skill_ref: {skill_id: 50061001, element_id: 500610003},
+        poise_mult: 0.606}
+
+# 施放前已有 9 层缘时选择 p[1]。70f 对全队叠 3 层。
+50061101:
+  pet_ids: [500611]
+  base:
+    full_duration: 5.533333333
+    hits:
+    - &id004
+      t: 1.166666667
+      element: fire
+      detached: true
+      mult: 0
+      buff_ops:
+      - *id002
+      mark_add: {fire: 1}
+    - {t: 2.25, element: fire, detached: true, launch_t: 2.25, skill_ref: {skill_id: 50061101, element_id: 500611000}, poise_mult: 0.108}
+    - {t: 2.383333333, element: fire, detached: true, launch_t: 2.383333333, skill_ref: {skill_id: 50061101, element_id: 500611000},
+      poise_mult: 0.108}
+    - {t: 2.383333333, element: fire, detached: true, launch_t: 2.383333333, skill_ref: {skill_id: 50061101, element_id: 500611000},
+      poise_mult: 0.108}
+    - {t: 2.516666667, element: fire, detached: true, launch_t: 2.516666667, skill_ref: {skill_id: 50061101, element_id: 500611000},
+      poise_mult: 0.108}
+    - {t: 2.516666667, element: fire, detached: true, launch_t: 2.516666667, skill_ref: {skill_id: 50061101, element_id: 500611000},
+      poise_mult: 0.108}
+    - {t: 2.65, element: fire, detached: true, launch_t: 2.65, skill_ref: {skill_id: 50061101, element_id: 500611000}, poise_mult: 0.108}
+    - {t: 2.65, element: fire, detached: true, launch_t: 2.65, skill_ref: {skill_id: 50061101, element_id: 500611000}, poise_mult: 0.108}
+    - {t: 2.783333333, element: fire, detached: true, launch_t: 2.783333333, skill_ref: {skill_id: 50061101, element_id: 500611000},
+      poise_mult: 0.108}
+    - {t: 2.783333333, element: fire, detached: true, launch_t: 2.783333333, skill_ref: {skill_id: 50061101, element_id: 500611000},
+      poise_mult: 0.108}
+  variants:
+  - buff_stacks: {kibo_skill_520174_yuan: 9}
+    action:
+      full_duration: 5.933333333
+      hits:
+      - *id004
+      - {t: 2.25, element: fire, detached: true, launch_t: 2.25, skill_ref: {skill_id: 50061101, element_id: 500611000}, poise_mult: 0.108}
+      - {t: 2.383333333, element: fire, detached: true, launch_t: 2.383333333, skill_ref: {skill_id: 50061101, element_id: 500611000},
+        poise_mult: 0.108}
+      - {t: 2.383333333, element: fire, detached: true, launch_t: 2.383333333, skill_ref: {skill_id: 50061101, element_id: 500611000},
+        poise_mult: 0.108}
+      - {t: 2.516666667, element: fire, detached: true, launch_t: 2.516666667, skill_ref: {skill_id: 50061101, element_id: 500611000},
+        poise_mult: 0.108}
+      - {t: 2.516666667, element: fire, detached: true, launch_t: 2.516666667, skill_ref: {skill_id: 50061101, element_id: 500611000},
+        poise_mult: 0.108}
+      - {t: 2.65, element: fire, detached: true, launch_t: 2.65, skill_ref: {skill_id: 50061101, element_id: 500611000}, poise_mult: 0.108}
+      - {t: 2.65, element: fire, detached: true, launch_t: 2.65, skill_ref: {skill_id: 50061101, element_id: 500611000}, poise_mult: 0.108}
+      - {t: 2.783333333, element: fire, detached: true, launch_t: 2.783333333, skill_ref: {skill_id: 50061101, element_id: 500611000},
+        poise_mult: 0.108}
+      - {t: 2.783333333, element: fire, detached: true, launch_t: 2.783333333, skill_ref: {skill_id: 50061101, element_id: 500611000},
+        poise_mult: 0.108}
+      - {t: 3.666666667, element: fire, detached: true, launch_t: 1.266666667, skill_ref: {skill_id: 50061101, element_id: 500611002},
+        poise_mult: 0.202}
+      - {t: 3.666666667, element: fire, detached: true, launch_t: 1.266666667, skill_ref: {skill_id: 50061101, element_id: 500611002},
+        poise_mult: 0.202}
+      - {t: 3.666666667, element: fire, detached: true, launch_t: 1.266666667, skill_ref: {skill_id: 50061101, element_id: 500611002},
+        poise_mult: 0.202}

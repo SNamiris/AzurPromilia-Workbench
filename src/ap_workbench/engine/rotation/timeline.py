@@ -26,7 +26,7 @@ from ...domain.rotation import (
     UnitDamageShare,
 )
 from ...domain.stats import ELEM_TAG_MAP
-from ...precision import bankers_round, f32, f32_add, f32_div, f32_mul, f32_sub
+from ...precision import bankers_round, bp_to_f32, f32, f32_add, f32_div, f32_mul, f32_sub
 from ..combat import enemy, reactions, settlement
 from ..stats import stage3
 from .actions import action_category, action_duration
@@ -79,6 +79,7 @@ class _Actor:
     grade: int = 0
     cooldowns: dict[int, float] = field(default_factory=dict)
     busy_until: float = 0
+    cast_counts: dict[int, int] = field(default_factory=dict)
 
 
 @dataclass(order=True)
@@ -91,6 +92,8 @@ class _Impact:
     kind: str = field(compare=False, default="")
     detached: bool = field(compare=False, default=False)
     group: str | None = field(compare=False, default=None)
+    cast_id: int | None = field(compare=False, default=None)
+    followup: dict | None = field(compare=False, default=None)
 
 
 class _Timeline:
@@ -324,7 +327,8 @@ class _Timeline:
     def _named_buffs(self, name, unit):
         return [(key, active) for key, active in self.buffs.items()
                 if (self._is_buff_target(active, unit) or unit == active.owner)
-                and name in (active.spec.id, active.spec.name, active.spec.notes, active.spec.stat_channel)
+                and name in (active.spec.id, active.spec.name, active.spec.notes, active.spec.stat_channel,
+                             active.spec.team_unique_key)
                 and self._alive(active.until)]
 
     @staticmethod
@@ -580,7 +584,7 @@ class _Timeline:
                 if op.get("defer_until") == "break":
                     self.break_buffs[unit, buff.id] = (_time(self.t, op.get("window_sec", inf)), buff)
                     continue
-                self._apply_buff(buff, unit)
+                self._apply_buff(buff, unit, amount=op.get("buff_amount", 1))
                 if buff.stage == "special" and buff.stat_channel == "mark_add":
                     for tag in buff.tags:
                         if element := ELEM_TAG_MAP.get(tag):
@@ -669,7 +673,11 @@ class _Timeline:
         book = self.registry["kibos" if unit[1] else "heroes"]["skills"][str(skill_id)]
         levels = book["levels"]
         level = min(actor.skills.get(skill_id, 1), max(map(int, levels)))
-        text = levels[str(level)]["display_multipliers"][ref.get("display_index", 0)]
+        data = levels[str(level)]
+        if element := ref.get("element_id"):
+            value = next(p["values"]["1"] for p in data["parameters"] if p["element_id"] == element)
+            return bp_to_f32(value)
+        text = data["display_multipliers"][ref.get("display_index", 0)]
         share = ref.get("level_shares", {}).get(str(level), ref.get("share", 1))
         return f32_mul(f32_div(text.removesuffix("%"), 100), share)
 
@@ -923,7 +931,7 @@ class _Timeline:
         self.order += 1
         heappush(self.queue, _Impact(when, self.order, ctx, **values))
 
-    def _cast(self, name, unit, bp, duration, *, kind="", starlink=None):
+    def _cast(self, name, unit, bp, duration, *, kind="", starlink=None, on_hit=None):
         actor = self.actors[unit]
         category = action_category(name)
         ctx = _Context(unit, name, actor.elements[0], starlink=starlink)
@@ -931,36 +939,52 @@ class _Timeline:
         self._action_ops(ops, "cast", ctx)
         self._event("on_cast", ctx)
         self.last_cast[unit, category] = self.t
+        self._queue_action(ctx, bp, duration, kind=kind, on_hit=on_hit)
+
+    def _queue_action(self, ctx, bp, duration, *, kind, on_hit=None):
+        unit = ctx.unit
+        ops = bp.get("buff_ops", ())
         group = bp.get("replace_pending")
         if group:
             self.queue[:] = [item for item in self.queue if not (item.group == group and item.context.unit == unit)]
             heapify(self.queue)
-        hits = [hit for hit in bp.get("hits", ()) if
+        hits = [(i, hit) for i, hit in enumerate(bp.get("hits", ())) if
                 (hit.get("launch_t") or 0) <= duration and (hit.get("detached") or hit["t"] <= duration)]
         if not self.timed and not unit[1]:
-            hits = [hit for hit in hits if hit["t"] <= bp["full_duration"]]
-        hits.sort(key=lambda hit: hit["t"])
+            hits = [(i, hit) for i, hit in hits if hit["t"] <= bp["full_duration"]]
+        hits.sort(key=lambda item: item[1]["t"])
         last_ops = tuple(op for op in ops if op["at"] == "hit_last")
-        for index, hit in enumerate(hits):
+        cast_id = self.order if on_hit else None
+        for index, (source_index, hit) in enumerate(hits):
             detached = hit.get("detached", False)
             element = hit.get("element")
             offset = hit["t"] if self.timed else 0 if unit[1] else min(hit["t"], duration)
             self._enqueue(_time(self.t, offset), replace(ctx, element=ctx.element if element is None else Element(element)),
                           hit=hit, ops=last_ops if index == len(hits) - 1 else (),
-                          kind=kind or ("detached_hit" if detached else ""), detached=detached, group=group)
+                          kind=kind or ("detached_hit" if detached else ""), detached=detached, group=group,
+                          cast_id=cast_id, followup=on_hit["action"]
+                          if on_hit and on_hit["hit_index"] == source_index else None)
         end_ops = tuple(op for op in ops if op["at"] == "end")
         if end_ops:
-            self._enqueue(_time(self.t, duration), ctx, ops=end_ops, detached=not unit[1])
+            self._enqueue(_time(self.t, duration), ctx, ops=end_ops, detached=not unit[1], cast_id=cast_id)
 
     def _settle_impacts(self, *, boundary_main=False):
         events = []
         delayed = []
+        replaced_casts = set()
         while self.queue and self.queue[0].t == self.t:
             event = heappop(self.queue)
+            if event.cast_id in replaced_casts:
+                continue
             if boundary_main and event.kind:
                 delayed.append(event)
             elif event.hit is None or self._conditions(event.hit.get("condition"), event.context, event.context.unit):
                 events.append(event)
+                if event.followup:
+                    replaced_casts.add(event.cast_id)
+        if replaced_casts:
+            self.queue[:] = [item for item in self.queue if item.cast_id not in replaced_casts]
+            heapify(self.queue)
         for event in delayed:
             heappush(self.queue, event)
         for event in events:
@@ -990,6 +1014,12 @@ class _Timeline:
                 for at in ("cast", "hit_last", "end"):
                     self._action_ops(event.hit.get("buff_ops", ()), at, ctx)
                 self._action_ops(event.ops, "hit_last", ctx)
+                if event.followup:
+                    duration = event.followup.get("anim_duration") or event.followup["full_duration"]
+                    self.actors[ctx.unit].busy_until = max(
+                        self.actors[ctx.unit].busy_until, _time(self.t, duration),
+                    )
+                    self._queue_action(ctx, event.followup, duration, kind=event.kind)
             else:
                 self._action_ops(event.ops, "end", ctx)
             if event.kind:
@@ -1001,10 +1031,40 @@ class _Timeline:
     def _small(self, actor):
         return actor.actions.get("small_skills", ())
 
+    def _kibo_variant(self, unit, bp, branches):
+        variants = branches.get("variants", ())
+        if not variants:
+            return bp
+        actor = self.actors[unit]
+        skill = bp["skill_id"]
+        count = actor.cast_counts.get(skill, 0) + 1
+        actor.cast_counts[skill] = count
+        extra = []
+        for variant in variants:
+            period = variant.get("every")
+            eligible = count % period == 0 if period else all(
+                max((buff.stacks for _, buff in self._named_buffs(name, unit)), default=0) >= minimum
+                for name, minimum in variant["buff_stacks"].items()
+            )
+            if eligible:
+                if variant.get("additive"):
+                    extra.append(variant["action"])
+                else:
+                    bp = {**variant["action"], "skill_id": skill}
+        if extra:
+            phases = (bp, *extra)
+            bp = {**bp, "full_duration": max(phase["full_duration"] for phase in phases),
+                  "anim_duration": max(phase.get("anim_duration") or phase["full_duration"] for phase in phases),
+                  "hits": [hit for phase in phases for hit in phase["hits"]],
+                  "buff_ops": [op for phase in phases for op in phase["buff_ops"]]}
+        return bp
+
     def _cast_kibo(self, unit, bp, name, kind):
         actor = self.actors[unit]
+        branches = actor.actions.get("branches", {}).get(str(bp["skill_id"]), {})
+        bp = self._kibo_variant(unit, bp, branches)
         duration = bp.get("anim_duration") or bp["full_duration"]
-        self._cast(name, unit, bp, duration, kind=kind)
+        self._cast(name, unit, bp, duration, kind=kind, on_hit=branches.get("on_hit"))
         actor.busy_until = max(actor.busy_until, _time(self.t, duration))
         if kind == "kibo_auto_hit":
             skill = bp["skill_id"]

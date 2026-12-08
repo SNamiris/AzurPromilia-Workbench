@@ -5,7 +5,7 @@ import re
 from ...domain.stats import ELEM_CHANNELS, STAGE3_ATTRS, PanelStats
 from ..action_schema import ELEMENT_NAMES, CommonActions
 from .inputs import require
-from .source_models import HeroActionSource, KiboActionSource
+from .source_models import HeroActionSource, KiboActionSource, KiboBranchSource
 
 
 def action_channel(context, channel):
@@ -29,6 +29,16 @@ def action_blueprint(context, action, label, allowed, skills, roles=None):
         require(has_damage_multiplier(skill, index),
                 f"{label}: {skill.get('name')} 的倍率索引 {index} 缺失或不是数值百分比")
 
+    def validate_ref(ref):
+        skill = skill_record(ref.skill_id)
+        if ref.element_id is None:
+            multiplier(skill, ref.display_index)
+            return
+        for level in skill["levels"].values():
+            rows = [p for p in level.get("parameters", ()) if p["element_id"] == ref.element_id]
+            require(len(rows) == 1 and rows[0]["values"].get("1", -1) >= 0,
+                    f"{label}: 技能元素 {ref.element_id} 的倍率缺失或不唯一")
+
     if action.skill_id is not None:
         skill_record(action.skill_id)
     require(all(t <= action.full_duration for t in action.cancel_to.values()),
@@ -40,7 +50,7 @@ def action_blueprint(context, action, label, allowed, skills, roles=None):
                 f"{label}: 脱手启动时点超出完整动作时长")
         for ref in (hit.skill_ref, *(branch.skill_ref for branch in hit.branches)):
             if ref is not None:
-                multiplier(skill_record(ref.skill_id), ref.display_index)
+                validate_ref(ref)
         if hit.skill_role is not None:
             require(roles is not None, f"{label}: skill_role 只能用于通用动作")
             multiplier(skill_record(roles[hit.skill_role.slot]), hit.skill_role.display_index)
@@ -48,7 +58,7 @@ def action_blueprint(context, action, label, allowed, skills, roles=None):
         if op.buff and op.buff.stage != "special":
             action_channel(context, op.buff.stat_channel)
         if ref := op.buff_value_ref:
-            multiplier(skill_record(ref.skill_id), ref.display_index)
+            validate_ref(ref)
         if op.conversion:
             action_channel(context, op.conversion.target_stat)
             require(op.conversion.source_stat in PanelStats.model_fields
@@ -113,6 +123,40 @@ def kibo_fallbacks(context, pets, skills, modeled):
         for key, row in pets.items() if key not in modeled and row["isBattle"] and row["species_ratio"] is not None
     }
 
+
+def compile_kibo_branches(context, by_kibo, skills):
+    io = context.inputs
+    if not (io.dirs["yaml"] / "kibo_action_branches.yaml").is_file():
+        return
+    for skill_id, raw in io.rules("kibo_action_branches").items():
+        source = KiboBranchSource.model_validate(raw)
+        phases = [source.base, *(variant.action for variant in source.variants)]
+        if source.on_hit:
+            require(source.on_hit.hit_index < len(source.base.hits) and not source.variants,
+                    f"{skill_id}: 命中派生须对应基础动作中的命中段，且不可与施放派生并用")
+            require(source.base.hits == sorted(source.base.hits, key=lambda hit: hit.t),
+                    f"{skill_id}: 命中派生的基础动作须按时序排列")
+            phases.append(source.on_hit.action)
+        require(len(phases) > 1, f"{skill_id}: 派生规则没有分支")
+        for phase in phases:
+            require(phase.skill_id in (None, skill_id) and not phase.startup_sec,
+                    f"{skill_id}: 奇波派生动作须沿用主技能，且不能配置角色蓄力前摇")
+            action_blueprint(context, phase, f"奇波派生/{skill_id}", (skill_id,), skills)
+        branches = source.model_dump(mode="json", exclude={"pet_ids", "base"})
+        base = source.base.model_dump(mode="json")
+        for pet_id in source.pet_ids:
+            pet_key = str(pet_id)
+            require(pet_key in by_kibo, f"{skill_id}: 未知奇波 {pet_id}")
+            unit = by_kibo[pet_key]
+            entries = (unit["q"], *unit["small_skills"], unit["break_skill"])
+            original = next((action for action in entries if action["skill_id"] == skill_id), None)
+            require(original is not None and str(skill_id) not in unit.get("branches", {}),
+                    f"{pet_id}: 未知或重复派生技能 {skill_id}")
+            original.clear()
+            original.update({**base, "skill_id": skill_id})
+            unit.setdefault("branches", {})[str(skill_id)] = branches
+
+
 def actions(context, heroes, kibos):
     io = context.inputs
     common = CommonActions.model_validate(io.rules("common_actions"))
@@ -172,6 +216,7 @@ def actions(context, heroes, kibos):
 
     for path in sorted((io.dirs["yaml"] / "kibos_actions").glob("*.yaml")):
         source = KiboActionSource.model_validate(io.rules(f"kibos_actions/{path.stem}"))
+        require(not source.branches, f"{path.name}: 奇波派生规则须与其他动作蓝图区分来源")
         key = str(source.pet_id)
         require(key in kibo_rows and key not in by_kibo, f"{path.name}: 未知或重复奇波 {key}")
         row = kibo_rows[key]
@@ -184,5 +229,6 @@ def actions(context, heroes, kibos):
             require(not action.startup_sec, f"{path.name}: 奇波动作不能配置角色蓄力前摇")
             action_blueprint(context, action, f"{key}/{action.skill_id}", (action.skill_id,), kibo_skills)
         by_kibo[key] = source.model_dump(mode="json", exclude={"pet_id"})
+    compile_kibo_branches(context, by_kibo, kibo_skills)
     return {"common": common, "heroes": by_hero, "kibos": by_kibo,
             "kibo_fallbacks": kibo_fallbacks(context, kibo_rows, kibo_skills, by_kibo)}
