@@ -348,6 +348,11 @@ export interface components {
             /** Id */
             id: string;
             /**
+             * Independent Duration
+             * @default false
+             */
+            independent_duration?: boolean;
+            /**
              * Max Stacks
              * @default 1
              */
@@ -385,7 +390,7 @@ export interface components {
              * Target Scope
              * @default self
              */
-            target_scope: ("self" | "partner" | "team" | "enemy" | "elem_allies") | ("team_heroes" | "team_kibos" | "all" | "slot_hero" | "slot_kibo");
+            target_scope: ("self" | "partner" | "team" | "enemy" | "elem_allies" | "active_hero") | ("team_heroes" | "team_kibos" | "all" | "slot_hero" | "slot_kibo");
             /** Team Unique Key */
             team_unique_key: string | null;
             /** Value */
@@ -595,7 +600,7 @@ export interface components {
              * Target Owner
              * @enum {string}
              */
-            target_owner: "self" | "kibo" | "partner" | "target_ally" | "team" | "enemy";
+            target_owner: "self" | "kibo" | "partner" | "target_ally" | "team" | "enemy" | "active_hero";
             /**
              * Target Stage
              * @enum {string}
