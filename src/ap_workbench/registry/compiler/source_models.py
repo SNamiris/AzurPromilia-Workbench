@@ -98,4 +98,4 @@ class KiboActionSource(KiboActions):
 
 class KiboBranchSource(KiboActionBranches):
     pet_ids: list[int] = Field(min_length=1)
-    base: ActionBlueprint
+    base: ActionBlueprint | None = None

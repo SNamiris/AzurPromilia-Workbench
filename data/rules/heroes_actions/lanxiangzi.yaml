@@ -313,6 +313,7 @@ actions:
             condition: {not_state: coffin_level}
             state_set: coffin_e_birth
             duration_sec: 1.5
+          - {at: hit_last, condition: {has_state: coffin_e_birth}, state_clear: coffin_shock_count}
           - at: hit_last
             condition: {state_below: {coffin_level: 3}, hero_grade_max: 5}
             conversion: *lanxiangzi-courage
@@ -406,94 +407,238 @@ actions:
         condition: {has_state: coffin_e_birth, hero_grade_min: 2}
         skill_ref: *lanxiangzi-e-coffin-birth-impact
         poise_mult: 0.0361
-      - t: 3
+      # Approximate start grid of 3/6/9/12/15/18s. Each round retains its form at launch.
+      # 48014103/04/05 p[0]; moving projectiles use the first configured contact.
+      - &coffin-round
+        t: 3
         detached: true
+        launch_t: 0.083333333
+        mult: 0
+        condition: {has_state: coffin_level}
+        buff_ops:
+          - {at: hit_last, state_set: coffin_attack_form, value: 1, duration_sec: 1}
+          - {at: hit_last, condition: {state_min: {coffin_level: 2}}, state_set: coffin_attack_form, value: 2, duration_sec: 1}
+          - {at: hit_last, condition: {state_min: {coffin_level: 3}}, state_set: coffin_attack_form, value: 3, duration_sec: 1}
+          - {at: hit_last, condition: {state_min: {coffin_level: 3}}, state_add: coffin_shock_count}
+      - &coffin-first-shadow
+        t: 3.433333333
+        detached: true
+        launch_t: 0.083333333
+        condition: {state_min: {coffin_attack_form: 1}, state_below: {coffin_attack_form: 2}}
         element: dark
-        condition: &id001 {has_state: coffin_level}
-        skill_ref: &id002 {skill_id: 10101412, display_index: 1}
-        branches: &id003
-          - condition:
-              state_min: {coffin_level: 3}
-            skill_ref: {skill_id: 10101412, display_index: 3}
-          - condition:
-              state_min: {coffin_level: 2}
-            skill_ref: {skill_id: 10101412, display_index: 2}
-        poise_mult: 0.1
-      - t: 3
+        skill_ref:
+          skill_id: 10101412
+          display_index: 1
+          share: 0.3333333333333333
+          level_shares: {2: 0.33, 3: 0.32727272727272727, 4: 0.3391304347826087, 5: 0.336,
+            7: 0.3310344827586207, 8: 0.32903225806451614, 9: 0.3375, 10: 0.3352941176470588,
+            12: 0.33157894736842103}
+        poise_mult: 0.1287
+      - {<<: *coffin-first-shadow, t: 3.5}
+      - {<<: *coffin-first-shadow, t: 3.583333333}
+      - &coffin-second-shadow
+        t: 3.433333333
         detached: true
-        condition: &id004
-          state_min: {coffin_level: 3}
-        element: ice
-        skill_ref: &id005 {skill_id: 10101412, display_index: 4}
-        poise_mult: 0.15
-      - t: 6
-        detached: true
+        launch_t: 0.083333333
+        condition: {state_min: {coffin_attack_form: 2}, state_below: {coffin_attack_form: 3}}
         element: dark
-        condition: *id001
-        skill_ref: *id002
-        branches: *id003
-        poise_mult: 0.1
-      - t: 6
+        skill_ref:
+          skill_id: 10101412
+          display_index: 2
+          share: 0.16666666666666666
+          level_shares: {2: 0.165, 3: 0.16744186046511628, 4: 0.16595744680851063, 5: 0.168,
+            7: 0.16551724137931034, 8: 0.16721311475409836, 9: 0.16615384615384615, 10: 0.1676470588235294,
+            12: 0.16578947368421051}
+        poise_mult: 0.0429
+      - {<<: *coffin-second-shadow, t: 3.5}
+      - {<<: *coffin-second-shadow, t: 3.583333333}
+      - {<<: *coffin-second-shadow, t: 3.65}
+      - {<<: *coffin-second-shadow, t: 3.7}
+      - {<<: *coffin-second-shadow, t: 3.75}
+      - &coffin-third-shock
+        t: 3.5
         detached: true
-        condition: *id004
+        launch_t: 0.083333333
+        condition: {state_min: {coffin_attack_form: 3}}
         element: ice
-        skill_ref: *id005
-        poise_mult: 0.15
+        skill_ref:
+          skill_id: 10101412
+          display_index: 4
+          share: 0.5
+        poise_mult: 0.0361
+      - {<<: *coffin-third-shock, t: 3.683333333}
+      - &coffin-third-shade
+        t: 3.65
+        detached: true
+        launch_t: 0.083333333
+        condition: {state_min: {coffin_attack_form: 3}}
+        element: dark
+        skill_ref:
+          skill_id: 10101412
+          display_index: 3
+          share: 0.18518518518518517
+          level_shares: {2: 0.1853932584269663, 3: 0.18556701030927836, 4: 0.18571428571428572,
+            5: 0.18584070796460178, 6: 0.18442622950819673, 7: 0.18461538461538463, 8: 0.18478260869565216,
+            9: 0.18493150684931506, 10: 0.18506493506493507, 12: 0.18529411764705883}
+        poise_mult: 0.0361
+      - {<<: *coffin-third-shade, t: 3.7}
+      - {<<: *coffin-third-shade, t: 3.75}
+      - &coffin-third-fragment
+        t: 3.65
+        detached: true
+        launch_t: 0.083333333
+        condition: {state_min: {coffin_attack_form: 3}}
+        element: dark
+        skill_ref:
+          skill_id: 10101412
+          display_index: 3
+          share: 0.04938271604938271
+          level_shares: {2: 0.04943820224719101, 3: 0.049484536082474224, 4: 0.049523809523809526,
+            5: 0.049557522123893805, 6: 0.04918032786885246, 7: 0.04923076923076923, 8: 0.04927536231884058,
+            9: 0.049315068493150684, 10: 0.04935064935064935, 12: 0.04941176470588235}
+        poise_mult: 0.0361
+      - {<<: *coffin-third-fragment, t: 3.7}
+      - {<<: *coffin-third-fragment, t: 3.75}
+      - {<<: *coffin-third-fragment, t: 3.75}
+      - {<<: *coffin-third-fragment, t: 3.8}
+      - {<<: *coffin-third-fragment, t: 3.85}
+      - {<<: *coffin-third-fragment, t: 3.85}
+      - {<<: *coffin-third-fragment, t: 3.9}
+      - {<<: *coffin-third-fragment, t: 3.95}
+      # Every second third-form shock grants ice resonance at the first impact.
+      - &coffin-shock-mark
+        t: 3.5
+        detached: true
+        launch_t: 0.083333333
+        mult: 0
+        condition: {state_min: {coffin_attack_form: 3, coffin_shock_count: 2}}
         mark_add: {ice: 1}
-      - t: 9
-        detached: true
-        element: dark
-        condition: *id001
-        skill_ref: *id002
-        branches: *id003
-        poise_mult: 0.1
-      - t: 9
-        detached: true
-        condition: *id004
-        element: ice
-        skill_ref: *id005
-        poise_mult: 0.15
-      - t: 12
-        detached: true
-        element: dark
-        condition: *id001
-        skill_ref: *id002
-        branches: *id003
-        poise_mult: 0.1
-      - t: 12
-        detached: true
-        condition: *id004
-        element: ice
-        skill_ref: *id005
-        poise_mult: 0.15
-        mark_add: {ice: 1}
-      - t: 15
-        detached: true
-        element: dark
-        condition: *id001
-        skill_ref: *id002
-        branches: *id003
-        poise_mult: 0.1
-      - t: 15
-        detached: true
-        condition: *id004
-        element: ice
-        skill_ref: *id005
-        poise_mult: 0.15
-      - t: 18
-        detached: true
-        element: dark
-        condition: *id001
-        skill_ref: *id002
-        branches: *id003
-        poise_mult: 0.1
-      - t: 18
-        detached: true
-        condition: *id004
-        element: ice
-        skill_ref: *id005
-        poise_mult: 0.15
-        mark_add: {ice: 1}
+        buff_ops: [{at: hit_last, state_clear: coffin_shock_count}]
+      - {<<: *coffin-round, t: 6}
+      - {<<: *coffin-first-shadow, t: 6.433333333}
+      - {<<: *coffin-second-shadow, t: 6.433333333}
+      - {<<: *coffin-first-shadow, t: 6.5}
+      - {<<: *coffin-second-shadow, t: 6.5}
+      - {<<: *coffin-third-shock, t: 6.5}
+      - {<<: *coffin-shock-mark, t: 6.5}
+      - {<<: *coffin-first-shadow, t: 6.583333333}
+      - {<<: *coffin-second-shadow, t: 6.583333333}
+      - {<<: *coffin-second-shadow, t: 6.65}
+      - {<<: *coffin-third-shade, t: 6.65}
+      - {<<: *coffin-third-fragment, t: 6.65}
+      - {<<: *coffin-third-shock, t: 6.683333333}
+      - {<<: *coffin-second-shadow, t: 6.7}
+      - {<<: *coffin-third-shade, t: 6.7}
+      - {<<: *coffin-third-fragment, t: 6.7}
+      - {<<: *coffin-second-shadow, t: 6.75}
+      - {<<: *coffin-third-shade, t: 6.75}
+      - {<<: *coffin-third-fragment, t: 6.75}
+      - {<<: *coffin-third-fragment, t: 6.75}
+      - {<<: *coffin-third-fragment, t: 6.8}
+      - {<<: *coffin-third-fragment, t: 6.85}
+      - {<<: *coffin-third-fragment, t: 6.85}
+      - {<<: *coffin-third-fragment, t: 6.9}
+      - {<<: *coffin-third-fragment, t: 6.95}
+      - {<<: *coffin-round, t: 9}
+      - {<<: *coffin-first-shadow, t: 9.433333333}
+      - {<<: *coffin-second-shadow, t: 9.433333333}
+      - {<<: *coffin-first-shadow, t: 9.5}
+      - {<<: *coffin-second-shadow, t: 9.5}
+      - {<<: *coffin-third-shock, t: 9.5}
+      - {<<: *coffin-shock-mark, t: 9.5}
+      - {<<: *coffin-first-shadow, t: 9.583333333}
+      - {<<: *coffin-second-shadow, t: 9.583333333}
+      - {<<: *coffin-second-shadow, t: 9.65}
+      - {<<: *coffin-third-shade, t: 9.65}
+      - {<<: *coffin-third-fragment, t: 9.65}
+      - {<<: *coffin-third-shock, t: 9.683333333}
+      - {<<: *coffin-second-shadow, t: 9.7}
+      - {<<: *coffin-third-shade, t: 9.7}
+      - {<<: *coffin-third-fragment, t: 9.7}
+      - {<<: *coffin-second-shadow, t: 9.75}
+      - {<<: *coffin-third-shade, t: 9.75}
+      - {<<: *coffin-third-fragment, t: 9.75}
+      - {<<: *coffin-third-fragment, t: 9.75}
+      - {<<: *coffin-third-fragment, t: 9.8}
+      - {<<: *coffin-third-fragment, t: 9.85}
+      - {<<: *coffin-third-fragment, t: 9.85}
+      - {<<: *coffin-third-fragment, t: 9.9}
+      - {<<: *coffin-third-fragment, t: 9.95}
+      - {<<: *coffin-round, t: 12}
+      - {<<: *coffin-first-shadow, t: 12.433333333}
+      - {<<: *coffin-second-shadow, t: 12.433333333}
+      - {<<: *coffin-first-shadow, t: 12.5}
+      - {<<: *coffin-second-shadow, t: 12.5}
+      - {<<: *coffin-third-shock, t: 12.5}
+      - {<<: *coffin-shock-mark, t: 12.5}
+      - {<<: *coffin-first-shadow, t: 12.583333333}
+      - {<<: *coffin-second-shadow, t: 12.583333333}
+      - {<<: *coffin-second-shadow, t: 12.65}
+      - {<<: *coffin-third-shade, t: 12.65}
+      - {<<: *coffin-third-fragment, t: 12.65}
+      - {<<: *coffin-third-shock, t: 12.683333333}
+      - {<<: *coffin-second-shadow, t: 12.7}
+      - {<<: *coffin-third-shade, t: 12.7}
+      - {<<: *coffin-third-fragment, t: 12.7}
+      - {<<: *coffin-second-shadow, t: 12.75}
+      - {<<: *coffin-third-shade, t: 12.75}
+      - {<<: *coffin-third-fragment, t: 12.75}
+      - {<<: *coffin-third-fragment, t: 12.75}
+      - {<<: *coffin-third-fragment, t: 12.8}
+      - {<<: *coffin-third-fragment, t: 12.85}
+      - {<<: *coffin-third-fragment, t: 12.85}
+      - {<<: *coffin-third-fragment, t: 12.9}
+      - {<<: *coffin-third-fragment, t: 12.95}
+      - {<<: *coffin-round, t: 15}
+      - {<<: *coffin-first-shadow, t: 15.433333333}
+      - {<<: *coffin-second-shadow, t: 15.433333333}
+      - {<<: *coffin-first-shadow, t: 15.5}
+      - {<<: *coffin-second-shadow, t: 15.5}
+      - {<<: *coffin-third-shock, t: 15.5}
+      - {<<: *coffin-shock-mark, t: 15.5}
+      - {<<: *coffin-first-shadow, t: 15.583333333}
+      - {<<: *coffin-second-shadow, t: 15.583333333}
+      - {<<: *coffin-second-shadow, t: 15.65}
+      - {<<: *coffin-third-shade, t: 15.65}
+      - {<<: *coffin-third-fragment, t: 15.65}
+      - {<<: *coffin-third-shock, t: 15.683333333}
+      - {<<: *coffin-second-shadow, t: 15.7}
+      - {<<: *coffin-third-shade, t: 15.7}
+      - {<<: *coffin-third-fragment, t: 15.7}
+      - {<<: *coffin-second-shadow, t: 15.75}
+      - {<<: *coffin-third-shade, t: 15.75}
+      - {<<: *coffin-third-fragment, t: 15.75}
+      - {<<: *coffin-third-fragment, t: 15.75}
+      - {<<: *coffin-third-fragment, t: 15.8}
+      - {<<: *coffin-third-fragment, t: 15.85}
+      - {<<: *coffin-third-fragment, t: 15.85}
+      - {<<: *coffin-third-fragment, t: 15.9}
+      - {<<: *coffin-third-fragment, t: 15.95}
+      - {<<: *coffin-round, t: 18}
+      - {<<: *coffin-first-shadow, t: 18.433333333}
+      - {<<: *coffin-second-shadow, t: 18.433333333}
+      - {<<: *coffin-first-shadow, t: 18.5}
+      - {<<: *coffin-second-shadow, t: 18.5}
+      - {<<: *coffin-third-shock, t: 18.5}
+      - {<<: *coffin-shock-mark, t: 18.5}
+      - {<<: *coffin-first-shadow, t: 18.583333333}
+      - {<<: *coffin-second-shadow, t: 18.583333333}
+      - {<<: *coffin-second-shadow, t: 18.65}
+      - {<<: *coffin-third-shade, t: 18.65}
+      - {<<: *coffin-third-fragment, t: 18.65}
+      - {<<: *coffin-third-shock, t: 18.683333333}
+      - {<<: *coffin-second-shadow, t: 18.7}
+      - {<<: *coffin-third-shade, t: 18.7}
+      - {<<: *coffin-third-fragment, t: 18.7}
+      - {<<: *coffin-second-shadow, t: 18.75}
+      - {<<: *coffin-third-shade, t: 18.75}
+      - {<<: *coffin-third-fragment, t: 18.75}
+      - {<<: *coffin-third-fragment, t: 18.75}
+      - {<<: *coffin-third-fragment, t: 18.8}
+      - {<<: *coffin-third-fragment, t: 18.85}
+      - {<<: *coffin-third-fragment, t: 18.85}
+      - {<<: *coffin-third-fragment, t: 18.9}
+      - {<<: *coffin-third-fragment, t: 18.95}
   # 10101413 p[0], 60 fps, max_frames=461, timestop_frames=187
   r:
     skill_id: 10101413

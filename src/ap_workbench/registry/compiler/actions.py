@@ -130,20 +130,22 @@ def compile_kibo_branches(context, by_kibo, skills):
         return
     for skill_id, raw in io.rules("kibo_action_branches").items():
         source = KiboBranchSource.model_validate(raw)
-        phases = [source.base, *(variant.action for variant in source.variants)]
+        phases = [variant.action for variant in source.variants]
         if source.on_hit:
-            require(source.on_hit.hit_index < len(source.base.hits) and not source.variants,
+            require(source.base is not None and source.on_hit.hit_index < len(source.base.hits) and not source.variants,
                     f"{skill_id}: 命中派生须对应基础动作中的命中段，且不可与施放派生并用")
             require(source.base.hits == sorted(source.base.hits, key=lambda hit: hit.t),
                     f"{skill_id}: 命中派生的基础动作须按时序排列")
             phases.append(source.on_hit.action)
-        require(len(phases) > 1, f"{skill_id}: 派生规则没有分支")
+        require(phases, f"{skill_id}: 派生规则没有分支")
+        if source.base is not None:
+            phases.append(source.base)
         for phase in phases:
             require(phase.skill_id in (None, skill_id) and not phase.startup_sec,
                     f"{skill_id}: 奇波派生动作须沿用主技能，且不能配置角色蓄力前摇")
             action_blueprint(context, phase, f"奇波派生/{skill_id}", (skill_id,), skills)
         branches = source.model_dump(mode="json", exclude={"pet_ids", "base"})
-        base = source.base.model_dump(mode="json")
+        base = source.base.model_dump(mode="json") if source.base is not None else None
         for pet_id in source.pet_ids:
             pet_key = str(pet_id)
             require(pet_key in by_kibo, f"{skill_id}: 未知奇波 {pet_id}")
@@ -152,8 +154,11 @@ def compile_kibo_branches(context, by_kibo, skills):
             original = next((action for action in entries if action["skill_id"] == skill_id), None)
             require(original is not None and str(skill_id) not in unit.get("branches", {}),
                     f"{pet_id}: 未知或重复派生技能 {skill_id}")
-            original.clear()
-            original.update({**base, "skill_id": skill_id})
+            require(source.variant_cooldown_sec is None or original is unit["q"],
+                    f"{pet_id}/{skill_id}: 派生冷却仅用于特技")
+            if base is not None:
+                original.clear()
+                original.update({**base, "skill_id": skill_id})
             unit.setdefault("branches", {})[str(skill_id)] = branches
 
 

@@ -43,8 +43,23 @@ def test_peipei_mixed_elements_and_grade_two_intro_derivation(registry):
 
 
 def test_xifuliya_heavy_and_grade_four_bloom(registry):
-    _, (step,) = _simulate(registry, 107001, "z")
-    assert len([h for h in step.step_settlement.breakdown if h.track == "normal"]) == 3
+    actor, (step,) = _simulate(registry, 107001, "z")
+    lumi_frames = (46, 52, 58, 64, 70)
+    assert len([h for h in step.step_settlement.breakdown if h.track == "normal"]) == 7
+    assert [e.t for e in step.parallel_events_settled if e.action == "z" and e.dmg > 0] == pytest.approx(
+        [frame / 60 for frame in (15, 28, *lumi_frames)],
+    )
+    assert step.time_range == pytest.approx((0, 70 / 60))
+    lumi_hits = [h for h in actor._actor_blueprint(UNIT, "z")["hits"] if h["skill_ref"]["display_index"] == 5]
+    assert [h["poise_mult"] for h in lumi_hits] == pytest.approx([0.1] * 5)
+    actor.actors[UNIT].skills[10700101] = 2
+    assert [actor._mult(h, _Context(UNIT, "z")) for h in lumi_hits] == pytest.approx([0.055] * 5)
+
+    _, (heavy, normal, _) = _simulate(registry, 107001, "z a w(1)")
+    assert heavy.time_range == pytest.approx((0, 38 / 60))
+    assert [e.t for e in normal.parallel_events_settled if e.action == "z" and e.dmg > 0] == pytest.approx(
+        [frame / 60 for frame in lumi_frames],
+    )
 
     actor, (step,) = _simulate(registry, 107001, "r", grade=4, marks={Element.WIND: 2, Element.WOOD: 2})
     assert actor.marks[Element.WIND] == actor.marks[Element.WOOD] == 0

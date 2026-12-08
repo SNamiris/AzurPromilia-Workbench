@@ -4,13 +4,9 @@ pet_id: 500748
 q:
   skill_id: 50074801
   full_duration: 4.033333333
-  buff_ops:
-    - at: end
-      condition: {not_state: kibo_50074801_candied_haws}
-      state_set: kibo_50074801_candied_haws
-      value: 4
   hits:
-    - t: 0.25
+    - &candy_bird_hit
+      t: 0.25
       detached: true
       launch_t: 0.25
       element: fire
@@ -18,48 +14,19 @@ q:
       tags: [q, fire]
       skill_ref: {skill_id: 50074801, display_index: 0, share: 1.0}
       poise_mult: 0.129
-    - t: 0.3
-      detached: true
-      launch_t: 0.3
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref: {skill_id: 50074801, display_index: 0, share: 1.0}
-      poise_mult: 0.129
-    - t: 0.64
-      element: fire
-      scaling_stat: atk
-      skill_ref: {skill_id: 50074801, display_index: 2}
-      condition: {has_state: kibo_50074801_candied_haws}
-      tags: [q, fire]
       buff_ops:
-        - {at: hit_last, state_add: kibo_50074801_candied_haws, value: -1}
-      poise_mult: 0.1
-      detached: true
-    - t: 1.0
-      detached: true
-      launch_t: 1.0
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref: {skill_id: 50074801, display_index: 0, share: 1.0}
-      poise_mult: 0.129
-    - t: 1.083333333
-      detached: true
-      launch_t: 1.083333333
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref: {skill_id: 50074801, display_index: 0, share: 1.0}
-      poise_mult: 0.129
-    - t: 1.133333333
-      detached: true
-      launch_t: 1.133333333
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref: {skill_id: 50074801, display_index: 0, share: 1.0}
-      poise_mult: 0.129
+        - at: hit_last
+          buff: {id: kibo_skill_50074801_elem_dmg_down_1, name: 受火属性伤害提高·小, source: 呼朋引伴,
+            target_scope: enemy, stat_channel: "elem_dmg_down:1", stage: stage3_flat, value: -0.045, duration_sec: 16}
+    - {<<: *candy_bird_hit, t: 0.3, launch_t: 0.3}
+    - {<<: *candy_bird_hit, t: 1.0, launch_t: 1.0}
+    - {<<: *candy_bird_hit, t: 1.083333333, launch_t: 1.083333333}
+    - {<<: *candy_bird_hit, t: 1.133333333, launch_t: 1.133333333}
+    # 238f 注入 500748007，单次 30ms 定时触发 500748003。
+    - t: 3.996666667
+      mult: 0
+      buff_ops:
+        - {at: hit_last, condition: {not_state: kibo_50074801_candied_haws}, state_set: kibo_50074801_candied_haws, value: 4}
 small_skills:
   - skill_id: 50074811
     full_duration: 1.333333333

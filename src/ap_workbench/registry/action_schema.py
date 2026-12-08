@@ -198,12 +198,15 @@ class KiboCastVariant(Model):
     buff_stacks: dict[str, Annotated[int, Field(ge=1)]] = Field(
         default_factory=dict, exclude_if=lambda value: not value,
     )
+    state_values: dict[str, Annotated[int, Field(ge=1)]] = Field(
+        default_factory=dict, exclude_if=lambda value: not value,
+    )
     additive: bool = Field(default=False, exclude_if=lambda value: not value)
     action: ActionBlueprint
 
     @model_validator(mode="after")
     def validate_trigger(self):
-        if (self.every is None) == (not self.buff_stacks):
+        if sum((self.every is not None, bool(self.buff_stacks), bool(self.state_values))) != 1:
             raise ValueError("奇波派生动作须指定一个触发条件")
         return self
 
@@ -216,6 +219,15 @@ class KiboHitFollowup(Model):
 class KiboActionBranches(Model):
     variants: list[KiboCastVariant] = Field(default_factory=list, exclude_if=lambda value: not value)
     on_hit: KiboHitFollowup | None = Field(default=None, exclude_if=lambda value: value is None)
+    variant_cooldown_sec: Positive | None = Field(default=None, exclude_if=lambda value: value is None)
+
+    @model_validator(mode="after")
+    def validate_variant_cooldown(self):
+        if self.variant_cooldown_sec is not None and (
+            not self.variants or any(variant.additive for variant in self.variants)
+        ):
+            raise ValueError("派生冷却须用于替换施放分支")
+        return self
 
 
 class KiboActions(Model):

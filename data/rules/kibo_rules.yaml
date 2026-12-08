@@ -2053,15 +2053,7 @@ intrinsic_skills:
       - event: on_cast
         condition: {action: q, hp_full: true}
         effects: [{channel: cri, value: 0.025, duration: 16}]
-  50074801: # 糖啾啾·呼朋引伴，火易伤参数缺行，各级取显示的4.5%
-    triggers:
-      - event: on_hit
-        condition: {action: q}
-        effects: [{channel: "elem_dmg_down:1", value: -0.045, duration: 16, target: enemy, unique: kibo_skill_50074801_elem_dmg_down_1}]
-      - event: on_cast
-        condition: {action: q}
-        active: false
-        notes: "糖葫芦在后续特技召来同伴，最多4次，每次造成面板倍率对应的火伤。当前规则无法派发同伴追加伤害。"
+  # 糖啾啾的火易伤附着于 500748003 的命中段，糖葫芦替换轨见 kibo_action_branches.yaml。
   50075001: # 大白大黑·恶灵摄取，参数缺行或与文案不符，各级取显示值。
     triggers:
       - event: on_hit

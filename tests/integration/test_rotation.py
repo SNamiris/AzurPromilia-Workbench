@@ -413,7 +413,7 @@ def test_combo_stage_override_and_skipped_after_poise_gone(registry):
     plan = preprocess_rotation(party, RotationConfig(script=script, enemy=enemy), registry)
     assert [(w.kind, w.valid_insert_after_steps) for w in plan.combo_windows] == [
         ("STAGE1_70PCT", list(range(8, 11))),
-        ("CRITICAL_EXECUTE", list(range(11, 17))),
+        ("CRITICAL_EXECUTE", list(range(11, 16))),
     ]
 
     # 破韧（架势条消失）后手写大写 F 不触发、不耗时、不计伤害、不计合击步位

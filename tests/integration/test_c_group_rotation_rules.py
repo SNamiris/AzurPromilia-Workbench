@@ -180,3 +180,40 @@ def test_fengtang_whirlwind_and_heavy_buffs_match_client_frames(registry):
     assert not timeline._state(HERO, "miaomiao_combo")
     timeline._advance(0.69)
     assert timeline._state(HERO, "miaomiao_combo")
+
+
+@pytest.mark.parametrize(("casts", "frames", "ratio"), [
+    (1, [26, 30, 35], 0.198),
+    (2, [26, 30, 35, 39, 42, 45], 0.396),
+    (3, [30, 39, 39, 41, 42, 42, 45, 45, 45, 48, 51, 51, 54, 57], 1.111),
+])
+def test_lanxiangzi_coffin_uses_the_client_hits_for_each_form(registry, casts, frames, ratio):
+    party = _party(101014, levels={10101412: 2})
+    result = simulate_rotation(party, _config("e " * casts + "w(3)"), registry)
+    wait = result.steps[-1]
+    assert [event.t for event in wait.parallel_events_settled if event.action == "e" and event.dmg] == pytest.approx(
+        [casts - 1 + 3 + frame / 60 for frame in frames],
+    )
+    hits = [hit for hit in wait.step_settlement.breakdown if hit.track == "normal" and "e" in hit.tags]
+    attack = float(wait.active_hero_state.stage3_live.atk)
+    assert sum(float(hit.base_damage) / attack for hit in hits) == pytest.approx(ratio)
+
+
+def test_lanxiangzi_coffin_latches_form_and_counts_third_form_shocks(registry):
+    timeline = _timeline(registry, 101014)
+    blueprint = registry["actions"]["heroes"]["101014"]["actions"]["e"]
+    timeline._cast("e", HERO, blueprint, blueprint["full_duration"])
+    timeline._advance(3.1)
+    # An upgrade between launch and contact changes the next round.
+    timeline.states[HERO]["coffin_level"] = (3, 18.1)
+    timeline._advance(4)
+    assert [event.t for event in timeline.parallel if event.t > 3 and event.action == "e"] == pytest.approx(
+        [3 + frame / 60 for frame in (26, 30, 35)],
+    )
+    timeline._advance(7)
+    assert timeline.marks[Element.ICE] == 1
+    timeline._advance(10)
+    assert timeline.marks[Element.ICE] == 2
+
+    timeline._advance(19)
+    assert any(event.t == pytest.approx(18.95) for event in timeline.parallel)

@@ -1041,11 +1041,15 @@ class _Timeline:
         actor.cast_counts[skill] = count
         extra = []
         for variant in variants:
-            period = variant.get("every")
-            eligible = count % period == 0 if period else all(
-                max((buff.stacks for _, buff in self._named_buffs(name, unit)), default=0) >= minimum
-                for name, minimum in variant["buff_stacks"].items()
-            )
+            if period := variant.get("every"):
+                eligible = count % period == 0
+            elif states := variant.get("state_values"):
+                eligible = all(self._state(unit, name) == value for name, value in states.items())
+            else:
+                eligible = all(
+                    max((buff.stacks for _, buff in self._named_buffs(name, unit)), default=0) >= minimum
+                    for name, minimum in variant["buff_stacks"].items()
+                )
             if eligible:
                 if variant.get("additive"):
                     extra.append(variant["action"])
@@ -1061,13 +1065,20 @@ class _Timeline:
 
     def _cast_kibo(self, unit, bp, name, kind):
         actor = self.actors[unit]
-        branches = actor.actions.get("branches", {}).get(str(bp["skill_id"]), {})
+        skill = bp["skill_id"]
+        branches = actor.actions.get("branches", {}).get(str(skill), {})
+        variant_cooldown = branches.get("variant_cooldown_sec")
+        if self.timed and variant_cooldown is not None and self.t < actor.cooldowns.get(skill, 0):
+            self.log.append(f"{actor.name} 特技冷却中")
+            return
+        original = bp
         bp = self._kibo_variant(unit, bp, branches)
         duration = bp.get("anim_duration") or bp["full_duration"]
         self._cast(name, unit, bp, duration, kind=kind, on_hit=branches.get("on_hit"))
         actor.busy_until = max(actor.busy_until, _time(self.t, duration))
+        if self.timed and variant_cooldown is not None and bp is not original:
+            actor.cooldowns[skill] = _time(self.t, variant_cooldown)
         if kind == "kibo_auto_hit":
-            skill = bp["skill_id"]
             cooldown = self.registry["kibos"]["skills"][str(skill)]["cool_down_sec"]
             ctx = _Context(unit, name, actor.elements[0])
             cd_eff = self._combatant(unit, ctx, self._tags(ctx, {})).stats.skill_cd_down

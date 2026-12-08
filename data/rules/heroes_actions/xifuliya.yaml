@@ -265,6 +265,7 @@ actions:
   # 10700110 p[0], 60 fps, max_frames=165, timestop_frames=0
   z:
     full_duration: 1.0
+    settle_detached_tail: true
     cancel_to: {a: 0.633333333, z: 0.633333333, f: 1.0, r: 1.0, e: 1.0}
     hits:
       - t: 0.25
@@ -319,10 +320,24 @@ actions:
         poise_mult: 0.1583
         buff_ops:
           - {at: hit_last, state_clear: xifuliya_bloom}
-      - t: 0.78
+      # 48005602 p[0] frames 23/29/35/41/47. Use the 23f PetSkillFire
+      # broadcast as the launch estimate until Lumi's response is observed.
+      - &xifuliya-lumi-heavy
+        t: 0.766666667
         detached: true
-        skill_ref: {skill_id: 10700101, display_index: 5}
-        poise_mult: 0.22
+        launch_t: 0.383333333
+        element: wind
+        skill_ref:
+          skill_id: 10700101
+          display_index: 5
+          share: 0.2
+          level_shares: {2: 0.19642857142857142, 4: 0.19696969696969696, 6: 0.19736842105263158, 8: 0.19767441860465115,
+            10: 0.19791666666666666, 12: 0.19811320754716982}
+        poise_mult: 0.1
+      - {<<: *xifuliya-lumi-heavy, t: 0.866666667}
+      - {<<: *xifuliya-lumi-heavy, t: 0.966666667}
+      - {<<: *xifuliya-lumi-heavy, t: 1.066666667}
+      - {<<: *xifuliya-lumi-heavy, t: 1.166666667}
   # 10700112 p[1], 60 fps, max_frames=277, timestop_frames=0
   e:
     skill_id: 10700112
