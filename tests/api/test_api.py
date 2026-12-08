@@ -310,6 +310,7 @@ def test_kibo_preset_engine_validation(client):
     missing_template = next(kibo["id"] for kibo in kibos if not kibo["has_species_template"])
     for patch, detail in (
         ({"factors": {2: 533818, 8: 533818}, "enable_factors": False}, "重复装配相同因子"),
+        ({"factors": {2: 533818, 8: 533825}, "enable_factors": False}, "最多只能装配一个闪光因子"),
         ({"factors": {1: 533818}}, "因子类型错误"),
         ({"pet_id": missing_template, "in_party": False}, "缺少可核对的伴战物种模板"),
     ):

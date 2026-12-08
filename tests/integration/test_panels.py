@@ -309,6 +309,7 @@ def test_soulessence_scale_curves_and_profession_gate(registry):
     ({1: 533818}, "类型"),
     ({2: 532050}, "类型"),
     ({2: 533818, 3: 533818}, "相同因子"),
+    ({2: 533801, 3: "捣蛋鬼"}, "最多只能装配一个闪光因子"),
 ])
 def test_factor_slots_validate(registry, factors, reason):
     with pytest.raises(ValueError, match=reason):

@@ -11,6 +11,7 @@ from .compiled_rules import apply_rule
 POTENTIAL_GRADES = ("F", "E", "D", "C", "B", "A", "S", "SS", "SSS")
 POTENTIAL_FIELDS = BASE_ATTRS | {7: "cri"}
 POTENTIAL_NAMES = {name: key for key, name in POTENTIAL_FIELDS.items()}
+SHINY_FACTOR_RARITY = 6
 
 
 def _potential_levels(values):
@@ -118,6 +119,7 @@ def build_kibo(config: KiboBuildConfig, registry=None) -> KiboStaticResult:
             triggers.extend(apply_rule(programs[str(skill_level)], mods, attributes, f"kibo_skill:{skill_id}"))
 
     equipped_ids = set()
+    shiny_slot = None
     for slot, pick in sorted(config.factors.items()):
         dna_id, factor = find_record(data["factors"], pick, "因子")
         expected = 1 if slot == 1 else 2
@@ -126,6 +128,10 @@ def build_kibo(config: KiboBuildConfig, registry=None) -> KiboStaticResult:
         if dna_id in equipped_ids:
             raise ValueError(f"重复装配相同因子 {factor['name']}")
         equipped_ids.add(dna_id)
+        if factor["rarity"] == SHINY_FACTOR_RARITY:
+            if shiny_slot is not None:
+                raise ValueError(f"{row['name']}最多只能装配一个闪光因子（{shiny_slot}、{slot} 号槽）")
+            shiny_slot = slot
         if config.enable_factors:
             source = f"dna:{dna_id}"
             add_table_attrs(mods, factor["static"], source, attributes)

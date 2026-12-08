@@ -8,6 +8,7 @@ import { StatPanelCard } from '../../shared/combat/StatPanelCard'
 import { TriggerListCard } from '../../shared/combat/TriggerListCard'
 import { accentStyle, Badge, Button, Card, NumberField, SearchSelect, SelectField, Switch, Tabs } from '../../shared/ui'
 
+const SHINY_FACTOR_RARITY = 6
 const FACTOR_SEARCH_ALIASES = [
   ['暴击伤害', '暴伤 爆伤'],
   ['暴击率', '暴率 爆率'],
@@ -118,20 +119,24 @@ function FactorSlot({ catalog, index, build, update }: {
   const [rarity, setRarity] = useState('')
   const current = named(catalog.factors, build.factors[index])
   const innate = index === 1
-  const used = new Set(Object.entries(build.factors).flatMap(([slot, id]) => {
+  const equippedElsewhere = Object.entries(build.factors).flatMap(([slot, id]) => {
     if (Number(slot) === index) return []
     const item = named(catalog.factors, id)
-    return item ? [item.id] : []
-  }))
+    return item ? [item] : []
+  })
+  const used = new Set(equippedElsewhere.map(item => item.id))
+  const hasShinyElsewhere = equippedElsewhere.some(item => item.rarity === SHINY_FACTOR_RARITY)
   const option = (item: FactorRecord) => ({
-    id: item.id, label: item.name, color: FACTOR_COLORS[item.rarity], rainbow: item.rarity === 6,
+    id: item.id, label: item.name, color: FACTOR_COLORS[item.rarity], rainbow: item.rarity === SHINY_FACTOR_RARITY,
     meta: `${FACTOR_RARITIES[item.rarity]} · ${item.type_name}`,
     keywords: FACTOR_SEARCH_ALIASES.filter(([effect]) => item.description.includes(effect))
       .map(([, alias]) => alias).join(' '),
-    description: item.description, disabled: used.has(item.id) ? '已装配' : undefined,
+    description: item.description,
+    disabled: used.has(item.id) ? '已装配' :
+      hasShinyElsewhere && item.rarity === SHINY_FACTOR_RARITY ? '每只奇波限一个闪光因子' : undefined,
     group: item.rarity <= 2 ? '负面因子' : '正面因子',
   })
-  return <article className={`factor-slot ${innate ? 'innate' : ''} ${current?.rarity === 6 ? 'rainbow' : ''}`}
+  return <article className={`factor-slot ${innate ? 'innate' : ''} ${current?.rarity === SHINY_FACTOR_RARITY ? 'rainbow' : ''}`}
     style={accentStyle(current ? FACTOR_COLORS[current.rarity] : undefined)}>
     <div className="equip-header">
       <h3><span className="factor-slot-number">0{index}</span>{innate ? '先天槽' : '自由槽'}</h3>
@@ -205,7 +210,7 @@ export function KiboPage() {
         <Potentials catalog={catalog} pet={pet} build={slot.kibo} extra={matches ? extra : undefined} update={update}/>
         <Card title="八槽因子矩阵" icon={<Dna size={19}/>}
           action={<Badge>{Object.keys(slot.kibo.factors).length} / 8</Badge>}>
-          <p className="hint top-hint">1 号槽限先天因子。2～8 号槽限自由因子。仅完全相同的因子互斥，不同稀有度或后缀的同类因子可同时装配。</p>
+          <p className="hint top-hint">1 号槽限先天因子，2～8 号槽限自由因子。每只奇波最多装配一个闪光因子。同一因子不可重复装配。</p>
           <div className="factor-grid">{Array.from({ length: 8 }, (_, i) => <FactorSlot
             key={i + 1} catalog={catalog} index={i + 1} build={slot.kibo!} update={update}/>)}</div>
         </Card>
