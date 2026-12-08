@@ -268,7 +268,7 @@ export function PresetDrawer() {
             <Button variant="danger" disabled={busy} onClick={() => remove(preset.name)}>确认删除</Button>
             <Button disabled={busy} onClick={() => setConfirm('')}>取消</Button>
           </div> : <div className="inline-actions">
-            <Button disabled={busy || !!preset.error} className="icon-button" aria-label={`预览 ${preset.name}`}
+            <Button disabled={busy || (tab !== 'kibos' && !!preset.error)} className="icon-button" aria-label={`预览 ${preset.name}`}
               title="预览 YAML" onClick={() => read(preset.name, false)}><FileText size={15}/></Button>
             <Button disabled={busy || !!preset.error} aria-label={`${library.loadLabel} ${preset.name}`}
               onClick={() => read(preset.name, true)}><Download size={15}/>{library.loadLabel}</Button>

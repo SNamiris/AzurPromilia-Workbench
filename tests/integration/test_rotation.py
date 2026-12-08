@@ -713,23 +713,27 @@ def test_shield_conversion_and_katalu_shield_trigger_cub(registry):
     assert [item.name for item in off_field.active_hero_state.triggered_buffs] == ["耕种之时"]
 
 
-def test_unique_kibo_and_team_auras_and_small_skill_cooldown(registry):
+@pytest.mark.parametrize(("factor", "cooldown_bonus", "energy_bonus"), [
+    (533805, 0.10, 0),
+    (533809, 0.20, 0.11),
+])
+def test_unique_kibo_and_team_auras_and_small_skill_cooldown(registry, factor, cooldown_bonus, energy_bonus):
     party = team(109002, 112001, kibo=500364)
-    party.slots[0].kibo.factors = {1: 536020, 2: 533805, 3: 533809}
+    party.slots[0].kibo.factors = {1: 536020, 2: factor}
     party.slots[1].kibo = party.slots[0].kibo.model_copy(update={"factors": {1: 536020, 2: 533805}})
     actions = registry["actions"]
     pet = actions["kibos"]["500364"]
     only_first = actions["kibos"] | {"500364": {**pet, "small_skills": pet["small_skills"][:1]}}
     isolated = registry | {"actions": actions | {"kibos": only_first}}
-    result = run(isolated, "w(5)", party, kibo_auto_skill_mode="AUTO_CD")
+    result = run(isolated, "w(6)", party, kibo_auto_skill_mode="AUTO_CD")
     step, = result.steps
     assert step.active_hero_state.stage3_live.skill_cd_down == 0
     assert step.active_hero_state.stage3_live.elem_dmg_up[Element.FIRE] == pytest.approx(0.05)
-    assert step.kibo_state.stage3_live.skill_cd_down == pytest.approx(0.20)
-    assert step.kibo_state.stage3_live.sp_get_up == pytest.approx(0.11)
+    assert step.kibo_state.stage3_live.skill_cd_down == pytest.approx(cooldown_bonus)
+    assert step.kibo_state.stage3_live.sp_get_up == pytest.approx(energy_bonus)
     first_skill_hits = [event.t for event in step.parallel_events_settled if event.action == "qs1"]
     first = 0.50 + 55 / 60
-    assert first_skill_hits == pytest.approx([first, first + 4 / 1.2])
+    assert first_skill_hits == pytest.approx([first, first + 4 / (1 + cooldown_bonus)])
 
 
 def test_partner_conversion_reads_each_owners_stage2_hp(registry):
@@ -785,15 +789,21 @@ def test_max_triggers_counts_successes_separately_from_hits(registry):
     assert applied.op == "APPLY"
 
 
+@pytest.mark.parametrize(("boss_factor", "boss_dmg", "boss_break_eff"), [
+    (533811, 0.25, 0),
+    (533804, 0, 0.52),
+])
 @pytest.mark.parametrize(("factor", "element", "timing_mode", "bonus"), [
     (536013, Element.ICE, "timed", 0.20),
     (536013, Element.ICE, "step", 0.20),
     (536019, Element.FIRE, "timed", 0.20),
     (536019, Element.FIRE, "step", 0),
 ])
-def test_frozen_and_burning_target_conditions(factor, element, timing_mode, bonus, registry):
+def test_frozen_and_burning_target_conditions(
+    factor, element, timing_mode, bonus, boss_factor, boss_dmg, boss_break_eff, registry,
+):
     party = team(109002, kibo=500364)
-    party.slots[0].kibo.factors = {1: factor, 2: 533811, 3: 533804, 4: 531035}
+    party.slots[0].kibo.factors = {1: factor, 2: boss_factor, 4: 531035}
     config = RotationConfig(script="", timing_mode=timing_mode, kibo_auto_skill_mode="OFF")
     static = build_team(party, registry)
     kibo, = static.slots
@@ -801,8 +811,8 @@ def test_frozen_and_burning_target_conditions(factor, element, timing_mode, bonu
     timeline = _Timeline(party, config, registry, static, damage=False)
     ctx = _Context((1, True), "q", element, count=1)
     before = timeline._combatant(ctx.unit, ctx, ()).stats
-    assert before.dmg_up - panel.dmg_up == pytest.approx(0.25)
-    assert before.break_eff - panel.break_eff == pytest.approx(0.52)
+    assert before.dmg_up - panel.dmg_up == pytest.approx(boss_dmg)
+    assert before.break_eff - panel.break_eff == pytest.approx(boss_break_eff)
     assert before.cri - panel.cri == pytest.approx(-0.017)
     timeline._secondary(ctx)
     assert timeline._combatant(ctx.unit, ctx, ()).stats.dmg_up - before.dmg_up == pytest.approx(bonus)
@@ -810,7 +820,9 @@ def test_frozen_and_burning_target_conditions(factor, element, timing_mode, bonu
     remaining = bonus if timing_mode == "step" else 0
     assert timeline._combatant(ctx.unit, ctx, ()).stats.dmg_up - before.dmg_up == pytest.approx(remaining)
     timeline.enemy.enemy_type = 2
-    assert timeline._combatant(ctx.unit, ctx, ()).stats.dmg_up - panel.dmg_up == pytest.approx(remaining)
+    against_elite = timeline._combatant(ctx.unit, ctx, ()).stats
+    assert against_elite.dmg_up - panel.dmg_up == pytest.approx(remaining)
+    assert against_elite.break_eff == panel.break_eff
 
 
 def test_combo_resets_on_interrupt_but_respects_preserve_combo_and_kibo_q(registry):

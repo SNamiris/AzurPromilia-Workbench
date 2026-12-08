@@ -12,7 +12,7 @@ slots:
       pet_id: 500364 # 阿玛尔蒂亚
       starsoul_stage: 6
       potentials: {atk: SSS, def_: B, max_hp: B, mastery: SS, break_value: B, cri: SS}
-      factors: {1: 532082, 2: 533818, 3: 533099, 4: 533825, 5: 533036, 6: 533069, 7: 533054, 8: 533098}
+      factors: {1: 532082, 2: 533818, 3: 533099, 5: 533036, 6: 533069, 7: 533054, 8: 533098}
   - hero: {hero_id: 112001, level: 100, rank: 12, favorability: 10} # 姬瑟贝露
     equips:
       pieces: # 摧锋
@@ -25,7 +25,7 @@ slots:
       pet_id: 500206 # 驮驮龙
       starsoul_stage: 6
       potentials: {atk: SS, def_: B, max_hp: B, mastery: B, break_value: SSS, cri: SS}
-      factors: {1: 532085, 2: 533818, 3: 533099, 4: 533825, 5: 533036, 6: 533069, 7: 533054, 8: 533098}
+      factors: {1: 532085, 2: 533818, 3: 533099, 5: 533036, 6: 533069, 7: 533054, 8: 533098}
   - hero: {hero_id: 101014, level: 100, rank: 12, favorability: 10} # 兰香子
     equips:
       pieces: # 行旅磨锋
@@ -38,4 +38,4 @@ slots:
       pet_id: 500558 # 黑白无安
       starsoul_stage: 6
       potentials: {atk: SSS, def_: B, max_hp: B, mastery: SS, break_value: B, cri: SS}
-      factors: {1: 532076, 2: 533818, 3: 533099, 4: 533825, 5: 533036, 6: 533069, 7: 533054, 8: 533098}
+      factors: {1: 532076, 2: 533818, 3: 533099, 5: 533036, 6: 533069, 7: 533054, 8: 533098}
