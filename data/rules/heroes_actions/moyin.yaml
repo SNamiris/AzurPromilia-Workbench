@@ -367,6 +367,18 @@ actions:
     full_duration: 0.916666667
     cancel_to: {f: 0.55, r: 0.55, e: 0.55, z: 0.55, a: 0.55}
     hits:
+      # 109001270 is applied before the first hit of the follow-up.
+      - t: 0.166666667
+        detached: true
+        condition: {has_state: moyin_followup}
+        mult: 0
+        buff_ops:
+          - {at: hit_last, state_set: moyin_radiance, duration_sec: 8}
+          - {at: hit_last, state_set: moyin_tenacity, duration_sec: 8}
+          - at: hit_last
+            condition: {hero_grade_min: 6}
+            buff: {id: moyin-radiance-mastery, name: 璀璨, source: '末音:定弦6', stat_channel: mastery,
+              stage: stage3_pct, value: 0.1, duration_sec: 8, max_stacks: 3, stack_rule: stack}
       - t: 0.216666667
         detached: true
         condition: {has_state: moyin_followup}
@@ -416,8 +428,6 @@ actions:
               state_min: {moyin_followup: 2}
             skill_ref: {skill_id: 10900121, display_index: 1, share: 0.3333333333333333}
         buff_ops:
-          - {at: hit_last, state_set: moyin_radiance, value: 1, duration_sec: 8}
-          - {at: hit_last, state_set: moyin_tenacity, value: 1, duration_sec: 8}
           - {at: hit_last, state_set: moyin_chain_a4, value: 1, duration_sec: 0.55}
           - {at: hit_last, state_clear: moyin_followup}
     buff_ops:
@@ -656,6 +666,11 @@ actions:
           level_shares: {2: 0.07898936170212766, 3: 0.07892813641900122, 4: 0.07896512935883014, 5: 0.07891440501043841,
             7: 0.0789762340036563, 8: 0.07893379191745485, 9: 0.07896019496344435, 10: 0.07892307692307693, 12: 0.07896935933147632}
         poise_mult: 0.1631
+      # 109001375 clears the grade-six modifier at 233 minus 125 time-stop frames.
+      - t: 1.8
+        mult: 0
+        buff_ops:
+          - {at: hit_last, condition: {hero_grade_min: 6}, buff_clear: moyin-radiance-mastery}
     buff_ops:
       - at: cast
         buff:

@@ -301,6 +301,12 @@ actions:
     full_duration: 1.083333333
     cancel_to: {a: 1.083333333, f: 1.083333333, r: 1.083333333, e: 1.083333333, z: 1.083333333}
     hits:
+      - t: 0.683333333
+        mult: 0
+        buff_ops:
+          - at: hit_last
+            buff: &miaomiao_combo {id: miaomiao_combo, name: 喵喵连击, source: 枫糖, stat_channel: miaomiao_combo, stage: special,
+              value: 1, duration_sec: 10}
       - t: 0.701
         detached: true
         launch_t: 0.7
@@ -355,10 +361,6 @@ actions:
         element: light
         skill_ref: {skill_id: 19900801, display_index: 1, share: 0.2}
         poise_mult: 0.1083
-    buff_ops:
-      - at: cast
-        buff: &miaomiao_combo {id: miaomiao_combo, name: 喵喵连击, source: 枫糖, stat_channel: miaomiao_combo, stage: special,
-          value: 1, duration_sec: 10}
   # 19900812 p[0], 60 fps, max_frames=245, timestop_frames=0
   e:
     skill_id: 19900812
@@ -379,10 +381,6 @@ actions:
         state_set: fengtang_e_ready
         duration_sec: 10
       - at: cast
-        condition: {not_state: fengtang_e_second}
-        buff: {id: fengtang-whirlwind-atk, name: 闪亮旋风·攻击力, source: '枫糖:e', target_scope: team, stat_channel: atk, stage: stage3_pct,
-          value: 0.05, duration_sec: 24}
-      - at: cast
         condition: {has_state: miaomiao_combo}
         buff: &spirit_light {id: fengtang-spirit-light, name: 喵呜斗志, source: 喵呜斗志, target_scope: team, stat_channel: 'elem_dmg_up:8',
           stage: stage3_flat, value: 0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
@@ -394,6 +392,13 @@ actions:
       - t: 0.866666667
         mult: 0
         mark_add: {light: 1}
+      - t: 0.9
+        mult: 0
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: fengtang_e_second}
+            buff: {id: fengtang-whirlwind-atk, name: 闪亮旋风·攻击力, source: '枫糖:e', target_scope: team, stat_channel: atk,
+              stage: stage3_pct, value: 0.05, duration_sec: 24}
   # 19900813 p[0], 60 fps, max_frames=304, timestop_frames=116
   r:
     skill_id: 19900813

@@ -202,6 +202,7 @@ actions:
           level_shares: {2: 0.19879518072289157, 4: 0.1989795918367347, 6: 0.19911504424778761, 8: 0.19921875, 10: 0.1993006993006993,
             12: 0.19936708860759494}
         poise_mult: 0.1958
+        grade_multipliers: &nuonuo-heavy-grades {1: 1.20}
       - t: 0.55
         element: earth
         skill_ref:
@@ -211,6 +212,7 @@ actions:
           level_shares: {2: 0.26506024096385544, 4: 0.2653061224489796, 6: 0.26548672566371684, 8: 0.265625, 10: 0.26573426573426573,
             12: 0.26582278481012656}
         poise_mult: 0.1958
+        grade_multipliers: *nuonuo-heavy-grades
       - t: 0.616666667
         element: earth
         skill_ref:
@@ -220,6 +222,7 @@ actions:
           level_shares: {2: 0.26506024096385544, 4: 0.2653061224489796, 6: 0.26548672566371684, 8: 0.265625, 10: 0.26573426573426573,
             12: 0.26582278481012656}
         poise_mult: 0.1958
+        grade_multipliers: *nuonuo-heavy-grades
       - t: 0.683333333
         element: earth
         skill_ref:
@@ -229,6 +232,37 @@ actions:
           level_shares: {2: 0.26506024096385544, 4: 0.2653061224489796, 6: 0.26548672566371684, 8: 0.265625, 10: 0.26573426573426573,
             12: 0.26582278481012656}
         poise_mult: 0.1958
+        grade_multipliers: *nuonuo-heavy-grades
+  # 19900342 p[0], second-charge release. z2 remains the legacy full-charge token.
+  z*:
+    full_duration: 1.5
+    cancel_to: {a: 1.5, f: 1.5, r: 1.5, e: 1.5}
+    hits:
+      - t: 0.333333333
+        element: earth
+        skill_ref: {skill_id: 19900301, display_index: 2, share: 0.125}
+        poise_mult: 0.225
+        grade_multipliers: *nuonuo-heavy-grades
+      - t: 0.966666667
+        element: earth
+        skill_ref: {skill_id: 19900301, display_index: 2, share: 0.25}
+        poise_mult: 0.225
+        grade_multipliers: *nuonuo-heavy-grades
+      - t: 1.05
+        element: earth
+        skill_ref: &nuonuo-medium-tail {skill_id: 19900301, display_index: 2, share: 0.20833333333333333}
+        poise_mult: 0.225
+        grade_multipliers: *nuonuo-heavy-grades
+      - t: 1.133333333
+        element: earth
+        skill_ref: *nuonuo-medium-tail
+        poise_mult: 0.225
+        grade_multipliers: *nuonuo-heavy-grades
+      - t: 1.216666667
+        element: earth
+        skill_ref: *nuonuo-medium-tail
+        poise_mult: 0.225
+        grade_multipliers: *nuonuo-heavy-grades
   # 19900343 p[0], 60 fps, max_frames=231, timestop_frames=0
   z2:
     full_duration: 1.783333333
@@ -244,6 +278,27 @@ actions:
           level_shares: {2: 0.15348837209302327, 4: 0.15354330708661418, 6: 0.15358361774744028, 8: 0.1536144578313253,
             10: 0.15363881401617252, 12: 0.15365853658536585}
         poise_mult: 0.3366
+        grade_multipliers: *nuonuo-heavy-grades
+      # 199003150 selects hit2 and consumes one earth mark at f78.
+      - t: 1.3
+        detached: true
+        element: earth
+        skill_ref:
+          skill_id: 19900301
+          display_index: 3
+          share: 0.3076923076923077
+          level_shares: {2: 0.30697674418604654, 4: 0.30708661417322835, 6: 0.30716723549488056,
+            8: 0.3072289156626506, 10: 0.307277628032345, 12: 0.3073170731707317}
+        poise_mult: 0.3366
+        grade_multipliers: *nuonuo-heavy-grades
+        branches:
+          - {condition: {has_mark: earth}, poise_mult: 0.9636}
+        mark_consume:
+          - {elements: [earth], max_count: 1, apply_pursuit: true}
+        buff_ops: &nuonuo-ring
+          - at: hit_last
+            buff: {id: nuonuo-ring, name: 铛铛铛, source: '诺诺:满蓄重击', target_scope: team, stat_channel: atk, stage: stage3_pct,
+              value: 0.15, duration_sec: 24}
       - t: 1.416666667
         detached: true
         element: earth
@@ -254,6 +309,7 @@ actions:
           level_shares: {2: 0.17906976744186046, 4: 0.17913385826771652, 6: 0.17918088737201365, 8: 0.17921686746987953,
             10: 0.1792452830188679, 12: 0.17926829268292682}
         poise_mult: 0.3366
+        grade_multipliers: *nuonuo-heavy-grades
       - t: 1.5
         detached: true
         element: earth
@@ -264,6 +320,7 @@ actions:
           level_shares: {2: 0.17906976744186046, 4: 0.17913385826771652, 6: 0.17918088737201365, 8: 0.17921686746987953,
             10: 0.1792452830188679, 12: 0.17926829268292682}
         poise_mult: 0.3366
+        grade_multipliers: *nuonuo-heavy-grades
       - t: 1.583333333
         detached: true
         element: earth
@@ -274,14 +331,8 @@ actions:
           level_shares: {2: 0.17906976744186046, 4: 0.17913385826771652, 6: 0.17918088737201365, 8: 0.17921686746987953,
             10: 0.1792452830188679, 12: 0.17926829268292682}
         poise_mult: 0.3366
-        mark_consume:
-          - elements: [earth]
-            max_count: 1
-            apply_pursuit: true
-    buff_ops:
-      - at: hit_last
-        buff: {id: nuonuo-ring, name: 铛铛铛, source: '诺诺:满蓄重击', target_scope: team, stat_channel: atk, stage: stage3_pct,
-          value: 0.15, duration_sec: 24}
+        grade_multipliers: *nuonuo-heavy-grades
+        buff_ops: *nuonuo-ring
   # 19900312 p[0], 60 fps, max_frames=244, timestop_frames=0
   e:
     skill_id: 19900312
@@ -293,6 +344,7 @@ actions:
         element: earth
         skill_ref: {skill_id: 19900312, display_index: 0, share: 0.19047619047619047}
         poise_mult: 0.2083
+        mark_add: {earth: 1}
       - t: 1.033333333
         detached: true
         element: earth
@@ -313,7 +365,6 @@ actions:
         element: earth
         skill_ref: {skill_id: 19900312, display_index: 0, share: 0.23809523809523808}
         poise_mult: 0.2083
-        mark_add: {earth: 1}
   # 19900313 p[0], 60 fps, max_frames=503, timestop_frames=75
   r:
     skill_id: 19900313
@@ -324,10 +375,10 @@ actions:
         element: earth
         skill_ref: {skill_id: 19900313, display_index: 0, share: 0.10714285714285714}
         poise_mult: 0.2145
-      - t: 0.316666667
-        element: earth
-        skill_ref: {skill_id: 19900313, display_index: 0, share: 0.10714285714285714}
-        poise_mult: 3.0931
+        branches:
+          - {condition: {has_mark: earth}, poise_mult: 3.0931}
+        mark_consume:
+          - {elements: [earth], max_count: 3, apply_pursuit: true}
       - t: 0.483333333
         element: earth
         skill_ref: {skill_id: 19900313, display_index: 0, share: 0.10714285714285714}
@@ -356,10 +407,6 @@ actions:
         element: earth
         skill_ref: {skill_id: 19900313, display_index: 0, share: 0.21428571428571427}
         poise_mult: 0.2145
-        mark_consume:
-          - elements: [earth]
-            max_count: 3
-            apply_pursuit: true
   # 19900321 p[0], 60 fps, max_frames=243, timestop_frames=32
   intro:
     skill_id: 19900321

@@ -32,6 +32,7 @@ from ..stats import stage3
 from .actions import action_category, action_duration
 
 ELEMENTS = tuple(element for element in Element if element != Element.NONE)
+MARK_CAP = 5
 ENEMY = (0, False)
 MIAOMIAO_COMBO = "miaomiao_combo"
 MIAOMIAO_GRADE_2 = "miaomiao_combo_grade_2"
@@ -39,6 +40,11 @@ MIAOMIAO_GRADE_2 = "miaomiao_combo_grade_2"
 def _time(start, offset):
     # Timeline ordering uses decimal seconds. Combat values stay single precision.
     return round(start + float(offset), 9)
+
+
+def _grade_value(values, grade):
+    eligible = [(int(key), value) for key, value in values.items() if int(key) <= grade]
+    return max(eligible, key=lambda item: item[0], default=(0, None))[1]
 
 
 @dataclass(frozen=True)
@@ -57,6 +63,7 @@ class _Buff:
     stacks: int
     until: float
     owner: tuple
+    layer_expirations: tuple[float, ...] = ()
 
 
 @dataclass
@@ -69,6 +76,7 @@ class _Actor:
     actions: dict
     skills: dict
     skill_system: tuple[int, ...] = ()
+    grade: int = 0
     cooldowns: dict[int, float] = field(default_factory=dict)
     busy_until: float = 0
 
@@ -111,6 +119,7 @@ class _Timeline:
         self.mark_threshold_drops = {}
         self.light_ready = inf
         self.buffs = {}
+        self.break_buffs = {}
         self.states = defaultdict(dict)
         self.miaomiao_sources = {}
         self.miaomiao_rules = defaultdict(dict)
@@ -123,6 +132,7 @@ class _Timeline:
         self.queue = []
         self.order = 0
         self.random = Random(0)
+        self.mark_random = Random(0)
         self.last_cast = {}
         self.total = 0
         self.break_damage = 0
@@ -143,7 +153,7 @@ class _Timeline:
             self.actors[slot, False] = _Actor(
                 hero.name, cfg.hero.level, tuple(hero.elements), unit.hero_panel.live, unit.hero_modifiers,
                 actions["heroes"].get(str(hero.hero_id), {}), dict(hero.skill_levels),
-                tuple(hero_row["forms"][0]["skillSystem"]),
+                tuple(hero_row["forms"][0]["skillSystem"]), grade=cfg.hero.grade,
             )
             if unit.kibo and unit.kibo.in_party:
                 kibo = unit.kibo
@@ -193,8 +203,10 @@ class _Timeline:
     def kibo(self):
         return self.slot, True
 
-    def _state(self, unit, key):
+    def _state(self, unit, key, check_after=0):
         value, expires = self.states[unit].get(key, (0, -inf))
+        if self.timed and check_after:
+            return value if expires > _time(self.t, check_after) else 0
         return value if self._alive(expires) else 0
 
     def _alive(self, expires):
@@ -220,22 +232,39 @@ class _Timeline:
         return self.actors[target].elements if target in self.actors else ()
 
     def _actor_blueprint(self, unit, name):
-        actions = self.actors[unit].actions
-        for state, group in actions.get("state_actions", {}).items():
-            if name in group and self._state(unit, state):
-                return group[name]
-        return actions.get("actions", {}).get(name) or self.common["actions"].get(name)
+        actor = self.actors[unit]
+        actions = actor.actions
+        action = next((group[name] for state, group in actions.get("state_actions", {}).items()
+                       if name in group and self._state(unit, state, group[name].get("startup_sec", 0))), None)
+        action = action or actions.get("actions", {}).get(name) or self.common["actions"].get(name)
+        if action and (variant := _grade_value(action.get("grade_variants", {}), actor.grade)):
+            action = {**action, "full_duration": variant["full_duration"], "cancel_to": variant["cancel_to"],
+                      "hits": [*action["hits"], *variant["extra_hits"]]}
+        if action and (startup := action.get("startup_sec")):
+            hits = []
+            for hit in action["hits"]:
+                hit = {**hit, "t": _time(startup, hit["t"])}
+                if hit.get("detached"):
+                    hit["launch_t"] = _time(startup, hit.get("launch_t") or 0)
+                hits.append(hit)
+            action = {**action, "full_duration": _time(startup, action["full_duration"]), "hits": hits,
+                      "cancel_to": {target: _time(startup, t) for target, t in action.get("cancel_to", {}).items()}}
+            if action.get("repeat_unit_duration") is not None:
+                action["repeat_unit_duration"] = _time(startup, action["repeat_unit_duration"])
+        return action
 
     def _combo_length(self, unit):
         names = self.actors[unit].actions.get("actions", self.common["actions"])
         return max(int(name[1]) for name in names if len(name) == 2 and name[0] == "a" and name[1].isdigit())
 
-    def _targets(self, spec, owner):
+    def _targets(self, spec, owner, *, active_hero=None):
         scope = spec.target_scope
         if scope == "enemy":
             return (ENEMY,)
         if scope == "self":
             return (owner,)
+        if scope == "active_hero":
+            return (active_hero or self.hero,)
         if scope == "partner":
             return ((owner[0], not owner[1]),)
         if scope == "elem_allies":
@@ -249,10 +278,11 @@ class _Timeline:
 
     def _buff_view(self, active, op):
         spec = active.spec
+        expires = active.layer_expirations[0] if active.layer_expirations else active.until
         return ActiveBuffView(id=spec.team_unique_key or spec.id, name=spec.name, source=spec.source,
                               stat_channel=spec.stat_channel, stage=spec.stage, value=spec.value, stacks=active.stacks,
-                              remaining_sec=max(0.0, _time(active.until, -self.t))
-                              if self.timed and isfinite(active.until) else None, op=op)
+                              remaining_sec=max(0.0, _time(expires, -self.t))
+                              if self.timed and isfinite(expires) else None, op=op)
 
     def _apply_buff(self, spec, owner, *, amount=1, suffix=None):
         if spec.stage == "special" and spec.stat_channel == MIAOMIAO_COMBO:
@@ -271,7 +301,13 @@ class _Timeline:
         if not count:
             return
         end = inf if duration is None else _time(self.t, duration)
-        active = _Buff(spec, targets, count, end, owner)
+        layers = ()
+        if spec.independent_duration:
+            previous_layers = old.layer_expirations if old else ()
+            new_layers = (end,) * min(amount, spec.max_stacks)
+            layers = tuple(sorted(previous_layers + new_layers)[-spec.max_stacks:])
+            count, end = len(layers), layers[-1]
+        active = _Buff(spec, targets, count, end, owner, layers)
         self.buffs[key] = active
         op = "STACK" if old and count > old.stacks else "REFRESH" if old else "APPLY"
         view = self._buff_view(active, op)
@@ -280,9 +316,14 @@ class _Timeline:
         if spec.stage == "special":
             self.log.append(f"{spec.name}：{spec.stat_channel} {float(spec.value):g}")
 
+    def _is_buff_target(self, active, unit, *, active_hero=None):
+        if active.spec.target_scope == "active_hero":
+            return unit == (active_hero or self.hero)
+        return unit in active.targets
+
     def _named_buffs(self, name, unit):
         return [(key, active) for key, active in self.buffs.items()
-                if (unit in active.targets or unit == active.owner)
+                if (self._is_buff_target(active, unit) or unit == active.owner)
                 and name in (active.spec.id, active.spec.name, active.spec.notes, active.spec.stat_channel)
                 and self._alive(active.until)]
 
@@ -329,6 +370,11 @@ class _Timeline:
             if key == "miaomiao_combo_holder" and self._miaomiao_source(target) != owner:
                 return False
             if key == "state_min" and any(self._state(owner, name) < count for name, count in value.items()):
+                return False
+            if key == "state_below" and any(self._state(owner, name) >= count for name, count in value.items()):
+                return False
+            if (key == "hero_grade_min" and self.actors[owner].grade < value
+                    or key == "hero_grade_max" and self.actors[owner].grade > value):
                 return False
             if key == "marks_consumed" and ctx.count < value:
                 return False
@@ -426,6 +472,7 @@ class _Timeline:
                 spent = min(needed, active.stacks)
                 self.transient.append(self._buff_view(replace(active, stacks=spent), "CONSUME"))
                 active.stacks -= spent
+                active.layer_expirations = active.layer_expirations[spent:]
                 needed -= spent
                 if not active.stacks:
                     del self.buffs[key]
@@ -471,7 +518,7 @@ class _Timeline:
                 continue
             self._trigger(trigger, owner or self.hero, ctx, target=target)
 
-    def _persistent(self, target, ctx):
+    def _persistent(self, target, ctx, *, active_hero=None):
         seen = set()
         for assigned, trigger in self.triggers["always_in_combat"]:
             owner = assigned or self.hero
@@ -479,7 +526,7 @@ class _Timeline:
             if self._conditions(condition, ctx, owner, target=target):
                 for spec in trigger.effects:
                     buff = self._conversion(spec, owner, ctx, target) if isinstance(spec, ConversionSpec) else spec
-                    if buff is not None and target in self._targets(buff, owner):
+                    if buff is not None and target in self._targets(buff, owner, active_hero=active_hero):
                         if key := buff.team_unique_key:
                             if key in seen:
                                 continue
@@ -489,7 +536,7 @@ class _Timeline:
     def _buffs_for(self, unit, ctx):
         yield from self._persistent(unit, ctx)
         for active in self.buffs.values():
-            if unit in active.targets and self._alive(active.until):
+            if self._is_buff_target(active, unit) and self._alive(active.until):
                 spec = active.spec
                 yield spec if active.stacks == 1 else spec.model_copy(update={"value": f32_mul(spec.value, active.stacks)})
         if unit != ENEMY:
@@ -530,11 +577,19 @@ class _Timeline:
                     cap = next((caps[str(grade["grade"])] for grade in reversed(grades)
                                 if grade["active"] and str(grade["grade"]) in caps), buff.max_stacks)
                     buff = buff.model_copy(update={"max_stacks": cap})
+                if op.get("defer_until") == "break":
+                    self.break_buffs[unit, buff.id] = (_time(self.t, op.get("window_sec", inf)), buff)
+                    continue
                 self._apply_buff(buff, unit)
                 if buff.stage == "special" and buff.stat_channel == "mark_add":
                     for tag in buff.tags:
                         if element := ELEM_TAG_MAP.get(tag):
                             self._gain(element, int(buff.value), ctx)
+            elif buff_id := op.get("buff_clear"):
+                for key, active in self._named_buffs(buff_id, unit):
+                    if active.owner == unit and active.spec.id == buff_id:
+                        self.transient.append(self._buff_view(active, "EXPIRE"))
+                        del self.buffs[key]
             elif data := op.get("conversion"):
                 spec = ConversionSpec.model_validate(data)
                 buff = self._conversion(spec, unit, ctx)
@@ -562,7 +617,7 @@ class _Timeline:
 
     def _gain(self, element, amount, ctx, *, emit_apply=True):
         was = self.marks[element]
-        count = min(amount, 5 - was)
+        count = min(amount, MARK_CAP - was)
         self.marks[element] += count
         self.last_mark = element
         self.mark_history[element.name.lower()] = self.t
@@ -580,6 +635,11 @@ class _Timeline:
         for element, count in hit.get("mark_add", {}).items():
             self._gain(Element(int(element)), count, ctx)
         if copied and (count := hit.get("copy_last_mark")):
+            if hit.get("copy_last_mark_fallback") and self.marks[copied] == MARK_CAP:
+                available = [element for element in ELEMENTS if self.marks[element] < MARK_CAP]
+                if not available:
+                    return
+                copied = self.mark_random.choice(available)
             self._gain(copied, count, ctx)
 
     def _record(self, ctx, breakdown):
@@ -613,14 +673,22 @@ class _Timeline:
         share = ref.get("level_shares", {}).get(str(level), ref.get("share", 1))
         return f32_mul(f32_div(text.removesuffix("%"), 100), share)
 
-    def _mult(self, hit, ctx):
-        chosen = next((branch for branch in hit.get("branches", ())
-                       if self._conditions(branch.get("condition"), ctx, ctx.unit)), hit)
+    def _hit_branch(self, hit, ctx):
+        return next((branch for branch in hit.get("branches", ())
+                     if self._conditions(branch.get("condition"), ctx, ctx.unit)), {})
+
+    def _mult(self, hit, ctx, branch=None):
+        if branch is None:
+            branch = self._hit_branch(hit, ctx)
+        chosen = branch if branch.get("skill_ref") is not None or branch.get("mult") is not None else hit
         if chosen.get("skill_ref") is not None:
-            return self._skill_mult(ctx.unit, chosen["skill_ref"])
-        if role := chosen.get("skill_role"):
-            return self._skill_mult(ctx.unit, {**role, "skill_id": self.actors[ctx.unit].skill_system[role["slot"]]})
-        return f32(chosen["mult"])
+            mult = self._skill_mult(ctx.unit, chosen["skill_ref"])
+        elif role := chosen.get("skill_role"):
+            mult = self._skill_mult(ctx.unit, {**role, "skill_id": self.actors[ctx.unit].skill_system[role["slot"]]})
+        else:
+            mult = f32(chosen["mult"])
+        grade_mult = _grade_value(hit.get("grade_multipliers", {}), self.actors[ctx.unit].grade)
+        return f32_mul(mult, grade_mult) if grade_mult is not None else mult
 
     def _crit_options(self, roll):
         return dict(crit_mode=self.config.crit_mode, rng_int=roll if self.config.crit_mode == "random" else None,
@@ -667,11 +735,12 @@ class _Timeline:
         return self._record(ctx, settlement.settle_damage(attacker, defender, spec, self.registry))
 
     def _hit(self, hit, ctx):
-        mult = self._mult(hit, ctx)
+        branch = self._hit_branch(hit, ctx)
+        mult = self._mult(hit, ctx, branch)
         if hit.get("heal"):
             self._event("on_heal", ctx, target=self.hero)
             return 0
-        poise_mult = hit.get("poise_mult", 0)
+        poise_mult = branch.get("poise_mult", hit.get("poise_mult", 0))
         if not mult and not poise_mult:
             return 0
         tags = self._tags(ctx, hit)
@@ -722,8 +791,11 @@ class _Timeline:
             if not self._conditions(op.get("condition"), ctx, ctx.unit):
                 continue
             remaining = op["max_count"]
+            minimum = op.get("min_element_count")
             for raw in op["elements"]:
                 element = Element(raw)
+                if minimum is not None and self.marks[element] < minimum:
+                    continue
                 count = min(remaining, self.marks[element])
                 if not count:
                     continue
@@ -744,7 +816,7 @@ class _Timeline:
                                                     ("overlimit", name), element)
                     self._event("on_overlimit", reaction)
                     damage += self._secondary(reaction)
-                if not remaining:
+                if not remaining or minimum is not None:
                     break
         return replace(ctx, count=total), damage
 
@@ -796,6 +868,10 @@ class _Timeline:
         self.broken_until = _time(self.t, self.enemy.break_duration_sec)
         self.break_windows.append((self.t, self.broken_until))
         self.log.append(f"敌方破韧，持续 {float(self.enemy.break_duration_sec):g}s")
+        for (unit, _), (expires, buff) in self.break_buffs.items():
+            if self._alive(expires):
+                self._apply_buff(buff, unit)
+        self.break_buffs.clear()
         self._event("on_break", ctx)
 
     def _poise_status(self):
@@ -821,6 +897,13 @@ class _Timeline:
             if not self._alive(active.until):
                 self.transient.append(self._buff_view(active, "EXPIRE"))
                 del self.buffs[key]
+            elif active.layer_expirations:
+                remaining = tuple(end for end in active.layer_expirations if self._alive(end))
+                expired = active.stacks - len(remaining)
+                if expired:
+                    self.transient.append(self._buff_view(replace(active, stacks=expired), "EXPIRE"))
+                    active.layer_expirations = remaining
+                    active.stacks = len(remaining)
         if self.enemy.is_broken and when >= self.broken_until:
             self.enemy.is_broken = False
             self.pursuit = 0
@@ -893,8 +976,11 @@ class _Timeline:
                 attacker = self._combatant(ctx.unit, ctx, ())
                 defender = self._defender(ctx, ()).as_combatant()
                 damage = self._settle_miaomiao(ctx, attacker, defender, event.hit["mult"], MIAOMIAO_GRADE_2)
+            elif event.hit is not None:
+                self._action_ops(event.hit.get("buff_ops", ()), "hit_start", event.context)
+                damage = self._hit(event.hit, event.context)
             else:
-                damage = self._hit(event.hit, event.context) if event.hit is not None else 0
+                damage = 0
             impacts.append((event, damage))
         for event, damage in impacts:
             ctx = event.context
@@ -965,11 +1051,15 @@ class _Timeline:
         self._expire(end)
 
     def _transition(self, unit, previous, following):
-        if previous is None or following is None:
+        if following is None:
             return {}
-        return next((item for item in self.actors[unit].actions.get("transitions", ())
-                     if item["prev"] in (previous, action_category(previous)) and item["next"] == following
-                     and (not item.get("require_state") or self._state(unit, item["require_state"]))), {})
+        actor = self.actors[unit]
+        predecessors = (None, previous, action_category(previous)) if previous is not None else (None,)
+        return next((item for item in actor.actions.get("transitions", ())
+                     if item.get("prev") in predecessors and item["next"] == following
+                     and actor.grade >= item.get("hero_grade_min", 0)
+                     and (not item.get("require_state")
+                          or self._state(unit, item["require_state"], item.get("check_after", 0)))), {})
 
     def _resolve_following(self, commands, index, bp_full):
         skip_combo = not self.enemy.has_poise or (
@@ -1100,8 +1190,9 @@ class _Timeline:
 
     def _carried(self, unit):
         ctx = _Context(unit, self.previous or "idle", self.actors[unit].elements[0])
-        persistent = [_Buff(spec, (unit,), 1, inf, unit) for spec in self._persistent(unit, ctx)]
-        active = [item for item in self.buffs.values() if unit in item.targets and self._alive(item.until)]
+        persistent = [_Buff(spec, (unit,), 1, inf, unit) for spec in self._persistent(unit, ctx, active_hero=unit)]
+        active = [item for item in self.buffs.values()
+                  if self._is_buff_target(item, unit, active_hero=unit) and self._alive(item.until)]
         return [self._buff_view(item, "CARRIED") for item in (*persistent, *active)]
 
     def _snapshot(self, step, command, annotated):

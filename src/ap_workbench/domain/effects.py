@@ -20,6 +20,7 @@ class BuffSpec(Model):
     duration_sec: Float32 | None = None
     max_stacks: int = Field(default=1, ge=1)
     stack_rule: Literal["refresh", "stack", "unique_team_source"] = "refresh"
+    independent_duration: bool = Field(default=False, exclude_if=lambda enabled: not enabled)
     team_unique_key: str | None = None
     notes: str = ""
 
@@ -27,6 +28,8 @@ class BuffSpec(Model):
     def validate_team_key(self):
         if self.stack_rule == "unique_team_source" and not self.team_unique_key:
             raise ValueError("unique_team_source requires a team_unique_key")
+        if self.independent_duration and (self.stack_rule != "stack" or not self.duration_sec or self.duration_sec <= 0):
+            raise ValueError("独立计时须用于具有正持续时间的可叠层增益")
         return self
 
 
@@ -40,7 +43,7 @@ class ConversionSpec(Model):
     base_offset: Float32 = 0
     slope: Float32
     cap: Float32 | None = None
-    target_owner: Literal["self", "kibo", "partner", "target_ally", "team", "enemy"]
+    target_owner: Literal["self", "kibo", "partner", "target_ally", "team", "enemy", "active_hero"]
     target_stat: str
     target_stage: BattleStage
     duration_sec: Float32 | None = Field(default=None, exclude_if=lambda value: value is None)

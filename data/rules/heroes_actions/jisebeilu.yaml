@@ -251,13 +251,22 @@ actions:
             6: 0.16304347826086957, 7: 0.16326530612244897, 8: 0.16346153846153846, 9: 0.16363636363636364, 10: 0.16379310344827586,
             12: 0.1640625}
         poise_mult: 0.16
-  # 11200141 p[1], 60 fps, max_frames=265, timestop_frames=0 / 11200141 p[3], 60 fps, max_frames=258, timestop_frames=0
+  # 第二型满蓄 f60 释放：11200110 p[1]/p[2] → 11200141 p[1]。
   z2:
-    full_duration: 2.5
-    cancel_to: {a: 2.5, f: 2.5, r: 2.5, e: 2.5, z: 2.5, swap: 2.1}
+    full_duration: 2.266666667
+    cancel_to: {a: 2.266666667, f: 2.266666667, r: 2.266666667, e: 2.266666667, z: 2.266666667, swap: 2.016666667}
     hits:
-      - t: 0.35
+      # 112001291 arms one hit for 2 s. The successful proc leaves 112001292 for 3 s.
+      - t: 1.333333333
+        mult: 0
         detached: true
+        launch_t: 1.0
+        condition: {hero_grade_min: 2}
+        buff_ops: &jise-arm-charge-grade-two
+          - {at: hit_last, state_set: jise_charge_listener, duration_sec: 2}
+      - t: 1.35
+        detached: true
+        launch_t: 1.0
         element: thunder
         skill_ref:
           skill_id: 11200101
@@ -266,8 +275,21 @@ actions:
           level_shares: {2: 0.15348837209302327, 4: 0.15354330708661418, 6: 0.15358361774744028, 8: 0.1536144578313253,
             10: 0.15363881401617252, 12: 0.15365853658536585}
         poise_mult: 0.2266
-      - t: 0.433333333
+        buff_ops: &jise-charge-grade-two
+          - at: hit_last
+            condition: &jise-charge-listening {has_state: jise_charge_listener, not_state: jise_charge_marker}
+            buff: &jise-grade-two-thunder {id: jisebeilu-c2-thunder, name: 有什么可以帮您？, source: '姬瑟贝露:二弦',
+              target_scope: self, stat_channel: 'elem_dmg_up:7', stage: stage3_flat, value: 0.09, duration_sec: 15,
+              max_stacks: 3, stack_rule: stack}
+          - at: hit_last
+            condition: *jise-charge-listening
+            buff: &jise-grade-two-mitigation {id: jisebeilu-c2-mitigation, name: 有什么可以帮您？, source: '姬瑟贝露:二弦',
+              target_scope: self, stat_channel: dmg_down, stage: stage3_flat, value: 0.25, duration_sec: 15,
+              max_stacks: 3, stack_rule: stack}
+          - {at: hit_last, condition: *jise-charge-listening, state_set: jise_charge_marker, duration_sec: 3}
+      - t: 1.433333333
         detached: true
+        launch_t: 1.0
         element: thunder
         skill_ref:
           skill_id: 11200101
@@ -276,82 +298,164 @@ actions:
           level_shares: {2: 0.15348837209302327, 4: 0.15354330708661418, 6: 0.15358361774744028, 8: 0.1536144578313253,
             10: 0.15363881401617252, 12: 0.15365853658536585}
         poise_mult: 0.2266
-      - t: 0.85
+        buff_ops: *jise-charge-grade-two
+      - t: 1.75
         detached: true
+        launch_t: 1.0
         element: thunder
         skill_ref:
           skill_id: 11200101
           display_index: 2
-          share: 0.15384615384615385
-          level_shares: {2: 0.15348837209302327, 4: 0.15354330708661418, 6: 0.15358361774744028, 8: 0.1536144578313253,
-            10: 0.15363881401617252, 12: 0.15365853658536585}
+          share: 0.38461538461538464
+          level_shares: {2: 0.38372093023255816, 4: 0.3838582677165354, 6: 0.3839590443686007, 8: 0.38403614457831325,
+            10: 0.38409703504043125, 12: 0.38414634146341464}
         poise_mult: 0.2266
-      - t: 0.95
-        detached: true
-        element: thunder
-        skill_ref:
-          skill_id: 11200101
-          display_index: 2
-          share: 0.15384615384615385
-          level_shares: {2: 0.15348837209302327, 4: 0.15354330708661418, 6: 0.15358361774744028, 8: 0.1536144578313253,
-            10: 0.15363881401617252, 12: 0.15365853658536585}
-        poise_mult: 0.2266
-      - t: 1.583333334
-        detached: true
-        element: thunder
-        skill_ref:
-          skill_id: 11200101
-          display_index: 2
-          share: 0.20512820512820512
-          level_shares: {2: 0.20465116279069767, 4: 0.2047244094488189, 6: 0.20477815699658702, 8: 0.20481927710843373,
-            10: 0.20485175202156333, 12: 0.2048780487804878}
-        poise_mult: 0.0903
-      - t: 1.8
-        detached: true
-        element: thunder
-        skill_ref:
-          skill_id: 11200101
-          display_index: 2
-          share: 0.41025641025641024
-          level_shares: {2: 0.40930232558139534, 4: 0.4094488188976378, 6: 0.40955631399317405, 8: 0.40963855421686746,
-            10: 0.40970350404312667, 12: 0.4097560975609756}
-        poise_mult: 0.0903
+        branches:
+          - condition: {any_element_marks: [thunder, dark], min_marks: 1}
+            poise_mult: 0.6256
         mark_consume:
           - elements: [thunder, dark]
             max_count: 1
             apply_pursuit: true
-    buff_ops:
-      - at: hit_last
-        buff: {id: jisebeilu-might, name: 怪力, source: '姬瑟贝露:蓄力', target_scope: team, stat_channel: break_eff, stage: stage3_flat,
-          value: 0.3, duration_sec: 12}
-  # 11200141 p[0], 60 fps, max_frames=274, timestop_frames=0
+        buff_ops:
+          - {at: hit_last, condition: *jise-charge-listening, buff: *jise-grade-two-thunder}
+          - {at: hit_last, condition: *jise-charge-listening, buff: *jise-grade-two-mitigation}
+          - {at: hit_last, condition: *jise-charge-listening, state_set: jise_charge_marker, duration_sec: 3}
+          - at: hit_last
+            buff: {id: jisebeilu-might, name: 怪力, source: '姬瑟贝露:蓄力', target_scope: self, stat_channel: break_eff, stage: stage3_flat,
+              tags: [z], value: 0.3, duration_sec: 12}
+      - t: 1.85
+        detached: true
+        launch_t: 1.0
+        element: thunder
+        skill_ref:
+          skill_id: 11200101
+          display_index: 2
+          share: 0.15384615384615385
+          level_shares: {2: 0.15348837209302327, 4: 0.15354330708661418, 6: 0.15358361774744028, 8: 0.1536144578313253,
+            10: 0.15363881401617252, 12: 0.15365853658536585}
+        poise_mult: 0.2266
+        buff_ops: *jise-charge-grade-two
+      - t: 1.95
+        detached: true
+        launch_t: 1.0
+        element: thunder
+        skill_ref:
+          skill_id: 11200101
+          display_index: 2
+          share: 0.15384615384615385
+          level_shares: {2: 0.15348837209302327, 4: 0.15354330708661418, 6: 0.15358361774744028, 8: 0.1536144578313253,
+            10: 0.15363881401617252, 12: 0.15365853658536585}
+        poise_mult: 0.2266
+        buff_ops: *jise-charge-grade-two
+  # 第三型最高倍率路线在末次蓄力伤害后 f93 释放：11200110 p[3]/p[4] → 11200141 p[3]。
   z3:
-    full_duration: 1.066666667
-    cancel_to: {a: 1.066666667, f: 1.066666667, r: 1.066666667, e: 1.066666667, z: 1.066666667, swap: 0.666666667}
+    full_duration: 2.783333333
+    cancel_to: {a: 2.783333333, f: 2.783333333, r: 2.783333333, e: 2.783333333, z: 2.783333333, swap: 2.383333333}
     hits:
-      - t: 0.433333333
-        detached: true
+      - t: 0.233333333
+        mult: 0
+        condition: {hero_grade_min: 2}
+        buff_ops: *jise-arm-charge-grade-two
+      - t: 0.283333333
         element: thunder
-        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.05517241379310345}
-        poise_mult: 0.1777
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
+        poise_mult: 0.0903
+        buff_ops: *jise-charge-grade-two
       - t: 0.516666667
-        detached: true
         element: thunder
-        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.05517241379310345}
-        poise_mult: 0.1777
-      - t: 0.6
-        detached: true
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
+        poise_mult: 0.0903
+        buff_ops: *jise-charge-grade-two
+      - t: 0.65
         element: thunder
-        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.05517241379310345}
-        poise_mult: 0.1777
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
+        poise_mult: 0.0903
+        buff_ops: *jise-charge-grade-two
+      - t: 0.8
+        element: thunder
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
+        poise_mult: 0.0903
+        buff_ops: *jise-charge-grade-two
+      - t: 0.95
+        element: thunder
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
+        poise_mult: 0.0903
+        buff_ops: *jise-charge-grade-two
+      - t: 1.1
+        element: thunder
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
+        poise_mult: 0.0903
+        buff_ops: *jise-charge-grade-two
+      - t: 1.25
+        element: thunder
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
+        poise_mult: 0.0903
+        buff_ops: *jise-charge-grade-two
+      - t: 1.383333333
+        element: thunder
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
+        poise_mult: 0.0903
+        buff_ops: *jise-charge-grade-two
+      - t: 1.533333333
+        element: thunder
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
+        poise_mult: 0.0903
+        buff_ops: *jise-charge-grade-two
+      - t: 1.833333333
+        mult: 0
+        detached: true
+        launch_t: 1.55
+        condition: {hero_grade_min: 2}
+        buff_ops: *jise-arm-charge-grade-two
+      - t: 1.866666667
+        detached: true
+        launch_t: 1.55
+        element: thunder
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.13793103448275862}
+        poise_mult: 0.0903
+        buff_ops: *jise-charge-grade-two
+      - t: 2.083333333
+        detached: true
+        launch_t: 1.55
+        element: thunder
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.27586206896551724}
+        poise_mult: 0.0903
+        buff_ops:
+          - {at: hit_last, condition: *jise-charge-listening, buff: *jise-grade-two-thunder}
+          - {at: hit_last, condition: *jise-charge-listening, buff: *jise-grade-two-mitigation}
+          - {at: hit_last, condition: *jise-charge-listening, state_set: jise_charge_marker, duration_sec: 3}
+          - at: hit_last
+            buff: {id: jisebeilu-might, name: 怪力, source: '姬瑟贝露:蓄力', target_scope: self, stat_channel: break_eff, stage: stage3_flat,
+              tags: [z], value: 0.3, duration_sec: 12}
+      - t: 2.2
+        detached: true
+        launch_t: 1.55
+        element: thunder
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.13793103448275862}
+        poise_mult: 0.0903
+        branches:
+          - condition: {any_element_marks: [thunder, dark], min_marks: 1}
+            poise_mult: 0.3896
         mark_consume:
           - elements: [thunder, dark]
-            max_count: 2
+            max_count: 1
             apply_pursuit: true
-    buff_ops:
-      - at: hit_last
-        buff: {id: jisebeilu-might, name: 怪力, source: '姬瑟贝露:蓄力', target_scope: team, stat_channel: break_eff, stage: stage3_flat,
-          value: 0.3, duration_sec: 12}
+        buff_ops: *jise-charge-grade-two
+      - t: 2.316666667
+        detached: true
+        launch_t: 1.55
+        element: thunder
+        skill_ref: {skill_id: 11200101, display_index: 4, share: 0.13793103448275862}
+        poise_mult: 0.0903
+        branches:
+          - condition: {any_element_marks: [thunder, dark], min_marks: 1}
+            poise_mult: 0.3896
+        mark_consume:
+          - elements: [thunder, dark]
+            max_count: 1
+            apply_pursuit: true
+        buff_ops: *jise-charge-grade-two
   # 11200112 p[0], 60 fps, max_frames=271, timestop_frames=0
   e:
     skill_id: 11200112
@@ -364,6 +468,9 @@ actions:
         skill_ref: {skill_id: 11200112, display_index: 0, share: 0.12903225806451613}
         poise_mult: 0.1194
         mark_add: {thunder: 1, dark: 1}
+        buff_ops: &jise-first-hit-grade-two
+          - {at: hit_last, condition: {hero_grade_min: 2}, buff: *jise-grade-two-thunder}
+          - {at: hit_last, condition: {hero_grade_min: 2}, buff: *jise-grade-two-mitigation}
       - t: 0.55
         detached: true
         element: thunder
@@ -399,6 +506,18 @@ actions:
         element: thunder
         skill_ref: {skill_id: 11200113, display_index: 0, share: 0.09433962264150944}
         poise_mult: 0.2175
+        # 112001306：首次命中开始监听，12 秒内首次破韧后给所有角色加攻击。
+        buff_ops:
+          - at: hit_last
+            defer_until: break
+            window_sec: 12
+            buff: {id: jisebeilu-eviction, name: 女仆的逐客令, source: '姬瑟贝露:r', target_scope: team_heroes, stat_channel: atk,
+              stage: stage3_pct, value: 1.0, duration_sec: 15}
+            buff_value_ref:
+              skill_id: 11200113
+              display_index: 1
+              level_shares: {2: 0.9705882352941176, 4: 0.975, 6: 0.9782608695652174, 8: 0.9807692307692307,
+                10: 0.9827586206896551, 12: 0.984375}
       - t: 0.15
         element: thunder
         skill_ref: {skill_id: 11200113, display_index: 0, share: 0.09433962264150944}
@@ -407,6 +526,29 @@ actions:
         element: thunder
         skill_ref: {skill_id: 11200113, display_index: 0, share: 0.09433962264150944}
         poise_mult: 0.2175
+      # 112001260：f234/f240 各检查并消耗一层雷或暗残响。
+      - t: 1.016666667
+        element: thunder
+        skill_ref: {skill_id: 11200113, display_index: 0, share: 0.23113207547169812}
+        poise_mult: 0.2175
+        branches:
+          - condition: {any_element_marks: [thunder, dark], min_marks: 1}
+            poise_mult: 1.2293
+        mark_consume:
+          - elements: [thunder, dark]
+            max_count: 1
+            apply_pursuit: true
+      - t: 1.116666667
+        element: thunder
+        skill_ref: {skill_id: 11200113, display_index: 0, share: 0.23113207547169812}
+        poise_mult: 0.2175
+        branches:
+          - condition: {any_element_marks: [thunder, dark], min_marks: 1}
+            poise_mult: 1.2293
+        mark_consume:
+          - elements: [thunder, dark]
+            max_count: 1
+            apply_pursuit: true
       - t: 1.216666667
         element: thunder
         skill_ref: {skill_id: 11200113, display_index: 0, share: 0.08490566037735849}
@@ -419,14 +561,6 @@ actions:
         element: thunder
         skill_ref: {skill_id: 11200113, display_index: 0, share: 0.08490566037735849}
         poise_mult: 0.2175
-        mark_consume:
-          - elements: [thunder, dark]
-            max_count: 2
-            apply_pursuit: true
-    buff_ops:
-      - at: hit_last
-        buff: {id: jisebeilu-eviction, name: 女仆的逐客令, source: '姬瑟贝露:r', target_scope: team, stat_channel: atk, stage: stage3_pct,
-          value: 0.3, duration_sec: 15}
   # 11200121 p[0], 60 fps, max_frames=312, timestop_frames=0
   intro:
     skill_id: 11200121
@@ -441,6 +575,7 @@ actions:
           level_shares: {2: 0.0852112676056338, 3: 0.08516129032258064, 4: 0.0853731343283582, 5: 0.0853185595567867,
             7: 0.08523002421307506, 8: 0.08519362186788156, 9: 0.0853448275862069, 10: 0.08530612244897959, 12: 0.08523985239852398}
         poise_mult: 0.0991
+        buff_ops: *jise-first-hit-grade-two
       - t: 0.25
         element: thunder
         skill_ref:
@@ -533,6 +668,7 @@ actions:
         poise_mult: 0.3333
     cancel_to: {a: 1.033333333, f: 1.033333333, r: 1.033333333, e: 1.033333333, z: 1.033333333}
 transitions:
+  - {prev: e, next: z, override_action: z3, prev_duration_override: 1.116666667, hero_grade_min: 1}
   - {prev: e, next: z, override_action: z2, prev_duration_override: 1.116666667}
   - {prev: intro, next: z, override_action: z2}
   - {prev: a2, next: z, override_action: z2}

@@ -38,7 +38,7 @@
   triggers:
     - event: on_hit
       condition: {element: dark, cooldown_sec: 2.8}
-      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19010002}, duration: 20, stacks: 5}]
+      effects: [{channel: atk, stage: stage3_pct, target: team_heroes, value: {element_id: 19010002}, duration: 20, stacks: 5}]
 10122: # 花之舞
   triggers:
     - event: on_overlimit
@@ -125,10 +125,10 @@
   triggers:
     - event: on_consume_mark
       condition: {action: z, elements: [thunder, dark]}
-      effects: [{channel: break_eff, value: {element_id: 19010402}, duration: 24}]
+      effects: [{channel: break_eff, tags: [z], value: {element_id: 19010402}, duration: 24}]
     - event: on_consume_mark
       condition: {action: r, elements: [thunder, dark]}
-      effects: [{channel: cri, target: team, value: {element_id: 19010405}, duration: 24}]
+      effects: [{channel: cri, target: team_heroes, value: {element_id: 19010405}, duration: 24}]
 
 # 4★
 10001: # 汁石就是力量

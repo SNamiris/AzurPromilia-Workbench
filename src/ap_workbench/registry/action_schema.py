@@ -14,6 +14,7 @@ ActionName = Annotated[str, StringConstraints(pattern=r"^(a[1-6]?|a\*|z[2-3]?|z\
 ActionCategory = Literal["a", "z", "e", "r", "swap", "f"]
 Nonnegative = Annotated[float, Field(ge=0, allow_inf_nan=False)]
 Positive = Annotated[float, Field(gt=0, allow_inf_nan=False)]
+HeroGrade = Annotated[int, Field(ge=1, le=6)]
 
 
 class SkillRef(Model):
@@ -33,28 +34,41 @@ class BranchOverride(Model):
     condition: dict[str, Any]
     skill_ref: SkillRef | None = None
     mult: Nonnegative | None = None
+    poise_mult: Nonnegative | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def validate_multiplier(self):
-        if (self.skill_ref is None) == (self.mult is None):
-            raise ValueError("条件分支须指定一个 skill_ref 或 mult")
+        if self.skill_ref is not None and self.mult is not None:
+            raise ValueError("条件分支只能指定一种倍率来源")
+        if self.skill_ref is None and self.mult is None and self.poise_mult is None:
+            raise ValueError("条件分支须覆盖伤害或削韧倍率")
         return self
 
 
 class MarkConsumeOp(Model):
     elements: list[ActionElement] = Field(min_length=1)
     max_count: int = Field(ge=1)
+    min_element_count: int | None = Field(default=None, ge=1, exclude_if=lambda value: value is None)
     trigger_overlimit: bool = True
     apply_pursuit: bool = False
     condition: Condition = None
 
+    @model_validator(mode="after")
+    def validate_min_element_count(self):
+        if self.min_element_count is not None and self.min_element_count > self.max_count:
+            raise ValueError("消耗的同属性印记下限不能超过上限")
+        return self
+
 
 class ActionBuffOp(Model):
-    at: Literal["cast", "hit_last", "end"]
+    at: Literal["cast", "hit_start", "hit_last", "end"]
     condition: Condition = None
     buff: BuffSpec | None = None
     buff_value_ref: SkillRef | None = Field(default=None, exclude_if=lambda ref: ref is None)
-    hero_grade_stack_caps: dict[Annotated[int, Field(ge=1, le=6)], Annotated[int, Field(ge=1)]] = Field(
+    defer_until: Literal["break"] | None = Field(default=None, exclude_if=lambda value: value is None)
+    window_sec: Positive | None = Field(default=None, exclude_if=lambda value: value is None)
+    buff_clear: str | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
+    hero_grade_stack_caps: dict[HeroGrade, Annotated[int, Field(ge=1)]] = Field(
         default_factory=dict, exclude_if=lambda caps: not caps,
     )
     conversion: ConversionSpec | None = None
@@ -69,11 +83,13 @@ class ActionBuffOp(Model):
     @model_validator(mode="after")
     def validate_effect(self):
         if sum(effect is not None for effect in (
-            self.buff, self.conversion, self.state_set, self.state_add, self.state_clear,
+            self.buff, self.buff_clear, self.conversion, self.state_set, self.state_add, self.state_clear,
         )) != 1:
             raise ValueError("Buff 操作须指定一个增益、转化或状态动作")
         if self.buff is None and (self.buff_value_ref is not None or self.hero_grade_stack_caps):
             raise ValueError("技能倍率及弦数叠层上限须用于增益")
+        if (self.defer_until and self.buff is None) or (self.window_sec is not None and not self.defer_until):
+            raise ValueError("延迟操作须指定增益和触发事件，监听时长可选")
         return self
 
 
@@ -91,8 +107,10 @@ class HitBlueprint(Model):
     track: DamageTrack = "normal"
     tags: tuple[str, ...] = ()
     poise_mult: Nonnegative = 0.0
+    grade_multipliers: dict[HeroGrade, Positive] = Field(default_factory=dict, exclude_if=lambda value: not value)
     mark_add: dict[ActionElement, Annotated[int, Field(ge=1)]] = Field(default_factory=dict)
     copy_last_mark: int = Field(default=0, ge=0)
+    copy_last_mark_fallback: bool = Field(default=False, exclude_if=lambda enabled: not enabled)
     mark_consume: list[MarkConsumeOp] = Field(default_factory=list)
     heal: bool = False
     buff_ops: list[ActionBuffOp] = Field(default_factory=list)
@@ -103,13 +121,22 @@ class HitBlueprint(Model):
             raise ValueError("命中段须指定一个倍率来源")
         if self.launch_t is not None and (not self.detached or self.launch_t > self.t):
             raise ValueError("脱手启动时点须早于或等于命中时点")
+        if self.copy_last_mark_fallback and not self.copy_last_mark:
+            raise ValueError("印记复制的备选属性须用于复制印记的命中")
         if Element.NONE in self.mark_add or any(Element.NONE in op.elements for op in self.mark_consume):
             raise ValueError("无属性不能产耗印记")
         return self
 
 
+class ActionGradeVariant(Model):
+    full_duration: Nonnegative
+    cancel_to: dict[ActionName, Nonnegative] = Field(default_factory=dict)
+    extra_hits: list[HitBlueprint] = Field(default_factory=list)
+
+
 class ActionBlueprint(Model):
     full_duration: Nonnegative
+    startup_sec: Nonnegative = Field(default=0, exclude_if=lambda value: not value)
     skill_id: int | None = Field(default=None, gt=0)
     anim_duration: Positive | None = None
     settle_detached_tail: bool = Field(default=False, exclude_if=lambda value: not value)
@@ -120,15 +147,24 @@ class ActionBlueprint(Model):
     replace_pending: str | None = None
     hits: list[HitBlueprint] = Field(default_factory=list)
     buff_ops: list[ActionBuffOp] = Field(default_factory=list)
+    grade_variants: dict[HeroGrade, ActionGradeVariant] = Field(default_factory=dict, exclude_if=lambda value: not value)
 
 
 class TransitionOverride(Model):
-    prev: ActionName
+    prev: ActionName | None = Field(default=None, exclude_if=lambda value: value is None)
     next: ActionName
     override_action: ActionName | None = None
     prev_duration_override: Nonnegative | None = None
     next_duration_override: Nonnegative | None = None
     require_state: str | None = None
+    check_after: Nonnegative = Field(default=0, exclude_if=lambda value: not value)
+    hero_grade_min: HeroGrade | None = Field(default=None, exclude_if=lambda value: value is None)
+
+    @model_validator(mode="after")
+    def validate_state_check(self):
+        if self.check_after and not self.require_state:
+            raise ValueError("延后检查须指定状态")
+        return self
 
 
 class CommonActions(Model):

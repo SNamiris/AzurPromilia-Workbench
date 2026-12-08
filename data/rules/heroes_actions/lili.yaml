@@ -302,33 +302,43 @@ actions:
         mult: 0
         detached: true
         mark_add: {wind: 1}
+      # 102001422 grants Will at frame 1.
+      - t: 0.016666667
+        mult: 0
+        buff_ops: &lili-will
+          - {at: hit_last, condition: {hero_grade_max: 0}, state_set: lili_will, value: 1, duration_sec: 24}
+          - {at: hit_last, condition: {hero_grade_min: 1}, state_set: lili_will, value: 1}
       - t: 0.533333333
         detached: true
         element: wind
         skill_ref: {skill_id: 10200112, display_index: 0, share: 0.125}
         poise_mult: 0.155
+        grade_multipliers: &lili-e-grade {4: 1.2, 6: 1.4}
       - t: 0.616666667
         detached: true
         element: wind
         skill_ref: {skill_id: 10200112, display_index: 0, share: 0.125}
         poise_mult: 0.155
+        grade_multipliers: *lili-e-grade
       - t: 0.7
         detached: true
         element: wind
         skill_ref: {skill_id: 10200112, display_index: 0, share: 0.125}
         poise_mult: 0.155
+        grade_multipliers: *lili-e-grade
       - t: 0.8
         detached: true
         element: wind
         skill_ref: {skill_id: 10200112, display_index: 0, share: 0.125}
         poise_mult: 0.155
+        grade_multipliers: *lili-e-grade
       - t: 0.9
         detached: true
         element: wind
         skill_ref: {skill_id: 10200112, display_index: 0, share: 0.5}
         poise_mult: 0.155
+        grade_multipliers: *lili-e-grade
     buff_ops:
-      - {at: cast, state_set: lili_will, value: 1, duration_sec: 24}
       - at: hit_last
         buff: {id: lili-wind, name: 不屈之心, source: '莉莉:e', target_scope: team, stat_channel: 'elem_dmg_up:2', stage: stage3_flat,
           value: 0.2, duration_sec: 24}
@@ -389,8 +399,10 @@ actions:
         skill_ref: {skill_id: 10200113, display_index: 0, share: 0.0625}
         poise_mult: 0.1916
         mark_add: {wind: 1}
-    buff_ops:
-      - {at: cast, state_set: lili_will, value: 1, duration_sec: 24}
+      # 102001422 is granted at client frame 243, after 140 cut-in frames.
+      - t: 1.716666667
+        mult: 0
+        buff_ops: *lili-will
   # 10200122 p[0], 60 fps, max_frames=81, timestop_frames=0
   outro:
     skill_id: 10200122

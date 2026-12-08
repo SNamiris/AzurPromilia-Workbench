@@ -79,7 +79,6 @@ actions:
       - t: 1.616666667
         detached: true
         launch_t: 0.816666667
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -93,7 +92,6 @@ actions:
       - t: 1.691666667
         detached: true
         launch_t: 0.816666667
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -107,7 +105,6 @@ actions:
       - t: 1.766666667
         detached: true
         launch_t: 0.816666667
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -121,7 +118,6 @@ actions:
       - t: 1.841666667
         detached: true
         launch_t: 0.816666667
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -135,7 +131,6 @@ actions:
       - t: 1.916666667
         detached: true
         launch_t: 0.816666667
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -149,7 +144,6 @@ actions:
       - t: 1.991666667
         detached: true
         launch_t: 0.816666667
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -163,7 +157,6 @@ actions:
       - t: 2.066666667
         detached: true
         launch_t: 0.816666667
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -213,7 +206,7 @@ actions:
             7: 0.3320754716981132, 8: 0.3339285714285714, 9: 0.33277310924369746, 10: 0.3344, 12: 0.33237410071942447}
         poise_mult: 0.1805
   # 11200210 p[1], 60 fps, max_frames=242, timestop_frames=0
-  z2:
+  z2: &ainisi-derived-heavy
     full_duration: 2.633333333
     cancel_to: {a: 2.633333333, f: 2.633333333, r: 2.633333333, e: 2.633333333, z: 2.633333333}
     hits:
@@ -232,7 +225,6 @@ actions:
       - t: 1.458333333
         detached: true
         launch_t: 0.583333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -245,7 +237,6 @@ actions:
       - t: 1.533333333
         detached: true
         launch_t: 0.583333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -258,7 +249,6 @@ actions:
       - t: 1.608333333
         detached: true
         launch_t: 0.583333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -271,7 +261,6 @@ actions:
       - t: 1.683333333
         detached: true
         launch_t: 0.583333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -284,7 +273,6 @@ actions:
       - t: 1.758333333
         detached: true
         launch_t: 0.583333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -297,7 +285,6 @@ actions:
       - t: 1.833333333
         detached: true
         launch_t: 0.583333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -310,7 +297,6 @@ actions:
       - t: 2.433333333
         detached: true
         launch_t: 1.633333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -323,7 +309,6 @@ actions:
       - t: 2.508333333
         detached: true
         launch_t: 1.633333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -336,7 +321,6 @@ actions:
       - t: 2.583333333
         detached: true
         launch_t: 1.633333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -349,7 +333,6 @@ actions:
       - t: 2.658333333
         detached: true
         launch_t: 1.633333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -362,7 +345,6 @@ actions:
       - t: 2.733333333
         detached: true
         launch_t: 1.633333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -375,7 +357,6 @@ actions:
       - t: 2.808333333
         detached: true
         launch_t: 1.633333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -388,7 +369,6 @@ actions:
       - t: 2.883333333
         detached: true
         launch_t: 1.633333333
-        heal: true
         element: light
         skill_ref:
           skill_id: 11200201
@@ -398,6 +378,8 @@ actions:
             7: 0.07150837988826815, 8: 0.07139107611548556, 9: 0.07146401985111663, 10: 0.07136150234741784, 12: 0.07148936170212766}
         poise_mult: 0.0595
       - {t: 2.883333333, detached: true, launch_t: 1.633333333, heal: true, element: wood, mult: 0, poise_mult: 1.0}
+  # 11200210 p[3] is the same hit sequence with the grade-2 E-route effect.
+  z3: *ainisi-derived-heavy
   # 11200212 p[0], 60 fps, max_frames=294, timestop_frames=0
   e:
     skill_id: 11200212
@@ -489,9 +471,30 @@ actions:
         skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
         poise_mult: 0.1802
       - t: 0.65
+        detached: true
+        launch_t: 0.05
         element: light
         skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
         poise_mult: 0.1802
+        # 112002120/407 select the buff before 112002121 consumes the mark.
+        mark_consume:
+          - {elements: [light, earth], max_count: 1}
+        buff_ops:
+          - at: hit_last
+            condition: {marks_consumed: 1, hero_grade_max: 5}
+            buff: &ainisi-treatment
+              id: ainisi-treatment
+              name: 治疗时间到
+              source: 艾妮丝:r
+              target_scope: team
+              stat_channel: dmg_up
+              stage: stage3_flat
+              value: 0.15
+              tags: [z]
+              duration_sec: 24
+          - at: hit_last
+            condition: {marks_consumed: 1, hero_grade_min: 6}
+            buff: {<<: *ainisi-treatment, value: 0.30}
       - t: 0.85
         detached: true
         launch_t: 0.0
@@ -516,23 +519,6 @@ actions:
         element: light
         skill_ref: {skill_id: 11200213, display_index: 0, share: 0.125}
         poise_mult: 0.1802
-        mark_consume:
-          - elements: [light, earth]
-            max_count: 1
-            trigger_overlimit: false
-        buff_ops:
-          - at: hit_last
-            condition: {marks_consumed: 1}
-            buff:
-              id: ainisi-treatment
-              name: 治疗时间到
-              source: 艾妮丝:r
-              target_scope: team
-              stat_channel: dmg_up
-              stage: stage3_flat
-              value: 0.15
-              tags: [z]
-              duration_sec: 24
       - {t: 2.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
       - {t: 4.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
       - {t: 6.05, detached: true, launch_t: 0.05, heal: true, mult: 0, poise_mult: 1.0}
@@ -546,11 +532,15 @@ actions:
   outro:
     skill_id: 11200222
     full_duration: 1.066666667
-    buff_ops:
-      - at: end
-        conversion: {id: ainisi-logistics, name: 后勤保障, source: '艾妮丝:离场', source_owner: self, source_stat: atk, base_offset: 0.08,
-          slope: 0, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
-        duration_sec: 24
+    hits:
+      - t: 0.916666667
+        detached: true
+        mult: 0
+        buff_ops:
+          - at: hit_last
+            conversion: {id: ainisi-logistics, name: 后勤保障, source: '艾妮丝:离场', source_owner: self, source_stat: atk,
+              base_offset: 0.08, slope: 0, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
+            duration_sec: 24
   # 11200226 p[0], 60 fps, max_frames=290, timestop_frames=0
   f:
     full_duration: 1.083333333
@@ -562,3 +552,4 @@ actions:
     cancel_to: {a: 1.083333333, f: 1.083333333, r: 1.083333333, e: 1.083333333, z: 1.083333333}
 transitions:
   - {prev: a3, next: z, override_action: z2}
+  - {prev: e, next: z, override_action: z3, hero_grade_min: 2}

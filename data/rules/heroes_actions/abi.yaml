@@ -168,22 +168,29 @@ actions:
         element: water
         skill_ref: {skill_id: 10700301, display_index: 1, share: 0.25}
         poise_mult: 0.152
+        grade_multipliers: {4: 1.1}
+        buff_ops: &abi-dragon-breath
+          - at: hit_last
+            buff: {id: abi-dragon-breath, name: 灵龙之息, source: '阿比:蓄力', target_scope: enemy, stat_channel: poise_taken_mult,
+              stage: stage3_flat, value: 0.3, duration_sec: 24}
       - t: 0.583333333
         element: water
         skill_ref: {skill_id: 10700301, display_index: 1, share: 0.25}
         poise_mult: 0.152
+        grade_multipliers: {4: 1.1}
+        buff_ops: *abi-dragon-breath
       - t: 0.633333333
         element: water
         skill_ref: {skill_id: 10700301, display_index: 1, share: 0.25}
         poise_mult: 0.152
+        grade_multipliers: {4: 1.1}
+        buff_ops: *abi-dragon-breath
       - t: 0.683333333
         element: water
         skill_ref: {skill_id: 10700301, display_index: 1, share: 0.25}
         poise_mult: 0.152
-    buff_ops:
-      - at: hit_last
-        buff: {id: abi-dragon-breath, name: 灵龙之息, source: '阿比:蓄力', target_scope: enemy, stat_channel: poise_taken_mult,
-          stage: stage3_flat, value: 0.3, duration_sec: 24}
+        grade_multipliers: {4: 1.1}
+        buff_ops: *abi-dragon-breath
   # 10700310 p[1], 60 fps, max_frames=237, timestop_frames=0
   z2:
     full_duration: 1.116666667
@@ -194,25 +201,26 @@ actions:
         element: water
         skill_ref: {skill_id: 10700301, display_index: 2, share: 0.25}
         poise_mult: 0.1083
+        grade_multipliers: {4: 1.1}
       - t: 0.55
         detached: true
         element: water
         skill_ref: {skill_id: 10700301, display_index: 2, share: 0.25}
         poise_mult: 0.1083
+        grade_multipliers: {4: 1.1}
       - t: 0.633333333
         detached: true
         element: water
         skill_ref: {skill_id: 10700301, display_index: 2, share: 0.25}
         poise_mult: 0.1083
+        grade_multipliers: {4: 1.1}
       - t: 0.716666667
         detached: true
         element: water
         skill_ref: {skill_id: 10700301, display_index: 2, share: 0.25}
         poise_mult: 0.1083
-    buff_ops:
-      - at: hit_last
-        buff: {id: abi-dragon-breath, name: 灵龙之息, source: '阿比:蓄力', target_scope: enemy, stat_channel: poise_taken_mult,
-          stage: stage3_flat, value: 0.3, duration_sec: 24}
+        grade_multipliers: {4: 1.1}
+    buff_ops: *abi-dragon-breath
   # 10700310 p[2], 60 fps, max_frames=416, timestop_frames=0
   z3:
     full_duration: 4.25
@@ -223,34 +231,82 @@ actions:
         element: water
         skill_ref: {skill_id: 10700301, display_index: 3, share: 0.1}
         poise_mult: 0.1062
+        grade_multipliers: {4: 1.1}
       - t: 2.133333333
         detached: true
         element: water
         skill_ref: {skill_id: 10700301, display_index: 4, share: 0.16666666666666666}
         poise_mult: 0.1062
+        grade_multipliers: {4: 1.1}
+      # 107003190: the first hit of the release selects one same-element pair.
+      - t: 3.45
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
+        poise_mult: 0.1062
+        grade_multipliers: {4: 1.1}
+        branches: &abi-heavy-branch
+          - condition: {any_element_marks: [water, wood], min_marks: 2}
+            poise_mult: 1.2177
+        mark_consume: &abi-heavy-consume
+          - {elements: [water, wood], max_count: 2, min_element_count: 2, apply_pursuit: true}
       - t: 3.483333333
         detached: true
         element: water
         skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
         poise_mult: 0.1062
+        grade_multipliers: {4: 1.1}
       - t: 3.516666667
         detached: true
         element: water
         skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
         poise_mult: 0.1062
+        grade_multipliers: {4: 1.1}
       - t: 3.55
         detached: true
         element: water
         skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
         poise_mult: 0.1062
-        mark_consume:
-          - elements: [water, wood]
-            max_count: 2
-            apply_pursuit: true
-    buff_ops:
-      - at: hit_last
-        buff: {id: abi-dragon-breath, name: 灵龙之息, source: '阿比:蓄力', target_scope: enemy, stat_channel: poise_taken_mult,
-          stage: stage3_flat, value: 0.3, duration_sec: 24}
+        grade_multipliers: {4: 1.1}
+    buff_ops: *abi-dragon-breath
+  # Entry-derived third form: 10700310 p[4], attack/move frame 141, swap frame 122.
+  z_fast:
+    full_duration: 2.35
+    cancel_to: {swap: 2.033333333}
+    hits:
+      - t: 0.433333333
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 4, share: 0.16666666666666666}
+        poise_mult: 0.1062
+        grade_multipliers: {4: 1.1}
+      - t: 1.75
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
+        poise_mult: 0.1062
+        grade_multipliers: {4: 1.1}
+        branches: *abi-heavy-branch
+        mark_consume: *abi-heavy-consume
+      - t: 1.783333333
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
+        poise_mult: 0.1062
+        grade_multipliers: {4: 1.1}
+      - t: 1.816666667
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
+        poise_mult: 0.1062
+        grade_multipliers: {4: 1.1}
+      - t: 1.85
+        detached: true
+        element: water
+        skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
+        poise_mult: 0.1062
+        grade_multipliers: {4: 1.1}
+    buff_ops: *abi-dragon-breath
   # 10700312 p[0], 60 fps, max_frames=308, timestop_frames=0
   e:
     skill_id: 10700312
@@ -353,14 +409,22 @@ actions:
         element: water
         skill_ref: {skill_id: 10700313, display_index: 0, share: 0.05982905982905983}
         poise_mult: 0.184
+      # 107003167 at effective frame 76: both branches deal the same damage.
+      - t: 1.266666667
+        element: water
+        skill_ref: {skill_id: 10700313, display_index: 0, share: 0.3418803418803419}
+        poise_mult: 0.184
+        branches:
+          - condition: {any_element_marks: [water, wood], min_marks: 1}
+            poise_mult: 2.4356
         mark_consume:
-          - elements: [water, wood]
-            max_count: 2
-            apply_pursuit: true
-    buff_ops:
-      - at: hit_last
-        buff: {id: abi-dragon-breath-vulnerability, name: 饿龙吐息, source: '阿比:r', target_scope: enemy, stat_channel: dmg_down,
-          stage: stage3_flat, value: -0.3, duration_sec: 20}
+          - {elements: [water, wood], max_count: 2, min_element_count: 1, apply_pursuit: true}
+        buff_ops:
+          - at: hit_start
+            condition: {any_element_marks: [water, wood], min_marks: 1}
+            buff: {id: abi-dragon-breath-vulnerability, name: 饿龙吐息, source: '阿比:r', target_scope: enemy, stat_channel: dmg_down,
+              stage: stage3_flat, value: -1, duration_sec: 20}
+            buff_value_ref: {skill_id: 10700313, display_index: 1, level_shares: {2: 0.9705882352941176, 4: 0.975, 6: 0.9782608695652174, 8: 0.9807692307692307, 10: 0.9827586206896551, 12: 0.984375}}
   # 10700321 p[0], 60 fps, max_frames=266, timestop_frames=55
   intro:
     skill_id: 10700321
@@ -417,4 +481,4 @@ transitions:
   - {prev: a3, next: z, override_action: z3}
   - {prev: a4, next: z, override_action: z3}
   - {prev: e, next: z, override_action: z2}
-  - {prev: intro, next: z, override_action: z3}
+  - {prev: intro, next: z, override_action: z_fast}

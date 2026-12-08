@@ -392,6 +392,11 @@ actions:
             value: 5
             cap: 100
           - at: hit_last
+            condition: {hero_grade_min: 1, not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 3
+            cap: 100
+          - at: hit_last
             condition:
               state_min: {yuanjie: 100}
             state_set: yujun_jieyuan
@@ -431,6 +436,11 @@ actions:
             condition: {not_state: yujun_jieyuan}
             state_add: yuanjie
             value: 5
+            cap: 100
+          - at: hit_last
+            condition: {hero_grade_min: 1, not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 3
             cap: 100
           - at: hit_last
             condition:
@@ -474,6 +484,11 @@ actions:
             value: 5
             cap: 100
           - at: hit_last
+            condition: {hero_grade_min: 1, not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 3
+            cap: 100
+          - at: hit_last
             condition:
               state_min: {yuanjie: 100}
             state_set: yujun_jieyuan
@@ -508,6 +523,42 @@ actions:
           level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
             12: 0.10327868852459017}
         poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition: {hero_grade_min: 1, not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 3
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
       - t: 1.05
         condition: {not_state: yujun_bound_heavy}
         element: wind
@@ -523,6 +574,11 @@ actions:
             condition: {not_state: yujun_jieyuan}
             state_add: yuanjie
             value: 5
+            cap: 100
+          - at: hit_last
+            condition: {hero_grade_min: 1, not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 3
             cap: 100
           - at: hit_last
             condition:
@@ -555,8 +611,15 @@ actions:
         condition: {has_state: yujun_jieyuan}
         state_set: yujun_bound_heavy
         duration_sec: 1.06
-      - at: cast
+      - &tushanxiaoyu-jade-base
+        at: cast
+        condition: {hero_grade_max: 1}
         buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
+          max_stacks: 4, stack_rule: stack}
+      - &tushanxiaoyu-jade-c2
+        at: cast
+        condition: {hero_grade_min: 2}
+        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.12, duration_sec: 8,
           max_stacks: 4, stack_rule: stack}
   # 10101010 p[0], 60 fps, max_frames=310, timestop_frames=0
   z*:
@@ -636,6 +699,11 @@ actions:
             value: 5
             cap: 100
           - at: hit_last
+            condition: {hero_grade_min: 1, not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 3
+            cap: 100
+          - at: hit_last
             condition:
               state_min: {yuanjie: 100}
             state_set: yujun_jieyuan
@@ -675,6 +743,11 @@ actions:
             condition: {not_state: yujun_jieyuan}
             state_add: yuanjie
             value: 5
+            cap: 100
+          - at: hit_last
+            condition: {hero_grade_min: 1, not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 3
             cap: 100
           - at: hit_last
             condition:
@@ -718,6 +791,11 @@ actions:
             value: 5
             cap: 100
           - at: hit_last
+            condition: {hero_grade_min: 1, not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 3
+            cap: 100
+          - at: hit_last
             condition:
               state_min: {yuanjie: 100}
             state_set: yujun_jieyuan
@@ -752,6 +830,42 @@ actions:
           level_shares: {2: 0.103125, 4: 0.10317460317460317, 6: 0.10321100917431193, 8: 0.10323886639676114, 10: 0.10326086956521739,
             12: 0.10327868852459017}
         poise_mult: 0.0892
+        buff_ops:
+          - at: hit_last
+            condition: {not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 5
+            cap: 100
+          - at: hit_last
+            condition: {hero_grade_min: 1, not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 3
+            cap: 100
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_set: yujun_jieyuan
+            duration_sec: 10
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
+              duration_sec: 10}
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            buff:
+              id: tushanxiaoyu-bond-marks
+              name: 与君结缘·风印
+              source: 画扇春
+              stat_channel: mark_add
+              stage: special
+              value: 2
+              tags: [wind]
+          - at: hit_last
+            condition:
+              state_min: {yuanjie: 100}
+            state_clear: yuanjie
       - t: 1.05
         condition: {not_state: yujun_bound_heavy}
         element: wind
@@ -767,6 +881,11 @@ actions:
             condition: {not_state: yujun_jieyuan}
             state_add: yuanjie
             value: 5
+            cap: 100
+          - at: hit_last
+            condition: {hero_grade_min: 1, not_state: yujun_jieyuan}
+            state_add: yuanjie
+            value: 3
             cap: 100
           - at: hit_last
             condition:
@@ -799,9 +918,8 @@ actions:
         condition: {has_state: yujun_jieyuan}
         state_set: yujun_bound_heavy
         duration_sec: 1.06
-      - at: cast
-        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
-          max_stacks: 4, stack_rule: stack}
+      - *tushanxiaoyu-jade-base
+      - *tushanxiaoyu-jade-c2
   # 10101042 p[0], 60 fps, max_frames=280, timestop_frames=0
   z2:
     full_duration: 2.0
@@ -844,8 +962,13 @@ actions:
         skill_ref: {skill_id: 10101001, display_index: 4, share: 0.125}
         poise_mult: 0.0927
         mark_consume:
-          - elements: [wind]
-            max_count: 1
+          - {elements: [wind], max_count: 1, condition: {hero_grade_max: 5}}
+          - {elements: [wind], max_count: 2, condition: {hero_grade_min: 6}}
+        buff_ops:
+          - at: hit_last
+            condition: {hero_grade_min: 6, marks_consumed: 2}
+            buff: {id: tushanxiaoyu-wind-refund, name: 千里寄相思, source: 涂山小玉, stat_channel: mark_add, stage: special,
+              value: 1, tags: [wind]}
       - t: 1.863333333
         detached: true
         launch_t: 0.883333333
@@ -890,9 +1013,8 @@ actions:
               state_min: {yuanjie: 100}
             state_clear: yuanjie
     buff_ops:
-      - at: cast
-        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
-          max_stacks: 4, stack_rule: stack}
+      - *tushanxiaoyu-jade-base
+      - *tushanxiaoyu-jade-c2
   # 10101042 p[1], 60 fps, max_frames=205, timestop_frames=0
   z3:
     full_duration: 1.65
@@ -988,8 +1110,13 @@ actions:
             7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
         poise_mult: 0.0416
         mark_consume:
-          - elements: [wind]
-            max_count: 1
+          - {elements: [wind], max_count: 1, condition: {hero_grade_max: 5}}
+          - {elements: [wind], max_count: 2, condition: {hero_grade_min: 6}}
+        buff_ops:
+          - at: hit_last
+            condition: {hero_grade_min: 6, marks_consumed: 2}
+            buff: {id: tushanxiaoyu-wind-refund, name: 千里寄相思, source: 涂山小玉, stat_channel: mark_add, stage: special,
+              value: 1, tags: [wind]}
       - t: 1.746666667
         detached: true
         launch_t: 0.516666667
@@ -1035,9 +1162,8 @@ actions:
             7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
         poise_mult: 0.0416
     buff_ops:
-      - at: cast
-        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
-          max_stacks: 4, stack_rule: stack}
+      - *tushanxiaoyu-jade-base
+      - *tushanxiaoyu-jade-c2
   # 10101012 p[0], 60 fps, max_frames=260, timestop_frames=0
   e:
     skill_id: 10101012
@@ -1169,15 +1295,18 @@ actions:
           - elements: [light]
             max_count: 1
     buff_ops:
-      - at: cast
-        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
-          max_stacks: 4, stack_rule: stack}
+      - *tushanxiaoyu-jade-base
+      - *tushanxiaoyu-jade-c2
   # 10101021 p[0], 60 fps, max_frames=295, timestop_frames=60
   intro:
     skill_id: 10101021
     full_duration: 1.166666667
     cancel_to: {a: 0.583333333, f: 0.583333333, r: 0.583333333, e: 0.583333333, z: 0.583333333, swap: 0.666666667}
     hits:
+      - t: 0
+        mult: 0
+        condition: {hero_grade_min: 2}
+        mark_add: {wind: 1}
       - t: 0.0
         detached: true
         launch_t: 0.0
@@ -1230,9 +1359,11 @@ actions:
         skill_ref: {skill_id: 10101021, display_index: 0, share: 0.125}
         poise_mult: 0.0989
     buff_ops:
-      - at: cast
-        buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
-          max_stacks: 4, stack_rule: stack}
+      - *tushanxiaoyu-jade-base
+      - *tushanxiaoyu-jade-c2
+      - *tushanxiaoyu-jade-c2
+      - *tushanxiaoyu-jade-c2
+      - *tushanxiaoyu-jade-c2
   # 10101026 p[0], 60 fps, max_frames=200, timestop_frames=0
   f:
     full_duration: 1.0
@@ -1476,9 +1607,8 @@ state_actions:
           condition: {has_state: yujun_jieyuan}
           state_set: yujun_bound_heavy
           duration_sec: 1.06
-        - at: cast
-          buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
-            max_stacks: 4, stack_rule: stack}
+        - *tushanxiaoyu-jade-base
+        - *tushanxiaoyu-jade-c2
     # 10101010 p[2], 60 fps, max_frames=250, timestop_frames=0
     z*:
       full_duration: 1.333333333
@@ -1541,9 +1671,8 @@ state_actions:
           condition: {has_state: yujun_jieyuan}
           state_set: yujun_bound_heavy
           duration_sec: 1.06
-        - at: cast
-          buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
-            max_stacks: 4, stack_rule: stack}
+        - *tushanxiaoyu-jade-base
+        - *tushanxiaoyu-jade-c2
     # 10101042 p[1], 60 fps, max_frames=205, timestop_frames=0, hold_attack_frames=6 -> a1@60f
     z3:
       full_duration: 1.65
@@ -1639,8 +1768,13 @@ state_actions:
               7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
           poise_mult: 0.0416
           mark_consume:
-            - elements: [wind]
-              max_count: 1
+            - {elements: [wind], max_count: 1, condition: {hero_grade_max: 5}}
+            - {elements: [wind], max_count: 2, condition: {hero_grade_min: 6}}
+          buff_ops:
+            - at: hit_last
+              condition: {hero_grade_min: 6, marks_consumed: 2}
+              buff: {id: tushanxiaoyu-wind-refund, name: 千里寄相思, source: 涂山小玉, stat_channel: mark_add, stage: special,
+                value: 1, tags: [wind]}
         - t: 1.746666667
           detached: true
           launch_t: 0.516666667
@@ -1686,6 +1820,5 @@ state_actions:
               7: 0.08323699421965318, 8: 0.08337874659400545, 9: 0.0832904884318766, 10: 0.08341463414634147, 12: 0.08325991189427313}
           poise_mult: 0.0416
       buff_ops:
-        - at: cast
-          buff: {id: tushanxiaoyu-jade, name: 玉未央, source: 玉未央, stat_channel: atk, stage: stage3_pct, value: 0.04, duration_sec: 8,
-            max_stacks: 4, stack_rule: stack}
+        - *tushanxiaoyu-jade-base
+        - *tushanxiaoyu-jade-c2

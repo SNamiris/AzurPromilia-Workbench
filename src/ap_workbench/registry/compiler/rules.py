@@ -37,6 +37,7 @@ def compile_rule(context, rule, source, name, level_data):
                 duration_sec=effect.duration, max_stacks=effect.stacks,
                 stack_rule="unique_team_source" if effect.unique else
                 ("stack" if effect.stacks > 1 else "refresh"),
+                independent_duration=effect.independent_duration,
                 team_unique_key=effect.unique, notes=effect.notes,
             ))
         for j, conversion in enumerate(term.conversions, start=len(effects) + 1):

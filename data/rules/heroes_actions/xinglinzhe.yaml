@@ -316,7 +316,17 @@ actions:
           level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
             10: 0.11089494163424124, 12: 0.11091549295774648}
         poise_mult: 0.05
+        buff_ops: &xinglinzhe-resonance-ops
+          - at: hit_last
+            condition: {hero_grade_max: 3}
+            buff: &xinglinzhe-resonance
+              {id: xinglinzhe-resonance, name: 星之鸣响, source: '星临者:e', target_scope: enemy, stat_channel: all_elem_dmg_down,
+              stage: stage3_flat, value: -0.10, duration_sec: 24}
+          - at: hit_last
+            condition: {hero_grade_min: 4}
+            buff: {<<: *xinglinzhe-resonance, value: -0.20}
         copy_last_mark: 1
+        copy_last_mark_fallback: true
       - t: 0.366666667
         detached: true
         launch_t: 0.116666667
@@ -327,6 +337,7 @@ actions:
           level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
             10: 0.11089494163424124, 12: 0.11091549295774648}
         poise_mult: 0.05
+        buff_ops: *xinglinzhe-resonance-ops
       - t: 0.466666667
         detached: true
         launch_t: 0.116666667
@@ -337,6 +348,7 @@ actions:
           level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
             10: 0.11089494163424124, 12: 0.11091549295774648}
         poise_mult: 0.05
+        buff_ops: *xinglinzhe-resonance-ops
       - t: 0.566666667
         detached: true
         launch_t: 0.116666667
@@ -347,6 +359,7 @@ actions:
           level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
             10: 0.11089494163424124, 12: 0.11091549295774648}
         poise_mult: 0.05
+        buff_ops: *xinglinzhe-resonance-ops
       - t: 0.666666667
         detached: true
         launch_t: 0.116666667
@@ -357,6 +370,7 @@ actions:
           level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
             10: 0.11089494163424124, 12: 0.11091549295774648}
         poise_mult: 0.05
+        buff_ops: *xinglinzhe-resonance-ops
       - t: 0.766666667
         detached: true
         launch_t: 0.116666667
@@ -367,6 +381,7 @@ actions:
           level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
             10: 0.11089494163424124, 12: 0.11091549295774648}
         poise_mult: 0.05
+        buff_ops: *xinglinzhe-resonance-ops
       - t: 0.866666667
         detached: true
         launch_t: 0.116666667
@@ -377,6 +392,7 @@ actions:
           level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
             10: 0.11089494163424124, 12: 0.11091549295774648}
         poise_mult: 0.05
+        buff_ops: *xinglinzhe-resonance-ops
       - t: 0.966666667
         detached: true
         launch_t: 0.116666667
@@ -387,6 +403,7 @@ actions:
           level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
             10: 0.11089494163424124, 12: 0.11091549295774648}
         poise_mult: 0.05
+        buff_ops: *xinglinzhe-resonance-ops
       - t: 1.066666667
         detached: true
         launch_t: 0.116666667
@@ -397,13 +414,11 @@ actions:
           level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
             10: 0.11089494163424124, 12: 0.11091549295774648}
         poise_mult: 0.05
+        buff_ops: *xinglinzhe-resonance-ops
     buff_ops:
       - at: cast
         buff: {id: xinglinzhe-reflection, name: 辉映, source: 星临者, target_scope: team, stat_channel: def_pen_pct, stage: stage3_flat,
           value: 0.1, duration_sec: 24}
-      - at: hit_last
-        buff: {id: xinglinzhe-resonance, name: 星之鸣响, source: '星临者:e', target_scope: enemy, stat_channel: all_elem_dmg_down,
-          stage: stage3_flat, value: -0.1, duration_sec: 24}
   # 19900113 p[0], 60 fps, max_frames=322, timestop_frames=102
   r:
     skill_id: 19900113
@@ -413,28 +428,35 @@ actions:
       - t: 0.016666667
         skill_ref: {skill_id: 19900113, display_index: 0, share: 0.16666666666666666}
         poise_mult: 0.2083
+        grade_multipliers: {1: 1.10, 6: 1.25}
       - t: 0.266666667
         skill_ref: {skill_id: 19900113, display_index: 0, share: 0.32051282051282054}
         poise_mult: 0.2083
+        grade_multipliers: {1: 1.10, 6: 1.25}
       - t: 0.383333333
         skill_ref: {skill_id: 19900113, display_index: 0, share: 0.1282051282051282}
         poise_mult: 0.2083
+        grade_multipliers: {1: 1.10, 6: 1.25}
       - t: 0.466666667
         skill_ref: {skill_id: 19900113, display_index: 0, share: 0.1282051282051282}
         poise_mult: 0.2083
+        grade_multipliers: {1: 1.10, 6: 1.25}
       - t: 0.55
         skill_ref: {skill_id: 19900113, display_index: 0, share: 0.1282051282051282}
         poise_mult: 0.2083
+        grade_multipliers: {1: 1.10, 6: 1.25}
       - t: 0.633333333
         skill_ref: {skill_id: 19900113, display_index: 0, share: 0.1282051282051282}
         poise_mult: 0.2083
+        grade_multipliers: {1: 1.10, 6: 1.25}
         copy_last_mark: 1
+        copy_last_mark_fallback: true
   # 19900122 p[0], 60 fps, max_frames=137, timestop_frames=0
   outro:
     skill_id: 19900122
     full_duration: 2.283333333
     hits:
-      - {t: 0.11, mult: 0, copy_last_mark: 1, detached: true}
+      - {t: 0.11, mult: 0, copy_last_mark: 1, copy_last_mark_fallback: true, detached: true}
     buff_ops:
       - at: cast
         buff: {id: xinglinzhe-star-ring, name: 星辉之环, source: '星临者:离场', target_scope: team, stat_channel: atk, stage: stage3_pct,
@@ -768,7 +790,9 @@ hero_overrides:
             level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
               10: 0.11089494163424124, 12: 0.11091549295774648}
           poise_mult: 0.05
+          buff_ops: *xinglinzhe-resonance-ops
           copy_last_mark: 1
+          copy_last_mark_fallback: true
         - t: 0.366666667
           detached: true
           launch_t: 0.116666667
@@ -779,6 +803,7 @@ hero_overrides:
             level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
               10: 0.11089494163424124, 12: 0.11091549295774648}
           poise_mult: 0.05
+          buff_ops: *xinglinzhe-resonance-ops
         - t: 0.466666667
           detached: true
           launch_t: 0.116666667
@@ -789,6 +814,7 @@ hero_overrides:
             level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
               10: 0.11089494163424124, 12: 0.11091549295774648}
           poise_mult: 0.05
+          buff_ops: *xinglinzhe-resonance-ops
         - t: 0.566666667
           detached: true
           launch_t: 0.116666667
@@ -799,6 +825,7 @@ hero_overrides:
             level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
               10: 0.11089494163424124, 12: 0.11091549295774648}
           poise_mult: 0.05
+          buff_ops: *xinglinzhe-resonance-ops
         - t: 0.666666667
           detached: true
           launch_t: 0.116666667
@@ -809,6 +836,7 @@ hero_overrides:
             level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
               10: 0.11089494163424124, 12: 0.11091549295774648}
           poise_mult: 0.05
+          buff_ops: *xinglinzhe-resonance-ops
         - t: 0.766666667
           detached: true
           launch_t: 0.116666667
@@ -819,6 +847,7 @@ hero_overrides:
             level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
               10: 0.11089494163424124, 12: 0.11091549295774648}
           poise_mult: 0.05
+          buff_ops: *xinglinzhe-resonance-ops
         - t: 0.866666667
           detached: true
           launch_t: 0.116666667
@@ -829,6 +858,7 @@ hero_overrides:
             level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
               10: 0.11089494163424124, 12: 0.11091549295774648}
           poise_mult: 0.05
+          buff_ops: *xinglinzhe-resonance-ops
         - t: 0.966666667
           detached: true
           launch_t: 0.116666667
@@ -839,6 +869,7 @@ hero_overrides:
             level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
               10: 0.11089494163424124, 12: 0.11091549295774648}
           poise_mult: 0.05
+          buff_ops: *xinglinzhe-resonance-ops
         - t: 1.066666667
           detached: true
           launch_t: 0.116666667
@@ -849,13 +880,11 @@ hero_overrides:
             level_shares: {2: 0.11073825503355705, 4: 0.11079545454545454, 6: 0.11083743842364532, 8: 0.1108695652173913,
               10: 0.11089494163424124, 12: 0.11091549295774648}
           poise_mult: 0.05
+          buff_ops: *xinglinzhe-resonance-ops
       buff_ops:
         - at: cast
           buff: {id: xinglinzhe-reflection, name: 辉映, source: 星临者, target_scope: team, stat_channel: def_pen_pct, stage: stage3_flat,
             value: 0.1, duration_sec: 24}
-        - at: hit_last
-          buff: {id: xinglinzhe-resonance, name: 星之鸣响, source: '星临者:e', target_scope: enemy, stat_channel: all_elem_dmg_down,
-            stage: stage3_flat, value: -0.1, duration_sec: 24}
     # 19900213 p[0], 60 fps, max_frames=268, timestop_frames=101
     r:
       skill_id: 19900213
@@ -865,28 +894,35 @@ hero_overrides:
         - t: 0.033333333
           skill_ref: {skill_id: 19900213, display_index: 0, share: 0.16666666666666666}
           poise_mult: 0.2083
+          grade_multipliers: {1: 1.10, 6: 1.25}
         - t: 0.283333333
           skill_ref: {skill_id: 19900213, display_index: 0, share: 0.32051282051282054}
           poise_mult: 0.2083
+          grade_multipliers: {1: 1.10, 6: 1.25}
         - t: 0.4
           skill_ref: {skill_id: 19900213, display_index: 0, share: 0.1282051282051282}
           poise_mult: 0.2083
+          grade_multipliers: {1: 1.10, 6: 1.25}
         - t: 0.483333333
           skill_ref: {skill_id: 19900213, display_index: 0, share: 0.1282051282051282}
           poise_mult: 0.2083
+          grade_multipliers: {1: 1.10, 6: 1.25}
         - t: 0.566666667
           skill_ref: {skill_id: 19900213, display_index: 0, share: 0.1282051282051282}
           poise_mult: 0.2083
+          grade_multipliers: {1: 1.10, 6: 1.25}
         - t: 0.65
           skill_ref: {skill_id: 19900213, display_index: 0, share: 0.1282051282051282}
           poise_mult: 0.2083
+          grade_multipliers: {1: 1.10, 6: 1.25}
           copy_last_mark: 1
+          copy_last_mark_fallback: true
     # 19900222 p[0], 60 fps, max_frames=148, timestop_frames=0
     outro:
       skill_id: 19900222
       full_duration: 2.466666667
       hits:
-        - {t: 0.11, mult: 0, copy_last_mark: 1, detached: true}
+        - {t: 0.11, mult: 0, copy_last_mark: 1, copy_last_mark_fallback: true, detached: true}
       buff_ops:
         - at: cast
           buff: {id: xinglinzhe-star-ring, name: 星辉之环, source: '星临者:离场', target_scope: team, stat_channel: atk, stage: stage3_pct,

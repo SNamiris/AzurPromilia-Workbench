@@ -132,6 +132,10 @@ actions:
   z:
     full_duration: 2.5
     cancel_to: {a: 2.0, f: 2.0, r: 2.0, e: 2.0, z: 2.5, swap: 2.0}
+    # The shield is granted when the modeled counterattack starts.
+    buff_ops: &katalu-shield-ops
+      - {at: cast, condition: {hero_grade_max: 0}, state_set: shield, duration_sec: 24}
+      - {at: cast, condition: {hero_grade_min: 1}, state_set: shield}
     hits:
       - t: 0.416666667
         detached: true
@@ -213,8 +217,6 @@ actions:
           level_shares: {2: 0.0854368932038835, 3: 0.08495575221238938, 4: 0.08524590163934426, 5: 0.08484848484848485,
             7: 0.08533333333333333, 8: 0.085, 9: 0.08520710059171598, 10: 0.08491620111731843, 12: 0.08527918781725888}
         poise_mult: 0.125
-    buff_ops:
-      - {at: hit_last, state_set: shield, value: 1, duration_sec: 24}
   # 10800512 p[0], 60 fps, max_frames=263, timestop_frames=0
   e:
     skill_id: 10800512
@@ -302,6 +304,15 @@ actions:
           - elements: [fire, earth]
             max_count: 1
             condition: {has_state: shield}
+        buff_ops:
+          - at: hit_last
+            condition: {marks_consumed: 1, hero_grade_max: 5}
+            buff: {id: katalu-charge, name: 掩身冲锋, source: '卡塔露:e', target_scope: enemy, stat_channel: dmg_down, stage: stage3_flat,
+              value: -0.1, duration_sec: 24}
+          - at: hit_last
+            condition: {marks_consumed: 1, hero_grade_min: 6}
+            buff: {id: katalu-charge, name: 掩身冲锋, source: '卡塔露:e', target_scope: enemy, stat_channel: dmg_down, stage: stage3_flat,
+              value: -0.2, duration_sec: 24}
       - t: 1.516666667
         detached: true
         scaling_stat: def_
@@ -372,16 +383,12 @@ actions:
             10: 0.07686084142394822, 12: 0.07686676427525622}
         poise_mult: 0.0865
         mark_add: {earth: 1}
-        buff_ops:
-          - at: hit_last
-            condition: {marks_consumed: 1}
-            buff: {id: katalu-charge, name: 掩身冲锋, source: '卡塔露:e', target_scope: enemy, stat_channel: dmg_down, stage: stage3_flat,
-              value: -0.1, duration_sec: 24}
   # 10800513 p[0], 60 fps, max_frames=446, timestop_frames=189
   r:
     skill_id: 10800513
     full_duration: 2.3
     cancel_to: {a: 1.05, f: 1.05, r: 1.05, e: 1.05, z: 1.05, swap: 1.766666667}
+    buff_ops: *katalu-shield-ops
     hits:
       - t: 0.083333333
         scaling_stat: def_
@@ -419,12 +426,21 @@ actions:
         skill_ref: {skill_id: 10800513, display_index: 0, share: 0.09090909090909091}
         poise_mult: 0.3
         mark_add: {earth: 1}
-    buff_ops:
-      - {at: hit_last, state_set: shield, value: 1, duration_sec: 24}
   # 10800522 p[0], 60 fps, max_frames=110, timestop_frames=0
   outro:
     skill_id: 10800522
     full_duration: 1.833333333
+    buff_ops:
+      - at: cast
+        condition: {has_state: shield, hero_grade_max: 5}
+        conversion: {id: katalu-indomitable, name: 不屈者, source: '卡塔露:离场', source_owner: self, source_stat: def_, slope: 0.2,
+          target_owner: active_hero, target_stat: atk, target_stage: stage3_flat}
+        duration_sec: 24
+      - at: cast
+        condition: {has_state: shield, hero_grade_min: 6}
+        conversion: {id: katalu-indomitable, name: 不屈者, source: '卡塔露:离场', source_owner: self, source_stat: def_,
+          source_stage: stage1_base, slope: 0.4, target_owner: active_hero, target_stat: atk, target_stage: stage3_flat}
+        duration_sec: 24
     hits:
       - t: 0.766666667
         detached: true
@@ -444,12 +460,6 @@ actions:
         element: earth
         skill_ref: {skill_id: 10800522, display_index: 0, share: 0.3333333333333333}
         poise_mult: 0.1666
-    buff_ops:
-      - at: hit_last
-        condition: {has_state: shield}
-        conversion: {id: katalu-indomitable, name: 不屈者, source: '卡塔露:离场', source_owner: self, source_stat: def_, slope: 0.2,
-          target_owner: target_ally, target_stat: atk, target_stage: stage3_flat}
-        duration_sec: 24
   # 10800526 p[0], 60 fps, max_frames=195, timestop_frames=0
   f:
     full_duration: 0.833333333

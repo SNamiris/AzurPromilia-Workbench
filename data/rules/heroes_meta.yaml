@@ -41,7 +41,7 @@ skill_rules:
     10800212: # 洑流之源，PDF 算例五 A
       triggers:
         - event: on_cast
-          condition: {action: e}
+          condition: {action: e, hero_grade_max: 0}
           conversions:
             - source_owner: self
               source_stat: max_hp
@@ -60,15 +60,11 @@ grade_rules:
         - event: on_cast
           condition: {action: z}
           effects: [{channel: tenacity_level, stage: special, value: 1}]
-        - event: on_hit
-          condition: {detonates: 焰火}
-          effects: [{channel: elem_dmg_down, value: -0.12, tags: [fire], target: enemy, duration: 24}]
     2:
       triggers:
         - event: always_in_combat
           effects:
             - {channel: skill_charge_count, stage: special, value: 2, tags: [e]}
-            - {channel: skill_multiplier_bonus, stage: special, value: 0.08, tags: [e]}
     4:
       triggers:
         - event: on_cast
@@ -77,13 +73,11 @@ grade_rules:
         - event: on_hit
           condition: {has_buff: 灼灼, actions: [a5, precise_guard]}
           effects: [{channel: energy_restore, stage: special, value: 5}]
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.10, tags: [r]}]
     6:
       triggers:
         - event: on_hit
-          condition: {action: r, target_has: 焰火}
-          effects: [{channel: elem_dmg_up, value: 0.16, tags: [fire], target: team, duration: 24}]
+          condition: {action: r, has_state: han_fireworks}
+          effects: [{channel: 'elem_dmg_up:1', value: 0.16, target: team, duration: 24}]
 
   101007: # 芃芃
     1: # 左来右往
@@ -91,12 +85,6 @@ grade_rules:
         - event: on_cast
           condition: {action: a4}
           effects: [{channel: tenacity_level, stage: special, value: 1, notes: 普攻第四段施放期间。}]
-        - event: on_hit
-          condition: {action: a4}
-          active: false
-          notes: 获得普攻第四段的「连珠拳！」时层数翻倍，需修改原有增益的叠层。
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.08, tags: [e], notes: 提高星鸣技原始伤害倍率。}]
     2: # 刚中带柔
       triggers:
         - event: on_cast
@@ -111,17 +99,7 @@ grade_rules:
           effects:
             - {channel: 'elem_dmg_down:3', value: -0.02, target: enemy, duration: 24, stacks: 8}
             - {channel: 'elem_dmg_down:1', value: -0.02, target: enemy, duration: 24, stacks: 8}
-    6: # 亦阴宜阳
-      triggers:
-        - event: on_apply_mark
-          condition: {action: r, element: earth}
-          notes: 只有星决技的最后一击产地印记，以此定位该段。
-          effects:
-            - {channel: mark_add, stage: special, value: 1, tags: [earth], notes: 额外地印记需由动作产出。}
-            - {channel: grade_hit_marker, stage: special, value: 1, notes: 猛虎扑食·最后一击}
-        - event: on_hit
-          condition: {action: r, consume_buff: 猛虎扑食·最后一击}
-          effects: [{channel: atk, stage: stage3_pct, value: 0.15, duration: 24}]
+    6: {triggers: []} # 亦阴宜阳，末击增益由星决技结算。
 
   101008: # 佩佩
     1: # 抱竹吐纳
@@ -135,43 +113,23 @@ grade_rules:
       triggers:
         - event: on_cast
           condition: {action: starlink}
-          effects:
-            - {channel: 阴阳聚气, stage: special, value: 1, duration: 15, notes: 星携技额外赋予强化重击状态，需接入重击派生。}
-            - {channel: cri, value: 0.20, duration: 10}
+          effects: [{channel: cri, value: 0.20, duration: 10}]
     4: # 圆腹纳元
       triggers:
-        - event: on_cast
-          condition: {actions: [e, r, starlink]}
-          notes: 星鸣技、星决技与二阶星携技均赋予持续15秒的「阴阳聚气」。
+        - event: always_in_combat
+          condition: {has_state: yinyang}
           effects:
-            - {channel: def_, stage: stage3_pct, value: 0.30, duration: 15}
-            - {channel: cri_dmg, value: 0.50, duration: 15}
-    6: # 黑白合息
-      triggers:
-        - event: on_cast
-          condition: {action: 'z*'}
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.35, tags: [z], notes: 仅提高强化重击原始伤害倍率。}]
+            - {channel: def_, stage: stage3_pct, value: 0.30}
+            - {channel: cri_dmg, value: 0.50}
+    6: {triggers: []} # 黑白合息，强化重击原始倍率由动作命中结算。
 
   101010: # 涂山小玉
     1: # 星河映双影
       triggers:
-        - event: on_hit
-          condition: {actions: [z, 'z*'], not_state: yujun_jieyuan}
-          effects: [{channel: 缘结值, stage: special, value: 3, notes: 重击每击额外增加3点缘结值，需写入角色专用计量。}]
         - event: always_in_combat
           condition: {has_state: yujun_jieyuan}
           effects: [{channel: dmg_up, value: 0.20}]
-    2: # 心有千千结
-      triggers:
-        - event: on_cast
-          condition: {action: starlink}
-          effects:
-            - {channel: 玉未央, stage: special, value: 4, notes: 直接赋予4层满层天赋增益，需写入原有叠层。}
-            - {channel: mark_add, stage: special, value: 1, tags: [wind], notes: 星携技额外获得1枚风印记，需由动作产印记。}
-        - event: always_in_combat
-          active: false
-          notes: 天赋技「玉未央」每层攻击力增幅从4%提升至12%，需替换原有叠层的单层增幅。
-          effects: [{channel: atk, stage: stage3_pct, value: 0.12, duration: 8, stacks: 4}]
+    2: {triggers: []} # 心有千千结，星携印记与玉未央层数由动作结算。
     4: # 浮世梦中人
       triggers:
         - event: always_in_combat
@@ -182,10 +140,6 @@ grade_rules:
           effects: [{channel: mark_add, stage: special, value: 1, tags: [light], notes: 施放星决技时产1枚光印记，需由动作产印记。}]
     6: # 千里寄相思
       triggers:
-        - event: on_consume_mark
-          condition: {actions: [z2, z3], element: wind}
-          active: false
-          notes: 特殊与强化特殊重击最多消耗2枚风印记，恰好消耗2枚时返还1枚，需改动作消耗上限和返还逻辑。
         - event: on_overlimit
           effects: [{channel: mastery_cr, value: 0.15, duration: 15}]
         - event: always_in_combat
@@ -199,32 +153,12 @@ grade_rules:
           active: false
           notes: 木棺每次施放冲击时触发，现有命中事件无法区分木棺冲击与星鸣技本体命中。
           effects: [{channel: energy_restore, stage: special, value: 2, target: team}]
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.10, tags: [e], notes: 提高星鸣技原始伤害倍率。}]
-    2: # 百毒不侵
-      triggers:
-        - event: on_cast
-          active: false
-          notes: 仅新召唤木棺上场触发，当前规则无法区分这次施放是召唤还是升级已有木棺。
-          effects:
-            - {channel: summon_impact_atk_ratio, stage: special, value: 1.50, notes: 立即冲击一次，倍率为兰香子攻击力的150%。}
-            - {channel: mastery_cr, value: 0.15, target: team, duration: 24}
-    4: # 灵光护体
-      triggers:
-        - event: on_cast
-          condition: {action: e}
-          effects:
-            - {channel: coffin_level, stage: special, value: 2, notes: 星鸣技直接召唤木棺第二型，需修改召唤初始等级。}
-            - {channel: mark_add, stage: special, value: 1, tags: [ice], notes: 星鸣技额外获得1枚冰印记，需由动作产印记。}
+        # 星鸣技倍率由动作规则结算。
+    2: {triggers: []} # 百毒不侵，木棺出生冲击及增益由动作规则结算。
+    4: {triggers: []} # 灵光护体，木棺初始等级及冰印记由动作规则结算。
     6: # 魂安身宁
       triggers:
-        - event: on_cast
-          condition: {actions: [e, r]}
-          effects:
-            - &lanxiangzi_courage_grade {channel: all_elem_dmg_up, value: 0.10, target: team, duration: 24, stacks: 3, unique: lanxiangzi_courage_grade}
-        - event: on_hit
-          condition: {actions: [a4, outro], has_state: coffin_level}
-          effects: [*lanxiangzi_courage_grade]
+        # 鼓起勇气的额外增幅与原增益共用召唤或升级事件。
         - event: on_hit
           condition: {action: e, element: dark, state_min: {coffin_level: 3}}
           effects:
@@ -241,9 +175,6 @@ grade_rules:
   102001: # 莉莉
     1: # 巡礼初誓
       triggers:
-        - event: always_in_combat
-          active: false
-          notes: 「意志」改为永久，需修改原有状态的有效期。
         - event: on_hit
           condition: {action: 'a*', has_state: lili_will}
           notes: 木桩通过手动排入普攻星号动作触发「意志」反击。
@@ -258,38 +189,20 @@ grade_rules:
         - event: on_hit
           condition: {action: 'a*', has_state: lili_will, recipient: active_hero}
           effects: [{channel: atk, stage: stage3_pct, value: 0.10, duration: 24}]
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.20, tags: [e], notes: 提高星鸣技原始伤害倍率。}]
     6: # 永恒盟约
       triggers:
         - event: on_hit
           condition: {action: 'a*', has_state: lili_will, recipient: active_hero}
           effects: [{channel: atk, stage: stage3_pct, value: 0.05, duration: 24, notes: 与四阶10%攻击力增幅相加至15%。}]
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.20, tags: [e], notes: 六阶额外提高星鸣技原始伤害倍率。}]
 
   103002: # 红宝石
     1: # 火焰在黎明前低语
       triggers:
         - event: on_consume_mark
-          effects:
-            - {channel: enhanced_combo_start, stage: special, value: 7, duration: 15, notes: 强化普攻连段从第七段开始，需接入连段控制。}
-            - {channel: cri_dmg, value: 0.20, duration: 15}
-    2: # 光与影交错的誓言
-      triggers:
-        - event: on_hit
-          condition: {action: r, every_hits: 2}
-          notes: 星决技蓝图含两次命中，末击早于全部可取消点。
-          effects: [{channel: atk, stage: stage3_pct, value: 0.10, duration: 30}]
-        - event: on_consume_mark
-          condition: {action: r}
-          effects: [{channel: infinite_ammo_duration_bonus, stage: special, value: 2, notes: 每枚星决技消耗的印记额外延长无限弹药2秒，需修改原有弹药状态。}]
+          effects: [{channel: cri_dmg, value: 0.20, duration: 15}]
+    2: {triggers: []} # 光与影交错的誓言，星决主击和弹药分支由动作结算。
     4: # 与夜色共饮
       triggers:
-        - event: on_cast
-          condition: {action: r}
-          effects:
-            - {channel: overheat_stacks, stage: special, value: 3, notes: 星决技额外赋予3层「红温」，原有属性增益需要将上限改为9层。}
         - event: on_cast
           condition: {actions: ['a*', z, r], stacks_by_action: {a: 1, z: 1, r: 9}}
           effects: [{channel: dmg_up, value: 0.02, duration: 22, stacks: 9, notes: 每层红温额外造成2%伤害。}]
@@ -297,9 +210,7 @@ grade_rules:
       triggers:
         - event: on_cast
           condition: {action: 'a*'}
-          effects:
-            - {channel: skill_multiplier_bonus, stage: special, value: 0.15, tags: [a], notes: 仅提高强化普攻原始伤害倍率。}
-            - {channel: def_pen_pct, value: 0.006, stacks: 50}
+          effects: [{channel: def_pen_pct, value: 0.006, stacks: 50}]
 
   107001: # 西芙莉雅
     1: # 嫩芽初露
@@ -315,13 +226,7 @@ grade_rules:
           condition: {has_state: xifuliya_wind_breath}
           notes: 150点超限强度随「风息」持续15秒。移动射击叠加「风语」由动作蓝图处理。
           effects: [{channel: mastery, value: 150}]
-    4: # 光隙透影
-      triggers:
-        - event: on_consume_mark
-          condition: {action: r, element: wind}
-          effects:
-            - {channel: mark_add, stage: special, value: 1, tags: [wood], notes: 星决技消耗风印记后增加1枚木印记。}
-            - {channel: extra_overlimit, stage: special, value: 1, tags: [wood], notes: 额外触发范围效果，消耗1枚木印记造成1次超限伤害。}
+    4: {triggers: []} # 光隙透影，返木印和绽放由星决技的两个时点结算。
     6: # 风语低唱
       triggers:
         - event: on_hit
@@ -334,27 +239,14 @@ grade_rules:
         - event: on_cast
           condition: {action: z}
           effects: [{channel: tenacity_level, stage: special, value: 1, notes: 重击施放期间。}]
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.12, tags: [r], notes: 提高星决技原始伤害倍率。}]
     2: # 枝叶于渴望中蔓延
       triggers:
-        - event: on_cast
-          condition: {actions: [a4, z]}
-          effects:
-            - &misha_wood_taken {channel: 'elem_dmg_down:4', value: -0.15, target: enemy, duration: 24, unique: misha_grade_2_wood}
-            - &misha_wind_taken {channel: 'elem_dmg_down:2', value: -0.15, target: enemy, duration: 24, unique: misha_grade_2_wind}
         - event: on_cast
           condition: {action: precise_guard}
           active: false
           notes: 精准防御反击也触发相同的易伤，木桩无敌方攻击。
-          effects: [*misha_wood_taken, *misha_wind_taken]
-        - event: on_cast
-          condition: {action: r}
-          effects: [{channel: next_heavy_fast, stage: special, value: 1, notes: 星决技后仅下一次重击加速，需接入动作派生。}]
     4: # 树冠于风语中延展
       triggers:
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.10, tags: [e], notes: 提高星鸣技原始伤害倍率。}]
         - event: on_consume_mark
           condition: {action: r, elements: [wood, wind]}
           effects:
@@ -394,8 +286,6 @@ grade_rules:
         - event: on_hit
           condition: {cooldown_sec: 20}
           effects: [{channel: energy_restore, stage: special, value: 15, notes: 攻击命中回能，木桩只记录回能。}]
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.10, tags: [z], notes: 提高重击原始伤害倍率。}]
     6: # 阿比大胃王
       triggers:
         - event: on_cast
@@ -411,44 +301,18 @@ grade_rules:
           effects: [{channel: atk, stage: stage3_pct, value: 0.12}]
     2: # 林地之息
       triggers:
-        - event: on_cast
-          condition: {action: e}
-          effects: [{channel: mark_add, stage: special, value: 1, tags: [wind], notes: 星鸣技额外获得1枚风印记，需由动作产印记。}]
-        - event: on_cast
-          condition: {actions: [e, r, starlink]}
-          effects:
-            - &telala_scorch_atk {channel: atk, stage: stage3_pct, value: 0.08, duration: 15, unique: telala_scorch_atk}
         - event: on_overlimit
           condition: {action: a5, element: fire}
-          effects: [*telala_scorch_atk]
-    4: # 山地之势
-      triggers:
-        - event: on_hit
-          condition: {actions: [z2, 'z*'], has_state: telala_spinning}
-          notes: 派生重击连续戳刺每击恢复1点星决蓄能。
-          effects: [{channel: energy_restore, stage: special, value: 1}]
-        - event: on_hit
-          active: false
-          notes: 仅派生重击终结段命中后获得穿透，当前规则无法定位最后一击。
-          effects: [{channel: def_pen_pct, value: 0.20, duration: 24}]
+          effects: [{channel: atk, stage: stage3_pct, value: 0.08, duration: 15, unique: telala_scorch_atk}]
+    4: {} # 山地之势在派生重击命中段触发。
     6: # 夏露露之牙
       triggers:
-        - event: on_cast
-          condition: {actions: [e, r, starlink]}
-          effects:
-            - &telala_scorch_mastery {channel: mastery, stage: stage3_pct, value: 0.04, duration: 24, stacks: 3, unique: telala_scorch_mastery}
         - event: on_overlimit
           condition: {action: a5, element: fire}
-          effects: [*telala_scorch_mastery]
+          effects: [{channel: mastery, stage: stage3_pct, value: 0.04, duration: 24, stacks: 3, unique: telala_scorch_mastery}]
 
   108002: # 璐璐卡
-    1: # 祖灵啊，请回应我
-      triggers:
-        - event: on_cast
-          condition: {action: e}
-          effects:
-            - {channel: spirit_duration_sec, stage: special, value: 20, notes: 智慧之灵在场时间改为20秒，需修改召唤与原有在场增益的时长。}
-            - {channel: cri_dmg, value: 0.20, target: team, duration: 24}
+    1: {} # 祖灵啊，请回应我。星鸣动作与技能转化按定弦分支结算。
     2: # 借我片刻的力量
       triggers:
         - event: always_in_combat
@@ -459,9 +323,6 @@ grade_rules:
           effects: [{channel: energy_restore, stage: special, value: 5, notes: 星携技的治疗为主控角色恢复5点星决蓄能。}]
     4: # 灵魂彼此相连
       triggers:
-        - event: on_cast
-          condition: {action: r}
-          effects: [{channel: heavy_charge_stage, stage: special, value: 3, notes: 星决技后的短窗口可直接施放蓄力第三段，需接入重击派生。}]
         - event: on_heal
           condition: {action: outro}
           effects: [{channel: energy_restore, stage: special, value: 1, notes: 星携技召唤的活力之灵每次治疗为璐璐卡自身回能。}]
@@ -479,29 +340,13 @@ grade_rules:
           effects: [{channel: cri_dmg, value: 0.30, target: team, duration: 24, notes: 在「萨满的祈愿」原有增幅上额外增加30%。}]
 
   108003: # 米蒂
-    1: # 翅膀感受微风
-      triggers:
-        - event: on_apply_mark
-          condition: {action: z3, element: thunder}
-          active: false
-          notes: 该雷印记定位蓄电三段重击。当前排轴语法不能直接调用米蒂的 z3，且动作蓝图未定义通往该段的派生。
-          effects: [{channel: energy_restore, stage: special, value: 6, notes: 满蓄附带的蓄电雷印记定位三支同刻命中的箭矢，每支回能2点。}]
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.08, tags: [e], notes: 提高星鸣技原始伤害倍率。}]
+    1: {} # 翅膀感受微风在星鸣和满蓄命中段结算。
     2: # 心脏砰砰直跳
       triggers:
         - event: on_hit
           condition: {action: starlink}
           effects: [{channel: 'elem_dmg_down:7', value: -0.15, target: enemy, duration: 24}]
-    4: # 飞越迷雾
-      triggers:
-        - event: on_cast
-          condition: {action: r}
-          notes: 星决技会缩短下一次重击蓄力时间，动作时长需由蓝图调整。
-          effects: [{channel: next_heavy_fast, stage: special, value: 1, notes: 米蒂下一次蓄力重击}]
-        - event: on_cast
-          condition: {action: z, consume_buff: 米蒂下一次蓄力重击}
-          effects: [{channel: mastery, stage: stage3_pct, value: 0.15, target: team, duration: 24}]
+    4: {} # 飞越迷雾在星决技及快速满蓄动作中处理。
     6: # 向着天边飞去
       triggers:
         - event: always_in_combat
@@ -511,35 +356,20 @@ grade_rules:
   108005: # 卡塔露
     1: # 弯角初露
       triggers:
-        - event: on_shield
-          active: false
-          notes: 自身技能赋予的护盾改为永久，需延长动作产生的护盾状态。
         - event: always_in_combat
-          condition: {has_state: shield, actor: active_hero}
-          effects: [{channel: break_eff, value: 0.10, target: team_heroes}]
+          condition: {has_state: shield}
+          effects: [{channel: break_eff, value: 0.10, target: active_hero}]
     2: # 蹄印轻踏
       triggers:
         - event: always_in_combat
-          condition: {has_state: shield, actor: active_hero}
-          effects: [{channel: dmg_up, value: 0.10, target: team_heroes}]
+          condition: {has_state: shield}
+          effects: [{channel: dmg_up, value: 0.10, target: active_hero}]
     4: # 耳尖微探
       triggers:
         - event: always_in_combat
-          condition: {has_state: shield, actor: active_hero}
-          active: false
-          notes: 主控角色持有卡塔露提供的护盾时减伤，木桩没有受击结算。
-          effects: [{channel: dmg_down, value: 0.20, target: team_heroes}]
-    6: # 眼眸闪亮
-      triggers:
-        - event: on_consume_mark
-          condition: {action: e}
-          notes: 与「掩身冲锋」原有10%易伤相加至20%。
-          effects: [{channel: dmg_down, value: -0.10, target: enemy, duration: 24}]
-        - event: on_hit
-          condition: {action: outro, has_state: shield, recipient: active_hero}
-          active: false
-          notes: 「不屈者」的攻击力增量提升至卡塔露基础防御力的40%，现有转化只读取二阶实时面板。
-          effects: [{channel: atk_from_base_def_ratio, stage: special, value: 0.40, duration: 24}]
+          condition: {has_state: shield}
+          effects: [{channel: dmg_down, value: 0.20, target: active_hero}]
+    6: {} # 眼眸闪亮的强化易伤和攻击转换在星鸣与离场动作中处理。
 
   109001: # 末音
     1: # 标记
@@ -569,19 +399,10 @@ grade_rules:
         - event: on_consume_mark
           condition: {element: thunder}
           effects: [{channel: mastery_cr, value: 0.20, duration: 12}]
-        - event: on_cast
-          active: false
-          notes: 获得「璀璨」时提高超限强度，最多3层。星决技清空该增益，需要获得状态的触发点。
-          effects: [{channel: mastery, stage: stage3_pct, value: 0.10, duration: 8, stacks: 3}]
 
   109002: # 夏儿
     1: # 立于誓言之下
       triggers:
-        - event: on_hit
-          condition: {action: z2}
-          active: false
-          notes: 重击第二型最后一段追加一次200%攻击力的连击，需由动作追加单独伤害段。
-          effects: [{channel: extra_hit_atk_ratio, stage: special, value: 2.00}]
         - event: always_in_combat
           effects: [{channel: cri, value: 0.10, tags: [z]}]
     2: # 佩戴忠诚之冠
@@ -593,9 +414,6 @@ grade_rules:
         - event: on_hit
           condition: {action: a6}
           effects: [*xiaer_brave_light]
-        - event: on_cast
-          condition: {action: z2}
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.15, tags: [z], notes: 仅提高重击第二型原始伤害倍率。}]
     4: # 克制自身之欲
       triggers:
         - event: on_cast
@@ -614,14 +432,7 @@ grade_rules:
           effects: [{channel: dmg_up, value: 0.20}]
 
   111001: # 法兰塔
-    1: # 风起，羽翼展开
-      triggers:
-        - event: on_cast
-          condition: {actions: [e, r]}
-          effects: [{channel: guaranteed_pursuit_count, stage: special, value: 6, duration: 20, notes: 星鸣技或星决技后至多6次必定追击，需改派生窗口及剩余次数。}]
-        - event: always_in_combat
-          condition: {actions: [z2, intro]}
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.20, notes: 提高追击原始伤害倍率。}]
+    1: {} # 追击窗口、次数及原始倍率由法兰塔动作蓝图处理
     2: # 孤鹰穿越峡谷
       triggers:
         - event: on_hit
@@ -641,31 +452,19 @@ grade_rules:
       triggers:
         - event: on_overlimit
           condition: {element: wind}
-          active: false
-          notes: 风超限的易伤每层独立计时，当前叠层会刷新所有层的有效期。
-          effects: [{channel: 'elem_dmg_down:2', value: -0.04, target: enemy, duration: 20, stacks: 5}]
+          effects: [{channel: 'elem_dmg_down:2', value: -0.04, target: enemy, duration: 20, stacks: 5, independent_duration: true}]
         - event: on_overlimit
           condition: {element: thunder}
-          active: false
-          notes: 雷超限的易伤每层独立计时，当前叠层会刷新所有层的有效期。
-          effects: [{channel: 'elem_dmg_down:7', value: -0.04, target: enemy, duration: 20, stacks: 5}]
+          effects: [{channel: 'elem_dmg_down:7', value: -0.04, target: enemy, duration: 20, stacks: 5, independent_duration: true}]
 
   112001: # 姬瑟贝露
     1: # 向您致以问候
       triggers:
         - event: on_cast
           condition: {action: starlink}
-          effects: [{channel: break_eff, value: 0.20, duration: 15}]
-        - event: on_cast
-          condition: {action: e}
-          effects: [{channel: derived_heavy_variant, stage: special, value: 3, notes: 星鸣技后一段时间可派生第三型重击，需修改原有重击派生。}]
+          effects: [{channel: break_eff, tags: [z], value: 0.20, duration: 15}]
     2: # 有什么可以帮您？
       triggers:
-        - event: on_hit
-          condition: {actions: [starlink, e, z2, z3]}
-          effects:
-            - {channel: 'elem_dmg_up:7', value: 0.09, duration: 15, stacks: 3}
-            - {channel: dmg_down, value: 0.25, duration: 15, stacks: 3}
         - event: on_hit
           condition: {action: perfect_parry}
           active: false
@@ -673,11 +472,12 @@ grade_rules:
     4: # 我会负责善后
       triggers:
         - event: on_overlimit
+          condition: {actions: [z2, z3, r], elements: [thunder, dark]}
           effects: [{channel: poise_taken_mult, value: 0.06, target: enemy, duration: 24, stacks: 3}]
     6: # 请·用·餐
       triggers:
         - event: on_consume_mark
-          condition: {action: r}
+          condition: {action: r, elements: [thunder, dark]}
           effects:
             - {channel: cri, value: 0.08, target: team, duration: 24}
             - {channel: cri_dmg, value: 0.16, target: team, duration: 24}
@@ -693,9 +493,7 @@ grade_rules:
     2: # 西格尼侦探
       triggers:
         - event: on_hit
-          condition: {action: z2}
-          active: false
-          notes: 仅由星鸣技派生的第二型重击命中触发，当前动作仅实现由普攻第三段派生的第二型重击。
+          condition: {action: z3}
           effects: [{channel: 'elem_dmg_down:8', value: -0.08, target: enemy, duration: 24}]
     4: # 大草原上的红宝虫
       triggers:
@@ -705,11 +503,7 @@ grade_rules:
       triggers:
         - event: on_overlimit
           condition: {action: r}
-          active: false
-          notes: 星决技触发超限伤害后，既有重击增幅从15%提升至30%并为全队回能。当前星决技消耗印记时不产生超限伤害事件。
-          effects:
-            - {channel: dmg_up, value: 0.15, tags: [z], target: team, duration: 24}
-            - {channel: energy_restore, stage: special, value: 8, target: team}
+          effects: [{channel: energy_restore, stage: special, value: 8, target: team}]
 
   199001: &xinglinzhe_grade_rules # 星临者（女）
     1: # 共振分光
@@ -717,8 +511,6 @@ grade_rules:
         - event: on_hit
           condition: {actions: [e, z2]}
           effects: [{channel: energy_restore, stage: special, value: 1, notes: 星鸣技或派生重击每击恢复1点星决蓄能。}]
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.10, tags: [r], notes: 提高星决技原始伤害倍率。}]
     2: # 寂海回澜
       triggers:
         - event: always_in_combat
@@ -732,9 +524,6 @@ grade_rules:
           effects: [{channel: all_elem_dmg_up, value: 0.15, unique: xinglinzhe_star_moment}]
     4: # 烬焰遗痕
       triggers:
-        - event: on_hit
-          condition: {action: e}
-          effects: [{channel: all_elem_dmg_down, value: -0.10, target: enemy, duration: 24, notes: 令「星之鸣响」原有10%全属性易伤达到20%。}]
         - event: on_cast
           condition: {actions: [e, z2]}
           effects: [{channel: def_pen_pct, value: 0.05, target: team, duration: 24, notes: 令「辉映」原有10%防御穿透达到15%。}]
@@ -755,8 +544,6 @@ grade_rules:
         - event: on_hit
           condition: {action: r, consume_buff: 星序微明·第一击}
           effects: [{channel: energy_restore, stage: special, value: 5, notes: 星决技只在第一击命中后恢复5点星决蓄能。}]
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.15, tags: [r], notes: 六阶额外提高星决技原始伤害倍率。}]
   199002: *xinglinzhe_grade_rules # 星临者（男）
 
   199003: # 诺诺
@@ -765,8 +552,6 @@ grade_rules:
         - event: always_in_combat
           condition: {action: z}
           effects: [{channel: dmg_down, value: 0.20, tags: [z]}]
-        - event: always_in_combat
-          effects: [{channel: skill_multiplier_bonus, stage: special, value: 0.20, tags: [z], notes: 提高重击原始伤害倍率。}]
     2: # 沉甸甸
       triggers:
         - event: on_cast

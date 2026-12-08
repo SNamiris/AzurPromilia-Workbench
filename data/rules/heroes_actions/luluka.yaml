@@ -292,13 +292,105 @@ actions:
           - at: hit_last
             buff: {id: luluka-flow, name: 流水之灵, source: '璐璐卡:z', target_scope: enemy, stat_channel: def_, stage: stage3_pct,
               value: -0.2, duration_sec: 24}
+  # 10800242 p[0]: grade-four direct third-stage release. Both projectiles are detached.
+  z2:
+    full_duration: 0.666666667
+    settle_detached_tail: true
+    hits:
+      - &luluka-direct-wave
+        t: 0.166666667
+        detached: true
+        launch_t: 0.166666667
+        element: water
+        skill_ref: {skill_id: 10800201, display_index: 4, share: 0.10416666666666667}
+        poise_mult: 0.1898
+      - {<<: *luluka-direct-wave, t: 0.256666667}
+      - {<<: *luluka-direct-wave, t: 0.346666667}
+      - {<<: *luluka-direct-wave, t: 0.436666667}
+      - &luluka-direct-pillar
+        t: 0.666666667
+        detached: true
+        launch_t: 0.666666667
+        element: water
+        skill_ref: {skill_id: 10800201, display_index: 4, share: 0.0625}
+        poise_mult: 0.1898
+        mark_add: {water: 1}
+        buff_ops: &luluka-direct-flow
+          - at: hit_last
+            buff: {id: luluka-flow, name: 流水之灵, source: '璐璐卡:z', target_scope: enemy, stat_channel: def_, stage: stage3_pct,
+              value: -1, duration_sec: 24}
+            buff_value_ref: {skill_id: 10800201, display_index: 1}
+      - {<<: *luluka-direct-pillar, t: 0.766666667, mark_add: {}}
+      - {<<: *luluka-direct-pillar, t: 0.866666667, mark_add: {}}
+      - {<<: *luluka-direct-pillar, t: 0.966666667, mark_add: {}}
+      - {<<: *luluka-direct-pillar, t: 1.066666667, mark_add: {}}
   # 10800212 p[0], 60 fps, max_frames=232, timestop_frames=0
   e:
     skill_id: 10800212
     full_duration: 0.916666667
-    cancel_to: {z: 0.866666667, a: 0.916666667, f: 0.916666667, r: 0.916666667, e: 0.916666667, z_fast: 0.866666667,
+    cancel_to: &luluka-summon-cancels {z: 0.866666667, a: 0.916666667, f: 0.916666667, r: 0.916666667, e: 0.916666667, z_fast: 0.866666667,
       swap: 0.916666667}
+    buff_ops:
+      - at: cast
+        condition: {hero_grade_min: 1}
+        conversion: {id: luluka-long-wisdom-cri, name: 洑流之源, source: '璐璐卡:e', source_owner: self, source_stat: max_hp,
+          base_offset: 0.10, slope: 0.00000625, cap: 0.20, target_owner: team, target_stat: cri, target_stage: stage3_flat}
+        duration_sec: 20
+    grade_variants:
+      1:
+        full_duration: 0.916666667
+        cancel_to: *luluka-summon-cancels
+        # 48006101 preserves the first 40 ticks and adds the next 40 from its own track.
+        extra_hits:
+          - &luluka-long-wisdom-hit {t: 11.183333333, detached: true, launch_t: 0.5, element: water,
+            skill_ref: {skill_id: 10800212, display_index: 0, share: 0.025}}
+          - {<<: *luluka-long-wisdom-hit, t: 11.216666667}
+          - {<<: *luluka-long-wisdom-hit, t: 11.25}
+          - {<<: *luluka-long-wisdom-hit, t: 11.283333333}
+          - {<<: *luluka-long-wisdom-hit, t: 11.883333333}
+          - {<<: *luluka-long-wisdom-hit, t: 11.916666667}
+          - {<<: *luluka-long-wisdom-hit, t: 11.95}
+          - {<<: *luluka-long-wisdom-hit, t: 11.983333333}
+          - {<<: *luluka-long-wisdom-hit, t: 13.2}
+          - {<<: *luluka-long-wisdom-hit, t: 13.233333333}
+          - {<<: *luluka-long-wisdom-hit, t: 13.266666667}
+          - {<<: *luluka-long-wisdom-hit, t: 13.3}
+          - {<<: *luluka-long-wisdom-hit, t: 13.883333333}
+          - {<<: *luluka-long-wisdom-hit, t: 13.916666667}
+          - {<<: *luluka-long-wisdom-hit, t: 13.95}
+          - {<<: *luluka-long-wisdom-hit, t: 13.983333333}
+          - {<<: *luluka-long-wisdom-hit, t: 15.2}
+          - {<<: *luluka-long-wisdom-hit, t: 15.233333333}
+          - {<<: *luluka-long-wisdom-hit, t: 15.266666667}
+          - {<<: *luluka-long-wisdom-hit, t: 15.3}
+          - {<<: *luluka-long-wisdom-hit, t: 15.883333333}
+          - {<<: *luluka-long-wisdom-hit, t: 15.916666667}
+          - {<<: *luluka-long-wisdom-hit, t: 15.95}
+          - {<<: *luluka-long-wisdom-hit, t: 15.983333333}
+          - {<<: *luluka-long-wisdom-hit, t: 17.183333333}
+          - {<<: *luluka-long-wisdom-hit, t: 17.216666667}
+          - {<<: *luluka-long-wisdom-hit, t: 17.25}
+          - {<<: *luluka-long-wisdom-hit, t: 17.283333333}
+          - {<<: *luluka-long-wisdom-hit, t: 17.883333333}
+          - {<<: *luluka-long-wisdom-hit, t: 17.916666667}
+          - {<<: *luluka-long-wisdom-hit, t: 17.95}
+          - {<<: *luluka-long-wisdom-hit, t: 17.983333333}
+          - {<<: *luluka-long-wisdom-hit, t: 19.2}
+          - {<<: *luluka-long-wisdom-hit, t: 19.233333333}
+          - {<<: *luluka-long-wisdom-hit, t: 19.266666667}
+          - {<<: *luluka-long-wisdom-hit, t: 19.3}
+          - {<<: *luluka-long-wisdom-hit, t: 19.883333333}
+          - {<<: *luluka-long-wisdom-hit, t: 19.916666667}
+          - {<<: *luluka-long-wisdom-hit, t: 19.95}
+          - {<<: *luluka-long-wisdom-hit, t: 19.983333333}
     hits:
+      - t: 0.5
+        condition: {hero_grade_min: 1}
+        mult: 0
+        buff_ops:
+          - at: hit_last
+            buff: {id: luluka-wisdom-crit-dmg, name: 祖灵啊，请回应我, source: '璐璐卡:定弦1', target_scope: team,
+              stat_channel: cri_dmg, stage: stage3_flat, value: 0.2, duration_sec: 24}
       - t: 1.2
         detached: true
         launch_t: 0.5
@@ -556,7 +648,13 @@ actions:
           - at: hit_last
             condition: {marks_consumed: 1}
             buff: {id: luluka-oath, name: 万灵的誓约, source: '璐璐卡:r', target_scope: team, stat_channel: cri, stage: stage3_flat,
-              value: 0.2, duration_sec: 24}
+              value: 1, duration_sec: 24}
+            buff_value_ref: {skill_id: 10800213, display_index: 1}
+      # 108002284 changes the attack routing for four seconds, starting at effective f59.
+      - t: 0.983333333
+        mult: 0
+        condition: {hero_grade_min: 4}
+        buff_ops: [{at: hit_last, state_set: luluka-direct-heavy, duration_sec: 4}]
       - t: 1.15
         element: ice
         detached: true
@@ -612,5 +710,6 @@ actions:
         poise_mult: 0.5416
     cancel_to: {a: 0.833333333, f: 0.833333333, r: 0.833333333, e: 0.833333333, z: 0.833333333}
 transitions:
+  - {next: z, override_action: z2, require_state: luluka-direct-heavy}
   - {prev: a3, next: z, override_action: z_fast}
   - {prev: e, next: z, override_action: z_fast, prev_duration_override: 0.866666667}

@@ -165,6 +165,31 @@ actions:
     full_duration: 1.066666667
     cancel_to: {a: 1.066666667, f: 0.45, r: 0.45, e: 0.45, z: 0.45}
     hits:
+      # 101014086 at frame 28, independent of the projectile impacts.
+      - t: 0.466666667
+        mult: 0
+        buff_ops: &lanxiangzi-coffin-upgrade
+          - at: hit_last
+            condition: {has_state: coffin_level, state_below: {coffin_level: 3}, hero_grade_max: 5}
+            conversion: &lanxiangzi-courage
+              {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery,
+               source_stage: stage1_base, base_offset: 0.05, slope: 0.00004167, cap: 0.1, target_owner: team,
+               target_stat: all_elem_dmg_up, target_stage: stage3_flat}
+            duration_sec: 24
+            max_stacks: 3
+          - at: hit_last
+            condition: {has_state: coffin_level, state_below: {coffin_level: 3}, hero_grade_min: 6}
+            conversion: &lanxiangzi-courage-grade-6
+              {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery,
+               source_stage: stage1_base, base_offset: 0.15, slope: 0.00004167, cap: 0.2, target_owner: team,
+               target_stat: all_elem_dmg_up, target_stage: stage3_flat}
+            duration_sec: 24
+            max_stacks: 3
+          - at: hit_last
+            condition: {has_state: coffin_level, state_below: {coffin_level: 3}}
+            state_add: coffin_level
+            value: 1
+            cap: 3
       - t: 0.45
         detached: true
         launch_t: 0.45
@@ -282,6 +307,37 @@ actions:
       - t: 0.083333333
         mult: 0
         mark_add: {ice: 1}
+        buff_ops:
+          - {at: hit_last, state_clear: coffin_e_birth}
+          - at: hit_last
+            condition: {not_state: coffin_level}
+            state_set: coffin_e_birth
+            duration_sec: 1.5
+          - at: hit_last
+            condition: {state_below: {coffin_level: 3}, hero_grade_max: 5}
+            conversion: *lanxiangzi-courage
+            duration_sec: 24
+            max_stacks: 3
+          - at: hit_last
+            condition: {state_below: {coffin_level: 3}, hero_grade_min: 6}
+            conversion: *lanxiangzi-courage-grade-6
+            duration_sec: 24
+            max_stacks: 3
+          - {at: hit_last, state_add: coffin_level, value: 1, cap: 3, duration_sec: 18.01}
+          - at: hit_last
+            condition: {has_state: coffin_e_birth, hero_grade_min: 4}
+            state_set: coffin_level
+            value: 2
+            duration_sec: 18.01
+          - at: hit_last
+            condition: {has_state: coffin_e_birth, hero_grade_min: 2}
+            buff: &lanxiangzi-coffin-mastery-cr
+              {id: lanxiangzi-coffin-mastery-cr, name: 百毒不侵, source: 兰香子, target_scope: team,
+               stat_channel: mastery_cr, stage: stage3_flat, value: 0.15, duration_sec: 24}
+      - t: 0.083333333
+        mult: 0
+        condition: {hero_grade_min: 4}
+        mark_add: {ice: 1}
       - t: 0.35
         detached: true
         launch_t: 0.083333333
@@ -292,6 +348,7 @@ actions:
           share: 0.4444444444444444
           level_shares: {2: 0.4429530201342282, 4: 0.4431818181818182, 6: 0.4433497536945813, 8: 0.4434782608695652,
             10: 0.44357976653696496, 12: 0.44366197183098594}
+        grade_multipliers: {1: 1.1}
         poise_mult: 0.125
       - t: 0.433333333
         detached: true
@@ -303,6 +360,7 @@ actions:
           share: 0.18518518518518517
           level_shares: {2: 0.18456375838926176, 4: 0.1846590909090909, 6: 0.18472906403940886, 8: 0.18478260869565216,
             10: 0.18482490272373542, 12: 0.18485915492957747}
+        grade_multipliers: {1: 1.1}
         poise_mult: 0.125
       - t: 0.516666667
         detached: true
@@ -314,6 +372,7 @@ actions:
           share: 0.18518518518518517
           level_shares: {2: 0.18456375838926176, 4: 0.1846590909090909, 6: 0.18472906403940886, 8: 0.18478260869565216,
             10: 0.18482490272373542, 12: 0.18485915492957747}
+        grade_multipliers: {1: 1.1}
         poise_mult: 0.125
       - t: 0.6
         detached: true
@@ -325,7 +384,28 @@ actions:
           share: 0.18518518518518517
           level_shares: {2: 0.18456375838926176, 4: 0.1846590909090909, 6: 0.18472906403940886, 8: 0.18478260869565216,
             10: 0.18482490272373542, 12: 0.18485915492957747}
+        grade_multipliers: {1: 1.1}
         poise_mult: 0.125
+      # Grade 2 birth impact, 48014107 frames 77 and 88.
+      - t: 1.366666667
+        detached: true
+        launch_t: 0.083333333
+        element: ice
+        condition: {has_state: coffin_e_birth, hero_grade_min: 2}
+        skill_ref: &lanxiangzi-e-coffin-birth-impact
+          skill_id: 10101412
+          display_index: 0
+          share: 0.5555555555555556
+          level_shares: {2: 0.5536912751677852, 4: 0.5539772727272727, 6: 0.5541871921182266,
+            8: 0.5543478260869565, 10: 0.5544747081712062, 12: 0.5545774647887324}
+        poise_mult: 0.0361
+      - t: 1.55
+        detached: true
+        launch_t: 0.083333333
+        element: ice
+        condition: {has_state: coffin_e_birth, hero_grade_min: 2}
+        skill_ref: *lanxiangzi-e-coffin-birth-impact
+        poise_mult: 0.0361
       - t: 3
         detached: true
         element: dark
@@ -414,142 +494,185 @@ actions:
         skill_ref: *id005
         poise_mult: 0.15
         mark_add: {ice: 1}
-    buff_ops:
-      - {at: cast, state_add: coffin_level, value: 1, cap: 3, duration_sec: 18.01}
-      - at: cast
-        conversion: {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery, base_offset: 0.05,
-          slope: 4.166666666666667e-05, cap: 0.1, target_owner: team, target_stat: all_elem_dmg_up, target_stage: stage3_flat}
-        duration_sec: 24
-        max_stacks: 3
   # 10101413 p[0], 60 fps, max_frames=461, timestop_frames=187
   r:
     skill_id: 10101413
     full_duration: 1.516666667
     cancel_to: {f: 1.433333333, r: 1.433333333, e: 1.433333333, a: 1.516666667, z: 1.516666667, swap: 0.0}
     hits:
+      # 101014123 and dark marks at client frame 191.
       - t: 0.066666667
         mult: 0
         detached: true
         mark_add: {dark: 2}
+        buff_ops:
+          - at: hit_last
+            buff: {id: lanxiangzi-orchid, name: 深窟幽兰, source: '兰香子:r', target_scope: team, stat_channel: dmg_up,
+              stage: stage3_flat, value: 1, duration_sec: 24}
+            buff_value_ref:
+              skill_id: 10101413
+              display_index: 2
+              level_shares: {2: 0.9705882352941176, 4: 0.975, 6: 0.9782608695652174, 8: 0.9807692307692307,
+                10: 0.9827586206896551, 12: 0.984375}
+      # Dark body, 101014037 / 101014039 / 101014042.
       - t: 0.15
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.04}
+        element: dark
+        skill_ref: &lanxiangzi-r-body-small
+          skill_id: 10101413
+          display_index: 0
+          share: 0.036585365853658534
+          level_shares: {
+            2: 0.03666666666666667, 3: 0.03654822335025381, 4: 0.036619718309859155, 5: 0.036521739130434785, 7: 0.0366412213740458,
+            8: 0.03655913978494624, 9: 0.03661016949152542, 10: 0.03653846153846154, 12: 0.03662790697674419}
         poise_mult: 0.1654
       - t: 0.216666667
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.04}
+        element: dark
+        skill_ref: *lanxiangzi-r-body-small
         poise_mult: 0.1654
       - t: 0.3
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.04}
+        element: dark
+        skill_ref: *lanxiangzi-r-body-small
         poise_mult: 0.1654
       - t: 0.383333333
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.04}
+        element: dark
+        skill_ref: *lanxiangzi-r-body-small
         poise_mult: 0.1654
       - t: 0.466666667
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.04}
+        element: dark
+        skill_ref: *lanxiangzi-r-body-small
         poise_mult: 0.1654
       - t: 0.55
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.04}
+        element: dark
+        skill_ref: *lanxiangzi-r-body-small
         poise_mult: 0.1654
       - t: 0.633333333
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.04}
+        element: dark
+        skill_ref: *lanxiangzi-r-body-small
         poise_mult: 0.1654
       - t: 0.716666667
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.04}
+        element: dark
+        skill_ref: *lanxiangzi-r-body-small
         poise_mult: 0.1654
       - t: 0.8
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.04}
+        element: dark
+        skill_ref: *lanxiangzi-r-body-small
         poise_mult: 0.1654
       - t: 0.9
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.3333333333333333}
+        element: dark
+        skill_ref: &lanxiangzi-r-body-finale
+          skill_id: 10101413
+          display_index: 0
+          share: 0.3048780487804878
+          level_shares: {
+            2: 0.3055555555555556, 3: 0.30456852791878175, 4: 0.3051643192488263, 5: 0.30434782608695654, 7: 0.3053435114503817,
+            8: 0.3046594982078853, 9: 0.3050847457627119, 10: 0.30448717948717946, 12: 0.30523255813953487}
         poise_mult: 0.1654
       - t: 0.983333333
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.13333333333333333}
+        element: dark
+        skill_ref: &lanxiangzi-r-body-tail
+          skill_id: 10101413
+          display_index: 0
+          share: 0.12195121951219512
+          level_shares: {
+            2: 0.12222222222222222, 3: 0.1218274111675127, 4: 0.12206572769953052, 5: 0.12173913043478261, 7: 0.12213740458015267,
+            8: 0.12186379928315412, 9: 0.12203389830508475, 10: 0.12179487179487179, 12: 0.12209302325581395}
         poise_mult: 0.1654
       - t: 1.066666667
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.13333333333333333}
+        element: dark
+        skill_ref: *lanxiangzi-r-body-tail
         poise_mult: 0.1654
+      # Coffin creation or upgrade at client frame 252. The cast continues after a swap.
+      - t: 1.083333333
+        mult: 0
+        detached: true
+        buff_ops:
+          - {at: hit_last, state_clear: coffin_r_birth}
+          - at: hit_last
+            condition: {not_state: coffin_level}
+            state_set: coffin_r_birth
+            duration_sec: 2.3
+          - at: hit_last
+            condition: {state_below: {coffin_level: 3}, hero_grade_max: 5}
+            conversion: *lanxiangzi-courage
+            duration_sec: 24
+            max_stacks: 3
+          - at: hit_last
+            condition: {state_below: {coffin_level: 3}, hero_grade_min: 6}
+            conversion: *lanxiangzi-courage-grade-6
+            duration_sec: 24
+            max_stacks: 3
+          - at: hit_last
+            condition: {has_state: coffin_level, state_below: {coffin_level: 3}}
+            state_add: coffin_level
+            value: 2
+            cap: 3
+          - at: hit_last
+            condition: {not_state: coffin_level}
+            state_set: coffin_level
+            value: 2
+            duration_sec: 18.01
+      - t: 1.133333333
+        mult: 0
+        detached: true
+        condition: {has_state: coffin_r_birth, hero_grade_min: 2}
+        buff_ops:
+          - at: hit_last
+            buff: *lanxiangzi-coffin-mastery-cr
       - t: 1.15
         detached: true
-        element: ice
-        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.13333333333333333}
+        element: dark
+        skill_ref: *lanxiangzi-r-body-tail
         poise_mult: 0.1654
-      - t: 1.35
+      # Ice birth damage, 48014102 frames 23/30/37/44, only without an existing coffin.
+      - t: 1.466666667
         detached: true
-        launch_t: 1.083333333
-        element: dark
-        skill_ref:
-          skill_id: 10101413
-          display_index: 0
-          share: 0.36585365853658536
-          level_shares: {2: 0.36666666666666664, 3: 0.36548223350253806, 4: 0.36619718309859156, 5: 0.3652173913043478,
-            7: 0.366412213740458, 8: 0.3655913978494624, 9: 0.36610169491525424, 10: 0.36538461538461536, 12: 0.36627906976744184}
-        poise_mult: 0.125
-      - t: 1.433333333
+        condition: {has_state: coffin_r_birth}
+        element: ice
+        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.5}
+        poise_mult: 0.5791
+      - t: 1.583333333
         detached: true
-        launch_t: 1.083333333
-        element: dark
-        skill_ref:
-          skill_id: 10101413
-          display_index: 0
-          share: 0.1524390243902439
-          level_shares: {2: 0.1527777777777778, 3: 0.15228426395939088, 4: 0.15258215962441316, 5: 0.15217391304347827,
-            7: 0.15267175572519084, 8: 0.15232974910394265, 9: 0.15254237288135594, 10: 0.15224358974358973, 12: 0.15261627906976744}
-        poise_mult: 0.125
-      - t: 1.516666667
+        condition: {has_state: coffin_r_birth}
+        element: ice
+        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.16666666666666667}
+        poise_mult: 0.5791
+      - t: 1.7
         detached: true
-        launch_t: 1.083333333
-        element: dark
-        skill_ref:
-          skill_id: 10101413
-          display_index: 0
-          share: 0.1524390243902439
-          level_shares: {2: 0.1527777777777778, 3: 0.15228426395939088, 4: 0.15258215962441316, 5: 0.15217391304347827,
-            7: 0.15267175572519084, 8: 0.15232974910394265, 9: 0.15254237288135594, 10: 0.15224358974358973, 12: 0.15261627906976744}
-        poise_mult: 0.125
-      - t: 1.6
+        condition: {has_state: coffin_r_birth}
+        element: ice
+        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.16666666666666667}
+        poise_mult: 0.5791
+      - t: 1.816666667
         detached: true
-        launch_t: 1.083333333
-        element: dark
-        skill_ref:
-          skill_id: 10101413
-          display_index: 0
-          share: 0.1524390243902439
-          level_shares: {2: 0.1527777777777778, 3: 0.15228426395939088, 4: 0.15258215962441316, 5: 0.15217391304347827,
-            7: 0.15267175572519084, 8: 0.15232974910394265, 9: 0.15254237288135594, 10: 0.15224358974358973, 12: 0.15261627906976744}
-        poise_mult: 0.125
-    buff_ops:
-      - {at: cast, state_add: coffin_level, value: 2, cap: 3, duration_sec: 18.01}
-      - at: cast
-        conversion: {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery, base_offset: 0.05,
-          slope: 4.166666666666667e-05, cap: 0.1, target_owner: team, target_stat: all_elem_dmg_up, target_stage: stage3_flat}
-        duration_sec: 24
-        max_stacks: 3
-      - at: hit_last
-        buff: {id: lanxiangzi-orchid, name: 深窟幽兰, source: '兰香子:r', target_scope: team, stat_channel: dmg_up, stage: stage3_flat,
-          value: 0.3, duration_sec: 24}
+        condition: {has_state: coffin_r_birth}
+        element: ice
+        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.16666666666666667}
+        poise_mult: 0.5791
+      # Grade 2 birth impact, 48014108 frames 123 and 134.
+      - t: 3.133333333
+        detached: true
+        condition: {has_state: coffin_r_birth, hero_grade_min: 2}
+        element: ice
+        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.5}
+        poise_mult: 0.0361
+      - t: 3.316666667
+        detached: true
+        condition: {has_state: coffin_r_birth, hero_grade_min: 2}
+        element: ice
+        skill_ref: {skill_id: 10101413, display_index: 1, share: 0.5}
+        poise_mult: 0.0361
   # 10101422 p[0], 60 fps, max_frames=119, timestop_frames=0
   outro:
     skill_id: 10101422
@@ -569,18 +692,7 @@ actions:
           level_shares: {2: 1.001123595505618, 3: 1.002061855670103, 4: 1.002857142857143, 5: 1.0035398230088495, 6: 0.9959016393442623,
             7: 0.9969230769230769, 8: 0.9978260869565218, 9: 0.9986301369863013, 10: 0.9993506493506493, 12: 1.0005882352941176}
         poise_mult: 0.9916
-    buff_ops:
-      - at: hit_last
-        condition: {has_state: coffin_level}
-        state_add: coffin_level
-        value: 1
-        cap: 3
-      - at: hit_last
-        condition: {has_state: coffin_level}
-        conversion: {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery, base_offset: 0.05,
-          slope: 4.166666666666667e-05, cap: 0.1, target_owner: team, target_stat: all_elem_dmg_up, target_stage: stage3_flat}
-        duration_sec: 24
-        max_stacks: 3
+        buff_ops: *lanxiangzi-coffin-upgrade
   # 10101426 p[0], 60 fps, max_frames=278, timestop_frames=0
   f:
     full_duration: 0.833333333

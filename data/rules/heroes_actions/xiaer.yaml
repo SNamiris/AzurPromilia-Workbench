@@ -263,7 +263,7 @@ actions:
             12: 0.03401727861771058}
         poise_mult: 0.0537
     buff_ops:
-      - {at: hit_last, state_set: brave, value: 1, duration_sec: 8}
+      - {at: cast, state_set: brave, value: 1, duration_sec: 8} # 109002157 at frame 0
   # 10900210 p[0], 60 fps, max_frames=156, timestop_frames=0 / 10900241 p[0], 60 fps, max_frames=113, timestop_frames=0
   z:
     full_duration: 2.133333333
@@ -294,11 +294,12 @@ actions:
         element: light
         skill_ref: {skill_id: 10900201, display_index: 1, share: 1.0}
         poise_mult: 0.1916
-  # 10900210 p[1], 60 fps, max_frames=156, timestop_frames=0 / 10900241 p[1], 60 fps, max_frames=251, timestop_frames=0
+  # 10900210 p[0] group 2 casts 10900241 p[1] at frame 90 (60 fps, 0 弦).
   z2:
-    full_duration: 3.2
-    cancel_to: {a: 3.2, f: 3.2, r: 3.2, e: 3.2, a5: 3.2, swap: 2.816666666}
+    full_duration: 3.216666667
+    cancel_to: {a: 3.216666667, f: 3.216666667, r: 3.216666667, e: 3.216666667, a5: 3.216666667, swap: 2.833333333}
     hits:
+      # 109002040 at frames 61/68/75/82/89: five charge hits.
       - t: 1.016666667
         element: light
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.2}
@@ -315,42 +316,94 @@ actions:
         element: light
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.2}
         poise_mult: 0.1516
-      - t: 1.583333333
+      - t: 1.483333333
+        element: light
+        skill_ref: {skill_id: 10900201, display_index: 2, share: 0.2}
+        poise_mult: 0.1516
+      - t: 1.5 # 109002167, release frame 0
+        mult: 0
+        buff_ops:
+          - {at: hit_last, state_clear: brave}
+      - t: 1.6 # 109002136, release frame 6
         detached: true
         element: light
         skill_ref: {skill_id: 10900201, display_index: 3, share: 0.2}
         poise_mult: 0.1716
+        grade_multipliers: {2: 1.15}
+      - t: 2.316666667 # 109002339, release frame 49
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10900201, display_index: 2, share: 0.4}
+        poise_mult: 0.1716
+        grade_multipliers: {2: 1.15}
+      - t: 2.4 # 109002375, release frame 54; tests marks without consuming them.
+        detached: true
+        element: light
+        skill_ref: {skill_id: 10900201, display_index: 3, share: 0.5714285714285714} # 109002377
+        poise_mult: 0.1716
+        grade_multipliers: {2: 1.15}
         branches:
           - condition:
-              has_state: brave
-              state_min: {throw_boost: 1}
+              has_state: throw_boost
               any_element_marks: [water, light]
               min_marks: 2
-            skill_ref: {skill_id: 10900201, display_index: 3, share: 0.65}
-          - condition: {has_state: brave}
-            skill_ref: {skill_id: 10900201, display_index: 3, share: 0.35000000000000003}
-        buff_ops:
-          - {at: hit_last, state_clear: brave}
-      - t: 2.3
+            skill_ref: {skill_id: 10900201, display_index: 3, share: 1.4285714285714286} # 109002439
+          - condition: {any_element_marks: [water, light], min_marks: 2}
+            skill_ref: {skill_id: 10900201, display_index: 4} # 109002394
+      - t: 2.483333333 # 109002339, release frame 59
         detached: true
         element: light
-        skill_ref: {skill_id: 10900201, display_index: 1, share: 0.4}
+        skill_ref: {skill_id: 10900201, display_index: 2, share: 0.4}
         poise_mult: 0.1716
-      - t: 2.466666666
+        grade_multipliers: {2: 1.15}
+      - t: 2.566666667 # 109002339, release frame 64
         detached: true
         element: light
-        skill_ref: {skill_id: 10900201, display_index: 1, share: 0.4}
+        skill_ref: {skill_id: 10900201, display_index: 2, share: 0.4}
         poise_mult: 0.1716
-      - t: 2.55
+        grade_multipliers: {2: 1.15}
+      - t: 2.65 # 109002339, release frame 69
         detached: true
         element: light
-        skill_ref: {skill_id: 10900201, display_index: 1, share: 0.4}
+        skill_ref: {skill_id: 10900201, display_index: 2, share: 0.4}
         poise_mult: 0.1716
-      - t: 2.633333333
-        detached: true
-        element: light
-        skill_ref: {skill_id: 10900201, display_index: 1, share: 0.4}
-        poise_mult: 0.1716
+        grade_multipliers: {2: 1.15}
+    grade_variants:
+      # 10900241 p[2]: move/attack at release frame 148, swap at the end of 125..126.
+      1:
+        full_duration: 3.966666667
+        cancel_to: {a: 3.966666667, f: 3.966666667, r: 3.966666667, e: 3.966666667, a5: 3.966666667, swap: 3.6}
+        extra_hits:
+          - t: 3.066666667 # 109002420, release frame 94
+            detached: true
+            element: light
+            skill_ref: {skill_id: 10900201, display_index: 2, share: 0.6}
+            poise_mult: 0.0783
+            grade_multipliers: {2: 1.15}
+          - t: 3.15 # 109002419, release frame 99; all three damage branches use the same values.
+            detached: true
+            element: light
+            skill_ref: {skill_id: 10900201, display_index: 2, share: 1.6} # 109002421 / 109002422 / 109002440
+            poise_mult: 0.0783
+            grade_multipliers: {2: 1.15}
+          - t: 3.233333333 # 109002420, release frame 104
+            detached: true
+            element: light
+            skill_ref: {skill_id: 10900201, display_index: 2, share: 0.6}
+            poise_mult: 0.0783
+            grade_multipliers: {2: 1.15}
+          - t: 3.316666667 # 109002420, release frame 109
+            detached: true
+            element: light
+            skill_ref: {skill_id: 10900201, display_index: 2, share: 0.6}
+            poise_mult: 0.0783
+            grade_multipliers: {2: 1.15}
+          - t: 3.4 # 109002420, release frame 114
+            detached: true
+            element: light
+            skill_ref: {skill_id: 10900201, display_index: 2, share: 0.6}
+            poise_mult: 0.0783
+            grade_multipliers: {2: 1.15}
   # 10900212 p[0], 60 fps, max_frames=300, timestop_frames=0
   e:
     skill_id: 10900212
@@ -493,6 +546,9 @@ actions:
             6: 0.09695290858725762, 7: 0.09696969696969697, 8: 0.09694501018329939, 9: 0.09696036937283571, 10: 0.09693877551020408,
             11: 0.09695290858725762, 12: 0.09696569920844327}
         poise_mult: 0.1727
+        buff_ops: # 109002157 / 109002438, frame 220 minus 126 frames of time stop
+          - {at: hit_last, state_set: brave, value: 1, duration_sec: 8}
+          - {at: hit_last, state_set: throw_boost, value: 1, duration_sec: 8}
       - t: 1.683333333
         element: light
         skill_ref:
@@ -533,9 +589,6 @@ actions:
             6: 0.09695290858725762, 7: 0.09696969696969697, 8: 0.09694501018329939, 9: 0.09696036937283571, 10: 0.09693877551020408,
             11: 0.09695290858725762, 12: 0.09696569920844327}
         poise_mult: 0.1727
-    buff_ops:
-      - {at: cast, state_set: brave, value: 1, duration_sec: 8}
-      - {at: cast, state_set: throw_boost, value: 1, duration_sec: 8}
   # 10900221 p[0], 60 fps, max_frames=361, timestop_frames=51
   intro:
     skill_id: 10900221
@@ -576,8 +629,7 @@ actions:
         poise_mult: 0.475
     cancel_to: {a: 0.916666667, f: 0.916666667, r: 0.916666667, e: 0.916666667, z: 0.916666667}
 transitions:
-  - {prev: e, next: z, override_action: z2}
+  # 10900210 p[0] uses formula 102100 at frame 89 irrespective of the previous action.
+  - {next: z, override_action: z2, require_state: brave, check_after: 1.483333333}
   - {prev: intro, next: a, override_action: a5}
   - {prev: z2, next: a, override_action: a5}
-  - {prev: a6, next: z, override_action: z2, require_state: brave}
-  - {prev: r, next: z, override_action: z2}

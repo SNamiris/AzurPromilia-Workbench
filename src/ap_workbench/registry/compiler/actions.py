@@ -33,6 +33,7 @@ def action_blueprint(context, action, label, allowed, skills, roles=None):
         skill_record(action.skill_id)
     require(all(t <= action.full_duration for t in action.cancel_to.values()),
             f"{label}: 取消时点超出完整动作时长")
+    require(all(op.at != "hit_start" for op in action.buff_ops), f"{label}: hit_start 须绑定到指定命中段")
     for hit in action.hits:
         require(hit.detached or hit.t <= action.full_duration, f"{label}: 非脱手命中超出完整动作时长")
         require(hit.launch_t is None or hit.launch_t <= action.full_duration,
@@ -53,6 +54,12 @@ def action_blueprint(context, action, label, allowed, skills, roles=None):
             require(op.conversion.source_stat in PanelStats.model_fields
                     and op.conversion.source_stat not in ("other", "elem_dmg_up", "elem_dmg_down"),
                     f"{label}: 转化来源须为数值属性")
+    for grade, variant in action.grade_variants.items():
+        resolved = action.model_copy(update={
+            "full_duration": variant.full_duration, "cancel_to": variant.cancel_to,
+            "hits": [*action.hits, *variant.extra_hits], "grade_variants": {},
+        })
+        action_blueprint(context, resolved, f"{label}/grade:{grade}", allowed, skills, roles)
 
 def has_damage_multiplier(skill, index):
     rows = [row["display_multipliers"] for row in skill["levels"].values() if "display_multipliers" in row]
@@ -138,10 +145,12 @@ def actions(context, heroes, kibos):
                                *(action for group in shared["state_actions"].values() for action in group.values())):
                     if action["skill_id"] is not None:
                         action["skill_id"] += 100
-                    for op in (*action["buff_ops"], *(op for hit in action["hits"] for op in hit["buff_ops"])):
+                    hits = [*action["hits"], *(hit for variant in action.get("grade_variants", {}).values()
+                                               for hit in variant["extra_hits"])]
+                    for op in (*action["buff_ops"], *(op for hit in hits for op in hit["buff_ops"])):
                         if ref := op.get("buff_value_ref"):
                             ref["skill_id"] += 100
-                    for hit in action["hits"]:
+                    for hit in hits:
                         for part in (hit, *hit["branches"]):
                             if part["skill_ref"] is not None:
                                 part["skill_ref"]["skill_id"] += 100
@@ -172,6 +181,7 @@ def actions(context, heroes, kibos):
                 and [skill.skill_id for skill in source.small_skills] == [skill["skill_id"] for skill in small],
                 f"{path.name}: 蓝图须与实表 signatureSkillList、skillList、breakSkillList 一致")
         for action in (source.q, *source.small_skills, source.break_skill):
+            require(not action.startup_sec, f"{path.name}: 奇波动作不能配置角色蓄力前摇")
             action_blueprint(context, action, f"{key}/{action.skill_id}", (action.skill_id,), kibo_skills)
         by_kibo[key] = source.model_dump(mode="json", exclude={"pet_id"})
     return {"common": common, "heroes": by_hero, "kibos": by_kibo,

@@ -234,6 +234,11 @@ actions:
   z2:
     full_duration: 5.15
     cancel_to: {f: 4.966666667, r: 4.966666667, e: 4.966666667, z: 4.966666667, a: 5.15, swap: 5.1}
+    buff_ops:
+      - at: cast
+        condition: {has_state: falanta_grade1_pursuits}
+        state_add: falanta_grade1_pursuits
+        value: -3
     hits:
       - t: 0.25
         element: wind
@@ -244,6 +249,7 @@ actions:
           level_shares: {2: 0.23706896551724138, 4: 0.23722627737226276, 6: 0.23734177215189872, 8: 0.23743016759776536,
             10: 0.2375, 12: 0.23755656108597284}
         poise_mult: 0.0566
+        grade_multipliers: {1: 1.20}
       - t: 0.333333333
         element: wind
         skill_ref:
@@ -253,6 +259,7 @@ actions:
           level_shares: {2: 0.1896551724137931, 4: 0.1897810218978102, 6: 0.189873417721519, 8: 0.18994413407821228,
             10: 0.19, 12: 0.19004524886877827}
         poise_mult: 0.0566
+        grade_multipliers: {1: 1.20}
       - t: 0.416666667
         element: wind
         skill_ref:
@@ -262,6 +269,7 @@ actions:
           level_shares: {2: 0.1896551724137931, 4: 0.1897810218978102, 6: 0.189873417721519, 8: 0.18994413407821228,
             10: 0.19, 12: 0.19004524886877827}
         poise_mult: 0.0566
+        grade_multipliers: {1: 1.20}
       - t: 0.5
         detached: true
         launch_t: 0.483333333
@@ -273,6 +281,7 @@ actions:
           level_shares: {2: 0.1896551724137931, 4: 0.1897810218978102, 6: 0.189873417721519, 8: 0.18994413407821228,
             10: 0.19, 12: 0.19004524886877827}
         poise_mult: 0.0566
+        grade_multipliers: {1: 1.20}
       - t: 0.583333333
         detached: true
         launch_t: 0.483333333
@@ -284,6 +293,7 @@ actions:
           level_shares: {2: 0.1896551724137931, 4: 0.1897810218978102, 6: 0.189873417721519, 8: 0.18994413407821228,
             10: 0.19, 12: 0.19004524886877827}
         poise_mult: 0.0566
+        grade_multipliers: {1: 1.20}
         buff_ops:
           - at: hit_last
             conversion: {id: falanta-flight, name: 扬翼, source: '法兰塔:追击', source_owner: self, source_stat: atk, base_offset: 0.08,
@@ -294,100 +304,125 @@ actions:
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.08}
         poise_mult: 0.056
+        grade_multipliers: {1: 1.20}
       - t: 3.166666667
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.08}
         poise_mult: 0.056
+        grade_multipliers: {1: 1.20}
       - t: 3.25
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.08}
         poise_mult: 0.056
+        grade_multipliers: {1: 1.20}
+      # 111001501 selects pursuit 2 hit4 at f60. The bullet hits start separately.
+      - t: 3.866666667
+        element: wind
+        skill_ref: {skill_id: 11100101, display_index: 2, share: 0.2}
+        poise_mult: 0.056
+        grade_multipliers: {1: 1.20}
+        branches:
+          - {condition: {any_element_marks: [thunder, wind], min_marks: 1}, poise_mult: 0.4835}
+        mark_consume:
+          - {elements: [thunder, wind], max_count: 1, apply_pursuit: true}
       - t: 3.95
         detached: true
         launch_t: 3.883333334
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.08}
         poise_mult: 0.056
+        grade_multipliers: {1: 1.20}
       - t: 4.033333334
         detached: true
         launch_t: 3.883333334
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.08}
         poise_mult: 0.056
+        grade_multipliers: {1: 1.20}
       - t: 4.116666667
         detached: true
         launch_t: 3.883333334
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.08}
         poise_mult: 0.056
+        grade_multipliers: {1: 1.20}
       - t: 4.2
         detached: true
         launch_t: 3.883333334
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.08}
         poise_mult: 0.056
+        grade_multipliers: {1: 1.20}
       - t: 4.283333334
         detached: true
         launch_t: 3.883333334
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.08}
         poise_mult: 0.056
+        grade_multipliers: {1: 1.20}
       - t: 4.366666667
         detached: true
         launch_t: 3.883333334
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.08}
         poise_mult: 0.056
+        grade_multipliers: {1: 1.20}
       - t: 4.45
         detached: true
         launch_t: 3.883333334
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.08}
         poise_mult: 0.056
-        mark_consume:
-          - elements: [wind, thunder]
-            max_count: 1
-            apply_pursuit: true
+        grade_multipliers: {1: 1.20}
         buff_ops:
           - at: hit_last
             conversion: {id: falanta-flight, name: 扬翼, source: '法兰塔:追击', source_owner: self, source_stat: atk, base_offset: 0.08,
               slope: 0, target_owner: target_ally, target_stat: cri_dmg, target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 6
-      - t: 4.633333333
+      # 111001504 selects pursuit 3 hit1 and the remaining three hit variants.
+      - t: 4.516666667
         detached: true
+        launch_t: 4.1
         element: wind
-        skill_ref: {skill_id: 11100101, display_index: 3, share: 0.25}
+        skill_ref: &falanta-pursuit3-hit {skill_id: 11100101, display_index: 3, share: 0.25}
         poise_mult: 0.1312
-      - t: 4.633333333
-        detached: true
-        element: wind
-        skill_ref: {skill_id: 11100101, display_index: 3, share: 0.25}
-        poise_mult: 0.2595
-      - t: 4.75
-        detached: true
-        element: wind
-        skill_ref: {skill_id: 11100101, display_index: 3, share: 0.25}
-        poise_mult: 0.1312
-      - t: 4.75
-        detached: true
-        element: wind
-        skill_ref: {skill_id: 11100101, display_index: 3, share: 0.25}
-        poise_mult: 0.2595
-      - t: 4.85
-        detached: true
-        element: wind
-        skill_ref: {skill_id: 11100101, display_index: 3, share: 0.25}
-        poise_mult: 0.1312
-      - t: 4.85
-        detached: true
-        element: wind
-        skill_ref: {skill_id: 11100101, display_index: 3, share: 0.25}
-        poise_mult: 0.2595
+        grade_multipliers: {1: 1.20}
+        branches:
+          - {condition: {any_element_marks: [thunder, wind], min_marks: 1}, poise_mult: 0.2595}
         mark_consume:
-          - elements: [wind, thunder]
-            max_count: 1
-            apply_pursuit: true
+          - {elements: [thunder, wind], max_count: 1, apply_pursuit: true}
+        buff_ops:
+          - {at: hit_last, state_clear: falanta_pursuit3_overlimit}
+          - at: hit_last
+            condition: {marks_consumed: 1}
+            state_set: falanta_pursuit3_overlimit
+            duration_sec: 0.5
+      - t: 4.633333333
+        detached: true
+        launch_t: 4.1
+        element: wind
+        skill_ref: *falanta-pursuit3-hit
+        poise_mult: 0.1312
+        grade_multipliers: {1: 1.20}
+        branches: &falanta-pursuit3-tail
+          - {condition: {has_state: falanta_pursuit3_overlimit}, poise_mult: 0.2595}
+      - t: 4.75
+        detached: true
+        launch_t: 4.1
+        element: wind
+        skill_ref: *falanta-pursuit3-hit
+        poise_mult: 0.1312
+        grade_multipliers: {1: 1.20}
+        branches: *falanta-pursuit3-tail
+      - t: 4.85
+        detached: true
+        launch_t: 4.1
+        element: wind
+        skill_ref: *falanta-pursuit3-hit
+        poise_mult: 0.1312
+        grade_multipliers: {1: 1.20}
+        branches: *falanta-pursuit3-tail
         buff_ops:
           - at: hit_last
             conversion: {id: falanta-flight, name: 扬翼, source: '法兰塔:追击', source_owner: self, source_stat: atk, base_offset: 0.08,
@@ -399,11 +434,18 @@ actions:
     skill_id: 11100112
     full_duration: 1.666666667
     cancel_to: {a: 1.666666667, f: 1.666666667, r: 1.666666667, e: 1.666666667, z: 1.666666667, swap: 1.666666667}
+    buff_ops:
+      - &falanta-grade1-pursuits
+        at: cast
+        condition: {hero_grade_min: 1}
+        state_set: falanta_grade1_pursuits
+        value: 6
+        duration_sec: 20
     hits:
       - t: 0.0
         mult: 0
         detached: true
-        mark_add: {wind: 2}
+        mark_add: {wind: 1}
       - t: 0.183333333
         detached: true
         element: wind
@@ -414,6 +456,11 @@ actions:
           level_shares: {2: 0.11088709677419355, 4: 0.11092150170648464, 6: 0.11094674556213018, 8: 0.11096605744125326,
             10: 0.11098130841121495, 12: 0.1109936575052854}
         poise_mult: 0.1388
+        buff_ops: &falanta-break-mark
+          - at: hit_last
+            defer_until: break
+            buff: {id: falanta-break-mark, name: 烙印, source: '法兰塔:e', target_scope: enemy, stat_channel: dmg_down,
+              stage: stage3_flat, value: -0.15, duration_sec: 15}
       - t: 0.483333333
         detached: true
         element: wind
@@ -424,6 +471,7 @@ actions:
           level_shares: {2: 0.11088709677419355, 4: 0.11092150170648464, 6: 0.11094674556213018, 8: 0.11096605744125326,
             10: 0.11098130841121495, 12: 0.1109936575052854}
         poise_mult: 0.1388
+        buff_ops: *falanta-break-mark
       - t: 0.633333333
         detached: true
         element: wind
@@ -434,6 +482,7 @@ actions:
           level_shares: {2: 0.11088709677419355, 4: 0.11092150170648464, 6: 0.11094674556213018, 8: 0.11096605744125326,
             10: 0.11098130841121495, 12: 0.1109936575052854}
         poise_mult: 0.1388
+        buff_ops: *falanta-break-mark
       - t: 0.766666667
         detached: true
         element: wind
@@ -444,6 +493,7 @@ actions:
           level_shares: {2: 0.11088709677419355, 4: 0.11092150170648464, 6: 0.11094674556213018, 8: 0.11096605744125326,
             10: 0.11098130841121495, 12: 0.1109936575052854}
         poise_mult: 0.1388
+        buff_ops: *falanta-break-mark
       - t: 1.15
         detached: true
         element: wind
@@ -454,6 +504,7 @@ actions:
           level_shares: {2: 0.15524193548387097, 4: 0.1552901023890785, 6: 0.15532544378698224, 8: 0.15535248041775457,
             10: 0.15537383177570094, 12: 0.1553911205073996}
         poise_mult: 0.1388
+        buff_ops: *falanta-break-mark
       - t: 1.216666667
         detached: true
         element: wind
@@ -464,6 +515,8 @@ actions:
           level_shares: {2: 0.39919354838709675, 4: 0.3993174061433447, 6: 0.3994082840236686, 8: 0.39947780678851175,
             10: 0.39953271028037385, 12: 0.39957716701902746}
         poise_mult: 0.1388
+        mark_add: {wind: 1}
+        buff_ops: *falanta-break-mark
   # 11100113 p[0], 60 fps, max_frames=310, timestop_frames=146
   r:
     skill_id: 11100113
@@ -486,6 +539,21 @@ actions:
         element: wind
         skill_ref: {skill_id: 11100113, display_index: 0, share: 0.13513513513513514}
         poise_mult: 0.25
+      # 111001332 selects 111001333/334 at f212.
+      - t: 1.1
+        element: wind
+        skill_ref: {skill_id: 11100113, display_index: 0, share: 0.21621621621621623}
+        poise_mult: 0.25
+        branches:
+          - {condition: {any_element_marks: [thunder, wind], min_marks: 2}, poise_mult: 1.7321}
+        mark_consume:
+          - {elements: [thunder, wind], max_count: 2, min_element_count: 2, apply_pursuit: true}
+        buff_ops:
+          - at: hit_last
+            condition: {marks_consumed: 2}
+            buff_value_ref: {skill_id: 11100113, display_index: 1}
+            buff: {id: falanta-storm, name: 风暴再临, source: '法兰塔:r', stat_channel: break_eff, stage: stage3_flat,
+              value: 1.0, tags: [z], duration_sec: 15}
       - t: 1.25
         element: wind
         skill_ref: {skill_id: 11100113, display_index: 0, share: 0.0990990990990991}
@@ -498,14 +566,8 @@ actions:
         element: wind
         skill_ref: {skill_id: 11100113, display_index: 0, share: 0.0990990990990991}
         poise_mult: 0.25
-        mark_consume:
-          - elements: [wind, thunder]
-            max_count: 2
-            apply_pursuit: true
     buff_ops:
-      - at: hit_last
-        buff: {id: falanta-storm, name: 风暴再临, source: '法兰塔:r', stat_channel: break_eff, stage: stage3_flat, value: 0.4,
-          duration_sec: 15}
+      - *falanta-grade1-pursuits
       - at: hit_last
         buff: {id: falanta-team-cri-dmg, name: 扬翼, source: '法兰塔:r', target_scope: team, stat_channel: cri_dmg, stage: stage3_flat,
           value: 0.08, duration_sec: 24}
@@ -590,5 +652,7 @@ actions:
         poise_mult: 0.5
     cancel_to: {a: 0.833333333, f: 0.833333333, r: 0.833333333, e: 0.833333333, z: 0.833333333}
 transitions:
+  - {next: a, override_action: z2, require_state: falanta_grade1_pursuits}
+  - {next: z, override_action: z2, require_state: falanta_grade1_pursuits}
   - {prev: e, next: z, override_action: z2}
   - {prev: intro, next: z, override_action: z2}

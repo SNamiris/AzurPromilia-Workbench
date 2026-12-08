@@ -14,7 +14,7 @@ Float32 = Annotated[
 ]
 IdOrName = int | str
 Condition = dict[str, Any] | str | None
-TargetScope = Literal["self", "partner", "team", "enemy", "elem_allies"]
+TargetScope = Literal["self", "partner", "team", "enemy", "elem_allies", "active_hero"]
 CustomTarget = Literal["team_heroes", "team_kibos", "all", "slot_hero", "slot_kibo"]
 BattleStage = Literal["stage3_base", "stage3_pct", "stage3_flat", "special"]
 TriggerEvent = Literal[

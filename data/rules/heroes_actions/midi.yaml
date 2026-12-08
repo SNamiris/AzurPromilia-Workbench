@@ -80,6 +80,7 @@ actions:
         poise_mult: 0.2083
   # 10800341 p[0], 60 fps, max_frames=100, timestop_frames=0
   z2:
+    startup_sec: 0.416666667
     full_duration: 0.733333333
     cancel_to: {a: 0.416666667, f: 0.416666667, r: 0.416666667, e: 0.416666667, z: 0.416666667}
     hits:
@@ -126,1111 +127,61 @@ actions:
         skill_ref: {skill_id: 10800301, display_index: 3, share: 1.0}
         poise_mult: 0.0833
   # 10800342 p[0], 60 fps, max_frames=113, timestop_frames=0
-  z3:
+  z3: &midi-full-heavy
+    startup_sec: 0.866666667
     full_duration: 1.876
-    cancel_to: {a: 0.416666667, f: 0.416666667, r: 0.416666667, e: 0.416666667, z: 0.416666667}
+    cancel_to: &midi-full-cancels {a: 0.416666667, f: 0.416666667, r: 0.416666667, e: 0.416666667, z: 0.416666667}
     hits:
-      - t: 0.05
+      # Track 10 or 11 supplies the single baseline arrow.
+      - &midi-full-arrow
+        t: 0.05
         detached: true
         launch_t: 0.05
         element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
+        skill_ref: {skill_id: 10800301, display_index: 4}
         poise_mult: 0.6416
         buff_ops:
-          - at: hit_last
-            buff: {id: midi-hunt, name: 追猎, source: '米蒂:满蓄力重击', target_scope: enemy, stat_channel: 'elem_dmg_down:7',
-              stage: stage3_flat, value: -0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        condition: {has_state: midi_charge}
-        mult: 0
-        mark_add: {thunder: 1}
-        buff_ops:
-          - &id001
+          - &midi-hunt
             at: hit_last
             buff: {id: midi-hunt, name: 追猎, source: '米蒂:满蓄力重击', target_scope: enemy, stat_channel: 'elem_dmg_down:7',
               stage: stage3_flat, value: -0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
-          - {at: hit_last, state_set: midi_extra_orbs, value: 1, duration_sec: 2.01}
-          - {at: hit_last, state_clear: midi_charge}
-      - t: 1.876
-        condition: {has_state: midi_charge}
-        mult: 0
-        buff_ops:
-          - *id001
-  # 10800342 p[0], 60 fps, max_frames=113, timestop_frames=0
-  z*:
-    full_duration: 1.876
-    cancel_to: {a: 0.416666667, f: 0.416666667, r: 0.416666667, e: 0.416666667, z: 0.416666667}
-    hits:
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.05
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 4, share: 1.0}
-        poise_mult: 0.6416
-        buff_ops:
-          - at: hit_last
-            buff: {id: midi-hunt, name: 追猎, source: '米蒂:满蓄力重击', target_scope: enemy, stat_channel: 'elem_dmg_down:7',
-              stage: stage3_flat, value: -0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.216
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.382
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.548
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.714
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 0.88
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.046
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.212
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.378
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.544
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.71
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        detached: true
-        launch_t: 0.05
-        condition: {has_state: midi_extra_orbs}
-        element: thunder
-        skill_ref: {skill_id: 10800301, display_index: 5, share: 1.0}
-        poise_mult: 0.0833
-      - t: 1.876
-        condition: {has_state: midi_charge}
-        mult: 0
-        mark_add: {thunder: 1}
-        buff_ops:
-          - &id002
-            at: hit_last
-            buff: {id: midi-hunt, name: 追猎, source: '米蒂:满蓄力重击', target_scope: enemy, stat_channel: 'elem_dmg_down:7',
-              stage: stage3_flat, value: -0.06, duration_sec: 24, max_stacks: 3, stack_rule: stack}
-          - {at: hit_last, state_set: midi_extra_orbs, value: 1, duration_sec: 2.01}
-          - {at: hit_last, state_clear: midi_charge}
-      - t: 1.876
-        condition: {has_state: midi_charge}
-        mult: 0
-        buff_ops:
-          - *id002
+      - &midi-full-orb
+        t: 0.05
+        detached: true
+        launch_t: 0.05
+        element: thunder
+        skill_ref: {skill_id: 10800301, display_index: 5}
+        poise_mult: 0.0833
+      - {<<: *midi-full-orb, t: 0.216}
+      - {<<: *midi-full-orb, t: 0.382}
+      - {<<: *midi-full-orb, t: 0.548}
+      - {<<: *midi-full-orb, t: 0.714}
+      - {<<: *midi-full-orb, t: 0.88}
+      - {<<: *midi-full-orb, t: 1.046}
+      - {<<: *midi-full-orb, t: 1.212}
+      - {<<: *midi-full-orb, t: 1.378}
+      - {<<: *midi-full-orb, t: 1.544}
+      - {<<: *midi-full-orb, t: 1.71}
+      - {<<: *midi-full-orb, t: 1.876}
+  z*: *midi-full-heavy
+  z_fast: &midi-fast-heavy
+    <<: *midi-full-heavy
+    startup_sec: 0.233333333
+    grade_variants:
+      4:
+        full_duration: 1.876
+        cancel_to: *midi-full-cancels
+        extra_hits:
+          - t: 0
+            mult: 0
+            buff_ops:
+              - at: hit_last
+                condition: {has_state: midi-fast-heavy}
+                buff: {id: midi-fast-heavy-mastery, name: 飞越迷雾, source: '米蒂:定弦4', target_scope: team,
+                  stat_channel: mastery, stage: stage3_pct, value: 0.15, duration_sec: 24}
+          - t: 0.016666667
+            mult: 0
+            buff_ops: [{at: hit_last, state_clear: midi-fast-heavy}]
   # 10800312 p[0], 60 fps, max_frames=147, timestop_frames=0
   e:
     skill_id: 10800312
@@ -1241,74 +192,88 @@ actions:
         mult: 0
         detached: true
         mark_add: {thunder: 1}
+      - t: 1.333333333
+        mult: 0
+        buff_ops: [{at: hit_last, state_set: midi_charge, duration_sec: 24}]
       - t: 0.133333333
         detached: true
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.14285714285714285}
         poise_mult: 0.0848
       - t: 0.35
         detached: true
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.14285714285714285}
         poise_mult: 0.0848
       - t: 0.583333333
         detached: true
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.14285714285714285}
         poise_mult: 0.0848
       - t: 1.266666667
         detached: true
         launch_t: 1.216666667
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.07142857142857142}
         poise_mult: 0.0848
       - t: 1.35
         detached: true
         launch_t: 1.216666667
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.07142857142857142}
         poise_mult: 0.0848
       - t: 1.433333333
         detached: true
         launch_t: 1.216666667
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.07142857142857142}
         poise_mult: 0.0848
       - t: 1.566666667
         detached: true
         launch_t: 1.216666667
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.07142857142857142}
         poise_mult: 0.0848
       - t: 1.666666667
         detached: true
         launch_t: 1.216666667
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.07142857142857142}
         poise_mult: 0.0848
       - t: 1.766666667
         detached: true
         launch_t: 1.216666667
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.07142857142857142}
         poise_mult: 0.0848
       - t: 1.866666667
         detached: true
         launch_t: 1.216666667
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.07142857142857142}
         poise_mult: 0.0848
       - t: 1.966666667
         detached: true
         launch_t: 1.216666667
         element: thunder
+        grade_multipliers: {1: 1.08}
         skill_ref: {skill_id: 10800312, display_index: 0, share: 0.07142857142857142}
         poise_mult: 0.0848
     buff_ops:
-      - {at: cast, state_set: midi_charge, value: 1, duration_sec: 24}
       - {at: cast, state_set: midi_team_energy_per_sec, value: 1, duration_sec: 10}
       - at: cast
-        buff: {id: midi-sky-wing, name: 破穹之翼, source: '米蒂:固有被动', stat_channel: atk, stage: stage3_pct, value: 0.1, duration_sec: 24}
+        buff: {id: midi-sky-wing, name: 破穹之翼, source: '米蒂:固有被动', target_scope: active_hero,
+          stat_channel: atk, stage: stage3_pct, value: 0.1, duration_sec: 24}
   # 10800313 p[0], 60 fps, max_frames=275, timestop_frames=115
   r:
     skill_id: 10800313
@@ -1539,9 +504,11 @@ actions:
             12: 0.984375}
         poise_mult: 0.0925
     buff_ops:
-      - {at: end, state_set: midi_charge, value: 1, duration_sec: 24}
-      - at: end
-        buff: {id: midi-thunder, name: 雷电强袭, source: '米蒂:r', stat_channel: 'elem_dmg_up:7', stage: stage3_flat, value: 0.2,
+      # Raw frame 114 is before the end of the 115-frame cut-in.
+      - {at: cast, state_set: midi_charge, duration_sec: 24}
+      - {at: cast, condition: {hero_grade_min: 4}, state_set: midi-fast-heavy}
+      - at: cast
+        buff: {id: midi-thunder, name: 雷电强袭, source: '米蒂:r', target_scope: active_hero, stat_channel: 'elem_dmg_up:7', stage: stage3_flat, value: 0.2,
           duration_sec: 24}
   # 10800322 p[0], 60 fps, max_frames=95, timestop_frames=0
   outro:
@@ -1702,4 +669,63 @@ actions:
         skill_ref: {skill_id: 10800312, display_index: 1, share: 1.0}
         poise_mult: 0.4166
     cancel_to: {a: 0.833333333, f: 0.833333333, r: 0.833333333, e: 0.833333333, z: 0.833333333}
-transitions: []
+state_actions:
+  midi_charge:
+    z3: &midi-charged-full-heavy
+      <<: *midi-full-heavy
+      hits: &midi-charged-hits
+        - {t: 0, mult: 0, mark_add: {thunder: 1}}
+        # Select the charged tracks once at release, so later casts cannot change airborne balls.
+        - &midi-charged-arrow
+          <<: *midi-full-arrow
+          buff_ops:
+            - *midi-hunt
+            - {at: hit_last, condition: {hero_grade_min: 1}, state_add: midi_energy_restore, value: 2}
+        - *midi-charged-arrow
+        - *midi-charged-arrow
+        - *midi-full-orb
+        - *midi-full-orb
+        - *midi-full-orb
+        - {t: 0.066666667, mult: 0, buff_ops: [{at: hit_last, state_clear: midi_charge}]}
+        - {<<: *midi-full-orb, t: 0.216}
+        - {<<: *midi-full-orb, t: 0.216}
+        - {<<: *midi-full-orb, t: 0.216}
+        - {<<: *midi-full-orb, t: 0.382}
+        - {<<: *midi-full-orb, t: 0.382}
+        - {<<: *midi-full-orb, t: 0.382}
+        - {<<: *midi-full-orb, t: 0.548}
+        - {<<: *midi-full-orb, t: 0.548}
+        - {<<: *midi-full-orb, t: 0.548}
+        - {<<: *midi-full-orb, t: 0.714}
+        - {<<: *midi-full-orb, t: 0.714}
+        - {<<: *midi-full-orb, t: 0.714}
+        - {<<: *midi-full-orb, t: 0.88}
+        - {<<: *midi-full-orb, t: 0.88}
+        - {<<: *midi-full-orb, t: 0.88}
+        - {<<: *midi-full-orb, t: 1.046}
+        - {<<: *midi-full-orb, t: 1.046}
+        - {<<: *midi-full-orb, t: 1.046}
+        - {<<: *midi-full-orb, t: 1.212}
+        - {<<: *midi-full-orb, t: 1.212}
+        - {<<: *midi-full-orb, t: 1.212}
+        - {<<: *midi-full-orb, t: 1.378}
+        - {<<: *midi-full-orb, t: 1.378}
+        - {<<: *midi-full-orb, t: 1.378}
+        - {<<: *midi-full-orb, t: 1.544}
+        - {<<: *midi-full-orb, t: 1.544}
+        - {<<: *midi-full-orb, t: 1.544}
+        - {<<: *midi-full-orb, t: 1.71}
+        - {<<: *midi-full-orb, t: 1.71}
+        - {<<: *midi-full-orb, t: 1.71}
+        - {<<: *midi-full-orb, t: 1.876}
+        - {<<: *midi-full-orb, t: 1.876}
+        - {<<: *midi-full-orb, t: 1.876}
+    z*: *midi-charged-full-heavy
+    z_fast:
+      <<: *midi-fast-heavy
+      hits: *midi-charged-hits
+transitions:
+  - {next: z, override_action: z_fast, require_state: midi-fast-heavy}
+  - {next: z2, override_action: z_fast, require_state: midi-fast-heavy}
+  - {next: z3, override_action: z_fast, require_state: midi-fast-heavy}
+  - {next: z*, override_action: z_fast, require_state: midi-fast-heavy}

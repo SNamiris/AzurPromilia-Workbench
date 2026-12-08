@@ -46,6 +46,7 @@ class EffectRule(Model):
     target: TargetScope | CustomTarget = "self"
     duration: float | None = Field(default=None, gt=0)
     stacks: int = Field(default=1, ge=1)
+    independent_duration: bool = False
     unique: str | None = None
     tags: tuple[str, ...] = ()
     notes: str = ""

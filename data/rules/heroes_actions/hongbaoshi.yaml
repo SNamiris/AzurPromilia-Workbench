@@ -50,28 +50,37 @@ actions:
         element: fire
         skill_ref: {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
         poise_mult: 0.0648
+        grade_multipliers: {6: 1.15}
       - t: 0.35
         detached: true
         launch_t: 0.183333333
         element: fire
         skill_ref: {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
         poise_mult: 0.0648
+        grade_multipliers: {6: 1.15}
       - t: 0.433333333
         detached: true
         launch_t: 0.183333333
         element: fire
         skill_ref: {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
         poise_mult: 0.0648
+        grade_multipliers: {6: 1.15}
     buff_ops:
-      - at: cast
+      - &ruby-spend-ammo
+        at: cast
         state_add: ammo
         value: -1
         condition: {has_state: ammo, not_state: infinite_ammo}
-      - {at: cast, state_add: overheat, value: 1, cap: 6, duration_sec: 22}
-      - at: cast
+      - &ruby-add-heat {at: cast, condition: {hero_grade_max: 3}, state_add: overheat, value: 1, cap: 6, duration_sec: 22}
+      - &ruby-add-heat-grade4 {at: cast, condition: {hero_grade_min: 4}, state_add: overheat, value: 1, cap: 9, duration_sec: 22}
+      - &ruby-heat-cri
+        at: cast
+        hero_grade_stack_caps: {4: 9}
         buff: {id: ruby-heat-cri, name: 红温·暴击率, source: 红宝石, stat_channel: cri, stage: stage3_flat, value: 0.04, duration_sec: 22,
           max_stacks: 6, stack_rule: stack}
-      - at: cast
+      - &ruby-heat-a
+        at: cast
+        hero_grade_stack_caps: {4: 9}
         buff:
           id: ruby-heat-a
           name: 红温·普攻伤害
@@ -96,11 +105,14 @@ actions:
           - {at: hit_last, state_set: heavy_fire_mark, value: 1, duration_sec: 10}
     buff_ops:
       - {at: cast, state_add: ammo, value: 1, cap: 12}
-      - {at: cast, state_add: overheat, value: 1, cap: 6, duration_sec: 22}
+      - {at: cast, condition: {hero_grade_max: 3}, state_add: overheat, value: 1, cap: 6, duration_sec: 22}
+      - {at: cast, condition: {hero_grade_min: 4}, state_add: overheat, value: 1, cap: 9, duration_sec: 22}
       - at: cast
+        hero_grade_stack_caps: {4: 9}
         buff: {id: ruby-heat-cri, name: 红温·暴击率, source: 红宝石, stat_channel: cri, stage: stage3_flat, value: 0.04, duration_sec: 22,
           max_stacks: 6, stack_rule: stack}
       - at: cast
+        hero_grade_stack_caps: {4: 9}
         buff:
           id: ruby-heat-a
           name: 红温·普攻伤害
@@ -196,6 +208,8 @@ actions:
             condition: {marks_consumed: 1}
             state_set: ammo
             value: 12
+          - &ruby-advance-combo {at: hit_last, condition: {hero_grade_min: 1, marks_consumed: 1},
+              state_set: ruby_combo_seventh, duration_sec: 1}
   # 10300213 p[0], 60 fps, max_frames=484, timestop_frames=114
   r:
     skill_id: 10300213
@@ -277,6 +291,9 @@ actions:
         mark_consume:
           - elements: [thunder]
             max_count: 1
+        buff_ops:
+          - {at: hit_last, condition: {marks_consumed: 1}, state_add: ruby_r_consumed, cap: 2}
+          - *ruby-advance-combo
       - t: 1.116666667
         element: fire
         skill_ref:
@@ -397,6 +414,40 @@ actions:
         mark_consume:
           - elements: [fire]
             max_count: 1
+        buff_ops:
+          - {at: hit_last, condition: {marks_consumed: 1}, state_add: ruby_r_consumed, cap: 2}
+          - *ruby-advance-combo
+          # 103002420 is applied on the finisher at client frame 300.
+          - at: hit_last
+            condition: {hero_grade_min: 2}
+            buff: {id: ruby-r-attack, name: 光与影交错的誓言, source: '红宝石:r', stat_channel: atk,
+              stage: stage3_pct, value: 0.10, duration_sec: 30}
+      # 103002440/441 and 103002444/445 at client frames 303/304.
+      - t: 3.15
+        mult: 0
+        condition: {has_state: ruby_r_consumed}
+        buff_ops:
+          - {at: hit_last, state_set: ammo, value: 12}
+          - at: hit_last
+            condition: {hero_grade_max: 1, state_below: {ruby_r_consumed: 2}}
+            state_set: infinite_ammo
+            duration_sec: 5
+          - at: hit_last
+            condition: {hero_grade_max: 1, state_min: {ruby_r_consumed: 2}}
+            state_set: infinite_ammo
+            duration_sec: 10
+      - t: 3.166666667
+        mult: 0
+        condition: {hero_grade_min: 2, has_state: ruby_r_consumed}
+        buff_ops:
+          - at: hit_last
+            condition: {state_below: {ruby_r_consumed: 2}}
+            state_set: infinite_ammo
+            duration_sec: 7
+          - at: hit_last
+            condition: {state_min: {ruby_r_consumed: 2}}
+            state_set: infinite_ammo
+            duration_sec: 14
       - t: 3.216666667
         element: fire
         skill_ref:
@@ -433,25 +484,13 @@ actions:
           level_shares: {2: 0.09324831207801951, 3: 0.09325997248968364, 4: 0.09321065989847716, 5: 0.09322333529758398,
             7: 0.09324394017534812, 8: 0.09325242718446602, 9: 0.09321723189734189, 10: 0.09322622666087711, 12: 0.09324165029469549}
         poise_mult: 0.1096
-        buff_ops:
-          - at: hit_last
-            condition: {marks_consumed: 1}
-            state_set: ammo
-            value: 12
-          - at: hit_last
-            condition: {marks_consumed: 1}
-            state_set: infinite_ammo
-            value: 1
-            duration_sec: 5
-          - at: hit_last
-            condition: {marks_consumed: 2}
-            state_set: infinite_ammo
-            value: 1
-            duration_sec: 10
     buff_ops:
-      - {at: cast, state_set: overheat, value: 6, duration_sec: 22}
+      - {at: cast, state_clear: ruby_r_consumed}
+      - {at: cast, condition: {hero_grade_max: 3}, state_set: overheat, value: 6, duration_sec: 22}
+      - {at: cast, condition: {hero_grade_min: 4}, state_set: overheat, value: 9, duration_sec: 22}
       - &id001
         at: cast
+        hero_grade_stack_caps: {4: 9}
         buff: {id: ruby-heat-cri, name: 红温·暴击率, source: 红宝石, stat_channel: cri, stage: stage3_flat, value: 0.04, duration_sec: 22,
           max_stacks: 6, stack_rule: stack}
       - *id001
@@ -461,6 +500,7 @@ actions:
       - *id001
       - &id002
         at: cast
+        hero_grade_stack_caps: {4: 9}
         buff:
           id: ruby-heat-a
           name: 红温·普攻伤害
@@ -477,6 +517,22 @@ actions:
       - *id002
       - *id002
       - *id002
+      - &ruby-r-heat-cri-grade4
+        at: cast
+        condition: {hero_grade_min: 4}
+        hero_grade_stack_caps: {4: 9}
+        buff: {id: ruby-heat-cri, name: 红温·暴击率, source: 红宝石, stat_channel: cri, stage: stage3_flat, value: 0.04, duration_sec: 22,
+          max_stacks: 6, stack_rule: stack}
+      - *ruby-r-heat-cri-grade4
+      - *ruby-r-heat-cri-grade4
+      - &ruby-r-heat-a-grade4
+        at: cast
+        condition: {hero_grade_min: 4}
+        hero_grade_stack_caps: {4: 9}
+        buff: {id: ruby-heat-a, name: 红温·普攻伤害, source: 红宝石, stat_channel: dmg_up, stage: stage3_flat, value: 0.04, tags: [a],
+          duration_sec: 22, max_stacks: 6, stack_rule: stack}
+      - *ruby-r-heat-a-grade4
+      - *ruby-r-heat-a-grade4
   # 10300221 p[0], 60 fps, max_frames=225, timestop_frames=52
   intro:
     skill_id: 10300221
@@ -510,6 +566,7 @@ actions:
             condition: {marks_consumed: 1}
             state_set: ammo
             value: 12
+          - *ruby-advance-combo
     cancel_to: {a: 0.466666667, f: 0.683333333, r: 0.683333333, e: 0.683333333, z: 0.683333333, swap: 0.283333333}
   # 10300226 p[0], 60 fps, max_frames=302, timestop_frames=0
   f:
@@ -521,9 +578,51 @@ actions:
         poise_mult: 0.475
     cancel_to: {a: 0.95, f: 0.95, r: 0.95, e: 0.95, z: 0.95}
 transitions:
+  - {next: a, override_action: a*, require_state: ruby_combo_seventh}
   - {prev: e, next: a, override_action: a*, require_state: ammo}
   - {prev: r, next: a, override_action: a*, require_state: ammo}
   - {prev: intro, next: a, override_action: a*, require_state: ammo}
   - {prev: z, next: a, override_action: a*, require_state: ammo}
   - {prev: a3, next: a, override_action: a*, require_state: ammo}
   - {prev: a*, next: a, override_action: a*, require_state: ammo}
+state_actions:
+  ruby_combo_seventh:
+    # 103002279 switches the next enhanced attack to 10300203 p[1] for 1s.
+    a*:
+      full_duration: 0.45
+      repeat_unit_duration: 0.3
+      cancel_to: {a: 0.3, 'a*': 0.3, f: 0.016666667, r: 0.016666667, e: 0.016666667, z: 0.016666667}
+      hits:
+        - t: 0.283333333
+          element: fire
+          skill_ref: &ruby-quick-shot {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.35
+          detached: true
+          launch_t: 0.283333333
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.416666667
+          detached: true
+          launch_t: 0.283333333
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.483333333
+          detached: true
+          launch_t: 0.283333333
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+      buff_ops:
+        - {at: cast, state_clear: ruby_combo_seventh}
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a

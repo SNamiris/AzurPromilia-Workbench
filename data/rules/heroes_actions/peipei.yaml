@@ -156,11 +156,13 @@ actions:
         element: light
         skill_ref: {skill_id: 10100801, display_index: 3, share: 0.10526315789473684}
         poise_mult: 0.15
+        grade_multipliers: {6: 1.35}
       - t: 0.416666667
         detached: true
         element: light
         skill_ref: {skill_id: 10100801, display_index: 3, share: 0.10526315789473684}
         poise_mult: 0.15
+        grade_multipliers: {6: 1.35}
       - t: 0.9
         detached: true
         element: earth
@@ -171,6 +173,7 @@ actions:
           level_shares: {2: 0.06853582554517133, 4: 0.06854130052724078, 6: 0.06854531607006854, 8: 0.06854838709677419,
             10: 0.06855081178592905, 12: 0.06855277475516866}
         poise_mult: 0.15
+        grade_multipliers: {6: 1.35}
         branches:
           - condition:
               any_element_marks: [earth, light]
@@ -186,6 +189,7 @@ actions:
           level_shares: {2: 0.06853582554517133, 4: 0.06854130052724078, 6: 0.06854531607006854, 8: 0.06854838709677419,
             10: 0.06855081178592905, 12: 0.06855277475516866}
         poise_mult: 0.15
+        grade_multipliers: {6: 1.35}
         branches:
           - condition:
               any_element_marks: [earth, light]
@@ -201,6 +205,7 @@ actions:
           level_shares: {2: 0.05711318795430945, 4: 0.05711775043936731, 6: 0.05712109672505712, 8: 0.05712365591397849,
             10: 0.057125676488274206, 12: 0.057127312295973884}
         poise_mult: 0.1111
+        grade_multipliers: {6: 1.35}
         branches:
           - condition:
               any_element_marks: [earth, light]
@@ -216,6 +221,7 @@ actions:
           level_shares: {2: 0.05711318795430945, 4: 0.05711775043936731, 6: 0.05712109672505712, 8: 0.05712365591397849,
             10: 0.057125676488274206, 12: 0.057127312295973884}
         poise_mult: 0.1111
+        grade_multipliers: {6: 1.35}
         branches:
           - condition:
               any_element_marks: [earth, light]
@@ -226,6 +232,7 @@ actions:
         element: light
         skill_ref: {skill_id: 10100801, display_index: 3, share: 0.08771929824561403}
         poise_mult: 0.1111
+        grade_multipliers: {6: 1.35}
       - t: 1.95
         detached: true
         element: earth
@@ -236,6 +243,7 @@ actions:
           level_shares: {2: 0.05711318795430945, 4: 0.05711775043936731, 6: 0.05712109672505712, 8: 0.05712365591397849,
             10: 0.057125676488274206, 12: 0.057127312295973884}
         poise_mult: 0.1111
+        grade_multipliers: {6: 1.35}
         branches:
           - condition:
               any_element_marks: [earth, light]
@@ -246,6 +254,7 @@ actions:
         element: light
         skill_ref: {skill_id: 10100801, display_index: 3, share: 0.08771929824561403}
         poise_mult: 0.1111
+        grade_multipliers: {6: 1.35}
       - t: 2.15
         detached: true
         element: earth
@@ -256,6 +265,7 @@ actions:
           level_shares: {2: 0.05711318795430945, 4: 0.05711775043936731, 6: 0.05712109672505712, 8: 0.05712365591397849,
             10: 0.057125676488274206, 12: 0.057127312295973884}
         poise_mult: 0.1111
+        grade_multipliers: {6: 1.35}
         branches:
           - condition:
               any_element_marks: [earth, light]
@@ -266,11 +276,13 @@ actions:
         element: light
         skill_ref: {skill_id: 10100801, display_index: 3, share: 0.08771929824561403}
         poise_mult: 0.1111
+        grade_multipliers: {6: 1.35}
       - t: 2.583333334
         detached: true
         element: light
         skill_ref: {skill_id: 10100801, display_index: 3, share: 0.08771929824561403}
         poise_mult: 0.1111
+        grade_multipliers: {6: 1.35}
         buff_ops:
           - at: hit_last
             buff: {id: peipei-chivalry, name: 侠气纵横, source: '佩佩:z*', stat_channel: def_pen_pct, stage: stage3_flat, value: 0.08,
@@ -286,9 +298,10 @@ actions:
         element: earth
         skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
         poise_mult: 0.0757
+        mark_add: {earth: 1}
       - t: 0.3
         detached: true
-        element: earth
+        element: light
         skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
         poise_mult: 0.0757
       - t: 0.416666667
@@ -298,7 +311,7 @@ actions:
         poise_mult: 0.0757
       - t: 0.533333333
         detached: true
-        element: earth
+        element: light
         skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
         poise_mult: 0.0757
       - t: 0.65
@@ -313,13 +326,12 @@ actions:
         poise_mult: 0.0757
       - t: 0.883333333
         detached: true
-        element: earth
+        element: light
         skill_ref: {skill_id: 10100812, display_index: 0, share: 0.1111111111111111}
         poise_mult: 0.0757
-        mark_add: {earth: 1}
       - t: 1.166666667
         detached: true
-        element: light
+        element: earth
         skill_ref: {skill_id: 10100812, display_index: 1, share: 0.5555555555555556}
         poise_mult: 0.0757
       - t: 1.25
@@ -348,7 +360,7 @@ actions:
       - t: 0.0
         detached: true
         launch_t: 0.0
-        element: light
+        element: earth
         skill_ref:
           skill_id: 10100813
           display_index: 1
@@ -356,6 +368,11 @@ actions:
           level_shares: {2: 0.19975786924939468, 4: 0.19979508196721313, 6: 0.19982238010657194, 8: 0.19984326018808776,
             10: 0.19985974754558206, 12: 0.1998730964467005}
         poise_mult: 0.2447
+      # 101008038 at client frame 193, after 167 cut-in frames.
+      - t: 0.433333333
+        mult: 0
+        buff_ops:
+          - {at: hit_last, state_set: yinyang, value: 1, duration_sec: 15}
       - t: 0.683333333
         element: light
         skill_ref:
@@ -365,6 +382,7 @@ actions:
           level_shares: {2: 0.6658595641646489, 4: 0.6659836065573771, 6: 0.6660746003552398, 8: 0.6661442006269592,
             10: 0.6661991584852734, 12: 0.666243654822335}
         poise_mult: 0.2447
+        mark_add: {earth: 1}
       - t: 0.883333333
         element: light
         skill_ref:
@@ -374,7 +392,6 @@ actions:
           level_shares: {2: 0.33292978208232443, 4: 0.33299180327868855, 6: 0.3330373001776199, 8: 0.3330721003134796,
             10: 0.3330995792426367, 12: 0.3331218274111675}
         poise_mult: 0.2447
-        mark_add: {earth: 1}
       - t: 0.983333333
         element: earth
         skill_ref: {skill_id: 10100813, display_index: 0, share: 0.13157894736842105}
@@ -384,12 +401,12 @@ actions:
               any_element_marks: [earth, light]
               min_marks: 2
             skill_ref: {skill_id: 10100813, share: 0.17105263157894737}
-    buff_ops:
-      - {at: cast, state_set: yinyang, value: 1, duration_sec: 15}
   # 10100821 p[0], 60 fps, max_frames=271, timestop_frames=50
   intro:
     skill_id: 10100821
     full_duration: 1.166666667
+    buff_ops:
+      - {at: cast, condition: {hero_grade_min: 2}, state_set: yinyang, value: 1, duration_sec: 15}
     hits:
       - t: 0.166666667
         element: earth
@@ -419,7 +436,4 @@ actions:
         poise_mult: 0.5
     cancel_to: {a: 1.0, f: 1.0, r: 1.0, e: 1.0, z: 1.0}
 transitions:
-  - {prev: e, next: z, override_action: z*, require_state: yinyang}
-  - {prev: r, next: z, override_action: z*, require_state: yinyang}
-  - {prev: a, next: z, override_action: z*, require_state: yinyang}
-  - {prev: intro, next: z, override_action: z*, require_state: yinyang}
+  - {next: z, override_action: z*, require_state: yinyang}

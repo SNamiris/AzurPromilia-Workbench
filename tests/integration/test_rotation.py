@@ -90,6 +90,84 @@ def test_initial_slot_prefix_does_not_cast_swap_actions(registry):
     assert run(reg, direct.expanded_script, party) == direct
 
 
+def test_active_hero_buff_follows_switch_and_clears_only_for_its_owner(registry):
+    active = buff("frontline", 5) | {"target_scope": "active_hero"}
+    clear = action(buff_ops=[{"at": "cast", "buff_clear": "frontline"}])
+    reg = configure(registry, 109002, e=action(buff_ops=[{"at": "cast", "buff": active}]), z=clear)
+    reg = configure(reg, 112001, z=clear)
+    result = run(reg, "e 2! z 1! z w(0)", team(109002, 112001))
+    carries = [any(item.id == "frontline" for item in step.active_hero_state.carried_buffs) for step in result.steps]
+    assert carries == [False, True, True, True, True, False]
+
+
+@pytest.mark.parametrize(("water", "wood", "minimum", "left"), [
+    (1, 1, 2, (1, 1)),
+    (1, 2, 2, (1, 0)),
+    (1, 2, 1, (0, 2)),
+    (2, 2, 2, (0, 2)),
+])
+def test_mark_packet_consumes_only_one_eligible_element(registry, water, wood, minimum, left):
+    op = {"elements": [6, 4], "max_count": 2, "min_element_count": minimum, "trigger_overlimit": False}
+    reg = configure(registry, e=action(0.5, hit(mult=0, mark_add={"6": water, "4": wood})),
+                    z=action(0.5, hit(mark_consume=[op])))
+    marks = run(reg, "e z").steps[-1].team_marks_after
+    assert (marks["water"], marks["wood"]) == left
+
+
+def test_copy_at_the_mark_cap_can_choose_another_element(registry):
+    base = configure(registry, e=action(0.5, hit(mult=0, mark_add={"6": 5})),
+                     r=action(0.5, hit(mult=0, copy_last_mark=1)))
+    opt_in = configure(base, r=action(0.5, hit(mult=0, copy_last_mark=1, copy_last_mark_fallback=True)))
+    regular, fallback = (run(reg, "e r").steps[-1].team_marks_after for reg in (base, opt_in))
+    assert regular["water"] == fallback["water"] == 5
+    assert sum(regular.values()) == 5 and sum(fallback.values()) == 6
+
+
+def test_hit_start_can_read_new_marks_before_damage_and_consumption(registry):
+    bonus = {"at": "hit_start", "condition": {"has_mark": "wood"}, "buff": buff("pre-hit", 1, 0.5)}
+    consume = {"elements": [4], "max_count": 1, "trigger_overlimit": False}
+    first = hit(mark_add={"4": 1}, mark_consume=[consume])
+    base = configure(registry, e=action(0.5, first))
+    amended = configure(base, e=action(0.5, first | {"buff_ops": [bonus]}))
+    normal, higher = (run(reg, "e").steps[0] for reg in (base, amended))
+    assert normal.team_marks_after["wood"] == higher.team_marks_after["wood"] == 0
+    assert higher.step_settlement.normal_dmg > normal.step_settlement.normal_dmg
+
+
+def test_unbounded_break_listener_applies_one_enemy_buff(registry):
+    op = {"at": "hit_last", "defer_until": "break", "buff": buff("enemy-break", 15) | {
+        "target_scope": "enemy", "stat_channel": "dmg_down", "stage": "stage3_flat", "value": -0.15,
+    }}
+    reg = configure(registry, e=action(0.5, hit(buff_ops=[op])), z=action(0.5, hit(poise_mult=1000)))
+    first, _, broken, _, broken_again = run(reg, "e w(20) z w(20) z").steps
+    assert all(item.id != "enemy-break" for item in first.enemy_state.active_debuffs)
+    assert any(item.id == "enemy-break" for item in broken.enemy_state.active_debuffs)
+    assert all(item.id != "enemy-break" for item in broken_again.enemy_state.active_debuffs)
+
+
+def test_independent_buff_layers_keep_separate_expiration_at_cap(registry):
+    effect = buff("separate-ends", 2) | {"max_stacks": 2, "stack_rule": "stack", "independent_duration": True}
+    reg = configure(registry, e=action(0.5, buff_ops=[{"at": "cast", "buff": effect}]))
+    result = run(reg, "e e e w(.6) w(.5) w(.5) w(0)")
+    waits = [step.active_hero_state for step in result.steps[3:]]
+    expired = [[item.stacks for item in view.triggered_buffs if item.id == "separate-ends" and item.op == "EXPIRE"]
+               for view in waits]
+    carried = [[item.stacks for item in view.carried_buffs if item.id == "separate-ends"] for view in waits]
+    assert expired == [[], [1], [1], []]
+    assert carried == [[2], [2], [1], []]
+
+
+def test_action_startup_offsets_the_release_hits_and_cancel_window(registry):
+    reg = configure(registry, e=action(1.0, hit(0.5, detached=True, launch_t=0.4),
+                                       startup_sec=1.2, cancel_to={"z": 0.2}))
+    full, = run(reg, "e").steps
+    shortened = run(reg, "e z").steps[0]
+    assert full.time_range == pytest.approx((0, 2.2))
+    assert [event.t for event in full.parallel_events_settled] == pytest.approx([1.7])
+    assert shortened.time_range == pytest.approx((0, 1.4))
+    assert shortened.step_settlement.step_total_dmg == 0
+
+
 @pytest.mark.parametrize(("team_size", "rotation_size"), [(2, 3), (3, 2)])
 def test_rotation_engine_enforces_preset_size(registry, team_size, rotation_size):
     party = team(*(109002, 112001, 101014)[:team_size])
@@ -278,13 +356,13 @@ def test_combo_stage_override_and_skipped_after_poise_gone(registry):
     path = builtin_presets_dir() / "teams" / "xiaer_break_6gold.yaml"
     party = TeamBuildConfig.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
     script = "3 e q r 2 e q r 1 q r z2 e z2 a a z2"
-    enemy = {"stage_poise_mult": 0.55}
+    enemy = {"stage_poise_mult": 0.70}
 
     # 一阶段窗口严格在进入二阶段前截止，不与二阶段重叠；架势归零（破韧）后不再出现二阶段窗口
     plan = preprocess_rotation(party, RotationConfig(script=script, enemy=enemy), registry)
     assert [(w.kind, w.valid_insert_after_steps) for w in plan.combo_windows] == [
-        ("STAGE1_70PCT", list(range(6, 13))),
-        ("CRITICAL_EXECUTE", list(range(13, 18))),
+        ("STAGE1_70PCT", list(range(8, 11))),
+        ("CRITICAL_EXECUTE", list(range(11, 17))),
     ]
 
     # 破韧（架势条消失）后手写大写 F 不触发、不耗时、不计伤害、不计合击步位
@@ -366,6 +444,39 @@ def test_skill_levels_scale_special_and_common_actions(registry):
         ]})
         low.slots[0].hero.skill_levels[skill_id] = 1
         assert run(registry, "e", high).summary.total_damage > run(registry, "e", low).summary.total_damage
+
+
+@pytest.mark.parametrize(("setup", "marks", "bonus"), [
+    ("e", {}, 4),
+    ("e", {"6": 1, "8": 1}, 4),
+    ("a6", {"8": 2}, 6),
+    ("e w(4.4)", {"6": 2}, 6),
+    ("e", {"6": 2}, 10),
+    ("r w(4.95)", {"8": 1}, 10),
+])
+def test_xiaer_z2_client_frames_and_mark_branches(registry, setup, marks, bonus):
+    reg = configure(registry, a1=action(0.5, hit(mark_add=marks)))
+    result = run(reg, f"a1 {setup} z2", crit_mode="non_crit")
+    before, throw = result.steps[-2:]
+    hits = [entry for entry in throw.step_settlement.breakdown if entry.track == "normal" and "z" in entry.tags]
+    attack = float(throw.active_hero_state.stage3_live.atk)
+    assert [float(entry.base_damage) / attack for entry in hits] == pytest.approx(
+        [0.2] * 5 + [1.4, 0.4, bonus, 0.4, 0.4, 0.4],
+    )
+    start, end = throw.time_range
+    assert end - start == pytest.approx(193 / 60)
+    assert [event.t - start for event in throw.parallel_events_settled if event.action == "z2"] == pytest.approx(
+        [frame / 60 for frame in (96, 139, 144, 149, 154, 159)],
+    )
+    assert throw.team_marks_after == before.team_marks_after
+    assert "brave" not in throw.active_hero_state.states
+
+
+def test_xiaer_a6_can_cancel_into_javelin(registry):
+    normal, throw = run(registry, "a6 z").steps
+    assert normal.time_range == (0, 0.5)
+    assert normal.active_hero_state.states["brave"] == 1
+    assert throw.action == "z2"
 
 
 def test_ice_diminishing_returns_on_real_boss(registry):
@@ -732,7 +843,7 @@ def test_xiaoyu_yuanjie_gauge_and_fan_open_special_heavy(registry):
     party = team(101010)
     res = run(registry, "z z z z a a a a w(.5)", party)
     assert [step.action for step in res.steps[:-1]] == ["z", "z", "z", "z", "a1", "a2", "a3", "z3"]
-    assert [res.steps[i].active_hero_state.states.get("yuanjie", 0) for i in range(4)] == [25, 50, 75, 0]
+    assert [res.steps[i].active_hero_state.states.get("yuanjie", 0) for i in range(4)] == [30, 60, 90, 0]
     assert [res.steps[i].team_marks_after["wind"] for i in range(4)] == [0, 0, 0, 2]
     assert res.steps[3].active_hero_state.states == {"yujun_jieyuan": 1}
     assert any(b.name == "与君结缘" for b in res.steps[4].active_hero_state.carried_buffs)

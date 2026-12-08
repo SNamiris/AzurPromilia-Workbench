@@ -121,7 +121,7 @@ actions:
         poise_mult: 0.0541
         buff_ops:
           - at: hit_last
-            buff:
+            buff: &pengpeng-chain-punch
               id: pengpeng-chain-punch
               name: 连珠拳！
               source: 连珠拳！
@@ -133,6 +133,9 @@ actions:
               duration_sec: 24
               max_stacks: 3
               stack_rule: stack
+          - at: hit_last
+            condition: {hero_grade_min: 1}
+            buff: *pengpeng-chain-punch
       - t: 0.166666667
         element: fire
         skill_ref:
@@ -502,6 +505,7 @@ actions:
           level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
             10: 0.09076433121019108, 12: 0.09077809798270893}
         poise_mult: 0.1888
+        grade_multipliers: {1: 1.08}
       - t: 0.65
         detached: true
         element: fire
@@ -512,6 +516,7 @@ actions:
           level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
             10: 0.09076433121019108, 12: 0.09077809798270893}
         poise_mult: 0.1888
+        grade_multipliers: {1: 1.08}
       - t: 0.85
         detached: true
         element: fire
@@ -522,6 +527,7 @@ actions:
           level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
             10: 0.09076433121019108, 12: 0.09077809798270893}
         poise_mult: 0.1888
+        grade_multipliers: {1: 1.08}
       - t: 1.05
         detached: true
         element: fire
@@ -532,6 +538,7 @@ actions:
           level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
             10: 0.09076433121019108, 12: 0.09077809798270893}
         poise_mult: 0.1888
+        grade_multipliers: {1: 1.08}
       - t: 1.216666667
         detached: true
         element: fire
@@ -542,6 +549,7 @@ actions:
           level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
             10: 0.09076433121019108, 12: 0.09077809798270893}
         poise_mult: 0.1888
+        grade_multipliers: {1: 1.08}
       - t: 1.416666667
         detached: true
         element: fire
@@ -552,6 +560,7 @@ actions:
           level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
             10: 0.09076433121019108, 12: 0.09077809798270893}
         poise_mult: 0.1888
+        grade_multipliers: {1: 1.08}
       - t: 1.616666667
         detached: true
         element: fire
@@ -562,6 +571,7 @@ actions:
           level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
             10: 0.09076433121019108, 12: 0.09077809798270893}
         poise_mult: 0.1888
+        grade_multipliers: {1: 1.08}
       - t: 1.733333333
         detached: true
         element: fire
@@ -572,6 +582,7 @@ actions:
           level_shares: {2: 0.1813186813186813, 4: 0.1813953488372093, 6: 0.1814516129032258, 8: 0.18149466192170818,
             10: 0.18152866242038215, 12: 0.18155619596541786}
         poise_mult: 0.1888
+        grade_multipliers: {1: 1.08}
       - t: 2.116666667
         detached: true
         element: fire
@@ -582,6 +593,7 @@ actions:
           level_shares: {2: 0.1813186813186813, 4: 0.1813953488372093, 6: 0.1814516129032258, 8: 0.18149466192170818,
             10: 0.18152866242038215, 12: 0.18155619596541786}
         poise_mult: 0.1888
+        grade_multipliers: {1: 1.08}
   # 10100713 p[0], 60 fps, max_frames=450, timestop_frames=155
   r:
     skill_id: 10100713
@@ -626,6 +638,14 @@ actions:
         poise_mult: 0.2981
         mark_add: {earth: 3}
         buff_ops:
+          - at: hit_last
+            condition: {hero_grade_min: 6}
+            buff: {id: pengpeng-tiger-extra-earth, name: 亦阴宜阳, source: '芃芃:r', stat_channel: mark_add,
+              stage: special, value: 1, tags: [earth]}
+          - at: hit_last
+            condition: {hero_grade_min: 6}
+            buff: {id: pengpeng-tiger-atk, name: 亦阴宜阳, source: '芃芃:r', stat_channel: atk, stage: stage3_pct,
+              value: 0.15, duration_sec: 24}
           - at: hit_last
             buff: {id: pengpeng-tiger-fire, name: 猛虎扑食, source: '芃芃:r', target_scope: team, stat_channel: 'elem_dmg_up:1',
               stage: stage3_flat, value: 0.2, duration_sec: 24}
@@ -704,6 +724,7 @@ state_actions:
             level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
               10: 0.09076433121019108, 12: 0.09077809798270893}
           poise_mult: 0.1888
+          grade_multipliers: {1: 1.08}
         - t: 0.166666667
           detached: true
           element: fire
@@ -714,6 +735,7 @@ state_actions:
             level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
               10: 0.09076433121019108, 12: 0.09077809798270893}
           poise_mult: 0.1888
+          grade_multipliers: {1: 1.08}
         - t: 0.233333333
           detached: true
           element: fire
@@ -724,6 +746,7 @@ state_actions:
             level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
               10: 0.09076433121019108, 12: 0.09077809798270893}
           poise_mult: 0.1888
+          grade_multipliers: {1: 1.08}
         - t: 0.3
           detached: true
           element: fire
@@ -734,6 +757,7 @@ state_actions:
             level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
               10: 0.09076433121019108, 12: 0.09077809798270893}
           poise_mult: 0.1888
+          grade_multipliers: {1: 1.08}
         - t: 0.366666667
           detached: true
           element: fire
@@ -744,6 +768,7 @@ state_actions:
             level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
               10: 0.09076433121019108, 12: 0.09077809798270893}
           poise_mult: 0.1888
+          grade_multipliers: {1: 1.08}
         - t: 0.45
           detached: true
           element: fire
@@ -754,6 +779,7 @@ state_actions:
             level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
               10: 0.09076433121019108, 12: 0.09077809798270893}
           poise_mult: 0.1888
+          grade_multipliers: {1: 1.08}
         - t: 0.516666667
           detached: true
           element: fire
@@ -764,6 +790,7 @@ state_actions:
             level_shares: {2: 0.09065934065934066, 4: 0.09069767441860466, 6: 0.0907258064516129, 8: 0.09074733096085409,
               10: 0.09076433121019108, 12: 0.09077809798270893}
           poise_mult: 0.1888
+          grade_multipliers: {1: 1.08}
         - t: 0.633333333
           detached: true
           element: fire
@@ -774,6 +801,7 @@ state_actions:
             level_shares: {2: 0.1813186813186813, 4: 0.1813953488372093, 6: 0.1814516129032258, 8: 0.18149466192170818,
               10: 0.18152866242038215, 12: 0.18155619596541786}
           poise_mult: 0.1888
+          grade_multipliers: {1: 1.08}
         - t: 0.966666667
           detached: true
           element: fire
@@ -784,3 +812,4 @@ state_actions:
             level_shares: {2: 0.1813186813186813, 4: 0.1813953488372093, 6: 0.1814516129032258, 8: 0.18149466192170818,
               10: 0.18152866242038215, 12: 0.18155619596541786}
           poise_mult: 0.1888
+          grade_multipliers: {1: 1.08}
