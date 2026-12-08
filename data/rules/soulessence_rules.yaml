@@ -64,10 +64,10 @@
   triggers:
     - event: on_consume_mark
       condition: {element: fire}
-      effects: [{channel: cri, tags: [a], value: {element_id: 19002402}, duration: 20}]
+      effects: [{channel: cri, tags: [a], value: {element_id: 19002406}, duration: 20}]
     - event: on_cast
       condition: {action: a}
-      effects: [{channel: cri_dmg, tags: [a], value: {element_id: 19002406}, duration: 5, stacks: 5}]
+      effects: [{channel: cri_dmg, tags: [a], value: {element_id: 19002402}, duration: 5, stacks: 5}]
 10196: # 热火朝天
   triggers:
     - event: always_in_combat

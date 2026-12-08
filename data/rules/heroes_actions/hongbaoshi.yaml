@@ -40,29 +40,28 @@ actions:
         element: fire
         skill_ref: {skill_id: 10300201, display_index: 0, share: 0.26666666666666666}
         poise_mult: 0.1583
-  # 10300201 p[1], 60 fps, max_frames=210, timestop_frames=0
+  # 10300201 p[1] (强化普攻第 1 枪), 60 fps, max_frames=210, cont_atk=24f, post-fire interrupt=19f
   a*:
-    full_duration: 0.316666667
-    repeat_unit_duration: 0.316666667
-    cancel_to: {f: 0.016666667, r: 0.016666667, e: 0.016666667, z: 0.016666667}
+    full_duration: 0.433333333
+    cancel_to: {a: 0.4, 'a*': 0.4, f: 0.316666667, r: 0.316666667, e: 0.316666667, z: 0.316666667}
     hits:
       - t: 0.283333333
         element: fire
-        skill_ref: {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
+        skill_ref: &ruby-quick-shot {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
         poise_mult: 0.0648
         grade_multipliers: {6: 1.15}
       - t: 0.35
         detached: true
         launch_t: 0.183333333
         element: fire
-        skill_ref: {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
+        skill_ref: *ruby-quick-shot
         poise_mult: 0.0648
         grade_multipliers: {6: 1.15}
       - t: 0.433333333
         detached: true
         launch_t: 0.183333333
         element: fire
-        skill_ref: {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
+        skill_ref: *ruby-quick-shot
         poise_mult: 0.0648
         grade_multipliers: {6: 1.15}
     buff_ops:
@@ -92,6 +91,7 @@ actions:
           duration_sec: 22
           max_stacks: 6
           stack_rule: stack
+      - {at: cast, state_set: ruby_shot_2, duration_sec: 3.5}
   # 10300210 p[0], 60 fps, max_frames=202, timestop_frames=0
   z:
     full_duration: 0.65
@@ -104,6 +104,17 @@ actions:
         buff_ops:
           - {at: hit_last, state_set: heavy_fire_mark, value: 1, duration_sec: 10}
     buff_ops:
+      - &ruby-clear-shot-2 {at: cast, state_clear: ruby_shot_2}
+      - &ruby-clear-shot-3 {at: cast, state_clear: ruby_shot_3}
+      - &ruby-clear-shot-4 {at: cast, state_clear: ruby_shot_4}
+      - &ruby-clear-shot-5 {at: cast, state_clear: ruby_shot_5}
+      - &ruby-clear-shot-6 {at: cast, state_clear: ruby_shot_6}
+      - &ruby-clear-shot-7 {at: cast, state_clear: ruby_shot_7}
+      - &ruby-clear-shot-8 {at: cast, state_clear: ruby_shot_8}
+      - &ruby-clear-shot-9 {at: cast, state_clear: ruby_shot_9}
+      - &ruby-clear-shot-10 {at: cast, state_clear: ruby_shot_10}
+      - &ruby-clear-shot-11 {at: cast, state_clear: ruby_shot_11}
+      - &ruby-clear-shot-12 {at: cast, state_clear: ruby_shot_12}
       - {at: cast, state_add: ammo, value: 1, cap: 12}
       - {at: cast, condition: {hero_grade_max: 3}, state_add: overheat, value: 1, cap: 6, duration_sec: 22}
       - {at: cast, condition: {hero_grade_min: 4}, state_add: overheat, value: 1, cap: 9, duration_sec: 22}
@@ -210,6 +221,18 @@ actions:
             value: 12
           - &ruby-advance-combo {at: hit_last, condition: {hero_grade_min: 1, marks_consumed: 1},
               state_set: ruby_combo_seventh, duration_sec: 1}
+    buff_ops:
+      - *ruby-clear-shot-2
+      - *ruby-clear-shot-3
+      - *ruby-clear-shot-4
+      - *ruby-clear-shot-5
+      - *ruby-clear-shot-6
+      - *ruby-clear-shot-7
+      - *ruby-clear-shot-8
+      - *ruby-clear-shot-9
+      - *ruby-clear-shot-10
+      - *ruby-clear-shot-11
+      - *ruby-clear-shot-12
   # 10300213 p[0], 60 fps, max_frames=484, timestop_frames=114
   r:
     skill_id: 10300213
@@ -486,6 +509,17 @@ actions:
         poise_mult: 0.1096
     buff_ops:
       - {at: cast, state_clear: ruby_r_consumed}
+      - *ruby-clear-shot-2
+      - *ruby-clear-shot-3
+      - *ruby-clear-shot-4
+      - *ruby-clear-shot-5
+      - *ruby-clear-shot-6
+      - *ruby-clear-shot-7
+      - *ruby-clear-shot-8
+      - *ruby-clear-shot-9
+      - *ruby-clear-shot-10
+      - *ruby-clear-shot-11
+      - *ruby-clear-shot-12
       - {at: cast, condition: {hero_grade_max: 3}, state_set: overheat, value: 6, duration_sec: 22}
       - {at: cast, condition: {hero_grade_min: 4}, state_set: overheat, value: 9, duration_sec: 22}
       - &id001
@@ -568,6 +602,18 @@ actions:
             value: 12
           - *ruby-advance-combo
     cancel_to: {a: 0.466666667, f: 0.683333333, r: 0.683333333, e: 0.683333333, z: 0.683333333, swap: 0.283333333}
+    buff_ops:
+      - *ruby-clear-shot-2
+      - *ruby-clear-shot-3
+      - *ruby-clear-shot-4
+      - *ruby-clear-shot-5
+      - *ruby-clear-shot-6
+      - *ruby-clear-shot-7
+      - *ruby-clear-shot-8
+      - *ruby-clear-shot-9
+      - *ruby-clear-shot-10
+      - *ruby-clear-shot-11
+      - *ruby-clear-shot-12
   # 10300226 p[0], 60 fps, max_frames=302, timestop_frames=0
   f:
     full_duration: 0.95
@@ -587,34 +633,33 @@ transitions:
   - {prev: a*, next: a, override_action: a*, require_state: ammo}
 state_actions:
   ruby_combo_seventh:
-    # 103002279 switches the next enhanced attack to 10300203 p[1] for 1s.
+    # 103002279 switches the next enhanced attack to 10300203 p[1] (第 7 枪) for 1s.
     a*:
-      full_duration: 0.45
-      repeat_unit_duration: 0.3
-      cancel_to: {a: 0.3, 'a*': 0.3, f: 0.016666667, r: 0.016666667, e: 0.016666667, z: 0.016666667}
-      hits:
+      full_duration: 0.483333333
+      cancel_to: {a: 0.3, 'a*': 0.3, f: 0.316666667, r: 0.316666667, e: 0.316666667, z: 0.316666667}
+      hits: &ruby-hits-shot7
         - t: 0.283333333
           element: fire
-          skill_ref: &ruby-quick-shot {skill_id: 10300201, display_index: 1, share: 0.021739130434782608}
+          skill_ref: *ruby-quick-shot
           poise_mult: 0.0648
           grade_multipliers: {6: 1.15}
         - t: 0.35
           detached: true
-          launch_t: 0.283333333
+          launch_t: 0.2
           element: fire
           skill_ref: *ruby-quick-shot
           poise_mult: 0.0648
           grade_multipliers: {6: 1.15}
         - t: 0.416666667
           detached: true
-          launch_t: 0.283333333
+          launch_t: 0.2
           element: fire
           skill_ref: *ruby-quick-shot
           poise_mult: 0.0648
           grade_multipliers: {6: 1.15}
         - t: 0.483333333
           detached: true
-          launch_t: 0.283333333
+          launch_t: 0.2
           element: fire
           skill_ref: *ruby-quick-shot
           poise_mult: 0.0648
@@ -626,3 +671,324 @@ state_actions:
         - *ruby-add-heat-grade4
         - *ruby-heat-cri
         - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_8, duration_sec: 3.5}
+  ruby_shot_12:
+    # 10300204 p[2] (强化普攻第 12 枪), 4×80% (103002140), cont_atk=57f, post-fire interrupt=32f
+    a*:
+      full_duration: 0.95
+      cancel_to: {a: 0.95, 'a*': 0.95, f: 0.533333333, r: 0.533333333, e: 0.533333333, z: 0.533333333}
+      hits:
+        - t: 0.483333333
+          detached: true
+          launch_t: 0.366666667
+          element: fire
+          skill_ref: &ruby-finisher-shot {skill_id: 10300201, display_index: 1, share: 0.043478260869565216}
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.55
+          detached: true
+          launch_t: 0.366666667
+          element: fire
+          skill_ref: *ruby-finisher-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.65
+          detached: true
+          launch_t: 0.366666667
+          element: fire
+          skill_ref: *ruby-finisher-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.75
+          detached: true
+          launch_t: 0.366666667
+          element: fire
+          skill_ref: *ruby-finisher-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+      buff_ops:
+        - *ruby-clear-shot-12
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+  ruby_shot_11:
+    # 10300204 p[1] (强化普攻第 11 枪), 4×40%, cont_atk=37f, post-fire interrupt=28f
+    a*:
+      full_duration: 0.666666667
+      cancel_to: {a: 0.616666667, 'a*': 0.616666667, f: 0.466666667, r: 0.466666667, e: 0.466666667, z: 0.466666667}
+      hits:
+        - t: 0.433333333
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.516666667
+          detached: true
+          launch_t: 0.35
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.6
+          detached: true
+          launch_t: 0.35
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.666666667
+          detached: true
+          launch_t: 0.35
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+      buff_ops:
+        - *ruby-clear-shot-11
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_12, duration_sec: 3.5}
+  ruby_shot_10:
+    # 10300204 p[0] (强化普攻第 10 枪), 4×40%, cont_atk=18f, post-fire interrupt=21f
+    a*:
+      full_duration: 0.566666667
+      cancel_to: {a: 0.3, 'a*': 0.3, f: 0.35, r: 0.35, e: 0.35, z: 0.35}
+      hits: &ruby-hits-shot8
+        - t: 0.316666667
+          detached: true
+          launch_t: 0.216666667
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.4
+          detached: true
+          launch_t: 0.216666667
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.483333333
+          detached: true
+          launch_t: 0.216666667
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.566666667
+          detached: true
+          launch_t: 0.216666667
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+      buff_ops:
+        - *ruby-clear-shot-10
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_11, duration_sec: 3.5}
+  ruby_shot_9:
+    # 10300203 p[3] (强化普攻第 9 枪), 4×40%, cont_atk=28f, post-fire interrupt=28f
+    a*:
+      full_duration: 0.65
+      cancel_to: {a: 0.466666667, 'a*': 0.466666667, f: 0.466666667, r: 0.466666667, e: 0.466666667, z: 0.466666667}
+      hits:
+        - t: 0.433333333
+          detached: true
+          launch_t: 0.35
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.516666667
+          detached: true
+          launch_t: 0.35
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.583333333
+          detached: true
+          launch_t: 0.35
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.65
+          detached: true
+          launch_t: 0.35
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+      buff_ops:
+        - *ruby-clear-shot-9
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_10, duration_sec: 3.5}
+  ruby_shot_8:
+    # 10300203 p[2] (强化普攻第 8 枪), 4×40%, cont_atk=18f, post-fire interrupt=21f
+    a*:
+      full_duration: 0.566666667
+      cancel_to: {a: 0.3, 'a*': 0.3, f: 0.35, r: 0.35, e: 0.35, z: 0.35}
+      hits: *ruby-hits-shot8
+      buff_ops:
+        - *ruby-clear-shot-8
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_9, duration_sec: 3.5}
+  ruby_shot_7:
+    # 10300203 p[1] (强化普攻第 7 枪), 4×40%, cont_atk=18f, post-fire interrupt=19f
+    a*:
+      full_duration: 0.483333333
+      cancel_to: {a: 0.3, 'a*': 0.3, f: 0.316666667, r: 0.316666667, e: 0.316666667, z: 0.316666667}
+      hits: *ruby-hits-shot7
+      buff_ops:
+        - *ruby-clear-shot-7
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_8, duration_sec: 3.5}
+  ruby_shot_6:
+    # 10300202 p[3] (强化普攻第 6 枪), 3×40%, cont_atk=32f, post-fire interrupt=28f
+    a*:
+      full_duration: 0.6
+      cancel_to: {a: 0.533333333, 'a*': 0.533333333, f: 0.466666667, r: 0.466666667, e: 0.466666667, z: 0.466666667}
+      hits: &ruby-hits-shot3
+        - t: 0.433333333
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.516666667
+          detached: true
+          launch_t: 0.416666667
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.6
+          detached: true
+          launch_t: 0.416666667
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+      buff_ops:
+        - *ruby-clear-shot-6
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_7, duration_sec: 3.5}
+  ruby_shot_5:
+    # 10300202 p[2] (强化普攻第 5 枪), 3×40%, cont_atk=24f, post-fire interrupt=21f
+    a*:
+      full_duration: 0.483333333
+      cancel_to: {a: 0.4, 'a*': 0.4, f: 0.35, r: 0.35, e: 0.35, z: 0.35}
+      hits: &ruby-hits-shot2
+        - t: 0.316666667
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.4
+          detached: true
+          launch_t: 0.3
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.483333333
+          detached: true
+          launch_t: 0.3
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+      buff_ops:
+        - *ruby-clear-shot-5
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_6, duration_sec: 3.5}
+  ruby_shot_4:
+    # 10300202 p[1] (强化普攻第 4 枪), 3×40%, cont_atk=24f, post-fire interrupt=19f
+    a*:
+      full_duration: 0.433333333
+      cancel_to: {a: 0.4, 'a*': 0.4, f: 0.316666667, r: 0.316666667, e: 0.316666667, z: 0.316666667}
+      hits:
+        - t: 0.283333333
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.35
+          detached: true
+          launch_t: 0.183333333
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+        - t: 0.433333333
+          detached: true
+          launch_t: 0.183333333
+          element: fire
+          skill_ref: *ruby-quick-shot
+          poise_mult: 0.0648
+          grade_multipliers: {6: 1.15}
+      buff_ops:
+        - *ruby-clear-shot-4
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_5, duration_sec: 3.5}
+  ruby_shot_3:
+    # 10300201 p[3] (强化普攻第 3 枪), 3×40%, cont_atk=32f, post-fire interrupt=28f
+    a*:
+      full_duration: 0.6
+      cancel_to: {a: 0.533333333, 'a*': 0.533333333, f: 0.466666667, r: 0.466666667, e: 0.466666667, z: 0.466666667}
+      hits: *ruby-hits-shot3
+      buff_ops:
+        - *ruby-clear-shot-3
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_4, duration_sec: 3.5}
+  ruby_shot_2:
+    # 10300201 p[2] (强化普攻第 2 枪), 3×40%, cont_atk=24f, post-fire interrupt=21f
+    a*:
+      full_duration: 0.483333333
+      cancel_to: {a: 0.4, 'a*': 0.4, f: 0.35, r: 0.35, e: 0.35, z: 0.35}
+      hits: *ruby-hits-shot2
+      buff_ops:
+        - *ruby-clear-shot-2
+        - *ruby-spend-ammo
+        - *ruby-add-heat
+        - *ruby-add-heat-grade4
+        - *ruby-heat-cri
+        - *ruby-heat-a
+        - {at: cast, state_set: ruby_shot_3, duration_sec: 3.5}

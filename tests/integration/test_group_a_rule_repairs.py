@@ -105,3 +105,51 @@ def test_ruby_grade_ultimate_frame_ammo_and_heat(registry):
     assert steps[-2].action == "a*"
     assert sum(len([h for h in step.step_settlement.breakdown if h.track == "normal" and "a" in h.tags])
                for step in steps[1:]) == 4
+
+
+def test_ruby_twelve_shot_enhanced_normal_chain_and_reset(registry):
+    _, steps = _simulate(registry, 103002, "r a*12", grade=0, marks={Element.FIRE: 1})
+    a_steps = [step for step in steps if step.action == "a*"]
+    assert len(a_steps) == 12
+    a_hits = [h for step in a_steps for h in step.step_settlement.breakdown if h.track == "normal" and "a" in h.tags]
+    assert len(a_hits) == 42
+    assert a_steps[-1].time_range[1] - a_steps[0].time_range[0] == pytest.approx(5.6, abs=1e-4)
+    # Shot 12 hits (80%) are 2x Shot 1..11 hits (40%) under constant buffs (within 1-pt integer rounding).
+    assert abs(a_hits[-1].damage - a_hits[0].damage * 2) <= 1
+
+    # Mid-chain E resets back to shot 1 for grade 0 and shot 12 cancels into E at 32f (0.5333s).
+    _, steps = _simulate(registry, 103002, "r a*12 e a*12", grade=0, marks={Element.FIRE: 2})
+    a_steps = [step for step in steps if step.action == "a*"]
+    assert a_steps[11].time_range[1] - a_steps[0].time_range[0] == pytest.approx(311 / 60, abs=1e-4)
+    all_a_hits = [h for step in steps for h in step.step_settlement.breakdown if h.track == "normal" and "a" in h.tags]
+    assert len(all_a_hits) == 84
+
+    # Grade 1 advances to shot 7 on mark consume and chains 7 -> 8 -> 9 -> 10 -> 11 -> 12 (24 hits).
+    _, steps = _simulate(registry, 103002, "r a*6", grade=1, marks={Element.FIRE: 1})
+    g1_hits = [h for step in steps[1:] for h in step.step_settlement.breakdown if h.track == "normal" and "a" in h.tags]
+    assert len(g1_hits) == 24
+    assert abs(g1_hits[-1].damage - g1_hits[0].damage * 2) <= 1
+
+    _, steps = _simulate(registry, 103002, "e w(.15) a*6", grade=1, marks={Element.FIRE: 1})
+    g1_e_hits = [h for step in steps[2:] for h in step.step_settlement.breakdown if h.track == "normal" and "a" in h.tags]
+    assert len(g1_e_hits) == 24
+    assert g1_e_hits[-1].base_damage == pytest.approx(g1_e_hits[0].base_damage * 2)
+
+
+def test_moonlit_ritual_soulessence_cri_and_cri_dmg_mapping(registry):
+    for grade, expected_cri, expected_cd in ((1, 0.10, 0.06), (5, 0.20, 0.12)):
+        team = TeamBuildConfig(slots=[{
+            "hero": {"hero_id": 103002, "grade": 0},
+            "soulessence": {"soulessence_id": 10154, "level": 100, "grade": grade},
+        }])
+        config = RotationConfig(script="r a*5", kibo_auto_skill_mode="OFF", crit_mode="non_crit")
+        timeline = _Timeline(team, config, registry, build_team(team, registry), damage=True)
+        timeline.marks[Element.FIRE] = 1
+        timeline.run(_commands(config, 1, None))
+        cri_buff = _active_buff(timeline, f"slot:1:hero:soulessence:10154:{grade}:1:1")
+        cd_buff = _active_buff(timeline, f"slot:1:hero:soulessence:10154:{grade}:2:1")
+        assert cri_buff.spec.stat_channel == "cri"
+        assert cri_buff.spec.value == pytest.approx(expected_cri)
+        assert cd_buff.spec.stat_channel == "cri_dmg"
+        assert cd_buff.spec.value == pytest.approx(expected_cd)
+        assert cd_buff.stacks == 5
