@@ -16,7 +16,7 @@ TokenKind = Literal["swap", "attack", "heavy", "kibo", "skill", "combo", "wait",
 ComboKind = Literal["STAGE1_70PCT", "CRITICAL_EXECUTE"]
 TimeRange = tuple[float, float]
 LEADING_TRIVIA = re.compile(r"(?:\s|#[^\n]*(?=\n|\Z))*")
-INITIAL_SLOT_PREFIX = re.compile(r"@([1-3])(?=[\s#@]|\Z)")
+INITIAL_SLOT_PREFIX = re.compile(r"@([1-3])(?=[\s#@\[\]]|\Z)")
 
 
 class RotationConfig(Model):
@@ -124,11 +124,41 @@ class ComboWindow(Model):
     insert_previews: list[ComboInsertPreview]
 
 
+class RotationLoop(Model):
+    start_step: int
+    end_step: int
+
+
+class LegalityWarning(Model):
+    code: str
+    original_step: int
+    round: int | None = None
+    action: str
+    actor: str
+    message: str
+    remaining_cd_sec: float | None = None
+    energy: float | None = None
+    energy_cost: float | None = None
+
+
+class LoopLegality(Model):
+    status: Literal["closed", "failed", "undetermined"]
+    rounds_checked: int
+    period_start_round: int | None = None
+    period_rounds: int | None = None
+
+
+class RotationLegality(Model):
+    warnings: list[LegalityWarning] = Field(default_factory=list)
+    loop: LoopLegality | None = None
+
+
 class PreprocessReport(Model):
     expanded_script: str
     annotated_steps: list[AnnotatedStep]
     combo_windows: list[ComboWindow]
     warnings: list[str]
+    legality: RotationLegality | None = None
 
 
 class HeroStepView(Model):
@@ -214,6 +244,18 @@ class UnitDamageShare(Model):
     ratio: float
 
 
+class SegmentDps(Model):
+    damage: int
+    duration_sec: float
+    dps: float | None
+
+
+class RotationSegmentDps(Model):
+    opening: SegmentDps | None = None
+    loop: SegmentDps | None = None
+    single_loop: SegmentDps | None = None
+
+
 class RotationSummary(Model):
     total_damage: int
     normal_dmg: int
@@ -225,6 +267,7 @@ class RotationSummary(Model):
     damage_shares: list[UnitDamageShare]
     break_summary: BreakSummary
     enemy_poise_profile: EnemyPoiseProfile
+    segment_dps: RotationSegmentDps | None = None
 
 
 class RotationResult(Model):
@@ -232,6 +275,7 @@ class RotationResult(Model):
     steps: list[StepSnapshot]
     summary: RotationSummary
     warnings: list[str]
+    legality: RotationLegality | None = None
 
 
 class RotationFactorComparison(Model):

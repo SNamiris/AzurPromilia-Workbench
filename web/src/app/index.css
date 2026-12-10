@@ -328,6 +328,7 @@ progress::-moz-progress-bar { background: currentColor; border-radius: 3px; }
 .parsed-token.invalid { background: #2e1a27; }
 .parsed-token.has-combo { border-color: var(--gold); }
 .parsed-token .combo-marker { color: var(--gold); }
+.parsed-loop-edge { align-self: center; padding-inline: 2px; color: var(--blue); font: 700 1rem/1 var(--mono); }
 .rot-actions, .rot-insertions li { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
 .rot-actions .button { white-space: normal; }
 .rot-insertions { margin-top: 7px; }
@@ -362,6 +363,8 @@ progress::-moz-progress-bar { background: currentColor; border-radius: 3px; }
 .rot-table .rot-detail-list { max-width: 17rem; min-width: 8rem; }
 .rot-detail-list { display: grid; gap: 4px; white-space: normal; overflow-wrap: anywhere; }
 .rot-detail-list li > small { display: block; color: var(--muted); }
+.rot-legality-warnings { color: var(--warn); }
+.rot-table .rot-legality-warnings { min-width: 10rem; }
 .rot-poise { display: grid; justify-items: start; gap: 4px; min-width: 8rem; }
 .rot-poise-values { display: flex; justify-content: space-between; width: 100%; max-width: 30rem; gap: 8px; }
 .rot-meter { width: 100%; max-width: 30rem; height: 5px; overflow: hidden; border-radius: 5px; background: var(--line); }

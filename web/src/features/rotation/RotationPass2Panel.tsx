@@ -5,6 +5,7 @@ import type {
   DamageBreakdown, KiboAutoSkillMode, RotationFactorComparison, RotationResult, RotationSummary,
   Stage3Stats, Stats, StepSnapshot, Values,
 } from '../../api/types'
+import { LegalityStatus, LegalityWarnings } from './RotationLegality'
 import { BuffList, EventList, Marks, PoiseMeter, TimeLabel } from './RotationTimeline'
 import { Badge, Button, Card, Tabs } from '../../shared/ui'
 
@@ -69,7 +70,7 @@ export function RotationDamageSummary({ summary, showTotals = true }: { summary:
   const breaks = summary.break_summary
   const metrics = [
     ['总伤害', flat(summary.total_damage)], ['轴总耗时', seconds(summary.duration_sec)],
-    ['整轴 DPS', dps(summary.dps)], ['首次破韧', seconds(breaks.first_break_sec)],
+    ...(summary.segment_dps ? [] : [['整轴 DPS', dps(summary.dps)]]), ['首次破韧', seconds(breaks.first_break_sec)],
     ['破韧次数', flat(breaks.break_count)],
     ['破韧窗内伤害', `${flat(breaks.break_damage)} (${PERCENT.format(breaks.break_damage_ratio)})`],
   ]
@@ -127,6 +128,34 @@ export function RotationDamageSummary({ summary, showTotals = true }: { summary:
       </table></div>
     </section>
   </>
+}
+
+function SegmentDpsTable({ segments, loop }: {
+  segments: NonNullable<RotationSummary['segment_dps']>;
+  loop?: NonNullable<RotationResult['legality']>['loop'];
+}) {
+  const rows = [
+    { label: '一次性段', values: segments.opening },
+    {
+      label: '循环段', values: segments.loop,
+      note: loop?.status === 'failed' ? '循环不可行' :
+        loop?.status === 'undetermined' && segments.loop ? '第 2–5 轮观察值' : undefined,
+    },
+    { label: '一次性段 + 一次循环段', values: segments.single_loop },
+  ]
+  return <section>
+    <h3 className="section-label !mt-0">分段 DPS</h3>
+    <div className="rot-table-scroll"><table className="rot-table">
+      <thead><tr><th scope="col">区间</th><th scope="col" className="rot-number">伤害</th>
+        <th scope="col" className="rot-number">耗时</th><th scope="col" className="rot-number">DPS</th></tr></thead>
+      <tbody>{rows.map(({ label, values, note }) => <tr key={label}>
+        <th scope="row">{label}{note && <small className="rot-cell-meta">{note}</small>}</th>
+        <td className="rot-number">{values ? flat(values.damage) : '—'}</td>
+        <td className="rot-number">{seconds(values?.duration_sec ?? null)}</td>
+        <td className="rot-number"><strong>{dps(values?.dps ?? null)}</strong></td>
+      </tr>)}</tbody>
+    </table></div>
+  </section>
 }
 
 const CORE_STATS = [
@@ -328,6 +357,14 @@ export function RotationPass2Panel({ result, stale }: { result: RotationResult |
       {current.warnings.length > 0 && <div className="notice warning" role="status">
         <ul className="list-disc pl-4">{current.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul>
       </div>}
+      {current.legality && <>
+        <LegalityStatus legality={current.legality}/>
+        {current.legality.warnings.length > 0 && <details className="fold">
+          <summary>施放告警（{current.legality.warnings.length} 条）</summary>
+          <LegalityWarnings warnings={current.legality.warnings} showStep/>
+        </details>}
+      </>}
+      {current.summary.segment_dps && <SegmentDpsTable segments={current.summary.segment_dps} loop={current.legality?.loop}/>}
       <RotationDamageSummary summary={current.summary}/>
       <StepTable key={compare ? variant : 'single'} steps={current.steps}/>
     </div>

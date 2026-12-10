@@ -7,7 +7,7 @@ from math import isfinite
 from ...domain.rotation import INITIAL_SLOT_PREFIX, LEADING_TRIVIA, RotationToken
 
 LEXEME = re.compile(
-    r"(?P<space>\s+)|(?P<comment>#[^\n]*)|(?P<prefix>@[^\s#@]*)|(?P<swap>[0-9]!?)|"
+    r"(?P<space>\s+)|(?P<comment>#[^\n]*)|(?P<prefix>@[^\s#@\[\]]*)|(?P<loop>\[|\])|(?P<swap>[0-9]!?)|"
     r"(?P<attack>a(?:\*[0-9]*|[0-9]+(?:-[0-9]+)?)?)|"
     r"(?P<heavy>z(?:\*[0-9]*|[0-9]+)?)|(?P<kibo>q[0-9]*)|"
     r"(?P<skill>[er])|(?P<combo>[fF])|(?P<wait>w\([^\n)]*\)|w)|(?P<unknown>[^\s#])"
@@ -30,6 +30,9 @@ def validate_rotation(script: str, initial_slot: int = 1, slot_count: int = 3) -
     summary = dict(step_count=0, q_count=0, combo_count=0, swap_count=0)
     newlines = [-1, *(m.start() for m in re.finditer("\n", script))]
     seen_prefix = False
+    seen_loop = False
+    loop_openings = []
+    loop = None
 
     def issue(step, start, end, message):
         line = bisect_right(newlines, start - 1)
@@ -49,9 +52,27 @@ def validate_rotation(script: str, initial_slot: int = 1, slot_count: int = 3) -
                 issue(0, start, end, "初始站场前缀须为 @1～@3")
             elif seen_prefix:
                 issue(0, start, end, "只能指定一个初始站场前缀")
-            elif tokens:
+            elif tokens or seen_loop:
                 issue(0, start, end, "@N 仅可写在脚本开头")
             seen_prefix = True
+            continue
+        if kind == "loop":
+            step = len(tokens) + 1
+            if raw == "[":
+                if loop_openings:
+                    issue(step, start, end, "循环段不能嵌套")
+                elif seen_loop:
+                    issue(step, start, end, "只能指定一个循环段")
+                loop_openings.append((step, start))
+                seen_loop = True
+            elif not loop_openings:
+                issue(step, start, end, "循环段缺少左方括号 [")
+            else:
+                start_step, _ = loop_openings.pop()
+                if start_step == step:
+                    issue(step, start, end, "循环段至少包含一个动作")
+                elif not loop_openings:
+                    loop = {"start_step": start_step, "end_step": step - 1}
             continue
         line = bisect_right(newlines, start - 1)
         token = RotationToken(step=len(tokens) + 1, line=line, column=start - newlines[line - 1],
@@ -103,6 +124,9 @@ def validate_rotation(script: str, initial_slot: int = 1, slot_count: int = 3) -
         if error:
             issue(token.step, start, end, error)
 
+    for step, start in loop_openings:
+        issue(step, start, start + 1, "循环段缺少右方括号 ]")
+
     following = None
     for token in reversed(tokens):
         if token.kind == "swap" and token.valid:
@@ -111,7 +135,7 @@ def validate_rotation(script: str, initial_slot: int = 1, slot_count: int = 3) -
             following = token
     summary["step_count"] = len(tokens)
     return {"valid": not errors, "initial_slot": initial_slot, "tokens": [t.model_dump() for t in tokens], "errors": errors,
-            "summary": summary, "engine_ready": True}
+            "summary": summary, "engine_ready": True, "loop": loop if not errors else None}
 
 
 def validate_rotation_config(config, slot_count):

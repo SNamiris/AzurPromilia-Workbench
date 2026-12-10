@@ -1999,6 +1999,41 @@ export interface components {
             pending_parallel_hits: number;
             stage3_live: components["schemas"]["Stage3Stats"];
         };
+        /** LegalityWarning */
+        LegalityWarning: {
+            /** Action */
+            action: string;
+            /** Actor */
+            actor: string;
+            /** Code */
+            code: string;
+            /** Energy */
+            energy: number | null;
+            /** Energy Cost */
+            energy_cost: number | null;
+            /** Message */
+            message: string;
+            /** Original Step */
+            original_step: number;
+            /** Remaining Cd Sec */
+            remaining_cd_sec: number | null;
+            /** Round */
+            round: number | null;
+        };
+        /** LoopLegality */
+        LoopLegality: {
+            /** Period Rounds */
+            period_rounds: number | null;
+            /** Period Start Round */
+            period_start_round: number | null;
+            /** Rounds Checked */
+            rounds_checked: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "closed" | "failed" | "undetermined";
+        };
         /** OutFlat */
         OutFlat: {
             /**
@@ -2395,6 +2430,7 @@ export interface components {
             combo_windows: components["schemas"]["ComboWindow"][];
             /** Expanded Script */
             expanded_script: string;
+            legality: components["schemas"]["RotationLegality"] | null;
             /** Warnings */
             warnings: string[];
         };
@@ -2582,6 +2618,19 @@ export interface components {
             /** Text */
             text: string;
         };
+        /** RotationLegality */
+        RotationLegality: {
+            loop: components["schemas"]["LoopLegality"] | null;
+            /** Warnings */
+            warnings: components["schemas"]["LegalityWarning"][];
+        };
+        /** RotationLoop */
+        RotationLoop: {
+            /** End Step */
+            end_step: number;
+            /** Start Step */
+            start_step: number;
+        };
         /** RotationPresetDocument */
         RotationPresetDocument: {
             config: components["schemas"]["RotationConfig-Output"];
@@ -2663,11 +2712,18 @@ export interface components {
         RotationResult: {
             /** Expanded Script */
             expanded_script: string;
+            legality: components["schemas"]["RotationLegality"] | null;
             /** Steps */
             steps: components["schemas"]["StepSnapshot"][];
             summary: components["schemas"]["RotationSummary"];
             /** Warnings */
             warnings: string[];
+        };
+        /** RotationSegmentDps */
+        RotationSegmentDps: {
+            loop: components["schemas"]["SegmentDps"] | null;
+            opening: components["schemas"]["SegmentDps"] | null;
+            single_loop: components["schemas"]["SegmentDps"] | null;
         };
         /** RotationSummary */
         RotationSummary: {
@@ -2685,6 +2741,7 @@ export interface components {
             normal_dmg: number;
             /** Overlimit Dmg */
             overlimit_dmg: number;
+            segment_dps: components["schemas"]["RotationSegmentDps"] | null;
             /** Total Damage */
             total_damage: number;
             /** True Dmg */
@@ -2734,6 +2791,7 @@ export interface components {
             errors: components["schemas"]["RotationIssue"][];
             /** Initial Slot */
             initial_slot: number;
+            loop: components["schemas"]["RotationLoop"] | null;
             summary: components["schemas"]["RotationValidationSummary"];
             /** Tokens */
             tokens: components["schemas"]["RotationToken"][];
@@ -2750,6 +2808,15 @@ export interface components {
             step_count: number;
             /** Swap Count */
             swap_count: number;
+        };
+        /** SegmentDps */
+        SegmentDps: {
+            /** Damage */
+            damage: number;
+            /** Dps */
+            dps: number | null;
+            /** Duration Sec */
+            duration_sec: number;
         };
         /** SetRecord */
         SetRecord: {

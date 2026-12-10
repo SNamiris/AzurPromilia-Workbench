@@ -58,6 +58,10 @@ def skill_logic(context, skills, *, kibo=False):
         skills[key].update(
             cool_down_ms=cooldown, cool_down_sec=float(f32_div(cooldown, 1000)),
             cool_down_default_ms=int(row["coolDownDefault"]), sp_cost=int(row["spCost"]),
+            cooldown_charges=max(1, int(row.get("coolDownCount") or 0)),
+            self_cd_group=int(row.get("selfCDGroup") or 0), self_cd_ms=int(row.get("selfCD") or 0),
+            public_cd_group=int(row.get("publicCDGroup") or 0), public_cd_ms=int(row.get("publicCD") or 0),
+            gcd_ms=int(row.get("GCD") or 0),
         )
         if kibo:
             skills[key].update(skill_tag=int(row["skillTag"]), pet_skill_logic_tag=vector(row["petSkillLogicTag"]))

@@ -3,7 +3,7 @@
 import re
 
 from ...domain.stats import ELEM_CHANNELS, STAGE3_ATTRS, PanelStats
-from ..action_schema import ELEMENT_NAMES, CommonActions
+from ..action_schema import ELEMENT_NAMES, ActionEnergyEvent, CommonActions, HitEnergy
 from .inputs import require
 from .source_models import HeroActionSource, KiboActionSource, KiboBranchSource
 
@@ -162,7 +162,54 @@ def compile_kibo_branches(context, by_kibo, skills):
             unit.setdefault("branches", {})[str(skill_id)] = branches
 
 
-def actions(context, heroes, kibos):
+def energy_action_entries(heroes, kibos, fallbacks):
+    for unit_id, unit in heroes.items():
+        for action, blueprint in unit["actions"].items():
+            yield f"hero/{unit_id}/{action}", blueprint
+        for state, actions in unit["state_actions"].items():
+            for action, blueprint in actions.items():
+                yield f"hero/{unit_id}/{state}/{action}", blueprint
+    for kind, units in (("kibo", kibos), ("fallback", fallbacks)):
+        for unit_id, unit in units.items():
+            if unit["q"] is not None:
+                yield f"{kind}/{unit_id}/q", unit["q"]
+            if unit["break_skill"] is not None:
+                yield f"{kind}/{unit_id}/f", unit["break_skill"]
+            for index, blueprint in enumerate(unit["small_skills"], start=1):
+                yield f"{kind}/{unit_id}/qs{index}", blueprint
+            for skill_id, branches in unit.get("branches", {}).items():
+                for index, variant in enumerate(branches.get("variants", ())):
+                    yield f"{kind}/{unit_id}/{skill_id}/variant/{index}", variant["action"]
+                if followup := branches.get("on_hit"):
+                    yield f"{kind}/{unit_id}/{skill_id}/on_hit", followup["action"]
+
+
+def apply_action_energy(context, heroes, kibos, fallbacks):
+    io = context.inputs
+    if not (io.dirs["yaml"] / "action_energy.yaml").is_file():
+        return
+    sources = io.rules("action_energy")
+    actions = dict(energy_action_entries(heroes, kibos, fallbacks))
+    for label, source in sources.items():
+        require(label in actions, f"{label}: 回能记录找不到动作")
+        action = actions[label]
+        for index, time, hero_bp, kibo_bp, interval_ms, origin, projectile in source.get("hits", ()):
+            require(0 <= index < len(action["hits"]), f"{label}: 回能记录命中索引超界")
+            hit = action["hits"][index]
+            require(abs(hit["t"] - time) <= 1e-6, f"{label}: 回能记录与命中时点不一致")
+            require("energy" not in hit, f"{label}: 回能重复定义")
+            hit["energy"] = HitEnergy(hero_bp=hero_bp, kibo_bp=kibo_bp, interval_ms=interval_ms,
+                                      source=origin, projectile=projectile).model_dump(mode="json")
+        if events := source.get("events"):
+            require(not action.get("energy_events"), f"{label}: 固定回能重复定义")
+            action["energy_events"] = [ActionEnergyEvent.model_validate(event).model_dump(mode="json")
+                                       for event in events]
+        if "energy_incomplete" in source:
+            require(source["energy_incomplete"] is True, f"{label}: 回能缺项标记必须为 true")
+            action["energy_incomplete"] = True
+
+
+def actions(context, heroes, kibos, *, include_energy=True):
     io = context.inputs
     common = CommonActions.model_validate(io.rules("common_actions"))
     require(set(common.actions) == {
@@ -235,5 +282,7 @@ def actions(context, heroes, kibos):
             action_blueprint(context, action, f"{key}/{action.skill_id}", (action.skill_id,), kibo_skills)
         by_kibo[key] = source.model_dump(mode="json", exclude={"pet_id"})
     compile_kibo_branches(context, by_kibo, kibo_skills)
-    return {"common": common, "heroes": by_hero, "kibos": by_kibo,
-            "kibo_fallbacks": kibo_fallbacks(context, kibo_rows, kibo_skills, by_kibo)}
+    fallbacks = kibo_fallbacks(context, kibo_rows, kibo_skills, by_kibo)
+    if include_energy:
+        apply_action_energy(context, by_hero, by_kibo, fallbacks)
+    return {"common": common, "heroes": by_hero, "kibos": by_kibo, "kibo_fallbacks": fallbacks}

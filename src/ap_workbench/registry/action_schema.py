@@ -103,6 +103,31 @@ class ActionBuffOp(Model):
         return self
 
 
+class HitEnergy(Model):
+    hero_bp: int = Field(ge=0)
+    kibo_bp: int = Field(ge=0)
+    interval_ms: int = Field(ge=0)
+    source: str = Field(min_length=1)
+    projectile: bool = False
+
+
+class ActionEnergyEvent(Model):
+    t: Nonnegative
+    amount: Positive
+    recipient: Literal["self", "owner", "team"] = "self"
+    share: Literal["none", "half", "all"] = "none"
+    on_hit: bool = False
+    detached: bool = False
+    launch_t: Nonnegative | None = Field(default=None, exclude_if=lambda value: value is None)
+    condition: Condition = Field(default=None, exclude_if=lambda value: value is None)
+
+    @model_validator(mode="after")
+    def validate_launch(self):
+        if self.launch_t is not None and (not self.detached or self.launch_t > self.t):
+            raise ValueError("脱手回能的启动时点须早于或等于结算时点")
+        return self
+
+
 class HitBlueprint(Model):
     t: Nonnegative
     detached: bool = False
@@ -124,6 +149,7 @@ class HitBlueprint(Model):
     mark_consume: list[MarkConsumeOp] = Field(default_factory=list)
     heal: bool = False
     buff_ops: list[ActionBuffOp] = Field(default_factory=list)
+    energy: HitEnergy | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def validate_multiplier(self):
@@ -158,6 +184,8 @@ class ActionBlueprint(Model):
     hits: list[HitBlueprint] = Field(default_factory=list)
     buff_ops: list[ActionBuffOp] = Field(default_factory=list)
     grade_variants: dict[HeroGrade, ActionGradeVariant] = Field(default_factory=dict, exclude_if=lambda value: not value)
+    energy_events: list[ActionEnergyEvent] = Field(default_factory=list, exclude_if=lambda value: not value)
+    energy_incomplete: bool = Field(default=False, exclude_if=lambda value: not value)
 
 
 class TransitionOverride(Model):

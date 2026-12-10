@@ -269,6 +269,10 @@ actions:
             condition: {marks_consumed: 1}
             state_add: telala_energy_restore
             value: 3
+          - at: hit_last
+            condition: {marks_consumed: 1}
+            buff: &telala-blaze-energy {id: telala-blaze-energy, name: 最强猎人, source: '忒拉拉:固有被动', target_scope: self,
+              stat_channel: energy_restore, stage: special, value: 3}
   # 10800110 p[0], 60 fps, max_frames=190, timestop_frames=0
   z:
     full_duration: 1.083333333
@@ -311,30 +315,33 @@ actions:
         element: fire
         skill_ref: &telala-spin-hit {skill_id: 10800101, display_index: 2, share: 0.05555555555555555}
         poise_mult: 0.0833
+        energy: &telala-spin-jab-energy {hero_bp: 3300, kibo_bp: 12999, interval_ms: 9999, source: 'behavior:-503700863'}
         buff_ops:
           - {at: hit_last, condition: {hero_grade_min: 4}, state_add: telala_energy_restore}
+          - {at: hit_last, condition: {hero_grade_min: 4}, buff: {id: telala-spin-jab-energy, name: 山地之势,
+              source: '忒拉拉:定弦4', target_scope: self, stat_channel: energy_restore, stage: special, value: 1}}
       - &telala-spin-heal {t: 0.316666667, condition: {has_state: telala_spinning}, mult: 0, heal: true}
-      - {<<: *telala-spin-jab, t: 0.466666667}
+      - {<<: *telala-spin-jab, t: 0.466666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:309762471'}}
       - {<<: *telala-spin-heal, t: 0.466666667}
-      - {<<: *telala-spin-jab, t: 0.616666667}
+      - {<<: *telala-spin-jab, t: 0.616666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:-905699716'}}
       - {<<: *telala-spin-heal, t: 0.616666667}
-      - {<<: *telala-spin-jab, t: 0.766666667}
+      - {<<: *telala-spin-jab, t: 0.766666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:-1082840345'}}
       - {<<: *telala-spin-heal, t: 0.766666667}
-      - {<<: *telala-spin-jab, t: 0.916666667}
+      - {<<: *telala-spin-jab, t: 0.916666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:2145052878'}}
       - {<<: *telala-spin-heal, t: 0.916666667}
-      - {<<: *telala-spin-jab, t: 1.066666667}
+      - {<<: *telala-spin-jab, t: 1.066666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:1329442747'}}
       - {<<: *telala-spin-heal, t: 1.066666667}
-      - {<<: *telala-spin-jab, t: 1.216666667}
+      - {<<: *telala-spin-jab, t: 1.216666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:-1636272059'}}
       - {<<: *telala-spin-heal, t: 1.216666667}
-      - {<<: *telala-spin-jab, t: 1.366666667}
+      - {<<: *telala-spin-jab, t: 1.366666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:123449371'}}
       - {<<: *telala-spin-heal, t: 1.366666667}
-      - {<<: *telala-spin-jab, t: 1.516666667}
+      - {<<: *telala-spin-jab, t: 1.516666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:-135828180'}}
       - {<<: *telala-spin-heal, t: 1.516666667}
-      - {<<: *telala-spin-jab, t: 1.666666667}
+      - {<<: *telala-spin-jab, t: 1.666666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:1053986755'}}
       - {<<: *telala-spin-heal, t: 1.666666667}
-      - {<<: *telala-spin-jab, t: 1.816666667}
+      - {<<: *telala-spin-jab, t: 1.816666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:1486613830'}}
       - {<<: *telala-spin-heal, t: 1.816666667}
-      - {<<: *telala-spin-jab, t: 1.966666667}
+      - {<<: *telala-spin-jab, t: 1.966666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:-731005852'}}
       - {<<: *telala-spin-heal, t: 1.966666667}
       # 108001268: one fire consume and one 120% finisher, even without a fire mark.
       - t: 2.55
@@ -351,15 +358,16 @@ actions:
         element: fire
         skill_ref: *telala-spin-hit
         poise_mult: 0.1395
+        energy: &telala-spin-finish-energy {hero_bp: 5600, kibo_bp: 21800, interval_ms: 9999, source: 'behavior:1106048383'}
         buff_ops:
           - at: hit_last
             condition: {hero_grade_min: 4}
             buff: {id: telala-spin-finisher-penetration, name: 山地之势, source: '忒拉拉:定弦4', stat_channel: def_pen_pct,
               stage: stage3_flat, value: 0.2, duration_sec: 24}
       - {<<: *telala-spin-heal, t: 2.65}
-      - {<<: *telala-spin-finish, t: 2.716666667}
+      - {<<: *telala-spin-finish, t: 2.716666667, energy: {<<: *telala-spin-finish-energy, source: 'behavior:-1675645237'}}
       - {<<: *telala-spin-heal, t: 2.716666667}
-      - {<<: *telala-spin-finish, t: 2.783333333}
+      - {<<: *telala-spin-finish, t: 2.783333333, energy: {<<: *telala-spin-finish-energy, source: 'behavior:187196984'}}
       - {<<: *telala-spin-heal, t: 2.783333333}
     cancel_to: {f: 1.983333333, r: 1.983333333, e: 1.983333333, a: 3.116666667, z: 3.116666667}
   z*: *telala-spinning-heavy
@@ -433,6 +441,7 @@ actions:
             buff: {id: telala-hunter, name: 最强猎人, source: '忒拉拉:固有被动', stat_channel: def_, stage: stage3_pct, value: 0.3,
               duration_sec: 15}
           - {at: hit_last, state_add: telala_energy_restore, value: 3}
+          - {at: hit_last, buff: *telala-blaze-energy}
           - at: hit_last
             condition: {hero_grade_min: 2}
             buff: &telala-blaze-atk {id: telala-scorch-atk, name: 林地之息, source: '忒拉拉:定弦2', stat_channel: atk,
@@ -496,6 +505,7 @@ actions:
             buff: {id: telala-hunter, name: 最强猎人, source: '忒拉拉:固有被动', stat_channel: def_, stage: stage3_pct, value: 0.3,
               duration_sec: 15}
           - {at: hit_last, state_add: telala_energy_restore, value: 3}
+          - {at: hit_last, buff: *telala-blaze-energy}
           - {at: hit_last, condition: {hero_grade_min: 2}, buff: *telala-blaze-atk}
           - {at: hit_last, condition: {hero_grade_min: 6}, buff: *telala-blaze-mastery}
           - at: hit_last

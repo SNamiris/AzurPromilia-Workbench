@@ -460,6 +460,10 @@ actions:
             condition: {has_mark: thunder}
             state_add: moyin_energy_restore
             value: 1
+          - at: hit_last
+            condition: {has_mark: thunder}
+            buff: &moyin-heavy-mark-energy {id: moyin-heavy-mark-energy, name: 雷印记重击回能, source: '末音:重击',
+              target_scope: self, stat_channel: energy_restore, stage: special, value: 1}
       - t: 0.333333333
         element: thunder
         skill_ref:
@@ -475,6 +479,7 @@ actions:
             condition: {has_mark: thunder}
             state_add: moyin_energy_restore
             value: 1
+          - {at: hit_last, condition: {has_mark: thunder}, buff: *moyin-heavy-mark-energy}
       - t: 1.0
         element: thunder
         skill_ref:
@@ -490,6 +495,7 @@ actions:
             condition: {has_mark: thunder}
             state_add: moyin_energy_restore
             value: 1
+          - {at: hit_last, condition: {has_mark: thunder}, buff: *moyin-heavy-mark-energy}
   # 10900112 p[0], 60 fps, max_frames=249, timestop_frames=0
   e:
     skill_id: 10900112
@@ -672,6 +678,9 @@ actions:
         buff_ops:
           - {at: hit_last, condition: {hero_grade_min: 6}, buff_clear: moyin-radiance-mastery}
     buff_ops:
+      - at: cast
+        buff: {id: moyin_r_reset_e, name: 星鸣技冷却刷新, source: '末音:星决技', stage: special, stat_channel: skill_cd_reset,
+               tags: [e], value: 0}
       - at: cast
         buff:
           id: moyin-hakuyin

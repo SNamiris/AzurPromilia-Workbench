@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from itertools import groupby
 
 from ...domain.rotation import RotationToken
 from .dsl import ACTION_RANGE, validate_rotation_config
@@ -77,14 +78,20 @@ def action_duration(bp, name, following, transition, repeated, override=None, *,
                 return windows[target], f"{name}.cancel_to.{target}"
     return full, f"{name}.full"
 
-def _expanded(commands, initial_slot):
+def _expanded(commands, initial_slot, *, loop=None):
     # Preserve the input actions so transitions are replayed from valid DSL tokens.
     parts = []
-    for command in commands:
-        name = command.name
-        if command.repeated:
-            name += "1"
-        elif command.token.kind == "swap" and command.token.cancel_intro:
-            name = f"{command.token.target_slot}!"
-        parts.append(name)
+    for step, step_commands in groupby(commands, key=lambda command: command.token.step):
+        if loop and step == loop["start_step"]:
+            parts.append("[")
+        for command in step_commands:
+            name = command.name
+            if command.repeated:
+                name += "1"
+            elif command.token.kind == "swap" and (
+                    command.token.text.endswith("!") or not loop and command.token.cancel_intro):
+                name = f"{command.token.target_slot}!"
+            parts.append(name)
+        if loop and step == loop["end_step"]:
+            parts.append("]")
     return f"@{initial_slot} " + " ".join(parts)

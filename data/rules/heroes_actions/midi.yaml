@@ -140,6 +140,8 @@ actions:
         element: thunder
         skill_ref: {skill_id: 10800301, display_index: 4}
         poise_mult: 0.6416
+        energy: &midi-arrow-energy {hero_bp: 25699, kibo_bp: 100100, interval_ms: 9999,
+          source: 'projectile:midi-full-base', projectile: true}
         buff_ops:
           - &midi-hunt
             at: hit_last
@@ -681,8 +683,10 @@ state_actions:
           buff_ops:
             - *midi-hunt
             - {at: hit_last, condition: {hero_grade_min: 1}, state_add: midi_energy_restore, value: 2}
-        - *midi-charged-arrow
-        - *midi-charged-arrow
+            - {at: hit_last, condition: {hero_grade_min: 1}, buff: {id: midi-charged-arrow-energy, name: 翅膀感受微风,
+                source: '米蒂:定弦1', target_scope: self, stat_channel: energy_restore, stage: special, value: 2}}
+        - {<<: *midi-charged-arrow, energy: {<<: *midi-arrow-energy, source: 'projectile:midi-full-extra-1'}}
+        - {<<: *midi-charged-arrow, energy: {<<: *midi-arrow-energy, source: 'projectile:midi-full-extra-2'}}
         - *midi-full-orb
         - *midi-full-orb
         - *midi-full-orb

@@ -21,7 +21,7 @@ export const DEFAULT_ROTATION: RotationConfig = {
 }
 
 const LEADING_TRIVIA = /^(?:\s|#[^\n]*(?=\n|$))*/
-const PREFIX = /^@([^\s#@]*)/
+const PREFIX = /^@([^\s#@\[\]]*)/
 
 export function scriptInitialSlot(script: string, fallback: number) {
   const leading = LEADING_TRIVIA.exec(script)![0]

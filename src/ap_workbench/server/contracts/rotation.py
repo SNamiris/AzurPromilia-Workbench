@@ -6,7 +6,7 @@ from pydantic import Field
 
 from ap_workbench.domain.combat import EnemyPoiseProfile
 from ap_workbench.domain.common import Model
-from ap_workbench.domain.rotation import RotationConfig, RotationToken
+from ap_workbench.domain.rotation import RotationConfig, RotationLoop, RotationToken
 from ap_workbench.domain.team import TeamBuildConfig
 
 
@@ -45,6 +45,7 @@ class RotationValidationResponse(Model):
     errors: list[RotationIssue]
     summary: RotationValidationSummary
     engine_ready: bool
+    loop: RotationLoop | None = None
 
 
 class RotationEnemyResponse(Model):

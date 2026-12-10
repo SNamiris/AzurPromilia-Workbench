@@ -30,6 +30,7 @@ from ...precision import bankers_round, bp_to_f32, f32, f32_add, f32_div, f32_mu
 from ..combat import enemy, reactions, settlement
 from ..stats import stage3
 from .actions import action_category, action_duration
+from .legality import LegalityCheck
 
 ELEMENTS = tuple(element for element in Element if element != Element.NONE)
 MARK_CAP = 5
@@ -94,10 +95,11 @@ class _Impact:
     group: str | None = field(compare=False, default=None)
     cast_id: int | None = field(compare=False, default=None)
     followup: dict | None = field(compare=False, default=None)
+    energy: dict | None = field(compare=False, default=None)
 
 
 class _Timeline:
-    def __init__(self, team, config, registry, static, *, damage):
+    def __init__(self, team, config, registry, static, *, damage, check_legality=False):
         self.config, self.registry, self.static = config, registry, static
         self.damage = damage
         self.timed = config.timing_mode == "timed"
@@ -138,6 +140,7 @@ class _Timeline:
         self.mark_random = Random(0)
         self.last_cast = {}
         self.total = 0
+        self.last_damage_time = None
         self.break_damage = 0
         self.attribution = defaultdict(int)
         self.transient = []
@@ -173,6 +176,8 @@ class _Timeline:
                     kibo.out_modifiers, actions["kibos"].get(pet_key) or actions.get("kibo_fallbacks", {}).get(pet_key, {}),
                     levels,
                 )
+        self.legality = LegalityCheck(self.actors, registry) if check_legality else None
+        self.used_mark_rng = False
         for trigger in static.triggers:
             if not trigger.active:
                 continue
@@ -292,6 +297,22 @@ class _Timeline:
             self._grant_miaomiao(owner, spec.duration_sec)
             return
         targets = self._targets(spec, owner)
+        if spec.stage == "special" and spec.stat_channel == "skill_cd_reset":
+            if self.legality:
+                for unit in targets:
+                    for action in spec.tags or ("e",):
+                        self.legality.reduce_cd(unit, action, 0, self.t, reset=True)
+            return
+        if self.legality and spec.stage == "special":
+            if spec.stat_channel in ("energy_restore", "energy_restore_ratio"):
+                for unit in targets:
+                    if spec.target_scope != "team" or unit[1] == owner[1]:
+                        self.legality.restore(unit, f32_mul(spec.value, amount),
+                                              ratio=spec.stat_channel == "energy_restore_ratio")
+            if spec.stat_channel == "skill_cd_reduction_sec":
+                for unit in targets:
+                    for action in spec.tags or ("e",):
+                        self.legality.reduce_cd(unit, action, float(spec.value), self.t)
         if spec.target_scope == "elem_allies":
             spec = spec.model_copy(update={"tags": tuple(tag for tag in spec.tags if tag not in ELEM_TAG_MAP)})
         key = (spec.team_unique_key or spec.id, suffix, targets if spec.target_scope in ("self", "partner") else ())
@@ -643,6 +664,7 @@ class _Timeline:
                 available = [element for element in ELEMENTS if self.marks[element] < MARK_CAP]
                 if not available:
                     return
+                self.used_mark_rng = True
                 copied = self.mark_random.choice(available)
             self._gain(copied, count, ctx)
 
@@ -656,6 +678,8 @@ class _Timeline:
         self.settlement.breakdown.append(breakdown)
         self.settlement.step_total_dmg += damage
         self.total += damage
+        if damage:
+            self.last_damage_time = self.t
         self.attribution[ctx.unit] += damage
         if self.enemy.is_broken:
             self.break_damage += damage
@@ -848,6 +872,8 @@ class _Timeline:
         elif element == Element.LIGHT:
             return self._reaction_damage(reactions.calc_light_overlimit_true_followup, ctx, count, ())
         elif element == Element.WIND:
+            if self.legality:
+                self.legality.restore(self.hero, f32_mul(count, rule["per_mark"]))
             self.log.append(f"回能 {float(f32_mul(count, rule['per_mark'])):.3g}")
         else:
             target = self.hero if element == Element.THUNDER else ctx.unit
@@ -898,6 +924,8 @@ class _Timeline:
         return None
 
     def _expire(self, when):
+        if self.legality:
+            self.legality.advance(when, self.hero, self._auto_energy_bonus)
         previous, self.t = self.t, when
         if not self.timed:
             return
@@ -926,13 +954,37 @@ class _Timeline:
             if when > start:
                 recovered = f32_mul(f32_mul(self.enemy.max_poise, self.enemy.recovery_rate), when - start)
                 self.enemy.current_poise = min(self.enemy.max_poise, f32_add(self.enemy.current_poise, recovered))
+        if self.legality:
+            self.legality.recharge(self.t, self._cooldown_bonus)
 
     def _enqueue(self, when, ctx, **values):
         self.order += 1
         heappush(self.queue, _Impact(when, self.order, ctx, **values))
 
+    def _auto_energy_bonus(self, unit):
+        return self.actors[unit].panel.other.get(227, 0)
+
+    def _attack_energy_bonus(self, unit, ctx, hit):
+        stats = self._combatant(unit, ctx, self._tags(ctx, hit)).stats
+        return stats.sp_get_up + stats.other.get(228, 0)
+
+    def _cooldown_bonus(self, unit, action):
+        ctx = _Context(unit, action, self.actors[unit].elements[0])
+        stats = self._combatant(unit, ctx, self._tags(ctx, {})).stats
+        return (stats.skill_cd_down if unit[1] or action == "e" else 0) + stats.other.get(115, 0)
+
+    def _check_cast(self, unit, action, bp, *, extra_cd_until=0):
+        if not self.legality:
+            return True
+        self.legality.recharge(self.t, self._cooldown_bonus)
+        return self.legality.cast(unit, action, bp.get("skill_id"), self.t,
+                                  self._cooldown_bonus(unit, action),
+                                  extra_cd_until=extra_cd_until)
+
     def _cast(self, name, unit, bp, duration, *, kind="", starlink=None, on_hit=None):
         actor = self.actors[unit]
+        if self.legality and bp.get("energy_incomplete"):
+            self.legality.warn("incomplete_energy_data", unit, name, "该动作的逐段回能尚未完全核实")
         category = action_category(name)
         ctx = _Context(unit, name, actor.elements[0], starlink=starlink)
         ops = bp.get("buff_ops", ())
@@ -954,7 +1006,7 @@ class _Timeline:
             hits = [(i, hit) for i, hit in hits if hit["t"] <= bp["full_duration"]]
         hits.sort(key=lambda item: item[1]["t"])
         last_ops = tuple(op for op in ops if op["at"] == "hit_last")
-        cast_id = self.order if on_hit else None
+        cast_id = self.order if on_hit or self.legality else None
         for index, (source_index, hit) in enumerate(hits):
             detached = hit.get("detached", False)
             element = hit.get("element")
@@ -967,6 +1019,11 @@ class _Timeline:
         end_ops = tuple(op for op in ops if op["at"] == "end")
         if end_ops:
             self._enqueue(_time(self.t, duration), ctx, ops=end_ops, detached=not unit[1], cast_id=cast_id)
+        if self.legality:
+            for event in bp.get("energy_events", ()):
+                if (event.get("launch_t") or 0) <= duration and (event.get("detached") or event["t"] <= duration):
+                    self._enqueue(_time(self.t, event["t"]), ctx, energy=event,
+                                  detached=event.get("detached", False), group=group, kind=kind, cast_id=cast_id)
 
     def _settle_impacts(self, *, boundary_main=False):
         events = []
@@ -990,8 +1047,11 @@ class _Timeline:
         for event in events:
             if event.hit is not None:
                 self._mark_add(event.hit, event.context)
-        impacts = []
+        impacts, energy_events, hit_casts = [], [], set()
         for event in events:
+            if event.energy is not None:
+                energy_events.append(event)
+                continue
             if event.kind == "fire_burn":
                 damage = self._reaction_damage(reactions.calc_fire_overlimit_burn_tick, event.context, event.context.count,
                                                ("dot", "fire"))
@@ -1002,10 +1062,21 @@ class _Timeline:
                 damage = self._settle_miaomiao(ctx, attacker, defender, event.hit["mult"], MIAOMIAO_GRADE_2)
             elif event.hit is not None:
                 self._action_ops(event.hit.get("buff_ops", ()), "hit_start", event.context)
+                if self.legality and (energy := event.hit.get("energy")):
+                    ctx = event.context
+                    self.legality.hit(ctx.unit, event.cast_id, energy, self.t, self.hero,
+                                      lambda unit: self._attack_energy_bonus(unit, ctx, event.hit))
                 damage = self._hit(event.hit, event.context)
+                if not event.hit.get("heal"):
+                    hit_casts.add(event.cast_id)
             else:
                 damage = 0
             impacts.append((event, damage))
+        for event in energy_events:
+            ctx = event.context
+            if ((not event.energy.get("on_hit") or event.cast_id in hit_casts)
+                    and self._conditions(event.energy.get("condition"), ctx, ctx.unit)):
+                self.legality.explicit_recovery(ctx.unit, event.energy)
         for event, damage in impacts:
             ctx = event.context
             if event.hit is not None:
@@ -1068,6 +1139,8 @@ class _Timeline:
         skill = bp["skill_id"]
         branches = actor.actions.get("branches", {}).get(str(skill), {})
         variant_cooldown = branches.get("variant_cooldown_sec")
+        if name == "q" and not self._check_cast(unit, name, bp, extra_cd_until=actor.cooldowns.get(skill, 0)):
+            return
         if self.timed and variant_cooldown is not None and self.t < actor.cooldowns.get(skill, 0):
             self.log.append(f"{actor.name} 特技冷却中")
             return
@@ -1085,6 +1158,8 @@ class _Timeline:
             if cd_eff > 0:
                 cooldown = float(f32_div(cooldown, f32_add(1, cd_eff)))
             actor.cooldowns[skill] = _time(self.t, cooldown)
+            if self.legality:
+                self.legality.auto_cast(unit, skill, self.t)
             self.log.append(f"{actor.name} 小技能 {self.registry['kibos']['skills'][str(skill)]['name']}")
 
     def _next_auto(self):
@@ -1092,6 +1167,7 @@ class _Timeline:
         if not actor or not self.timed or self.config.kibo_auto_skill_mode != "AUTO_CD":
             return inf, None, None
         ready = [(max(self.t, actor.cooldowns.get(bp["skill_id"], 0),
+                      self.legality.auto_ready_at(self.kibo, bp["skill_id"]) if self.legality else 0,
                       _time(actor.busy_until, self.config.ai_gap_sec)), index, bp)
                  for index, bp in enumerate(self._small(actor))]
         if not ready:
@@ -1099,12 +1175,16 @@ class _Timeline:
         when, index, bp = min(ready)
         return when, f"qs{index + 1}", bp
 
-    def _advance(self, end, *, include_boundary=False):
+    def _advance(self, end, *, include_boundary=False, tail_only=False, stop_new_casts=False):
         while True:
             hit_time = self.queue[0].t if self.queue else inf
-            auto_time, auto_name, auto_bp = self._next_auto()
-            interval_time = min((item[0] for item in self.intervals.values()), default=inf) if self.timed else inf
-            when = min(hit_time, auto_time, interval_time)
+            auto_time, auto_name, auto_bp = (inf, None, None) if tail_only else self._next_auto()
+            if stop_new_casts and auto_time >= end:
+                auto_time = inf
+            interval_time = (min((item[0] for item in self.intervals.values()), default=inf)
+                             if self.timed and not tail_only else inf)
+            charge_time = self.legality.next_charge_at() if self.legality else inf
+            when = min(hit_time, auto_time, interval_time, charge_time)
             if when > end or when == end and not include_boundary:
                 break
             if auto_time == when:
@@ -1120,6 +1200,10 @@ class _Timeline:
                         self.intervals[key] = _time(when, interval), interval, owner, trigger
             self._settle_impacts()
         self._expire(end)
+
+    def finish_damage(self):
+        while self.queue:
+            self._advance(self.queue[0].t, include_boundary=True, tail_only=True)
 
     def _transition(self, unit, previous, following):
         if following is None:
@@ -1175,13 +1259,18 @@ class _Timeline:
     def _kibo_skill(self, unit):
         actor = self.actors.get(unit)
         if not actor:
+            if self.legality:
+                self.legality.warn("unavailable", unit, "q", "当前角色未配置伴战奇波")
             return
         if bp := actor.actions.get("q"):
             self._cast_kibo(unit, bp, "q", "kibo_hit")
         else:
+            if self.legality:
+                self.legality.warn("missing_skill_data", unit, "q", "缺少奇波主动技的动作数据")
+                return
             self._event("on_cast", _Context(unit, "q", actor.elements[0]))
 
-    def _actor_action(self, command, commands, index):
+    def _actor_action(self, command, commands, index, *, settle_tail=True):
         name = command.name
         category = action_category(name)
         unit = self.hero
@@ -1211,16 +1300,21 @@ class _Timeline:
                     step_index=index, original_step=command.token.step, reason=reason, message=message,
                 ))
                 self.log.append(message)
+                if self.legality and self.legality.round is not None:
+                    self.legality.warn("combo", unit, "f", message)
                 return name, self.t, reason
-        if len(name) == 2 and name[0] == "a" and name[1].isdigit():
-            self.combo = int(name[1])
-        elif category in ("z", "e", "r", "f") and not bp.get("preserve_combo"):
-            self.combo = 0
+        legal = category not in ("e", "r") or self._check_cast(unit, category, bp)
         ctx = _Context(unit, name, self.actors[unit].elements[0])
         following = self._resolve_following(commands, index, bp["full_duration"])
         after = self._transition(unit, name, following)
         duration, reason = action_duration(bp, name, after.get("override_action") or following, after,
                                           command.repeated, transition.get("next_duration_override"), cancel=name != "f")
+        if not legal:
+            return name, _time(self.t, duration), reason
+        if len(name) == 2 and name[0] == "a" and name[1].isdigit():
+            self.combo = int(name[1])
+        elif category in ("z", "e", "r", "f") and not bp.get("preserve_combo"):
+            self.combo = 0
         repetitions = 1 if command.repeated else bp.get("default_repeat_count", 1)
         if repetitions > 1:
             reason = f"{name}.repeat_unit_duration"
@@ -1232,7 +1326,7 @@ class _Timeline:
         previous_order = self.order
         self._cast(name, unit, bp, duration)
         end = _time(self.t, duration)
-        if self.timed and index == len(commands) and bp.get("settle_detached_tail"):
+        if self.timed and settle_tail and index == len(commands) and bp.get("settle_detached_tail"):
             tail_end = max((event.t for event in self.queue
                             if event.order > previous_order and event.detached and event.hit is not None), default=end)
             if tail_end > end:
@@ -1317,10 +1411,15 @@ class _Timeline:
             team_marks_after=annotated.team_marks_after, step_settlement=self.settlement,
         )
 
-    def run(self, commands):
+    def run(self, commands, *, before_step=None, collect=True, stop_new_casts=False):
         rows, snapshots, eligible = [], [], []
         for index, command in enumerate(commands, 1):
+            if before_step is not None and not before_step(index, command):
+                break
             token, name = command.token, command.name
+            is_last = index == len(commands)
+            if self.legality:
+                self.legality.command = command
             start = self.t
             target = (token.target_slot, False) if token.kind == "swap" else self.hero
             carried = self._carried(target)
@@ -1332,19 +1431,29 @@ class _Timeline:
                 self._event("on_enter", ctx)
                 self.first_battle_step = False
             if token.kind == "swap":
-                end, reason = self._swap(token, commands, index)
+                if self.legality and token.target_slot == self.slot:
+                    self.legality.warn("swap", self.hero, name, f"已在 {self.slot} 号位，无法重复切人")
+                    end, reason = start, "swap.same_slot"
+                else:
+                    if self.legality:
+                        following = next((item.name for item in commands[index:] if item.name != "q"), None)
+                        token = token.model_copy(update={"cancel_intro": token.text.endswith("!") or following == "r"})
+                    end, reason = self._swap(token, commands, index)
             elif token.kind == "kibo":
-                self._kibo_skill((token.target_slot, True))
+                self._kibo_skill(self.kibo)
                 end, reason = _time(start, self.common["q_main_duration"]), "q_fixed_0.01"
             elif token.kind == "wait":
                 end, reason = _time(start, token.seconds) if self.timed else start, "wait"
                 self.previous = None
                 self.combo = 0
             else:
-                name, end, reason = self._actor_action(command, commands, index)
-            self._advance(end, include_boundary=index == len(commands))
+                name, end, reason = self._actor_action(command, commands, index,
+                                                       settle_tail=not (stop_new_casts and is_last))
+            self._advance(end, include_boundary=is_last, stop_new_casts=stop_new_casts and is_last)
             if index != len(commands):
                 self._settle_impacts(boundary_main=True)
+            if not collect:
+                continue
             annotated = AnnotatedStep(
                 step=index, original_step=token.step, time_range=(start, end) if self.timed else None,
                 actor=f"{self.slot}:{self.actors[self.hero].name}", action=name, duration_reason=reason,

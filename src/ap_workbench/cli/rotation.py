@@ -8,7 +8,49 @@ def _rotation_time(seconds):
     return f"{seconds:.2f}s" if seconds is not None else "—"
 
 
+def _print_legality(legality, *, include_first_round=True):
+    if legality is None:
+        return
+    for warning in legality.warnings:
+        if include_first_round or warning.round not in (None, 1):
+            _print_legality_warning(warning)
+    if loop := legality.loop:
+        if loop.status == "closed":
+            first = loop.period_start_round
+            last = first + loop.period_rounds - 1
+            print(f"循环可持续 · 已检查 {loop.rounds_checked}/5 轮 · 稳态第 {first}–{last} 轮")
+        elif loop.status == "failed":
+            print(f"循环不可行 · 已检查 {loop.rounds_checked}/5 轮")
+        else:
+            print(f"已检查 {loop.rounds_checked}/5 轮 · 长期未判定")
+
+
+def _print_legality_warning(warning):
+    round_label = f"第 {warning.round} 轮 · " if warning.round is not None else ""
+    print(f"      告警 · {round_label}原第 {warning.original_step} 步 · "
+          f"{warning.actor} {warning.action} · {warning.message}")
+
+
+def _print_segment_dps(summary, legality):
+    if not (segments := summary.segment_dps):
+        return
+    loop_label = "循环段 DPS" if legality.loop.status != "undetermined" else "循环段观察 DPS"
+    for name, segment in (("一次性段 DPS", segments.opening), (loop_label, segments.loop),
+                          ("一次性段 + 一次循环段 DPS", segments.single_loop)):
+        value = f"{segment.dps:,.2f}（{segment.damage:,} / {segment.duration_sec:.3f}s）" if (
+            segment is not None and segment.dps is not None) else "—"
+        print(f"{name}  {value}")
+
+
 def _print_preprocess(report):
+    rows_by_step, rows_by_action, step_warnings = {}, {}, {}
+    for step in report.annotated_steps:
+        rows_by_step.setdefault(step.original_step, step.step)
+        rows_by_action.setdefault((step.original_step, step.action), step.step)
+    for warning in report.legality.warnings if report.legality else ():
+        if warning.round in (None, 1):
+            row = rows_by_action.get((warning.original_step, warning.action), rows_by_step.get(warning.original_step))
+            step_warnings.setdefault(row, []).append(warning)
     print("步位  原始  时间窗              前台 / 动作  剩余架势")
     for step in report.annotated_steps:
         times = "–".join(_rotation_time(t) for t in step.time_range) if step.time_range else "—"
@@ -19,6 +61,8 @@ def _print_preprocess(report):
             print("      遗留", "、".join(buff.name for buff in step.carried_buffs))
         if step.triggered_buffs:
             print("      触发", "、".join(buff.name for buff in step.triggered_buffs))
+        for warning in step_warnings.get(step.step, ()):
+            _print_legality_warning(warning)
     for window in report.combo_windows:
         label = "濒危斩杀" if window.kind == "CRITICAL_EXECUTE" else "一阶段"
         print(f"\n合击窗 {window.window_id}　{label}　耗时 {_rotation_time(window.combo_duration_sec)}")
@@ -29,6 +73,9 @@ def _print_preprocess(report):
             print(f"  原始第 {preview.after_step} 步后插入{details}")
             for warning in preview.broken_buffs_warning:
                 print(f"    {warning}")
+    for warning in step_warnings.get(None, ()):
+        _print_legality_warning(warning)
+    _print_legality(report.legality, include_first_round=False)
 
 
 def _print_rotation_summary(enabled, disabled=None):
@@ -69,6 +116,11 @@ def run_rotation(args, team, registry):
         _print_preprocess(result)
     elif args.compare_factors:
         _print_rotation_summary(result.enabled.summary, result.disabled.summary)
+        for label, item in (("启用因子", result.enabled), ("停用因子", result.disabled)):
+            if item.legality and (item.legality.warnings or item.legality.loop):
+                print(label)
+                _print_legality(item.legality)
+                _print_segment_dps(item.summary, item.legality)
         print(f"总伤害差 {result.total_damage_delta:+,}")
         if result.dps_delta is not None:
             print(f"DPS 差 {result.dps_delta:+,.2f}")
@@ -78,3 +130,5 @@ def run_rotation(args, team, registry):
             print(f"{step.step_index:>4}  {step.active_slot:>4}  {step.action:<10} {step.step_settlement.step_total_dmg:>12,}")
         print()
         _print_rotation_summary(result.summary)
+        _print_legality(result.legality)
+        _print_segment_dps(result.summary, result.legality)

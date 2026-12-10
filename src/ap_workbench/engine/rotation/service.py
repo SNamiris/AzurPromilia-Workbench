@@ -12,6 +12,8 @@ from ...domain.team import TeamBuildConfig
 from ...registry.loader import load_registry
 from ..stats.team import build_team
 from .actions import ValidatorHook, _commands, _expanded, _insert
+from .dsl import validate_rotation_config
+from .replay import replay_legality
 from .timeline import _Timeline
 
 
@@ -66,6 +68,7 @@ def preprocess_rotation(team: TeamBuildConfig, config: RotationConfig, registry=
                         *, validator: ValidatorHook | None = None) -> PreprocessReport:
     registry = registry if registry is not None else load_registry()
     commands = _commands(config, len(team.slots), validator)
+    loop = validate_rotation_config(config, len(team.slots))["loop"]
     static = build_team(team, registry)
     timeline = _Timeline(team, config, registry, static, damage=False)
     rows, _, eligible = timeline.run(commands)
@@ -75,20 +78,25 @@ def preprocess_rotation(team: TeamBuildConfig, config: RotationConfig, registry=
         annotated, _, _ = rerun.run(alternative)
         return rerun, annotated
 
-    return PreprocessReport(expanded_script=_expanded(commands, config.initial_slot), annotated_steps=rows,
+    legality, _ = replay_legality(team, config, registry, static, commands, loop)
+    return PreprocessReport(expanded_script=_expanded(commands, config.initial_slot, loop=loop), annotated_steps=rows,
                             combo_windows=_combo_windows(commands, rows, eligible, timeline, replay),
-                            warnings=static.warnings)
+                            warnings=static.warnings, legality=legality)
 
 
 def simulate_rotation(team: TeamBuildConfig, config: RotationConfig, registry=None,
                       *, validator: ValidatorHook | None = None) -> RotationResult:
     registry = registry if registry is not None else load_registry()
     commands = _commands(config, len(team.slots), validator)
+    loop = validate_rotation_config(config, len(team.slots))["loop"]
     static = build_team(team, registry)
     timeline = _Timeline(team, config, registry, static, damage=True)
     _, snapshots, _ = timeline.run(commands)
-    return RotationResult(expanded_script=_expanded(commands, config.initial_slot), steps=snapshots,
-                          summary=timeline.summary(snapshots), warnings=static.warnings)
+    legality, segments = replay_legality(team, config, registry, static, commands, loop, metrics=loop is not None)
+    summary = timeline.summary(snapshots)
+    summary.segment_dps = segments
+    return RotationResult(expanded_script=_expanded(commands, config.initial_slot, loop=loop), steps=snapshots,
+                          summary=summary, warnings=static.warnings, legality=legality)
 
 
 def compare_rotation_factors(team: TeamBuildConfig, config: RotationConfig, registry=None) -> RotationFactorComparison:

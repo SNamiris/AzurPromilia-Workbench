@@ -1,5 +1,5 @@
 import { AudioLines, FolderOpen, ListChecks, Play, Radar, Save } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { RotationPass1Panel } from './RotationPass1Panel'
 import { RotationPass2Panel } from './RotationPass2Panel'
 import { RotationTargetCard } from './RotationTargetCard'
@@ -13,7 +13,7 @@ import type {
 } from '../../api/types'
 import { accentStyle, Badge, Button, Card, SelectField } from '../../shared/ui'
 
-const SHORTCUTS = ['1', '2', '3', 'a', 'z', 'e', 'r', 'q', 'f', 'w(1.0)']
+const SHORTCUTS = ['1', '2', '3', 'a', 'z', 'e', 'r', 'q', 'f', 'w(1.0)', '[]']
 
 function exampleScript(heroes: (number | undefined)[]) {
   switch (heroes.join(',')) {
@@ -140,13 +140,16 @@ export function RotationPage() {
     const input = editor.current
     if (!input) return
     const before = script.slice(0, input.selectionStart)
+    const selection = script.slice(input.selectionStart, input.selectionEnd)
     const after = script.slice(input.selectionEnd)
-    const piece = `${before && !/\s$/.test(before) ? ' ' : ''}${token} `
+    const leading = before && !/\s$/.test(before) ? ' ' : ''
+    const loop = token === '[]'
+    const piece = `${leading}${loop ? `[${selection}]` : token} `
     if (before.length + piece.length + after.length > input.maxLength) return
     editScript(before + piece + after)
     window.requestAnimationFrame(() => {
       input.focus()
-      const pos = before.length + piece.length
+      const pos = before.length + (loop && !selection ? leading.length + 1 : piece.length)
       input.setSelectionRange(pos, pos)
     })
   }
@@ -180,7 +183,7 @@ export function RotationPage() {
         </div>
         <div className="token-shortcuts" aria-label="快捷指令">{SHORTCUTS.map(token =>
           <Button key={token} disabled={/^[1-3]$/.test(token) && Number(token) > count} onClick={() => insert(token)}
-            aria-label={`插入 ${token}`}>{token}</Button>
+            aria-label={token === '[]' ? '标记循环段' : `插入 ${token}`}>{token}</Button>
         )}</div>
         <label className="field"><span>排轴脚本</span><textarea ref={editor} aria-invalid={report ? !report.valid : undefined}
           value={script} maxLength={SCRIPT_LIMIT} rows={5} className="script-input" spellCheck={false}
@@ -188,29 +191,33 @@ export function RotationPage() {
         {(editorIssue || current?.error) && <p className="notice error" role="alert">{editorIssue || current?.error}</p>}
         {!!report?.errors.length && <div className="rotation-errors" role="alert">{report.errors.map((error, index) =>
           <button key={index} type="button" onClick={() => selectToken(error.start, error.end)}>
-            {error.step ? `第 ${error.step} 步` : '初始站场'}（{error.line}:{error.column}） · {error.message}
+            {error.step ? `第 ${error.step} 步` : '脚本'}（{error.line}:{error.column}） · {error.message}
           </button>)}</div>}
         {!!report?.tokens.length && <div className="parsed-tokens" aria-label="解析后的指令">
           {report.tokens.map(token => {
             const actor = team.slots[token.active_slot - 1]
             const color = actor ? ELEMENT_COLORS[findHero(catalog, actor.hero.hero_id)?.elements[0] ?? 0] : undefined
             const appended = insertions.includes(token.step)
-            return <button type="button" key={token.step} style={accentStyle(token.valid ? color : 'var(--danger)')}
-              className={`parsed-token ${token.valid ? '' : 'invalid'} ${appended ? 'has-combo' : ''}`}
-              onClick={() => selectToken(token.start, token.end)}>
-              <small>{token.step}</small><strong>{token.text}</strong>
-              {token.kind === 'kibo' && token.valid && <small>0.01s 并行</small>}
-              {token.kind === 'combo' && <small>合击</small>}
-              {appended && <small className="combo-marker">后插 f</small>}
-              {token.cancel_intro && <small>截断入场</small>}
-            </button>
+            return <Fragment key={token.step}>
+              {report.loop?.start_step === token.step && <span className="parsed-loop-edge" aria-label="循环段开始">[</span>}
+              <button type="button" style={accentStyle(token.valid ? color : 'var(--danger)')}
+                className={`parsed-token ${token.valid ? '' : 'invalid'} ${appended ? 'has-combo' : ''}`}
+                onClick={() => selectToken(token.start, token.end)}>
+                <small>{token.step}</small><strong>{token.text}</strong>
+                {token.kind === 'kibo' && token.valid && <small>0.01s 并行</small>}
+                {token.kind === 'combo' && <small>合击</small>}
+                {appended && <small className="combo-marker">后插 f</small>}
+                {token.cancel_intro && <small>截断入场</small>}
+              </button>
+              {report.loop?.end_step === token.step && <span className="parsed-loop-edge" aria-label="循环段结束">]</span>}
+            </Fragment>
           })}
         </div>}
         {report && <p className="hint">{report.summary.step_count} 步 · {report.summary.swap_count} 次切人 ·
           {' '}{report.summary.q_count} 次奇波主动技 · {report.summary.combo_count} 次合击</p>}
         <details className="fold"><summary>指令速查</summary><p className="long-text hint">
           @1～@3 指定初始站场。1～3 切人，! 截断入场。a 普攻（a1～a6、a1-6、a*N），z 重击（z2、z*N），e 星鸣，r 星决，
-          q 当前前台奇波主动技，f / F 合击，w(t) 等待。以 # 开始行内注释。
+          q 当前前台奇波主动技，f / F 合击，w(t) 等待。用 [ ] 标记循环段，最多校验 5 轮。以 # 开始行内注释。
         </p></details>
       </Card>
       <RotationTargetCard catalog={catalog} config={rotation} onChange={fields => setRotation(value => ({ ...value, ...fields }))}/>
@@ -219,11 +226,11 @@ export function RotationPage() {
     {wrongCount && <p className="notice error" role="alert">该轴为 {rotation.slot_count} 人轴，不能用于 {count} 人编队。编辑脚本可按当前编队重新排轴。</p>}
     {report && !report.engine_ready && <p className="notice warning" role="status">战斗数据未就绪，当前仅可校验语法。</p>}
     <div className="pass-grid">
-      <Card title="Pass 1 · 合击规划" icon={<ListChecks size={18}/>}>
+      <Card title="Pass 1 · 合击规划与合法性校验" icon={<ListChecks size={18}/>}>
         <div className="rot-actions">
           <Button variant="primary" disabled={!canRun || pass1.busy}
             onClick={() => void pass1.run(body, api.preprocessRotation)}>
-            <ListChecks size={15}/>{pass1.busy ? '正在规划…' : '运行合击规划'}
+            <ListChecks size={15}/>{pass1.busy ? '正在预处理…' : '运行预处理'}
           </Button>
           {insertions.length > 0 && <Button disabled={!canRun || pass1.busy}
             onClick={() => updateInsertions([])}>清空插点并重算</Button>}
