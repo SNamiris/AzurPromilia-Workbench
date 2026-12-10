@@ -257,41 +257,32 @@ actions:
         element: water
         skill_ref: {skill_id: 10800201, display_index: 3, share: 0.19230769230769232}
         poise_mult: 0.1898
-      - t: 2.433333333
+      # 108002253: assume a valid contact when the late wave's collision gate opens.
+      - &luluka-late-wave
+        t: 2.393333333
         detached: true
         launch_t: 1.933333333
         element: water
-        skill_ref: {skill_id: 10800201, display_index: 3, share: 0.11538461538461539}
-        poise_mult: 0.1898
-      - t: 2.533333333
-        detached: true
-        launch_t: 1.933333333
-        element: water
-        skill_ref: {skill_id: 10800201, display_index: 3, share: 0.11538461538461539}
-        poise_mult: 0.1898
-      - t: 2.633333333
-        detached: true
-        launch_t: 1.933333333
-        element: water
-        skill_ref: {skill_id: 10800201, display_index: 3, share: 0.11538461538461539}
-        poise_mult: 0.1898
-      - t: 2.733333333
-        detached: true
-        launch_t: 1.933333333
-        element: water
-        skill_ref: {skill_id: 10800201, display_index: 3, share: 0.11538461538461539}
-        poise_mult: 0.1898
-      - t: 2.833333333
-        detached: true
-        launch_t: 1.933333333
-        element: water
-        skill_ref: {skill_id: 10800201, display_index: 3, share: 0.11538461538461539}
+        skill_ref: {skill_id: 10800201, display_index: 4, share: 0.3333333333333333}
         poise_mult: 0.1898
         mark_add: {water: 1}
-        buff_ops:
+      # Each water-pillar hit reapplies 108002239 (流水之灵).
+      - &luluka-fast-pillar
+        t: 2.433333333
+        detached: true
+        launch_t: 1.933333333
+        element: water
+        skill_ref: {skill_id: 10800201, display_index: 3, share: 0.11538461538461539}
+        poise_mult: 0.1898
+        buff_ops: &luluka-pillar-flow
           - at: hit_last
             buff: {id: luluka-flow, name: 流水之灵, source: '璐璐卡:z', target_scope: enemy, stat_channel: def_, stage: stage3_pct,
-              value: -0.2, duration_sec: 24}
+              value: -1, duration_sec: 24}
+            buff_value_ref: {skill_id: 10800201, display_index: 1}
+      - {<<: *luluka-fast-pillar, t: 2.533333333}
+      - {<<: *luluka-fast-pillar, t: 2.633333333}
+      - {<<: *luluka-fast-pillar, t: 2.733333333}
+      - {<<: *luluka-fast-pillar, t: 2.833333333}
   # 10800242 p[0]: grade-four direct third-stage release. Both projectiles are detached.
   z2:
     full_duration: 0.666666667
@@ -307,6 +298,7 @@ actions:
       - {<<: *luluka-direct-wave, t: 0.256666667}
       - {<<: *luluka-direct-wave, t: 0.346666667}
       - {<<: *luluka-direct-wave, t: 0.436666667}
+      - {<<: *luluka-late-wave, t: 0.626666667, launch_t: 0.166666667}
       - &luluka-direct-pillar
         t: 0.666666667
         detached: true
@@ -314,16 +306,11 @@ actions:
         element: water
         skill_ref: {skill_id: 10800201, display_index: 4, share: 0.0625}
         poise_mult: 0.1898
-        mark_add: {water: 1}
-        buff_ops: &luluka-direct-flow
-          - at: hit_last
-            buff: {id: luluka-flow, name: 流水之灵, source: '璐璐卡:z', target_scope: enemy, stat_channel: def_, stage: stage3_pct,
-              value: -1, duration_sec: 24}
-            buff_value_ref: {skill_id: 10800201, display_index: 1}
-      - {<<: *luluka-direct-pillar, t: 0.766666667, mark_add: {}}
-      - {<<: *luluka-direct-pillar, t: 0.866666667, mark_add: {}}
-      - {<<: *luluka-direct-pillar, t: 0.966666667, mark_add: {}}
-      - {<<: *luluka-direct-pillar, t: 1.066666667, mark_add: {}}
+        buff_ops: *luluka-pillar-flow
+      - {<<: *luluka-direct-pillar, t: 0.766666667}
+      - {<<: *luluka-direct-pillar, t: 0.866666667}
+      - {<<: *luluka-direct-pillar, t: 0.966666667}
+      - {<<: *luluka-direct-pillar, t: 1.066666667}
   # 10800212 p[0], 60 fps, max_frames=232, timestop_frames=0
   e:
     skill_id: 10800212

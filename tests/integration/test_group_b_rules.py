@@ -98,11 +98,26 @@ def test_luluka_grade_one_spirit_adds_40_ticks_and_grade_four_has_a_direct_heavy
     for grade, hits in ((0, 40), (1, 80)):
         trace, _ = _run(registry, 108002, "e w(21)", grade=grade)
         assert len(_damage(trace, "e")) == hits
-    active, (_, heavy) = _run(registry, 108002, "r z", grade=4)
+    _, (_, heavy) = _run(registry, 108002, "r z", grade=4)
     assert heavy.action == "z2"
-    assert [value for _, value in _damage(active, "z2")] == pytest.approx([0.5] * 4 + [0.3] * 5)
     _, expired = _run(registry, 108002, "r w(4) z", grade=4)
     assert expired[-1].action == "z"
+
+
+@pytest.mark.parametrize(("script", "grade", "action", "launch"), [
+    ("r z", 4, "z2", 10 / 60),
+    ("e z w(1)", 0, "z_fast", 116 / 60),
+])
+def test_luluka_third_stage_late_wave_defaults_to_hit(registry, script, grade, action, launch):
+    trace, (_, heavy, *_) = _run(registry, 108002, script, grade=grade)
+    assert heavy.action == action
+    hits = _damage(trace, action)
+    assert [value for _, value in hits] == pytest.approx([0.5] * 4 + [1.6] + [0.3] * 5)
+    start = heavy.time_range[0]
+    assert hits[4][0] == pytest.approx(start + launch + 0.46)
+    assert trace.marks[Element.WATER] == 1
+    flow = [(t, value) for key, t, value in trace.applied if key == "luluka-flow"]
+    assert flow == [(pytest.approx(t), pytest.approx(-0.2)) for t, _ in hits[5:]]
 
 
 @pytest.mark.parametrize("grade", [3, 4])
