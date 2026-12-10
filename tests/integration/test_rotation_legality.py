@@ -77,7 +77,7 @@ def test_luluka_direct_heavy_defaults_to_late_wave_recovery(registry):
     result = preprocess_rotation(build, rotation("q r z w(24) q"), registry)
     warning, = result.legality.warnings
     assert (warning.original_step, warning.action, warning.code) == (5, "q", "energy")
-    assert warning.energy == pytest.approx(10 * 2.96)
+    assert warning.energy == pytest.approx(9 * 2.96)
 
 
 def test_legal_loop_closes_and_energy_deficit_is_located_on_second_round(registry):

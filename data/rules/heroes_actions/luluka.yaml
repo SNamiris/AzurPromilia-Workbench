@@ -266,7 +266,7 @@ actions:
         skill_ref: {skill_id: 10800201, display_index: 4, share: 0.3333333333333333}
         poise_mult: 0.1898
         mark_add: {water: 1}
-      # Each water-pillar hit reapplies 108002239 (流水之灵).
+      # The single-target default uses four pillar contacts. Each reapplies 108002239 (流水之灵).
       - &luluka-fast-pillar
         t: 2.433333333
         detached: true
@@ -282,7 +282,6 @@ actions:
       - {<<: *luluka-fast-pillar, t: 2.533333333}
       - {<<: *luluka-fast-pillar, t: 2.633333333}
       - {<<: *luluka-fast-pillar, t: 2.733333333}
-      - {<<: *luluka-fast-pillar, t: 2.833333333}
   # 10800242 p[0]: grade-four direct third-stage release. Both projectiles are detached.
   z2:
     full_duration: 0.666666667
@@ -310,7 +309,6 @@ actions:
       - {<<: *luluka-direct-pillar, t: 0.766666667}
       - {<<: *luluka-direct-pillar, t: 0.866666667}
       - {<<: *luluka-direct-pillar, t: 0.966666667}
-      - {<<: *luluka-direct-pillar, t: 1.066666667}
   # 10800212 p[0], 60 fps, max_frames=232, timestop_frames=0
   e:
     skill_id: 10800212

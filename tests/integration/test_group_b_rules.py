@@ -112,10 +112,11 @@ def test_luluka_third_stage_late_wave_defaults_to_hit(registry, script, grade, a
     trace, (_, heavy, *_) = _run(registry, 108002, script, grade=grade)
     assert heavy.action == action
     hits = _damage(trace, action)
-    assert [value for _, value in hits] == pytest.approx([0.5] * 4 + [1.6] + [0.3] * 5)
+    assert [value for _, value in hits] == pytest.approx([0.5] * 4 + [1.6] + [0.3] * 4)
     start = heavy.time_range[0]
     assert hits[4][0] == pytest.approx(start + launch + 0.46)
     assert trace.marks[Element.WATER] == 1
+    assert trace.mark_history["water"] == pytest.approx(hits[4][0])
     flow = [(t, value) for key, t, value in trace.applied if key == "luluka-flow"]
     assert flow == [(pytest.approx(t), pytest.approx(-0.2)) for t, _ in hits[5:]]
 
