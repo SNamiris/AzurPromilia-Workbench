@@ -63,6 +63,24 @@ def test_hit_recovery_refills_both_energy_pools(registry):
     assert preprocess_rotation(build, config, charged).legality.warnings == []
 
 
+def test_ruby_ultimate_shot_chain_restores_energy_before_the_next_cast(registry):
+    result = preprocess_rotation(party(103002), rotation("r a*12 r"), registry)
+    warning, = result.legality.warnings
+    assert (warning.original_step, warning.action, warning.code) == (3, "r", "energy")
+    assert warning.energy == pytest.approx(13.805708)
+
+
+def test_luluka_applies_known_projectile_recovery_and_warns_of_unresolved_contact(registry):
+    build = TeamBuildConfig.model_validate({"slots": [
+        {"hero": {"hero_id": 108002, "grade": 4}, "kibo": {"pet_id": 500137}},
+    ]})
+    result = preprocess_rotation(build, rotation("q r z w(24) q"), registry)
+    assert [(warning.original_step, warning.action, warning.code) for warning in result.legality.warnings] == [
+        (3, "z2", "incomplete_energy_data"), (5, "q", "energy"),
+    ]
+    assert result.legality.warnings[-1].energy == pytest.approx(9 * 2.96)
+
+
 def test_legal_loop_closes_and_energy_deficit_is_located_on_second_round(registry):
     build = party()
     closed = preprocess_rotation(build, rotation("[e w(20)]"), registry)

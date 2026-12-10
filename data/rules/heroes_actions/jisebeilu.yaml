@@ -267,6 +267,7 @@ actions:
       - t: 1.35
         detached: true
         launch_t: 1.0
+        energy: {hero_bp: 9100, kibo_bp: 35399, interval_ms: 9999, source: 'behavior:-532112736'}
         element: thunder
         skill_ref:
           skill_id: 11200101
@@ -290,6 +291,7 @@ actions:
       - t: 1.433333333
         detached: true
         launch_t: 1.0
+        energy: {hero_bp: 9100, kibo_bp: 35399, interval_ms: 9999, source: 'behavior:-1998302585'}
         element: thunder
         skill_ref:
           skill_id: 11200101
@@ -302,6 +304,7 @@ actions:
       - t: 1.75
         detached: true
         launch_t: 1.0
+        energy: {hero_bp: 9100, kibo_bp: 35399, interval_ms: 9999, source: 'behavior:-1825444583'}
         element: thunder
         skill_ref:
           skill_id: 11200101
@@ -327,6 +330,7 @@ actions:
       - t: 1.85
         detached: true
         launch_t: 1.0
+        energy: {hero_bp: 9100, kibo_bp: 35399, interval_ms: 9999, source: 'behavior:1735173746'}
         element: thunder
         skill_ref:
           skill_id: 11200101
@@ -339,6 +343,7 @@ actions:
       - t: 1.95
         detached: true
         launch_t: 1.0
+        energy: {hero_bp: 9100, kibo_bp: 35399, interval_ms: 9999, source: 'behavior:-777509993'}
         element: thunder
         skill_ref:
           skill_id: 11200101
@@ -358,46 +363,55 @@ actions:
         condition: {hero_grade_min: 2}
         buff_ops: *jise-arm-charge-grade-two
       - t: 0.283333333
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:-1358925391'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
         poise_mult: 0.0903
         buff_ops: *jise-charge-grade-two
       - t: 0.516666667
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:1603289824'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
         poise_mult: 0.0903
         buff_ops: *jise-charge-grade-two
       - t: 0.65
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:2056929499'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
         poise_mult: 0.0903
         buff_ops: *jise-charge-grade-two
       - t: 0.8
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:673060784'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
         poise_mult: 0.0903
         buff_ops: *jise-charge-grade-two
       - t: 0.95
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:-1575423000'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
         poise_mult: 0.0903
         buff_ops: *jise-charge-grade-two
       - t: 1.1
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:4394674'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
         poise_mult: 0.0903
         buff_ops: *jise-charge-grade-two
       - t: 1.25
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:729117235'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
         poise_mult: 0.0903
         buff_ops: *jise-charge-grade-two
       - t: 1.383333333
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:-396907176'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
         poise_mult: 0.0903
         buff_ops: *jise-charge-grade-two
       - t: 1.533333333
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:870820627'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.034482758620689655}
         poise_mult: 0.0903
@@ -411,6 +425,7 @@ actions:
       - t: 1.866666667
         detached: true
         launch_t: 1.55
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:-1863697392'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.13793103448275862}
         poise_mult: 0.0903
@@ -418,6 +433,7 @@ actions:
       - t: 2.083333333
         detached: true
         launch_t: 1.55
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:-358348325'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.27586206896551724}
         poise_mult: 0.0903
@@ -431,6 +447,7 @@ actions:
       - t: 2.2
         detached: true
         launch_t: 1.55
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:-1694597659'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.13793103448275862}
         poise_mult: 0.0903
@@ -445,6 +462,7 @@ actions:
       - t: 2.316666667
         detached: true
         launch_t: 1.55
+        energy: {hero_bp: 3600, kibo_bp: 14099, interval_ms: 9999, source: 'behavior:-1735424091'}
         element: thunder
         skill_ref: {skill_id: 11200101, display_index: 4, share: 0.13793103448275862}
         poise_mult: 0.0903

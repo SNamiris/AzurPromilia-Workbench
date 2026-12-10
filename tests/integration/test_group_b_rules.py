@@ -105,6 +105,15 @@ def test_luluka_grade_one_spirit_adds_40_ticks_and_grade_four_has_a_direct_heavy
     assert expired[-1].action == "z"
 
 
+@pytest.mark.parametrize("grade", [3, 4])
+def test_xiaer_grade_four_recovery_triggers_at_release_with_ten_second_interval(registry, grade):
+    trace, (first, _, _, third) = _run(registry, 109002, "z2 z2 w(10) z2", grade=grade)
+    for effect, amount in (("xiaer-release-energy", 3), ("xiaer-release-cd", 1)):
+        recovery = [(t, value) for key, t, value in trace.applied if key == effect]
+        expected = [(pytest.approx(step.time_range[0] + 1.5), amount) for step in (first, third)]
+        assert recovery == (expected if grade == 4 else [])
+
+
 def test_midi_routes_a_single_fast_charge_and_keeps_arrow_counts_mutually_exclusive(registry):
     ordinary, _ = _run(registry, 108003, "z*", grade=4)
     charged, _ = _run(registry, 108003, "e z*", grade=4)

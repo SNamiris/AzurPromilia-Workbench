@@ -781,30 +781,36 @@ actions:
         skill_ref: *lanxiangzi-r-body-tail
         poise_mult: 0.1654
       # Ice birth damage, 48014102 frames 23/30/37/44, only without an existing coffin.
+      # Grade 2 uses 48014108, which keeps these four hits and their recovery before adding two hits.
       - t: 1.466666667
         detached: true
         condition: {has_state: coffin_r_birth}
         element: ice
         skill_ref: {skill_id: 10101413, display_index: 1, share: 0.5}
         poise_mult: 0.5791
+        energy: &lanxiangzi-r-birth-energy {hero_bp: 23199, kibo_bp: 90399, interval_ms: 9999,
+          source: 'behavior:-1415150691'}
       - t: 1.583333333
         detached: true
         condition: {has_state: coffin_r_birth}
         element: ice
         skill_ref: {skill_id: 10101413, display_index: 1, share: 0.16666666666666667}
         poise_mult: 0.5791
+        energy: {<<: *lanxiangzi-r-birth-energy, source: 'behavior:-1442983185'}
       - t: 1.7
         detached: true
         condition: {has_state: coffin_r_birth}
         element: ice
         skill_ref: {skill_id: 10101413, display_index: 1, share: 0.16666666666666667}
         poise_mult: 0.5791
+        energy: {<<: *lanxiangzi-r-birth-energy, source: 'behavior:281495499'}
       - t: 1.816666667
         detached: true
         condition: {has_state: coffin_r_birth}
         element: ice
         skill_ref: {skill_id: 10101413, display_index: 1, share: 0.16666666666666667}
         poise_mult: 0.5791
+        energy: {<<: *lanxiangzi-r-birth-energy, source: 'behavior:-907694773'}
       # Grade 2 birth impact, 48014108 frames 123 and 134.
       - t: 3.133333333
         detached: true
@@ -812,12 +818,15 @@ actions:
         element: ice
         skill_ref: {skill_id: 10101413, display_index: 1, share: 0.5}
         poise_mult: 0.0361
+        energy: &lanxiangzi-r-grade2-energy {hero_bp: 1400, kibo_bp: 5600, interval_ms: 9999,
+          source: 'behavior:-1822805630'}
       - t: 3.316666667
         detached: true
         condition: {has_state: coffin_r_birth, hero_grade_min: 2}
         element: ice
         skill_ref: {skill_id: 10101413, display_index: 1, share: 0.5}
         poise_mult: 0.0361
+        energy: {<<: *lanxiangzi-r-grade2-energy, source: 'behavior:911460464'}
   # 10101422 p[0], 60 fps, max_frames=119, timestop_frames=0
   outro:
     skill_id: 10101422

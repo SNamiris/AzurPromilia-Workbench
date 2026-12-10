@@ -304,44 +304,60 @@ actions:
         element: light
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.2}
         poise_mult: 0.1516
+        energy: {<<: &xiaer-charge-energy {hero_bp: 6100, kibo_bp: 23699, interval_ms: 9999}, source: 'behavior:-1208611046'}
       - t: 1.133333333
         element: light
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.2}
         poise_mult: 0.1516
+        energy: {<<: *xiaer-charge-energy, source: 'behavior:1305504148'}
       - t: 1.25
         element: light
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.2}
         poise_mult: 0.1516
+        energy: {<<: *xiaer-charge-energy, source: 'behavior:349962509'}
       - t: 1.366666667
         element: light
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.2}
         poise_mult: 0.1516
+        energy: {<<: *xiaer-charge-energy, source: 'behavior:-1043631641'}
       - t: 1.483333333
         element: light
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.2}
         poise_mult: 0.1516
+        energy: {<<: *xiaer-charge-energy, source: 'behavior:-206094490'}
       - t: 1.5 # 109002167, release frame 0
         mult: 0
         buff_ops:
           - {at: hit_last, state_clear: brave}
+          # 109002425 / 109002407 / 109002426, at release frame 0.
+          - at: hit_last
+            condition: &xiaer-release-recovery {hero_grade_min: 4, not_state: xiaer_release_recovery_cd}
+            buff: {id: xiaer-release-energy, name: 克制自身之欲, source: '夏儿:定弦4', target_scope: self, stat_channel: energy_restore, stage: special, value: 3}
+          - at: hit_last
+            condition: *xiaer-release-recovery
+            buff: {id: xiaer-release-cd, name: 克制自身之欲, source: '夏儿:定弦4', target_scope: self, stat_channel: skill_cd_reduction_sec, stage: special, value: 1, tags: [e]}
+          - {at: hit_last, condition: *xiaer-release-recovery, state_set: xiaer_release_recovery_cd, duration_sec: 10}
       - t: 1.6 # 109002136, release frame 6
         detached: true
         element: light
         skill_ref: {skill_id: 10900201, display_index: 3, share: 0.2}
         poise_mult: 0.1716
         grade_multipliers: {2: 1.15}
+        energy: {<<: &xiaer-release-energy {hero_bp: 6899, kibo_bp: 26800, interval_ms: 9999}, source: 'behavior:-598622750'}
       - t: 2.316666667 # 109002339, release frame 49
         detached: true
         element: light
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.4}
         poise_mult: 0.1716
         grade_multipliers: {2: 1.15}
+        energy: {<<: *xiaer-release-energy, source: 'behavior:1669147309'}
       - t: 2.4 # 109002375, release frame 54; tests marks without consuming them.
         detached: true
         element: light
         skill_ref: {skill_id: 10900201, display_index: 3, share: 0.5714285714285714} # 109002377
         poise_mult: 0.1716
         grade_multipliers: {2: 1.15}
+        energy: {<<: *xiaer-release-energy, source: 'behavior:485561741'}
         branches:
           - condition:
               has_state: throw_boost
@@ -356,18 +372,21 @@ actions:
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.4}
         poise_mult: 0.1716
         grade_multipliers: {2: 1.15}
+        energy: {<<: *xiaer-release-energy, source: 'behavior:1699140835'}
       - t: 2.566666667 # 109002339, release frame 64
         detached: true
         element: light
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.4}
         poise_mult: 0.1716
         grade_multipliers: {2: 1.15}
+        energy: {<<: *xiaer-release-energy, source: 'behavior:204533268'}
       - t: 2.65 # 109002339, release frame 69
         detached: true
         element: light
         skill_ref: {skill_id: 10900201, display_index: 2, share: 0.4}
         poise_mult: 0.1716
         grade_multipliers: {2: 1.15}
+        energy: {<<: *xiaer-release-energy, source: 'behavior:-938971313'}
     grade_variants:
       # 10900241 p[2]: move/attack at release frame 148, swap at the end of 125..126.
       1:
@@ -380,30 +399,35 @@ actions:
             skill_ref: {skill_id: 10900201, display_index: 2, share: 0.6}
             poise_mult: 0.0783
             grade_multipliers: {2: 1.15}
+            energy: {<<: &xiaer-extra-energy {hero_bp: 3100, kibo_bp: 12200, interval_ms: 9999}, source: 'behavior:-1241869043'}
           - t: 3.15 # 109002419, release frame 99; all three damage branches use the same values.
             detached: true
             element: light
             skill_ref: {skill_id: 10900201, display_index: 2, share: 1.6} # 109002421 / 109002422 / 109002440
             poise_mult: 0.0783
             grade_multipliers: {2: 1.15}
+            energy: {<<: *xiaer-extra-energy, source: 'behavior:-1319803058'}
           - t: 3.233333333 # 109002420, release frame 104
             detached: true
             element: light
             skill_ref: {skill_id: 10900201, display_index: 2, share: 0.6}
             poise_mult: 0.0783
             grade_multipliers: {2: 1.15}
+            energy: {<<: *xiaer-extra-energy, source: 'behavior:1342775365'}
           - t: 3.316666667 # 109002420, release frame 109
             detached: true
             element: light
             skill_ref: {skill_id: 10900201, display_index: 2, share: 0.6}
             poise_mult: 0.0783
             grade_multipliers: {2: 1.15}
+            energy: {<<: *xiaer-extra-energy, source: 'behavior:-1108347574'}
           - t: 3.4 # 109002420, release frame 114
             detached: true
             element: light
             skill_ref: {skill_id: 10900201, display_index: 2, share: 0.6}
             poise_mult: 0.0783
             grade_multipliers: {2: 1.15}
+            energy: {<<: *xiaer-extra-energy, source: 'behavior:489450628'}
   # 10900212 p[0], 60 fps, max_frames=300, timestop_frames=0
   e:
     skill_id: 10900212

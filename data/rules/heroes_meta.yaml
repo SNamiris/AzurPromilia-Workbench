@@ -416,11 +416,6 @@ grade_rules:
           effects: [*xiaer_brave_light]
     4: # 克制自身之欲
       triggers:
-        - event: on_cast
-          condition: {action: z2, cooldown_sec: 10}
-          effects:
-            - {channel: energy_restore, stage: special, value: 3, notes: 施放重击第二型时回能，木桩只记录回能。}
-            - {channel: skill_cd_reduction_sec, stage: special, value: 1, tags: [e], notes: 需扣除星鸣技剩余冷却时间。}
         - event: always_in_combat
           effects: [{channel: dmg_up, value: 0.10, tags: [z]}]
     6: # 加冕荣耀之名

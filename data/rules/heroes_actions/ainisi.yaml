@@ -80,6 +80,7 @@ actions:
         detached: true
         launch_t: 0.816666667
         element: light
+        energy: {hero_bp: 4799, kibo_bp: 18799, interval_ms: 9999, source: 'projectile:11200203:0:0:0', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 0
@@ -93,6 +94,7 @@ actions:
         detached: true
         launch_t: 0.816666667
         element: light
+        energy: {hero_bp: 4799, kibo_bp: 18799, interval_ms: 9999, source: 'projectile:11200203:0:0:1', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 0
@@ -106,6 +108,7 @@ actions:
         detached: true
         launch_t: 0.816666667
         element: light
+        energy: {hero_bp: 4799, kibo_bp: 18799, interval_ms: 9999, source: 'projectile:11200203:0:0:2', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 0
@@ -119,6 +122,7 @@ actions:
         detached: true
         launch_t: 0.816666667
         element: light
+        energy: {hero_bp: 4799, kibo_bp: 18799, interval_ms: 9999, source: 'projectile:11200203:0:0:3', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 0
@@ -132,6 +136,7 @@ actions:
         detached: true
         launch_t: 0.816666667
         element: light
+        energy: {hero_bp: 4799, kibo_bp: 18799, interval_ms: 9999, source: 'projectile:11200203:0:0:4', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 0
@@ -145,6 +150,7 @@ actions:
         detached: true
         launch_t: 0.816666667
         element: light
+        energy: {hero_bp: 4799, kibo_bp: 18799, interval_ms: 9999, source: 'projectile:11200203:0:0:5', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 0
@@ -158,6 +164,7 @@ actions:
         detached: true
         launch_t: 0.816666667
         element: light
+        energy: {hero_bp: 4799, kibo_bp: 18799, interval_ms: 9999, source: 'projectile:11200203:0:0:6', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 0
@@ -214,6 +221,7 @@ actions:
         detached: true
         launch_t: 0.583333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:0', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -226,6 +234,7 @@ actions:
         detached: true
         launch_t: 0.583333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:1', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -238,6 +247,7 @@ actions:
         detached: true
         launch_t: 0.583333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:2', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -250,6 +260,7 @@ actions:
         detached: true
         launch_t: 0.583333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:3', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -262,6 +273,7 @@ actions:
         detached: true
         launch_t: 0.583333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:4', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -274,6 +286,7 @@ actions:
         detached: true
         launch_t: 0.583333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:5', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -286,6 +299,7 @@ actions:
         detached: true
         launch_t: 0.583333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:6', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -298,6 +312,7 @@ actions:
         detached: true
         launch_t: 1.633333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:7', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -310,6 +325,7 @@ actions:
         detached: true
         launch_t: 1.633333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:8', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -322,6 +338,7 @@ actions:
         detached: true
         launch_t: 1.633333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:9', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -334,6 +351,7 @@ actions:
         detached: true
         launch_t: 1.633333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:10', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -346,6 +364,7 @@ actions:
         detached: true
         launch_t: 1.633333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:11', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -358,6 +377,7 @@ actions:
         detached: true
         launch_t: 1.633333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:12', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2
@@ -370,6 +390,7 @@ actions:
         detached: true
         launch_t: 1.633333333
         element: light
+        energy: {hero_bp: 2399, kibo_bp: 9300, interval_ms: 9999, source: 'projectile:11200210:1:0:13', projectile: true}
         skill_ref:
           skill_id: 11200201
           display_index: 2

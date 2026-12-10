@@ -274,13 +274,15 @@ actions:
         element: wind
         skill_ref: {skill_id: 10700101, display_index: 3, share: 0.5}
         poise_mult: 0.1583
+        energy: &xifuliya-heavy-arrow-energy {hero_bp: 6299, kibo_bp: 24700, interval_ms: 9999,
+          source: 'projectile:10700110:0:0:1', projectile: true}
         buff_ops:
           - at: hit_last
             condition: {has_state: xifuliya_wind_breath}
             state_add: xifuliya_bloom
             value: 1
             cap: 4
-      # The two tracks at each arrow frame are mutually exclusive.
+      # Each arrow uses one of two client groups. Both hit with wind, and the enhanced arrow launches a wood projectile.
       - t: 0.4
         detached: true
         launch_t: 0.25
@@ -290,6 +292,7 @@ actions:
           state_min: {xifuliya_bloom: 4}
         skill_ref: {skill_id: 10700101, display_index: 4, share: 1.0}
         poise_mult: 0.1583
+        energy: {<<: *xifuliya-heavy-arrow-energy, source: 'projectile:10700110:0:0:0:0:1:0:0'}
         mark_consume:
           - elements: [wind, wood]
             max_count: 1
@@ -303,6 +306,7 @@ actions:
         element: wind
         skill_ref: {skill_id: 10700101, display_index: 3, share: 0.5}
         poise_mult: 0.1583
+        energy: {<<: *xifuliya-heavy-arrow-energy, source: 'projectile:10700110:0:0:3'}
         buff_ops:
           - at: hit_last
             condition: {has_state: xifuliya_wind_breath}
@@ -318,6 +322,7 @@ actions:
           state_min: {xifuliya_bloom: 4}
         skill_ref: {skill_id: 10700101, display_index: 4, share: 1.0}
         poise_mult: 0.1583
+        energy: {<<: *xifuliya-heavy-arrow-energy, source: 'projectile:10700110:0:0:2:0:1:0:0'}
         buff_ops:
           - {at: hit_last, state_clear: xifuliya_bloom}
       # 48005602 p[0] frames 23/29/35/41/47. Use the 23f PetSkillFire

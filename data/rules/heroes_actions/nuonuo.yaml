@@ -240,26 +240,31 @@ actions:
     hits:
       - t: 0.333333333
         element: earth
+        energy: {hero_bp: 8999, kibo_bp: 35099, interval_ms: 9999, source: 'behavior:-179634959'}
         skill_ref: {skill_id: 19900301, display_index: 2, share: 0.125}
         poise_mult: 0.225
         grade_multipliers: *nuonuo-heavy-grades
       - t: 0.966666667
         element: earth
+        energy: {hero_bp: 8999, kibo_bp: 35099, interval_ms: 9999, source: 'behavior:-28354462'}
         skill_ref: {skill_id: 19900301, display_index: 2, share: 0.25}
         poise_mult: 0.225
         grade_multipliers: *nuonuo-heavy-grades
       - t: 1.05
         element: earth
+        energy: {hero_bp: 8999, kibo_bp: 35099, interval_ms: 9999, source: 'behavior:847576365'}
         skill_ref: &nuonuo-medium-tail {skill_id: 19900301, display_index: 2, share: 0.20833333333333333}
         poise_mult: 0.225
         grade_multipliers: *nuonuo-heavy-grades
       - t: 1.133333333
         element: earth
+        energy: {hero_bp: 8999, kibo_bp: 35099, interval_ms: 9999, source: 'behavior:-730654497'}
         skill_ref: *nuonuo-medium-tail
         poise_mult: 0.225
         grade_multipliers: *nuonuo-heavy-grades
       - t: 1.216666667
         element: earth
+        energy: {hero_bp: 8999, kibo_bp: 35099, interval_ms: 9999, source: 'behavior:1084802758'}
         skill_ref: *nuonuo-medium-tail
         poise_mult: 0.225
         grade_multipliers: *nuonuo-heavy-grades

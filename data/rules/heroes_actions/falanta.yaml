@@ -320,6 +320,7 @@ actions:
         element: wind
         skill_ref: {skill_id: 11100101, display_index: 2, share: 0.2}
         poise_mult: 0.056
+        energy: {hero_bp: 2199, kibo_bp: 8700, interval_ms: 9999, source: 'behavior:35986374'}
         grade_multipliers: {1: 1.20}
         branches:
           - {condition: {any_element_marks: [thunder, wind], min_marks: 1}, poise_mult: 0.4835}
@@ -387,6 +388,7 @@ actions:
         element: wind
         skill_ref: &falanta-pursuit3-hit {skill_id: 11100101, display_index: 3, share: 0.25}
         poise_mult: 0.1312
+        energy: {hero_bp: 5299, kibo_bp: 20499, interval_ms: 9999, source: 'behavior:1895171439'}
         grade_multipliers: {1: 1.20}
         branches:
           - {condition: {any_element_marks: [thunder, wind], min_marks: 1}, poise_mult: 0.2595}
@@ -404,6 +406,7 @@ actions:
         element: wind
         skill_ref: *falanta-pursuit3-hit
         poise_mult: 0.1312
+        energy: {hero_bp: 5299, kibo_bp: 20499, interval_ms: 9999, source: 'behavior:48573364'}
         grade_multipliers: {1: 1.20}
         branches: &falanta-pursuit3-tail
           - {condition: {has_state: falanta_pursuit3_overlimit}, poise_mult: 0.2595}
@@ -413,6 +416,7 @@ actions:
         element: wind
         skill_ref: *falanta-pursuit3-hit
         poise_mult: 0.1312
+        energy: {hero_bp: 5299, kibo_bp: 20499, interval_ms: 9999, source: 'behavior:397681895'}
         grade_multipliers: {1: 1.20}
         branches: *falanta-pursuit3-tail
       - t: 4.85
@@ -421,6 +425,7 @@ actions:
         element: wind
         skill_ref: *falanta-pursuit3-hit
         poise_mult: 0.1312
+        energy: {hero_bp: 5299, kibo_bp: 20499, interval_ms: 9999, source: 'behavior:1874944008'}
         grade_multipliers: {1: 1.20}
         branches: *falanta-pursuit3-tail
         buff_ops:

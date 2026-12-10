@@ -413,13 +413,25 @@ actions:
     full_duration: 1.083333333
     buff_ops: [{at: cast, state_clear: misha-fast-heavy}]
     hits:
-      - &misha-fast-heavy-hit {t: 0.283333333, element: wood, skill_ref: *misha-heavy-damage, poise_mult: 0.1142}
-      - {<<: *misha-fast-heavy-hit, t: 0.333333333}
-      - {<<: *misha-fast-heavy-hit, t: 0.533333333}
-      - {<<: *misha-fast-heavy-hit, t: 0.633333333}
-      - {<<: *misha-fast-heavy-hit, t: 0.75, buff_ops: *misha-heavy-debuffs}
-      - {<<: *misha-fast-heavy-hit, t: 0.866666667}
-      - {<<: *misha-fast-heavy-hit, t: 0.983333333}
+      - &misha-fast-heavy-hit
+        t: 0.283333333
+        element: wood
+        skill_ref: *misha-heavy-damage
+        poise_mult: 0.1142
+        energy: &misha-fast-heavy-energy {hero_bp: 4600, kibo_bp: 17799, interval_ms: 9999,
+          source: 'behavior:-1336228407'}
+      - {<<: *misha-fast-heavy-hit, t: 0.333333333,
+         energy: {<<: *misha-fast-heavy-energy, source: 'behavior:-1299020521'}}
+      - {<<: *misha-fast-heavy-hit, t: 0.533333333,
+         energy: {<<: *misha-fast-heavy-energy, source: 'behavior:-1840619351'}}
+      - {<<: *misha-fast-heavy-hit, t: 0.633333333,
+         energy: {<<: *misha-fast-heavy-energy, source: 'behavior:-440192513'}}
+      - {<<: *misha-fast-heavy-hit, t: 0.75, buff_ops: *misha-heavy-debuffs,
+         energy: {<<: *misha-fast-heavy-energy, source: 'behavior:1958483382'}}
+      - {<<: *misha-fast-heavy-hit, t: 0.866666667,
+         energy: {<<: *misha-fast-heavy-energy, source: 'behavior:-1193032540'}}
+      - {<<: *misha-fast-heavy-hit, t: 0.983333333,
+         energy: {<<: *misha-fast-heavy-energy, source: 'behavior:-1447964031'}}
   # 10700212 p[0], 60 fps, max_frames=336, timestop_frames=0
   e:
     skill_id: 10700212
