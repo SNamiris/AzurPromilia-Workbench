@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from ...domain.stats import Stage2Modifiers, add_table_attrs
+from ...domain.stats import CD_SKILL, Stage2Modifiers, add_table_attrs
 from ...domain.team import EquipLoadoutConfig, EquipStaticResult
 from ...precision import bp_to_f32, f32_add, f32_mul, trunc_zero
 from ...registry.loader import find_record, load_registry
@@ -37,7 +37,9 @@ def build_equip(config: EquipLoadoutConfig, registry=None) -> EquipStaticResult:
                 attr_id = row["attr_id"]
                 value = trunc_zero(f32_mul(row["value"], quality))
                 scaled[attr_id] = scaled.get(attr_id, 0) + value
-                add_table_attrs(mods, {attr_id: value}, f"equip:{equip_id}:group:{group_id}", attrs)
+                # Equipment lists a positive reduction, while CD_SKILL adjusts the duration.
+                adjustment = -value if attr_id == CD_SKILL else value
+                add_table_attrs(mods, {attr_id: adjustment}, f"equip:{equip_id}:group:{group_id}", attrs)
 
         if piece.skill_entries is None:
             defaults = data["skillentry"][str(item["subAttr"])]

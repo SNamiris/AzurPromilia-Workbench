@@ -1,4 +1,4 @@
-import { ELEMENT_COLORS, ELEMENTS, STAT_LABELS, numberText } from '../../shared/combat/theme'
+import { CD_SKILL_CHANNEL, ELEMENT_COLORS, ELEMENTS, STAT_LABELS, numberText } from '../../shared/combat/theme'
 import type { ActiveBuffView, ParallelEventRecord, PoiseView, TimeRange, Values } from '../../api/types'
 import { accentStyle, Badge } from '../../shared/ui'
 
@@ -22,7 +22,7 @@ const RATIO_CHANNELS = new Set([
   'cri', 'cri_dmg', 'mastery_cr', 'sp_get_up', 'break_eff', 'dmg_up', 'dmg_down', 'heal_up',
   'def_pen_pct', 'skill_cd_down', 'elem_dmg_up', 'elem_dmg_down', 'all_elem_dmg_up', 'all_elem_dmg_down',
   'break_dmg_up', 'break_direct_dmg_up', 'poise_taken_mult', 'poise_damage_taken', 'restraint_bonus',
-  'broken_damage_multiplier', 'energy_restore_ratio',
+  'broken_damage_multiplier', 'energy_restore_ratio', CD_SKILL_CHANNEL,
 ])
 const SIGNED_PCT = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 2, signDisplay: 'exceptZero' })
 const SIGNED_FLAT = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2, signDisplay: 'exceptZero' })
@@ -31,9 +31,9 @@ function formatBuffEffect(buff: ActiveBuffView) {
   const [channel, arg] = buff.stat_channel.split(':')
   const label = channel === 'elem_dmg_up' || channel === 'elem_dmg_down'
     ? `${ELEMENTS[Number(arg)] ?? arg}${EXTRA_CHANNELS[channel]}`
-    : STAT_LABELS[channel] || EXTRA_CHANNELS[channel] || buff.stat_channel
+    : STAT_LABELS[buff.stat_channel] || EXTRA_CHANNELS[channel] || buff.stat_channel
   const total = buff.value * buff.stacks
-  const ratio = buff.stage === 'stage3_pct' || RATIO_CHANNELS.has(channel)
+  const ratio = buff.stage === 'stage3_pct' || RATIO_CHANNELS.has(buff.stat_channel) || RATIO_CHANNELS.has(channel)
   return `${label} ${ratio ? SIGNED_PCT.format(total) : SIGNED_FLAT.format(total)}`
 }
 

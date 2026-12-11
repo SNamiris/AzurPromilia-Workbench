@@ -180,8 +180,9 @@ function StageStatsTable({ live, earlier = [] }: { live: Stage3Stats; earlier?: 
   for (const [field, suffix] of [['elem_dmg_up', '伤增幅'], ['elem_dmg_down', '抗性'], ['other', '']] as const) {
     const ids = new Set(stages.flatMap(stage => Object.keys(stage[field])))
     for (const id of ids) {
-      const label = field === 'other' ? `属性 #${id}` : `${ELEMENTS[Number(id)]}${suffix}`
-      rows.push([label, ...stages.map(stage => formatStat(stage[field][id] ?? 0, field !== 'other'))])
+      const named = STAT_LABELS[`other:${id}`]
+      const label = field === 'other' ? named ?? `属性 #${id}` : `${ELEMENTS[Number(id)]}${suffix}`
+      rows.push([label, ...stages.map(stage => formatStat(stage[field][id] ?? 0, field !== 'other' || !!named))])
     }
   }
   for (const [id, value] of Object.entries(live.elem_poise_taken_mult)) {

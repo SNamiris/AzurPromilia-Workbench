@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from math import floor, inf
 
 from ...domain.rotation import LegalityWarning
-from ...precision import bp_to_f32, f32_add, f32_div, f32_mul
+from ...precision import bp_to_f32, f32_add, f32_mul
 
 ENERGY_CAP = 100
 FRONT_REGEN = 0.0417
@@ -15,6 +15,11 @@ UNKNOWN_RESOURCE = frozenset(("missing_skill_data", "incomplete_energy_data"))
 
 def remaining(deadline, now):
     return max(0.0, round(deadline - now, 9))
+
+
+def cooldown_duration(base_sec, modifier):
+    # Strip float32 accumulation noise before setting a deadline on the decimal timeline.
+    return max(0.0, base_sec * (1 + round(float(modifier), 7)))
 
 
 @dataclass
@@ -75,7 +80,7 @@ class LegalityCheck:
                 if self.energy[unit] >= ENERGY_CAP:
                     break
 
-    def cast(self, unit, action, skill, now, cd_bonus, *, extra_cd_until=0):
+    def cast(self, unit, action, skill, now, cd_modifier, *, extra_cd_until=0):
         row = self.books[unit[1]].get(str(skill))
         if row is None or not {"sp_cost", "cool_down_sec"} <= row.keys():
             self.warn("missing_skill_data", unit, action, "缺少实际施放技能的冷却或能量数据")
@@ -106,27 +111,26 @@ class LegalityCheck:
         if pending:
             pending.missing += 1
         elif base_sec > 0:
-            self.recharging[key] = Recharge(1, self._deadline(now, base_sec, cd_bonus), base_sec)
+            self.recharging[key] = Recharge(1, self._deadline(now, base_sec, cd_modifier), base_sec)
         for group, seconds in groups:
             self.groups[group] = round(now + seconds, 9)
         return True
 
     @staticmethod
-    def _deadline(now, base_sec, bonus):
-        duration = f32_div(base_sec, max(1e-6, f32_add(1, bonus)))
-        return round(now + max(1e-9, duration), 9)
+    def _deadline(now, base_sec, modifier):
+        return round(now + cooldown_duration(base_sec, modifier), 9)
 
     def next_charge_at(self):
         return min((item.ready_at for item in self.recharging.values()), default=inf)
 
-    def recharge(self, now, cd_bonus):
+    def recharge(self, now, cd_modifier):
         for key, charge in tuple(self.recharging.items()):
             while charge.ready_at <= now:
                 charge.missing -= 1
                 if not charge.missing:
                     del self.recharging[key]
                     break
-                charge.ready_at = self._deadline(charge.ready_at, charge.base_sec, cd_bonus(*key))
+                charge.ready_at = self._deadline(charge.ready_at, charge.base_sec, cd_modifier(*key))
 
     def auto_ready_at(self, unit, skill):
         row = self.books[unit[1]].get(str(skill), {})

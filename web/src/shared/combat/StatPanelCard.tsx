@@ -26,7 +26,7 @@ function makeRows(panel: Panel, elementIds: number[], catalog: Catalog, differen
     ...EXTRA.filter(key => panel.live[key] || difference?.[key]).map(scalar),
     ...elementRows(Object.keys(panel.live.elem_dmg_down).map(Number), 'elem_dmg_down', '抗性'),
     ...Object.keys(panel.live.other).map(key => ({
-      key: `other-${key}`, label: catalog.battle_info[key]?.name || catalog.battle_info[key]?.attrID || key,
+      key: `other-${key}`, label: STAT_LABELS[`other:${key}`] || catalog.battle_info[key]?.name || catalog.battle_info[key]?.attrID || key,
       ratio: !!catalog.battle_info[key]?.isRatio, read: (stats: Stats) => stats.other[key] ?? 0,
     })),
   ]
@@ -96,7 +96,7 @@ export function StatPanelCard({ title, name, color, elementIds, panel, stage1, c
           const attr = catalog.battle_info[item.attr_id]
           return <div className="audit-row" key={`${item.source}:${item.attr_id}:${index}`}>
             <span title={item.source}>{sourceName(item, catalog)}{item.tags.length > 0 && ` · ${item.tags.join(' / ')}`}</span>
-            <span>{attr?.name || attr?.attrID || item.attr_id} {formatStat(item.value, !!attr?.isRatio, false, true)}</span>
+            <span>{STAT_LABELS[`other:${item.attr_id}`] || attr?.name || attr?.attrID || item.attr_id} {formatStat(item.value, !!attr?.isRatio, false, true)}</span>
           </div>
         })}
         {!audit.length && <p className="hint">当前没有额外属性来源。</p>}

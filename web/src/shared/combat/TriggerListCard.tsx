@@ -1,6 +1,6 @@
 import { Zap } from 'lucide-react'
 import type { Trigger, UnitSnapshot } from '../../api/types'
-import { ELEMENTS, STAT_LABELS, numberText } from './theme'
+import { CD_SKILL_CHANNEL, ELEMENTS, STAT_LABELS, numberText } from './theme'
 import { Badge, Card } from '../ui'
 
 const SCOPES: Record<string, string> = {
@@ -17,7 +17,7 @@ const CHANNEL_LABELS: Record<string, string> = {
 const RATIOS = new Set([
   'cri', 'cri_dmg', 'mastery_cr', 'sp_get_up', 'break_eff', 'dmg_up', 'dmg_down',
   'heal_up', 'def_pen_pct', 'skill_cd_down', 'elem_dmg_up', 'elem_dmg_down',
-  'broken_damage_multiplier', 'restraint_bonus',
+  'broken_damage_multiplier', 'restraint_bonus', CD_SKILL_CHANNEL,
 ])
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 4 })
 
@@ -36,8 +36,8 @@ export function TriggerRows({ triggers }: { triggers: Trigger[] }) {
         {' · 系数 '}{numberText.format(effect.slope)}{effect.notes && ` · ${effect.notes}`}
       </p>
       const [channel, element] = effect.stat_channel.split(':')
-      const label = STAT_LABELS[channel] || CHANNEL_LABELS[channel] || channel
-      const ratio = effect.stage === 'stage3_pct' || RATIOS.has(channel)
+      const label = STAT_LABELS[effect.stat_channel] || CHANNEL_LABELS[channel] || channel
+      const ratio = effect.stage === 'stage3_pct' || RATIOS.has(effect.stat_channel) || RATIOS.has(channel)
       return <p key={effect.id}>
         {effect.slot_index && `${effect.slot_index} 号位`}{SCOPES[effect.target_scope]} · {element && ELEMENTS[Number(element)]}{label}{' '}
         {ratio ? percent.format(effect.value) : numberText.format(effect.value)}

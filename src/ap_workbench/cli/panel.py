@@ -1,6 +1,6 @@
 """Compute and display static team panels."""
 
-from ap_workbench.domain.stats import BASE_ATTRS, RATIO_ATTRS
+from ap_workbench.domain.stats import BASE_ATTRS, CD_SKILL, RATIO_ATTRS
 from ap_workbench.engine.stats.team import build_team, compare_factors
 
 
@@ -27,8 +27,10 @@ def _panel_lines(stage1, panel, attributes):
     for field, label in (("elem_dmg_up", "伤害"), ("elem_dmg_down", "抗性"), ("other", "")):
         for key, value in sorted(getattr(panel.live, field).items()):
             is_ratio = field != "other" or attributes[str(key)]["isRatio"]
-            heading = (ELEMENTS[key] + label if field != "other"
-                       else attributes[str(key)]["name"] or str(key))
+            if field == "other":
+                heading = "通用冷却时间修正" if key == CD_SKILL else attributes[str(key)]["name"] or str(key)
+            else:
+                heading = ELEMENTS[key] + label
             values = [getattr(stage1, field).get(key, 0), value]
             ui = [getattr(p, field).get(key, 0) for p in (panel.ui_total, panel.ui_white, panel.ui_green)]
             values = ([f"{float(v):.8%}" for v in values] + [f"{v / 100:.2f}%" for v in ui] if is_ratio

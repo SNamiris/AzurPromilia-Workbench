@@ -175,7 +175,7 @@ factor_families:
     triggers:
       - event: always_in_combat
         effects:
-          - {channel: skill_cd_down, target: team_kibos, value: 0.10, unique: dna_533805_cd}
+          - {channel: 'other:115', target: team_kibos, value: -0.10, unique: dna_533805_cd}
           - {channel: dmg_up, target: team_kibos, tags: [q], value: 0.20, unique: dna_533805_q_dmg}
   533806: # 慧眼无双，ele_value 残留旧值 360/720
     triggers:
@@ -197,7 +197,7 @@ factor_families:
           - {channel: dmg_up, target: team_kibos, value: 0.125, unique: dna_533808_dmg}
   533809: # 干脆利落
     kind: static
-    static: [{attr_id: 118, value: 1000}, {attr_id: 105, value: 1100}]
+    static: [{attr_id: 115, value: -1000}, {attr_id: 105, value: 1100}]
   533811: # 遇强则强，ele_value 残留旧值 1000
     triggers:
       - event: always_in_combat
@@ -225,7 +225,7 @@ factor_families:
         effects: [{channel: cri_dmg, target: partner, value: 0.10, duration: 10, stacks: 5}]
   533823: # 心急如焚
     kind: static
-    static: [{attr_id: 118, value: 2100}]
+    static: [{attr_id: 115, value: -2100}]
   533824: # 幸运
     triggers:
       - event: on_cast
@@ -392,13 +392,13 @@ factors:
         effects: [{channel: suffer_heal_up, target: team, value: {element_suffix: 1}}]
   533040: # 灵巧·普通
     kind: static
-    static: [{attr_id: 118, value: 840}]
+    static: [{attr_id: 115, value: -840}]
   533041: # 灵巧·优良
     kind: static
-    static: [{attr_id: 118, value: 1260}]
+    static: [{attr_id: 115, value: -1260}]
   533042: # 灵巧·卓越
     kind: static
-    static: [{attr_id: 118, value: 1680}]
+    static: [{attr_id: 115, value: -1680}]
 
 intrinsic_skills:
   5101309: # 磐岩护甲。PDF §7.4.5 使用受益地属性友方自己的二阶防御。

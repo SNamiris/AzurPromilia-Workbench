@@ -604,8 +604,8 @@ def test_completed_rule_coverage_and_factor_variants(registry):
     for index, value in enumerate((0.016, 0.025, 0.032)):
         effect, = factors[str(532092 + index)]["rule"]["triggers"][0]["effects"]
         assert effect["value"] == pytest.approx(value)
-    for factor, values in ((533040, {118: 840}), (533041, {118: 1260}), (533042, {118: 1680}),
-                           (533809, {118: 1000, 105: 1100}), (533823, {118: 2100})):
+    for factor, values in ((533040, {115: -840}), (533041, {115: -1260}), (533042, {115: -1680}),
+                           (533809, {115: -1000, 105: 1100}), (533823, {115: -2100})):
         row = factors[str(factor)]
         assert row["classification"] == row["rule"]["kind"] == "static"
         assert {part["attr_id"]: part["value"] for part in row["rule"]["static"]} == values
@@ -764,11 +764,12 @@ def test_shield_conversion_and_katalu_shield_trigger_cub(registry):
     assert [item.name for item in off_field.active_hero_state.triggered_buffs] == ["耕种之时"]
 
 
-@pytest.mark.parametrize(("factor", "cooldown_bonus", "energy_bonus"), [
-    (533805, 0.10, 0),
-    (533809, 0.20, 0.11),
+@pytest.mark.parametrize(("factor", "cd_modifier", "hit_interval", "energy_bonus"), [
+    (533805, -0.10, 3.60, 0),
+    (533809, -0.20, 3.20, 0.11),
+    (533042, -0.268, 2.928, 0),
 ])
-def test_unique_kibo_and_team_auras_and_small_skill_cooldown(registry, factor, cooldown_bonus, energy_bonus):
+def test_unique_kibo_and_team_auras_and_small_skill_cooldown(registry, factor, cd_modifier, hit_interval, energy_bonus):
     party = team(109002, 112001, kibo=500364)
     party.slots[0].kibo.factors = {1: 536020, 2: factor}
     party.slots[1].kibo = party.slots[0].kibo.model_copy(update={"factors": {1: 536020, 2: 533805}})
@@ -778,13 +779,13 @@ def test_unique_kibo_and_team_auras_and_small_skill_cooldown(registry, factor, c
     isolated = registry | {"actions": actions | {"kibos": only_first}}
     result = run(isolated, "w(6)", party, kibo_auto_skill_mode="AUTO_CD")
     step, = result.steps
-    assert step.active_hero_state.stage3_live.skill_cd_down == 0
+    assert 115 not in step.active_hero_state.stage3_live.other
     assert step.active_hero_state.stage3_live.elem_dmg_up[Element.FIRE] == pytest.approx(0.05)
-    assert step.kibo_state.stage3_live.skill_cd_down == pytest.approx(cooldown_bonus)
+    assert step.kibo_state.stage3_live.other[115] == pytest.approx(cd_modifier)
     assert step.kibo_state.stage3_live.sp_get_up == pytest.approx(energy_bonus)
     first_skill_hits = [event.t for event in step.parallel_events_settled if event.action == "qs1"]
     first = 0.50 + 55 / 60
-    assert first_skill_hits == pytest.approx([first, first + 4 / (1 + cooldown_bonus)])
+    assert first_skill_hits == pytest.approx([first, first + hit_interval])
 
 
 def test_partner_conversion_reads_each_owners_stage2_hp(registry):

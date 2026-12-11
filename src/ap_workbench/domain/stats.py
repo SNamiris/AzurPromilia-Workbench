@@ -8,6 +8,7 @@ from ..precision import bp_to_f32, f32, f32_add
 from .common import Element, Float32, Model
 
 BASE_ATTRS = {1: "atk", 3: "def_", 5: "max_hp", 229: "mastery", 230: "break_value"}
+CD_SKILL = 115
 RATIO_ATTRS = {7: "cri", 8: "cri_dmg", 21: "dmg_up", 22: "dmg_down",
                23: "heal_up", 29: "def_pen_pct", 105: "sp_get_up", 118: "skill_cd_down",
                222: "break_eff", 231: "mastery_cr"}

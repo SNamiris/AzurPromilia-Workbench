@@ -25,12 +25,12 @@ from ...domain.rotation import (
     StepSnapshot,
     UnitDamageShare,
 )
-from ...domain.stats import ELEM_TAG_MAP
+from ...domain.stats import CD_SKILL, ELEM_TAG_MAP
 from ...precision import bankers_round, bp_to_f32, f32, f32_add, f32_div, f32_mul, f32_sub
 from ..combat import enemy, reactions, settlement
 from ..stats import stage3
 from .actions import action_category, action_duration
-from .legality import LegalityCheck
+from .legality import LegalityCheck, cooldown_duration
 
 ELEMENTS = tuple(element for element in Element if element != Element.NONE)
 MARK_CAP = 5
@@ -955,7 +955,7 @@ class _Timeline:
                 recovered = f32_mul(f32_mul(self.enemy.max_poise, self.enemy.recovery_rate), when - start)
                 self.enemy.current_poise = min(self.enemy.max_poise, f32_add(self.enemy.current_poise, recovered))
         if self.legality:
-            self.legality.recharge(self.t, self._cooldown_bonus)
+            self.legality.recharge(self.t, self._cooldown_modifier)
 
     def _enqueue(self, when, ctx, **values):
         self.order += 1
@@ -968,17 +968,19 @@ class _Timeline:
         stats = self._combatant(unit, ctx, self._tags(ctx, hit)).stats
         return stats.sp_get_up + stats.other.get(228, 0)
 
-    def _cooldown_bonus(self, unit, action):
+    def _cooldown_modifier(self, unit, action):
         ctx = _Context(unit, action, self.actors[unit].elements[0])
         stats = self._combatant(unit, ctx, self._tags(ctx, {})).stats
-        return (stats.skill_cd_down if unit[1] or action == "e" else 0) + stats.other.get(115, 0)
+        # The panel field stores a positive reduction for hero E and existing custom Kibo bonuses.
+        reduction = stats.skill_cd_down if unit[1] or action == "e" else 0
+        return f32_sub(stats.other.get(CD_SKILL, 0), reduction)
 
     def _check_cast(self, unit, action, bp, *, extra_cd_until=0):
         if not self.legality:
             return True
-        self.legality.recharge(self.t, self._cooldown_bonus)
+        self.legality.recharge(self.t, self._cooldown_modifier)
         return self.legality.cast(unit, action, bp.get("skill_id"), self.t,
-                                  self._cooldown_bonus(unit, action),
+                                  self._cooldown_modifier(unit, action),
                                   extra_cd_until=extra_cd_until)
 
     def _cast(self, name, unit, bp, duration, *, kind="", starlink=None, on_hit=None):
@@ -1147,20 +1149,19 @@ class _Timeline:
         original = bp
         bp = self._kibo_variant(unit, bp, branches)
         duration = bp.get("anim_duration") or bp["full_duration"]
+        auto_skill = kind == "kibo_auto_hit"
+        if auto_skill:
+            skill_row = self.registry["kibos"]["skills"][str(skill)]
+            cooldown = cooldown_duration(skill_row["cool_down_sec"], self._cooldown_modifier(unit, name))
         self._cast(name, unit, bp, duration, kind=kind, on_hit=branches.get("on_hit"))
         actor.busy_until = max(actor.busy_until, _time(self.t, duration))
         if self.timed and variant_cooldown is not None and bp is not original:
             actor.cooldowns[skill] = _time(self.t, variant_cooldown)
-        if kind == "kibo_auto_hit":
-            cooldown = self.registry["kibos"]["skills"][str(skill)]["cool_down_sec"]
-            ctx = _Context(unit, name, actor.elements[0])
-            cd_eff = self._combatant(unit, ctx, self._tags(ctx, {})).stats.skill_cd_down
-            if cd_eff > 0:
-                cooldown = float(f32_div(cooldown, f32_add(1, cd_eff)))
+        if auto_skill:
             actor.cooldowns[skill] = _time(self.t, cooldown)
             if self.legality:
                 self.legality.auto_cast(unit, skill, self.t)
-            self.log.append(f"{actor.name} 小技能 {self.registry['kibos']['skills'][str(skill)]['name']}")
+            self.log.append(f"{actor.name} 小技能 {skill_row['name']}")
 
     def _next_auto(self):
         actor = self.actors.get(self.kibo)
