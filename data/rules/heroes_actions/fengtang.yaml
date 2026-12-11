@@ -648,6 +648,7 @@ state_actions:
     # 19900812 p[1], 60 fps, max_frames=245, timestop_frames=0
     e:
       skill_id: 19900812
+      skill_recast: true
       full_duration: 1.4
       cancel_to: {a: 1.4, f: 1.4, r: 1.4, e: 1.4, z: 1.4, swap: 1.266666667}
       replace_pending: fengtang-whirlwind

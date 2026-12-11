@@ -318,6 +318,7 @@ def test_asymmetric_pressures_and_restraint(registry):
     caster = player(80, restraint_bonus=-0.15)
     target = enemy(100, [Element.WOOD])
     assert calc_level_pressure(caster, target, registry=registry) == f32(0.96**20)
+    assert calc_level_pressure(caster, target.model_copy(update={"level": 190}), registry=registry) == f32(0.01121590007096529)
     assert calc_level_pressure(target.model_copy(update={"level": 80}), player(), registry=registry) == 1
     assert calc_level_pressure(caster, target.model_copy(update={"level": 191}), registry=registry) == 1
     assert calc_level_pressure(caster, target.model_copy(update={"level_pressure_enabled": False}), registry=registry) == 1
@@ -375,11 +376,16 @@ def test_crit_expected_and_integer_random_rolls(registry):
     assert calc_crit_mult(0.6, 2, 0.1, 0.5, "expected") == (0.5, 1.5, 1.25, None)
     assert calc_crit_mult(0.25, 2, 0, 0, "random", 2499)[2:] == (2, True)
     assert calc_crit_mult(0.25, 2, 0, 0, "random", 2500)[2:] == (1, False)
+    assert calc_crit_mult(0.123425, 2, 0, 0, "random", 1234)[2:] == (2, True)
     assert calc_crit_mult(0, 0.9, 1, 0.95, "crit") == (0, 1, 1, True)
     hit = settle_damage(player(atk=100, cri=1, cri_dmg=9, mastery_cr=0.25), enemy(), DamageSpec(
         track="overlimit", crit_mode="random", rng_int=2500,
     ), registry)
     assert (hit.eff_crit_rate, hit.eff_crit_dmg, hit.is_crit, hit.damage) == (0.25, 2, False, 100)
+    fractional = settle_damage(player(atk=100, mastery_cr=0.123425), enemy(), DamageSpec(
+        track="overlimit", crit_mode="random", rng_int=1234,
+    ), registry)
+    assert (fractional.is_crit, fractional.damage) == (True, 200)
     with pytest.raises(ValueError, match="掷骰"):
         calc_crit_mult(0.25, 2, 0, 0, "random")
 

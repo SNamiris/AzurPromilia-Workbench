@@ -189,7 +189,14 @@ def test_fengtang_whirlwind_and_heavy_buffs_match_client_frames(registry):
 ])
 def test_lanxiangzi_coffin_uses_the_client_hits_for_each_form(registry, casts, frames, ratio):
     party = _party(101014, levels={10101412: 2})
-    result = simulate_rotation(party, _config("e " * casts + "w(3)"), registry)
+    heroes = registry["heroes"]
+    skills = heroes["skills"]
+    skill_id = "10101412"
+    # Exercise each coffin form at fixed times without imposing E's base cooldown.
+    isolated = registry | {"heroes": heroes | {"skills": skills | {
+        skill_id: skills[skill_id] | {"cool_down_sec": 0},
+    }}}
+    result = simulate_rotation(party, _config("e " * casts + "w(3)"), isolated)
     wait = result.steps[-1]
     assert [event.t for event in wait.parallel_events_settled if event.action == "e" and event.dmg] == pytest.approx(
         [casts - 1 + 3 + frame / 60 for frame in frames],

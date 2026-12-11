@@ -64,7 +64,7 @@ def _crit(chance, crit_dmg, mode, rng_int):
     if mode == "random":
         if rng_int is None or not 0 <= rng_int < 10_000:
             raise ValueError("随机暴击需要 0..9999 的整数掷骰")
-        is_crit = bankers_round(f32_mul(chance, 10_000)) > rng_int
+        is_crit = float(f32_mul(chance, 10_000)) > rng_int
     else:
         is_crit = mode == "crit"
     return rate, crit_dmg, crit_dmg if is_crit else _ONE, is_crit

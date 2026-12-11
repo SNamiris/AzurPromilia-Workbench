@@ -45,7 +45,24 @@ def test_full_initial_energy_and_two_charges_produce_no_first_cast_warning(regis
         else:
             assert 0 <= item.energy < item.energy_cost == 100
     assert [step.action for step in result.steps[:7]] == ["e", "e", "e", "r", "r", "q", "q"]
-    assert result.steps[4].step_settlement.step_total_dmg > 0
+    assert result.steps[4].step_settlement.step_total_dmg == 0
+
+
+def test_unavailable_kibo_ultimate_contributes_no_timed_damage(registry):
+    build = party(pet_id=500042)
+    config = rotation("q w(1) q w(5)")
+    result = simulate_rotation(build, config, registry)
+    first_cast = simulate_rotation(build, rotation("q w(6.01)"), registry)
+    preview = preprocess_rotation(build, config, registry)
+
+    assert [(item.original_step, item.code) for item in result.legality.warnings] == [
+        (3, "cooldown"), (3, "energy"),
+    ]
+    assert result.legality == preview.legality
+    assert result.summary.duration_sec == first_cast.summary.duration_sec
+    assert result.summary.total_damage == first_cast.summary.total_damage > 0
+    assert len([event for step in result.steps for event in step.parallel_events_settled
+                if event.type == "kibo_hit"]) == 3
 
 
 def test_hit_recovery_refills_both_energy_pools(registry):

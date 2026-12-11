@@ -50,5 +50,8 @@ def core_dict(context):
     require(all(set(e["restraint"]) == set(elements) == set(e["kiboRestraint"])
                 for e in elements.values()), "元素克制矩阵不完整")
     require(set(professions) == {str(i) for i in range(1, 6)}, "职业应为 1..5")
+    # Both client template_levelpressure columns match this curve through delta 109.
+    level_pressure = {str(i): float(f32(0.96**i)) for i in range(1, 110)}
+    level_pressure["110"] = 0.01121590007096529  # Client row 1110.
     return {"battle_info": context.attributes, "elements": elements, "professions": professions,
-            "level_pressure": {str(i): float(f32(0.96**i)) for i in range(1, 111)}}
+            "level_pressure": level_pressure}

@@ -1111,7 +1111,6 @@ class _Timeline:
         actor = self.actors[unit]
         skill = bp["skill_id"]
         count = actor.cast_counts.get(skill, 0) + 1
-        actor.cast_counts[skill] = count
         extra = []
         for variant in variants:
             if period := variant.get("every"):
@@ -1141,13 +1140,19 @@ class _Timeline:
         skill = bp["skill_id"]
         branches = actor.actions.get("branches", {}).get(str(skill), {})
         variant_cooldown = branches.get("variant_cooldown_sec")
-        if name == "q" and not self._check_cast(unit, name, bp, extra_cd_until=actor.cooldowns.get(skill, 0)):
-            return
-        if self.timed and variant_cooldown is not None and self.t < actor.cooldowns.get(skill, 0):
-            self.log.append(f"{actor.name} 特技冷却中")
-            return
         original = bp
         bp = self._kibo_variant(unit, bp, branches)
+        separate_cooldown = variant_cooldown is not None and bp is not original
+        deadline = actor.cooldowns.get(skill, 0)
+        if name == "q" and not separate_cooldown and not self._check_cast(unit, name, original, extra_cd_until=deadline):
+            return
+        if self.timed and variant_cooldown is not None and self.t < deadline:
+            if self.legality:
+                self.legality.cooldown_ready(unit, name, deadline, self.t)
+            self.log.append(f"{actor.name} 特技冷却中")
+            return
+        if branches.get("variants"):
+            actor.cast_counts[skill] = actor.cast_counts.get(skill, 0) + 1
         duration = bp.get("anim_duration") or bp["full_duration"]
         auto_skill = kind == "kibo_auto_hit"
         if auto_skill:
@@ -1155,7 +1160,7 @@ class _Timeline:
             cooldown = cooldown_duration(skill_row["cool_down_sec"], self._cooldown_modifier(unit, name))
         self._cast(name, unit, bp, duration, kind=kind, on_hit=branches.get("on_hit"))
         actor.busy_until = max(actor.busy_until, _time(self.t, duration))
-        if self.timed and variant_cooldown is not None and bp is not original:
+        if self.timed and separate_cooldown:
             actor.cooldowns[skill] = _time(self.t, variant_cooldown)
         if auto_skill:
             actor.cooldowns[skill] = _time(self.t, cooldown)
@@ -1304,7 +1309,7 @@ class _Timeline:
                 if self.legality and self.legality.round is not None:
                     self.legality.warn("combo", unit, "f", message)
                 return name, self.t, reason
-        legal = category not in ("e", "r") or self._check_cast(unit, category, bp)
+        legal = category not in ("e", "r") or bp.get("skill_recast") or self._check_cast(unit, category, bp)
         ctx = _Context(unit, name, self.actors[unit].elements[0])
         following = self._resolve_following(commands, index, bp["full_duration"])
         after = self._transition(unit, name, following)

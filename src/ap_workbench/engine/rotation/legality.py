@@ -94,17 +94,14 @@ class LegalityCheck:
             pending.ready_at if pending and pending.missing >= capacity else now,
             *(self.groups.get(group, now) for group, _ in groups),
         )
-        cd = remaining(deadline, now)
+        ready = self.cooldown_ready(unit, action, deadline, now)
         energy, cost = self.energy[unit], row["sp_cost"]
-        if cd:
-            delay = f"{cd:.2f}" if cd >= 0.005 else "<0.01"
-            self.warn("cooldown", unit, action, f"冷却还剩 {delay} 秒", remaining_cd_sec=cd)
         if energy < cost:
             gap = cost - energy
             missing = f"{gap:.2f}" if gap >= 0.005 else "<0.01"
             self.warn("energy", unit, action, f"能量 {energy:.2f}/{cost:g}，缺 {missing} 点",
                       energy=energy, energy_cost=cost)
-        if cd or energy < cost:
+        if not ready or energy < cost:
             return False
         self.restore(unit, -cost)
         base_sec = row.get("cool_down_sec", 0)
@@ -115,6 +112,13 @@ class LegalityCheck:
         for group, seconds in groups:
             self.groups[group] = round(now + seconds, 9)
         return True
+
+    def cooldown_ready(self, unit, action, deadline, now):
+        cd = remaining(deadline, now)
+        if cd:
+            delay = f"{cd:.2f}" if cd >= 0.005 else "<0.01"
+            self.warn("cooldown", unit, action, f"冷却还剩 {delay} 秒", remaining_cd_sec=cd)
+        return not cd
 
     @staticmethod
     def _deadline(now, base_sec, modifier):

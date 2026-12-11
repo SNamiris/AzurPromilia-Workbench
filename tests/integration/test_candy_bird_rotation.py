@@ -39,11 +39,12 @@ def test_candied_haws_begin_after_the_timed_trigger(registry):
 def test_signature_replacement_has_four_shots_and_one_second_cooldown(registry):
     result = _run(registry, "q w(3.99) q q w(.98) q w(.99) q w(.99) q q w(.98) q w(1.4)")
     base = [frame / 60 for frame in (15, 18, 60, 65, 68)]
-    assert [event.t for event in _hits(result)] == pytest.approx(
-        [*base, 4 + 1 / 60, 5, 6, 7, *(8 + time for time in base)]
-    )
-    assert [step.time_range[0] for step in result.steps
-            if any("特技冷却中" in entry for entry in step.events_log)] == pytest.approx([4.01, 7.01])
+    assert [event.t for event in _hits(result)] == pytest.approx([*base, 4 + 1 / 60, 5, 6, 7])
+    warnings = result.legality.warnings
+    cooldowns = [warning for warning in warnings if warning.code == "cooldown"]
+    assert [warning.original_step for warning in cooldowns] == [4, 11, 13]
+    assert [warning.remaining_cd_sec for warning in cooldowns] == pytest.approx([0.99, 16.99, 16])
+    assert [warning.original_step for warning in warnings if warning.code == "energy"] == [11, 13]
 
 
 def test_other_kibo_does_not_consume_the_holders_replacement(registry):

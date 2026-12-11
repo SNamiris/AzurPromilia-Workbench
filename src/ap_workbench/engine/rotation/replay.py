@@ -114,18 +114,24 @@ def _single_loop_metrics(new_timeline, prefix, repeat):
     return opening, single
 
 
-def replay_legality(team, config, registry, static, commands, loop, *, metrics=False):
+def replay_legality(team, config, registry, static, commands, loop, *, metrics=False, one_shot_warnings=None):
     timed = config if config.timing_mode == "timed" else config.model_copy(update={"timing_mode": "timed"})
 
-    def new_timeline(*, damage, check_legality=False):
-        return _Timeline(team, timed, registry, static, damage=damage, check_legality=check_legality)
+    def new_timeline(*, damage):
+        return _Timeline(team, timed, registry, static, damage=damage, check_legality=True)
 
-    timeline = new_timeline(damage=loop is not None, check_legality=True)
-    check = timeline.legality
+    def single_pass_warnings():
+        if one_shot_warnings is not None:
+            return one_shot_warnings
+        one_shot = new_timeline(damage=False)
+        one_shot.run(commands, collect=False)
+        return one_shot.legality.warnings
+
     if loop is None:
-        timeline.run(commands, collect=False)
-        return RotationLegality(warnings=check.warnings), None
+        return RotationLegality(warnings=single_pass_warnings()), None
 
+    timeline = new_timeline(damage=True)
+    check = timeline.legality
     prefix, repeat, suffix = _parts(commands, loop)
     boundaries = []
     result = LoopLegality(status="undetermined", rounds_checked=0)
@@ -165,9 +171,7 @@ def replay_legality(team, config, registry, static, commands, loop, *, metrics=F
     # One extra copy provides lookahead across the last tested boundary.
     timeline.run(prefix + repeat * (LOOP_LIMIT + 1), before_step=before_step, collect=False)
     if suffix:
-        one_shot = new_timeline(damage=False, check_legality=True)
-        one_shot.run(commands, collect=False)
-        check.warnings.extend(warning for warning in one_shot.legality.warnings
+        check.warnings.extend(warning for warning in single_pass_warnings()
                               if warning.original_step > loop["end_step"])
     report = RotationLegality(warnings=check.warnings, loop=result)
     if not metrics:

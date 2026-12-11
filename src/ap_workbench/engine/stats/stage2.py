@@ -32,31 +32,29 @@ def live_stats(stage1, mods):
     return combine_panel_stats(scaled, delta, f32_add, PanelStats)
 
 
-def _display(panel, attributes, *, round_hp=False):
+def _display(panel, attributes, *, kibo_white=False):
     fields = panel.model_dump()
+    # petState.lua:getPetAttSplitValue rounds each white value with Lua math.round.
+    round_stat = lua_round if kibo_white else bankers_round
     for name in RATIO_ATTRS.values():
-        fields[name] = bankers_round(f32_mul(fields[name], 10000))
+        fields[name] = round_stat(f32_mul(fields[name], 10000))
     for name in BASE_ATTRS.values():
-        if name == "max_hp":
-            # Hero panels and server battle entities truncate MAXHP, whereas Kibo UI white
-            # (petState.lua:getPetAttSplitValue) runs Lua math.round on localAttrDict.baseValue.
-            fields[name] = lua_round(fields[name]) if round_hp else trunc_zero(fields[name])
-        else:
-            fields[name] = bankers_round(fields[name])
+        round_base = trunc_zero if name == "max_hp" and not kibo_white else round_stat
+        fields[name] = round_base(fields[name])
     for name in ("elem_dmg_up", "elem_dmg_down"):
-        fields[name] = {k: bankers_round(f32_mul(v, 10000)) for k, v in fields[name].items()}
+        fields[name] = {k: round_stat(f32_mul(v, 10000)) for k, v in fields[name].items()}
     fields["other"] = {
-        key: bankers_round(f32_mul(value, 10000) if attributes[str(key)]["isRatio"] else value)
+        key: round_stat(f32_mul(value, 10000) if attributes[str(key)]["isRatio"] else value)
         for key, value in fields["other"].items()
     }
     return PanelDisplay(**fields)
 
 
-def display_panel(stage1, live, attrs, ui_live=None, *, round_white_hp=False):
+def display_panel(stage1, live, attrs, ui_live=None, *, kibo_white=False):
     white = PanelStats.model_validate(stage1.model_dump(exclude=STAGE1_DISPLAY_FIELDS))
     for name, value in stage1.display_green_flat.items():
         setattr(white, name, f32_sub(getattr(white, name), value))
-    ui_white = _display(white, attrs, round_hp=round_white_hp)
+    ui_white = _display(white, attrs, kibo_white=kibo_white)
     ui_total = _display(live if ui_live is None else ui_live, attrs)
     ui_green = combine_panel_stats(ui_total, ui_white, int.__sub__, PanelDisplay)
     return Stage2Panel(live=live, ui_total=ui_total, ui_white=ui_white, ui_green=ui_green)

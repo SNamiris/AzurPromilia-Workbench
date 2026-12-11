@@ -174,6 +174,7 @@ class ActionBlueprint(Model):
     full_duration: Nonnegative
     startup_sec: Nonnegative = Field(default=0, exclude_if=lambda value: not value)
     skill_id: int | None = Field(default=None, gt=0)
+    skill_recast: bool = Field(default=False, exclude_if=lambda value: not value)
     anim_duration: Positive | None = None
     settle_detached_tail: bool = Field(default=False, exclude_if=lambda value: not value)
     cancel_to: dict[ActionName, Nonnegative] = Field(default_factory=dict)

@@ -36,7 +36,18 @@ def configure(registry, hero_id=109002, **actions):
     hero = deepcopy(records["heroes"][key])
     hero["actions"].update(actions)
     hero["transitions"] = []
-    return registry | {"actions": records | {"heroes": records["heroes"] | {key: hero}}}
+    heroes = registry["heroes"]
+    synthetic_skills = {}
+    # Hand-built actions need a resource row without inheriting the real skill's cooldown.
+    for index, name in enumerate(("e", "r"), 1):
+        if name in actions:
+            skill_id = -(hero_id * 10 + index)
+            hero["actions"][name] = actions[name] | {"skill_id": skill_id}
+            synthetic_skills[str(skill_id)] = {"sp_cost": 0, "cool_down_sec": 0}
+    return registry | {
+        "actions": records | {"heroes": records["heroes"] | {key: hero}},
+        "heroes": heroes | {"skills": heroes["skills"] | synthetic_skills},
+    }
 
 
 def hit(t=0.1, mult=1, **kwargs):
@@ -85,7 +96,12 @@ def test_kibo_cast_phases_repeat_with_the_skill(registry, pet_id, slot, counts):
 ])
 def test_fox_selects_phase_from_existing_yuan_and_respects_expiration(registry, pet_id, regular, enhanced):
     unit = team(109002, kibo=pet_id)
-    result = run(registry, "q w(6.1) q w(6.1) q w(6.1) q w(6.1) w(16) q w(6.1)", unit)
+    kibos = registry["kibos"]
+    skill_id = str(registry["actions"]["kibos"][str(pet_id)]["q"]["skill_id"])
+    skills = kibos["skills"]
+    q = skills[skill_id] | {"sp_cost": 0, "cool_down_sec": 0}
+    isolated = registry | {"kibos": kibos | {"skills": skills | {skill_id: q}}}
+    result = run(isolated, "q w(6.1) q w(6.1) q w(6.1) q w(6.1) w(16) q w(6.1)", unit)
     q_hits = [
         sum(event.type == "kibo_hit" and event.dmg > 0 for event in step.parallel_events_settled)
         for step in result.steps if step.action.startswith("w(")
@@ -412,7 +428,7 @@ def test_combo_stage_override_and_skipped_after_poise_gone(registry):
     # 一阶段窗口严格在进入二阶段前截止，不与二阶段重叠；架势归零（破韧）后不再出现二阶段窗口
     plan = preprocess_rotation(party, RotationConfig(script=script, enemy=enemy), registry)
     assert [(w.kind, w.valid_insert_after_steps) for w in plan.combo_windows] == [
-        ("STAGE1_70PCT", list(range(8, 11))),
+        ("STAGE1_70PCT", [8]),
         ("CRITICAL_EXECUTE", list(range(11, 16))),
     ]
 
@@ -614,20 +630,22 @@ def test_completed_rule_coverage_and_factor_variants(registry):
 def test_xiaoyu_future_star_and_shared_vulnerability(registry):
     path = Path(__file__).resolve().parents[1] / "fixtures" / "teams" / "小玉超限.yaml"
     party = TeamBuildConfig.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
-    config = RotationConfig(script="2 e q w(3) e 3 q w(3) 1 a")
+    # The heavy attack grants Miaomiao Combo and unlocks Fengtang's second E.
+    config = RotationConfig(script="2 z e q w(3) e 3 q w(3) 1 a")
     static = build_team(party, registry)
     plan = preprocess_rotation(party, config, registry)
     result = simulate_rotation(party, config, registry)
     assert static.warnings == plan.warnings == result.warnings == []
     assert static.team_unique_conflicts == {"dna_533817_vuln": [2, 3], "kibo_skill_5101313_atk": [2, 3]}
 
-    first, second = (result.steps[i].active_hero_state for i in (1, 4))
+    first, second = (result.steps[i].active_hero_state for i in (2, 5))
     assert [(item.op, item.stacks) for step in (first, second) for item in step.triggered_buffs
             if item.name == "未来之星"] == [("APPLY", 1), ("STACK", 2)]
     stage2_atk = static.slots[1].hero_panel.live.atk
     # 未来之星 (+10.8% / +21.6%) + 枫糖 E 闪亮旋风 (+5%) + 音霸蛙 Q 演奏家 (+2%)
-    assert first.stage3_live.atk == pytest.approx(stage2_atk * 1.158)
-    assert second.stage3_live.atk == pytest.approx(stage2_atk * 1.286)
+    # 喵喵连击持有者另获得枫糖 2 弦提供的二阶攻击力 8% 固值。
+    assert first.stage3_live.atk == pytest.approx(stage2_atk * 1.238)
+    assert second.stage3_live.atk == pytest.approx(stage2_atk * 1.366)
     assert any(item.name == "未来之星" and item.stacks == 2
                for item in result.steps[-1].active_hero_state.carried_buffs)
 
@@ -765,9 +783,9 @@ def test_shield_conversion_and_katalu_shield_trigger_cub(registry):
 
 
 @pytest.mark.parametrize(("factor", "cd_modifier", "hit_interval", "energy_bonus"), [
-    (533805, -0.10, 3.60, 0),
-    (533809, -0.20, 3.20, 0.11),
-    (533042, -0.268, 2.928, 0),
+    (533805, -0.04, 3.84, 0),
+    (533809, -0.14, 3.44, 0.11),
+    (533042, -0.208, 3.168, 0),
 ])
 def test_unique_kibo_and_team_auras_and_small_skill_cooldown(registry, factor, cd_modifier, hit_interval, energy_bonus):
     party = team(109002, 112001, kibo=500364)

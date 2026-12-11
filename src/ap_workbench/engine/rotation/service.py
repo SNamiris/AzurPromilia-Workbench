@@ -70,15 +70,17 @@ def preprocess_rotation(team: TeamBuildConfig, config: RotationConfig, registry=
     commands = _commands(config, len(team.slots), validator)
     loop = validate_rotation_config(config, len(team.slots))["loop"]
     static = build_team(team, registry)
-    timeline = _Timeline(team, config, registry, static, damage=False)
+    check_legality = config.timing_mode == "timed"
+    timeline = _Timeline(team, config, registry, static, damage=False, check_legality=check_legality)
     rows, _, eligible = timeline.run(commands)
 
     def replay(alternative):
-        rerun = _Timeline(team, config, registry, static, damage=False)
+        rerun = _Timeline(team, config, registry, static, damage=False, check_legality=check_legality)
         annotated, _, _ = rerun.run(alternative)
         return rerun, annotated
 
-    legality, _ = replay_legality(team, config, registry, static, commands, loop)
+    legality, _ = replay_legality(team, config, registry, static, commands, loop,
+                                 one_shot_warnings=timeline.legality.warnings if check_legality else None)
     return PreprocessReport(expanded_script=_expanded(commands, config.initial_slot, loop=loop), annotated_steps=rows,
                             combo_windows=_combo_windows(commands, rows, eligible, timeline, replay),
                             warnings=static.warnings, legality=legality)
@@ -90,9 +92,11 @@ def simulate_rotation(team: TeamBuildConfig, config: RotationConfig, registry=No
     commands = _commands(config, len(team.slots), validator)
     loop = validate_rotation_config(config, len(team.slots))["loop"]
     static = build_team(team, registry)
-    timeline = _Timeline(team, config, registry, static, damage=True)
+    check_legality = config.timing_mode == "timed"
+    timeline = _Timeline(team, config, registry, static, damage=True, check_legality=check_legality)
     _, snapshots, _ = timeline.run(commands)
-    legality, segments = replay_legality(team, config, registry, static, commands, loop, metrics=loop is not None)
+    legality, segments = replay_legality(team, config, registry, static, commands, loop, metrics=loop is not None,
+                                        one_shot_warnings=timeline.legality.warnings if check_legality else None)
     summary = timeline.summary(snapshots)
     summary.segment_dps = segments
     return RotationResult(expanded_script=_expanded(commands, config.initial_slot, loop=loop), steps=snapshots,

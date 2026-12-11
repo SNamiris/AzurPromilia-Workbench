@@ -82,10 +82,9 @@ def build_team(config: TeamBuildConfig, registry=None) -> TeamStaticSnapshot:
             kibo_base = live_stats(kibo.stage1, kibo.out_modifiers)
             display_input = _with_bond(kibo_base, inherited_ui, decay)
             kibo_live = _with_bond(kibo_base, inherited_live, decay)
-            # Game UI splits Kibo stats via petState.lua:getPetAttSplitValue:
-            # ui_white uses Lua math.round(localAttrDict.baseValue) even for MAXHP (e.g. 7882.6177 -> 7883),
-            # while in-party ui_total comes from server aliveProperty (MAXHP truncated) and ui_green = total - white.
-            kibo_panel = display_panel(kibo.stage1, kibo_live, attrs, display_input, round_white_hp=True)
+            # petState.lua:getPetAttSplitValue uses Lua math.round on Kibo white values.
+            # In-party totals come from aliveProperty and green is the difference.
+            kibo_panel = display_panel(kibo.stage1, kibo_live, attrs, display_input, kibo_white=True)
             warnings.extend(kibo.warnings)
             if kibo.in_party:
                 collected.extend(_scope_trigger(t, slot, "kibo") for t in kibo.triggers)

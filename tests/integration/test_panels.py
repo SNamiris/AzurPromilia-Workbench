@@ -147,6 +147,15 @@ def test_case5b_float_butterfly(registry, in_party, stage1_mastery, live, ui, ui
         assert not snapshot.conversions
 
 
+def test_kibo_white_attack_uses_client_half_up_rounding(registry):
+    config = team(109002, kibo=KiboBuildConfig(pet_id=500091, level=53, potentials={"atk": "F"}))
+    slot = build_team(config, registry).slots[0]
+    panel = slot.kibo_panel
+    assert slot.kibo.stage1.atk == f32(214.5)
+    assert panel.ui_white.atk == 215
+    assert panel.ui_green.atk == panel.ui_total.atk - 215
+
+
 def test_swift_wolf_growth_and_stage_selection(registry):
     d = KiboBuildConfig(pet_id="迅狼", starsoul_stage=6)
     built = build_kibo(d, registry)

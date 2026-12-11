@@ -69,7 +69,10 @@ def test_second_grade_uses_source_attack_and_cooldown_after_handoff(registry):
 
 
 def test_fengtang_r_and_both_e_casts_stack_spirit(registry):
-    result = simulate_combo(registry, 1, "r e e 2! r e")
+    result = simulate_combo(registry, 1, "r e e e 2! r e")
     stacks = [[buff.stacks for buff in step.active_hero_state.triggered_buffs if buff.name == "喵呜斗志"]
               for step in result.steps]
-    assert stacks == [[1, 1], [2, 2], [3, 3], [], [], []]
+    assert stacks == [[1, 1], [2, 2], [3, 3], [], [], [], []]
+    assert [(warning.original_step, warning.action, warning.code) for warning in result.legality.warnings] == [
+        (4, "e", "cooldown"),
+    ]

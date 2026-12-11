@@ -171,12 +171,12 @@ factor_families:
       - event: always_in_combat
         condition: {enemy_type: 1}
         effects: [{channel: break_eff, value: 0.52}]
-  533805: # 影响力，ele_value 残留旧值 -400/300
+  533805: # 影响力。客户端战斗元素以技能等级参数 -400/300 覆盖文案。
     triggers:
       - event: always_in_combat
         effects:
-          - {channel: 'other:115', target: team_kibos, value: -0.10, unique: dna_533805_cd}
-          - {channel: dmg_up, target: team_kibos, tags: [q], value: 0.20, unique: dna_533805_q_dmg}
+          - {channel: 'other:115', target: team_kibos, value: {element_suffix: 1}, unique: dna_533805_cd}
+          - {channel: dmg_up, target: team_kibos, tags: [q], value: {element_suffix: 2}, unique: dna_533805_q_dmg}
   533806: # 慧眼无双，ele_value 残留旧值 360/720
     triggers:
       - event: always_in_combat
