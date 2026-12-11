@@ -37,7 +37,9 @@ python scripts/run_workbench.py serve --open
 - [面板与结算公式](docs/formulas.md)
 - [排轴语法与模拟模式](docs/rotation-dsl.md)
 - [数据输入、编译与校验](docs/data-pipeline.md)
-- [机制边界与实机核对](docs/known-issues.md)
+- [近期计划](docs/work-plan.md)
+- [已知问题与实机核对](docs/known-issues.md)
+- [暂不实现的功能与 Agent 分工](docs/deferred.md)
 - [历史计划](docs/archive/PLAN.md)
 
 开发验证运行 `python -m pip install ".[server,dev]"`、`python -m pytest -v`、`python scripts/check_registry.py` 和 `pnpm --dir web check:api`。
