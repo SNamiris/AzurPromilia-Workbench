@@ -6,7 +6,7 @@ from ap_workbench.domain.common import Element
 from ap_workbench.domain.rotation import RotationConfig
 from ap_workbench.domain.team import TeamBuildConfig
 from ap_workbench.engine.rotation.service import _commands
-from ap_workbench.engine.rotation.timeline import _Timeline
+from ap_workbench.engine.rotation.timeline import ENEMY, _Timeline
 from ap_workbench.engine.stats.team import build_team
 
 
@@ -45,6 +45,49 @@ def _run(registry, hero_id, script, *, grade=0, marks=None, allies=()):
 
 def _damage(timeline, action):
     return [(t, mult) for name, t, mult in timeline.hits if name == action]
+
+
+@pytest.mark.parametrize(("hero_id", "grade", "axis", "marks", "soulessence", "names"), [
+    (101014, 2, "e r w(1)", {}, None, {"鼓起勇气", "百毒不侵", "深窟幽兰"}),
+    (101014, 6, "e r w(1)", {}, None, {"鼓起勇气", "百毒不侵", "深窟幽兰"}),
+    (108002, 1, "e w(2) r w(1)", {Element.WATER: 1}, None, {"洑流之源", "祖灵啊，请回应我", "万灵的誓约"}),
+    (107002, 6, "z r e w(1)", {Element.WOOD: 1}, None, {"森之祈愿", "育树之风", "树冠于风语中延展", "果实于岁月中酝酿"}),
+    (199008, 0, "e w(2)", {}, 10200, {"未来之星"}),
+])
+def test_client_hero_only_buffs_reach_both_heroes_without_reaching_kibos(
+    registry, hero_id, grade, axis, marks, soulessence, names,
+):
+    party = TeamBuildConfig.model_validate({"slots": [
+        {"hero": {"hero_id": hero_id, "grade": grade}, "kibo": {"pet_id": 500042},
+         "soulessence": {"soulessence_id": soulessence} if soulessence else None},
+        {"hero": {"hero_id": 101008}, "kibo": {"pet_id": 500042}},
+    ]})
+    config = RotationConfig(script=axis, kibo_auto_skill_mode="OFF")
+    timeline = _Trace(party, config, registry)
+    timeline.marks.update(marks)
+    timeline.run(_commands(config, len(party.slots), None))
+
+    shared_buffs = [buff for buff in timeline.buffs.values() if buff.spec.name in names]
+    assert {buff.spec.name for buff in shared_buffs} == names
+    assert all(buff.targets == ((1, False), (2, False)) for buff in shared_buffs)
+
+
+def test_misha_new_life_targets_heroes_while_thorns_reduces_defense_for_kibo(registry):
+    party = TeamBuildConfig.model_validate({"slots": [
+        {"hero": {"hero_id": 107002, "skill_levels": {10700201: 11}},
+         "soulessence": {"soulessence_id": 10146}},
+        {"hero": {"hero_id": 101008}, "kibo": {"pet_id": 500042}},
+    ]})
+    config = RotationConfig(script="z 2! q w(2)", kibo_auto_skill_mode="OFF")
+    timeline = _Trace(party, config, registry)
+    timeline.mark_history.update(wood=0, wind=0)
+    _, steps, _ = timeline.run(_commands(config, len(party.slots), None))
+
+    buffs = {buff.spec.name: buff for buff in timeline.buffs.values()}
+    assert buffs["新生"].targets == ((1, False), (2, False))
+    assert buffs["荆棘"].targets == (ENEMY,)
+    kibo_hits = [hit for step in steps for hit in step.step_settlement.breakdown if "q" in hit.tags]
+    assert [hit.effective_def for hit in kibo_hits] == [800] * 3
 
 
 def test_misha_fast_heavy_is_spent_once_and_applies_thorns_on_the_real_hit(registry):

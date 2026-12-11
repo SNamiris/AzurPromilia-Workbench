@@ -43,7 +43,7 @@ class ConversionSpec(Model):
     base_offset: Float32 = 0
     slope: Float32
     cap: Float32 | None = None
-    target_owner: Literal["self", "kibo", "partner", "target_ally", "team", "enemy", "active_hero"]
+    target_owner: Literal["self", "kibo", "partner", "target_ally", "team", "team_heroes", "enemy", "active_hero"]
     target_stat: str
     target_stage: BattleStage
     duration_sec: Float32 | None = Field(default=None, exclude_if=lambda value: value is None)

@@ -51,7 +51,7 @@
   triggers:
     - event: on_cast
       condition: {action: z, acquired_elements: [wood, wind], within_sec: 6}
-      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19004203}, duration: 20}]
+      effects: [{channel: atk, stage: stage3_pct, target: team_heroes, value: {element_id: 19004203}, duration: 20}]
 10147: # 充能时间
   triggers:
     - event: on_enter
@@ -265,7 +265,7 @@
   triggers:
     - event: on_cast
       condition: {action: e}
-      effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19009602}, duration: 15, stacks: 2}]
+      effects: [{channel: atk, stage: stage3_pct, target: team_heroes, value: {element_id: 19009602}, duration: 15, stacks: 2}]
 10216: # 耕种之时
   triggers:
     - event: on_cast

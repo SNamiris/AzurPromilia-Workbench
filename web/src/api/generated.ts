@@ -600,7 +600,7 @@ export interface components {
              * Target Owner
              * @enum {string}
              */
-            target_owner: "self" | "kibo" | "partner" | "target_ally" | "team" | "enemy" | "active_hero";
+            target_owner: "self" | "kibo" | "partner" | "target_ally" | "team" | "team_heroes" | "enemy" | "active_hero";
             /**
              * Target Stage
              * @enum {string}

@@ -250,15 +250,15 @@ grade_rules:
         - event: on_consume_mark
           condition: {action: r, elements: [wood, wind]}
           effects:
-            - {channel: 'elem_dmg_up:4', value: 0.16, target: team, duration: 24}
-            - {channel: 'elem_dmg_up:2', value: 0.16, target: team, duration: 24}
+            - {channel: 'elem_dmg_up:4', value: 0.16, target: team_heroes, duration: 24}
+            - {channel: 'elem_dmg_up:2', value: 0.16, target: team_heroes, duration: 24}
     6: # 果实于岁月中酝酿
       triggers:
         - event: on_heal
           condition: {actions: [r, starlink]}
           effects:
-            - {channel: 'elem_dmg_up:4', value: 0.04, target: team, duration: 24, stacks: 6}
-            - {channel: 'elem_dmg_up:2', value: 0.04, target: team, duration: 24, stacks: 6}
+            - {channel: 'elem_dmg_up:4', value: 0.04, target: team_heroes, duration: 24, stacks: 6}
+            - {channel: 'elem_dmg_up:2', value: 0.04, target: team_heroes, duration: 24, stacks: 6}
         - event: always_in_combat
           active: false
           notes: 拾取「灵木之种」后全队回能提升至2点，当前规则没有拾取道具的事件。

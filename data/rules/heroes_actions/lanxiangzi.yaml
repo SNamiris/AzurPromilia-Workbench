@@ -173,7 +173,7 @@ actions:
             condition: {has_state: coffin_level, state_below: {coffin_level: 3}, hero_grade_max: 5}
             conversion: &lanxiangzi-courage
               {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery,
-               source_stage: stage1_base, base_offset: 0.05, slope: 0.00004167, cap: 0.1, target_owner: team,
+               source_stage: stage1_base, base_offset: 0.05, slope: 0.00004167, cap: 0.1, target_owner: team_heroes,
                target_stat: all_elem_dmg_up, target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 3
@@ -181,7 +181,7 @@ actions:
             condition: {has_state: coffin_level, state_below: {coffin_level: 3}, hero_grade_min: 6}
             conversion: &lanxiangzi-courage-grade-6
               {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery,
-               source_stage: stage1_base, base_offset: 0.15, slope: 0.00004167, cap: 0.2, target_owner: team,
+               source_stage: stage1_base, base_offset: 0.15, slope: 0.00004167, cap: 0.2, target_owner: team_heroes,
                target_stat: all_elem_dmg_up, target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 3
@@ -247,7 +247,7 @@ actions:
       - at: hit_last
         condition: {has_state: coffin_level}
         conversion: {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery, base_offset: 0.05,
-          slope: 4.166666666666667e-05, cap: 0.1, target_owner: team, target_stat: all_elem_dmg_up, target_stage: stage3_flat}
+          slope: 4.166666666666667e-05, cap: 0.1, target_owner: team_heroes, target_stat: all_elem_dmg_up, target_stage: stage3_flat}
         duration_sec: 24
         max_stacks: 3
   # 10101410 p[0], 60 fps, max_frames=200, timestop_frames=0
@@ -333,7 +333,7 @@ actions:
           - at: hit_last
             condition: {has_state: coffin_e_birth, hero_grade_min: 2}
             buff: &lanxiangzi-coffin-mastery-cr
-              {id: lanxiangzi-coffin-mastery-cr, name: 百毒不侵, source: 兰香子, target_scope: team,
+              {id: lanxiangzi-coffin-mastery-cr, name: 百毒不侵, source: 兰香子, target_scope: team_heroes,
                stat_channel: mastery_cr, stage: stage3_flat, value: 0.15, duration_sec: 24}
       - t: 0.083333333
         mult: 0
@@ -652,7 +652,7 @@ actions:
         mark_add: {dark: 2}
         buff_ops:
           - at: hit_last
-            buff: {id: lanxiangzi-orchid, name: 深窟幽兰, source: '兰香子:r', target_scope: team, stat_channel: dmg_up,
+            buff: {id: lanxiangzi-orchid, name: 深窟幽兰, source: '兰香子:r', target_scope: team_heroes, stat_channel: dmg_up,
               stage: stage3_flat, value: 1, duration_sec: 24}
             buff_value_ref:
               skill_id: 10101413

@@ -90,13 +90,13 @@ actions:
           - at: hit_last
             conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
             conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
       - t: 0.666666667
@@ -529,13 +529,13 @@ actions:
           - at: hit_last
             conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
             conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
       - t: 0.84
@@ -630,13 +630,13 @@ actions:
             condition: {marks_consumed: 1}
             conversion: {id: misha-prayer-wood, name: 森之祈愿, source: '米砂:r', source_owner: self,
               source_stat: max_hp, source_stage: stage1_base,
-              base_offset: 0.16, slope: 1.0e-05, cap: 0.32, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
+              base_offset: 0.16, slope: 1.0e-05, cap: 0.32, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
           - at: hit_last
             condition: {marks_consumed: 1}
             conversion: {id: misha-prayer-wind, name: 森之祈愿, source: '米砂:r', source_owner: self,
               source_stat: max_hp, source_stage: stage1_base,
-              base_offset: 0.16, slope: 1.0e-05, cap: 0.32, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
+              base_offset: 0.16, slope: 1.0e-05, cap: 0.32, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
       - t: 0.7
         detached: true
@@ -677,13 +677,13 @@ actions:
           - at: hit_last
             conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
             conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
       - t: 1.09
@@ -742,25 +742,25 @@ actions:
           - at: hit_last
             conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
             conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
             conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
             conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
       - t: 1.533333333
@@ -789,13 +789,13 @@ actions:
           - at: hit_last
             conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
           - at: hit_last
             conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
               source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
+              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
   # 10700222 p[0], 60 fps, max_frames=150, timestop_frames=0

@@ -319,7 +319,7 @@ actions:
       - at: cast
         condition: {hero_grade_min: 1}
         conversion: {id: luluka-long-wisdom-cri, name: 洑流之源, source: '璐璐卡:e', source_owner: self, source_stat: max_hp,
-          base_offset: 0.10, slope: 0.00000625, cap: 0.20, target_owner: team, target_stat: cri, target_stage: stage3_flat}
+          base_offset: 0.10, slope: 0.00000625, cap: 0.20, target_owner: team_heroes, target_stat: cri, target_stage: stage3_flat}
         duration_sec: 20
     grade_variants:
       1:
@@ -374,7 +374,7 @@ actions:
         mult: 0
         buff_ops:
           - at: hit_last
-            buff: {id: luluka-wisdom-crit-dmg, name: 祖灵啊，请回应我, source: '璐璐卡:定弦1', target_scope: team,
+            buff: {id: luluka-wisdom-crit-dmg, name: 祖灵啊，请回应我, source: '璐璐卡:定弦1', target_scope: team_heroes,
               stat_channel: cri_dmg, stage: stage3_flat, value: 0.2, duration_sec: 24}
       - t: 1.2
         detached: true
@@ -632,7 +632,7 @@ actions:
         buff_ops:
           - at: hit_last
             condition: {marks_consumed: 1}
-            buff: {id: luluka-oath, name: 万灵的誓约, source: '璐璐卡:r', target_scope: team, stat_channel: cri, stage: stage3_flat,
+            buff: {id: luluka-oath, name: 万灵的誓约, source: '璐璐卡:r', target_scope: team_heroes, stat_channel: cri, stage: stage3_flat,
               value: 1, duration_sec: 24}
             buff_value_ref: {skill_id: 10800213, display_index: 1}
       # 31096304 p[0]: 180f summon + 15f hit - 162f time stop.
