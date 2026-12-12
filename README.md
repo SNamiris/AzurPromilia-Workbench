@@ -39,6 +39,7 @@ python scripts/run_workbench.py serve --open
 - [数据输入、编译与校验](docs/data-pipeline.md)
 - [近期计划](docs/work-plan.md)
 - [已知问题与实机核对](docs/known-issues.md)
+- [候选功能计划 · 用 ok-ap 和战斗录像验收伤害规则](docs/live-validation-plan.md)
 - [暂不实现的功能与 Agent 分工](docs/deferred.md)
 - [历史计划](docs/archive/PLAN.md)
 
