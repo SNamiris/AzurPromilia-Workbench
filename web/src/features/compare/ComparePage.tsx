@@ -9,7 +9,7 @@ import { SLOT_COUNTS } from '../rotation/rotationConfig'
 import { ENEMY_TYPES, RotationTargetCard } from '../rotation/RotationTargetCard'
 import { comparisonText, CompareTable, type RowView } from './CompareTable'
 import { differences, newGroup, newScenario, poiseWarning, readPreset, requireSize, runQueue, selectionIssue,
-  type Group, type Scenario } from './compareModel'
+  staleReason, type Group, type Scenario } from './compareModel'
 import './compare.css'
 
 const GROUP_TABS = SLOT_COUNTS.map(size => ({ value: String(size), label: `${size} 人编队` }))
@@ -106,7 +106,12 @@ export function ComparePage({ active, onOpenRotation }: { active: boolean; onOpe
   }
 
   function presetVersion(row: Scenario) {
-    return [presetVersions[presetKey('rotations', row.rotation)] ?? 0, presetVersions[presetKey('teams', row.team)] ?? 0].join('/')
+    const rotation = rotationIndex.get(row.rotation.toLowerCase())
+    const team = teamIndex.get(row.team.toLowerCase())
+    return JSON.stringify([
+      presetVersions[presetKey('rotations', row.rotation)] ?? 0, rotation?.source, rotation?.updated_at,
+      presetVersions[presetKey('teams', row.team)] ?? 0, team?.source, team?.updated_at,
+    ])
   }
 
   async function run() {
@@ -118,6 +123,7 @@ export function ComparePage({ active, onOpenRotation }: { active: boolean; onOpe
     setCopyStatus(undefined)
     updateGroup(current => ({ ...current, rows: current.rows.map(row => ({ ...row,
       status: row.rotation && row.team ? 'queued' : 'idle', result: undefined, error: undefined, openError: undefined,
+      selectionChanged: false,
     })) }))
 
     const references = [...new Map<string, { kind: ComparePresetKind; name: string }>(selectedRows.flatMap(row => [
@@ -139,11 +145,10 @@ export function ComparePage({ active, onOpenRotation }: { active: boolean; onOpe
         if (!team.ok) throw new Error(team.error)
         requireSize(size, rotation.document.config.slot_count, team.document.config.slots.length)
         updateRow(row.id, row => ({ ...row, status: 'running' }))
-        const { summary, warnings } = await api.simulateRotation({
-          team: team.document.config, config: { ...rotation.document.config, ...environment },
-        }, signal)
+        const config = { ...rotation.document.config, ...environment }
+        const { summary, warnings, legality } = await api.simulateRotation({ team: team.document.config, config }, signal)
         if (!signal.aborted) updateRow(row.id, current => ({ ...current, status: 'done', result: {
-          summary, warnings, environmentKey, presetVersion: presetVersion(row),
+          summary, warnings, legality, timingMode: config.timing_mode, environmentKey, presetVersion: presetVersion(row),
         } }))
       } catch (error) {
         if (!signal.aborted) updateRow(row.id, current => ({ ...current, status: 'error', error: messageOf(error) }))
@@ -211,8 +216,8 @@ export function ComparePage({ active, onOpenRotation }: { active: boolean; onOpe
       differences: environment ? [] : differences(original, basePreset),
       poise: environment ? poiseWarning(original, actualPoise ?? activeTarget?.profile?.enemy_poise_profile) : '',
       poiseWithCombo: original?.has_combo ?? false,
-      stale: result && (issue || result.presetVersion !== presetVersion(scenario)) ? '预设已更新，待重算' :
-        result && result.environmentKey !== environmentKey ? '测试环境已更新，待重算' : '',
+      stale: scenario.selectionChanged ? '已更换预设，结果过期，待重算' :
+        staleReason(result, issue, presetVersion(scenario), environmentKey),
     }
   })
   const baseline = rows.find(row => row.scenario.id === group.baseId && !row.stale && !row.issue)?.scenario.result?.summary
@@ -277,7 +282,8 @@ export function ComparePage({ active, onOpenRotation }: { active: boolean; onOpe
         teams={teamOptions} opening={opening} onBaseline={baseId => updateGroup(current => ({ ...current, baseId }))}
         onSelect={(id, field, name) => {
           cancelPending()
-          updateRow(id, row => ({ ...newScenario(id), rotation: row.rotation, team: row.team, [field]: name }))
+          updateRow(id, row => ({ ...newScenario(id), rotation: row.rotation, team: row.team, [field]: name,
+            selectionChanged: !!row.result || row.selectionChanged }))
         }} onCopy={addRow} onRemove={removeRow}
         onDetails={id => updateRow(id, row => ({ ...row, expanded: !row.expanded }))}
         onOpen={row => void openRotation(row)}/>}

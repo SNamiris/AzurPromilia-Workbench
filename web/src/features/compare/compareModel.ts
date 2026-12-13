@@ -2,9 +2,16 @@ import { messageOf } from '../../api/client'
 import type { EnemyPoiseProfile, RotationPresetSummary, RotationResult, SlotCount } from '../../api/types'
 import { DEFAULT_ENVIRONMENT, type RotationEnvironment } from '../rotation/rotationConfig'
 
-export type RunResult = Pick<RotationResult, 'summary' | 'warnings'> & {
+export type RunResult = Pick<RotationResult, 'summary' | 'warnings' | 'legality'> & {
+  timingMode: RotationEnvironment['timing_mode']
   environmentKey: string
   presetVersion: string
+}
+
+export function staleReason(result: RunResult | undefined, issue: string, version: string, environmentKey: string) {
+  if (!result) return ''
+  if (issue || result.presetVersion !== version) return '预设已更新，结果过期，待重算'
+  return result.environmentKey !== environmentKey ? '测试环境已更新，结果过期，待重算' : ''
 }
 
 export type Scenario = {
@@ -16,6 +23,7 @@ export type Scenario = {
   error?: string
   openError?: string
   expanded?: boolean
+  selectionChanged?: boolean
 }
 
 export type Group = {

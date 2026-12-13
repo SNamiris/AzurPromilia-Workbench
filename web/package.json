@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
+    "test:compare": "node scripts/test-compare.mjs",
     "gen:api": "node scripts/generate-api.mjs",
     "check:api": "node scripts/generate-api.mjs --check"
   },

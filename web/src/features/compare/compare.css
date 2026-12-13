@@ -16,6 +16,8 @@
 .compare-status > * + * { margin-top: 4px; }
 .compare-status > span { display: block; }
 .compare-status > .badge { width: fit-content; white-space: normal; }
+.compare-status .rot-actions { justify-content: flex-start; gap: 4px 8px; }
+.compare-table .compare-detail .rot-legality-warnings { max-width: none; }
 .compare-error { color: var(--danger); }
 .compare-poise-note { color: var(--warn); }
 .compare-row-actions { display: flex; flex-wrap: wrap; gap: 4px; min-width: 8rem; max-width: 10rem; }

@@ -3,7 +3,8 @@ import { Fragment } from 'react'
 import type { RotationSummary } from '../../api/types'
 import { Badge, Button } from '../../shared/ui'
 import { RotationDamageSummary } from '../rotation/RotationPass2Panel'
-import { percentDelta, type Scenario } from './compareModel'
+import { LegalityStatus, LegalityWarnings, legalityStatus, warningLocation } from '../rotation/RotationLegality'
+import { percentDelta, type RunResult, type Scenario } from './compareModel'
 
 const COLUMNS = ['基准', '轴预设', '整队预设', '目标', '总伤', 'Δ总伤 (%)', '实际轴长 (s)', 'Δ耗时 (s)',
   'DPS', 'ΔDPS (%)', '破韧次数 / 占比', '状态 / 提示']
@@ -52,6 +53,23 @@ function scopeWarning(row: RowView) {
   return row.differences.length ? `${row.differences.join('、')}与基准不同，结果仅供参考` : ''
 }
 
+function timingNote(result: RunResult) {
+  return result.timingMode === 'step' ? '步进模式 · 告警来自独立计时回放' : '计时模式 · 失败施放已跳过收益'
+}
+
+function firstConflict(report: NonNullable<RunResult['legality']>) {
+  const first = report.warnings.find(w => w.code === 'cooldown' || w.code === 'energy') ?? report.warnings[0]
+  return first ? [first] : []
+}
+
+function legalityText(result: RunResult | undefined) {
+  if (!result) return []
+  if (!result.legality) return ['未校验']
+  const { label, notes } = legalityStatus(result.legality)
+  return [label, ...notes, ...result.legality.warnings.map(w => [warningLocation(w), w.message].filter(Boolean).join(' · ')),
+    timingNote(result)]
+}
+
 export function comparisonText(rows: RowView[], baseId: number | null, baseline: RotationSummary | undefined, format: 'markdown' | 'tsv') {
   const values = rows.map(row => {
     const { scenario } = row
@@ -60,7 +78,8 @@ export function comparisonText(rows: RowView[], baseId: number | null, baseline:
       const ratio = index === 1 || index === 5
       return ratio ? `${(value * 100).toFixed(2)}%` : String(Number(value.toFixed(2)))
     })
-    const status = [statusText(row), row.stale, scopeWarning(row), row.poise, ...(scenario.result?.warnings ?? [])].filter(Boolean)
+    const status = [row.stale, statusText(row), ...legalityText(scenario.result),
+      scopeWarning(row), row.poise, ...(scenario.result?.warnings ?? [])].filter(Boolean)
     return [scenario.id === baseId ? '基准' : '', scenario.rotation, scenario.team, row.target,
       ...data, breakText(scenario.result?.summary), status.join(' / ')]
   })
@@ -124,6 +143,11 @@ export function CompareTable({ rows, baseId, baseline, rotations, teams, opening
             <td className="compare-status">
               {error ? <span className="compare-error" role="alert">{error}</span> : <span>{statusText(row)}</span>}
               {row.stale && <Badge color="var(--warn)">{row.stale}</Badge>}
+              {result && (result.legality ? <>
+                <LegalityStatus legality={result.legality}/>
+                <LegalityWarnings warnings={firstConflict(result.legality)} showStep/>
+                <small className="rot-cell-meta">{timingNote(result)}</small>
+              </> : <Badge color="var(--warn)">未校验</Badge>)}
               {row.differences.length > 0 && <Badge color="var(--warn)">{scopeWarning(row)}</Badge>}
               {row.poise && (row.poiseWithCombo ? <p className="notice warning" role="alert">{row.poise}</p> :
                 <Badge color="var(--warn)">{row.poise}</Badge>)}
@@ -142,7 +166,10 @@ export function CompareTable({ rows, baseId, baseline, rotations, teams, opening
             </div></td>
           </tr>
           {result && scenario.expanded && <tr><td colSpan={COLUMNS.length + 1} className="rotation-step-detail">
-            <div className="compare-detail"><RotationDamageSummary summary={result.summary} showTotals={false}/></div>
+            <div className="compare-detail">
+              {result.legality && <LegalityWarnings warnings={result.legality.warnings} showStep/>}
+              <RotationDamageSummary summary={result.summary} showTotals={false}/>
+            </div>
           </td></tr>}
         </Fragment>
       })}</tbody>
