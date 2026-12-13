@@ -3,7 +3,7 @@
 from ...domain.effects import BuffSpec, ConversionSpec, TriggerSpec
 from ...precision import bp_to_f32, f32_div
 from .inputs import require
-from .source_models import ValueRef
+from .source_models import DisplayPercent, ValueRef
 
 
 def read_value(ref, parameters, *, ratio):
@@ -30,10 +30,17 @@ def compile_rule(context, rule, source, name, level_data):
         trigger_id = f"{source}:{i}"
         effects = []
         for j, effect in enumerate(term.effects, start=1):
+            if isinstance(effect.value, DisplayPercent):
+                index = effect.value.display_percent_index
+                values = level_data.get("display_multipliers", [])
+                require(index < len(values) and values[index].endswith("%"), f"{source} 缺少展示百分比 {index}")
+                value = f32_div(float(values[index][:-1]), -100 if effect.value.negate else 100)
+            else:
+                value = read_value(effect.value, params, ratio=True)
             effects.append(BuffSpec(
                 id=f"{trigger_id}:{j}", name=name, source=source,
                 target_scope=effect.target, stat_channel=effect.channel, stage=effect.stage,
-                value=read_value(effect.value, params, ratio=True), tags=effect.tags,
+                value=value, tags=effect.tags,
                 duration_sec=effect.duration, max_stacks=effect.stacks,
                 stack_rule="unique_team_source" if effect.unique else
                 ("stack" if effect.stacks > 1 else "refresh"),

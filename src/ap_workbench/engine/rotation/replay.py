@@ -35,17 +35,16 @@ def _cycle_state(timeline):
             dropout_windows[key] = max(dropout_windows.get(key, 0), window)
     mark_windows = [condition["within_sec"] for condition in conditions if condition.get("acquired_elements")]
     max_mark_age = max(mark_windows, default=-1)
-    random_effects = timeline.config.crit_mode == "random" or bool(timeline.triggers.get("on_crit"))
-    random_effects |= any("chance" in condition or condition.get("random_one_effect") for condition in conditions)
     enemy = timeline.enemy
     break_index = min(enemy.break_count, max(enemy.dynamic_toughness_steps, default=10))
     return (
         timeline.slot, timeline.combo, timeline.previous, timeline.pursuit, timeline.first_battle_step,
         timeline.legality.signature(now, cast_ids),
         tuple((remaining(event.t, now), event.context, event.hit, event.ops, event.kind, event.detached,
-               event.group, cast_ids.get(event.cast_id), event.followup, event.energy) for event in queued),
+               event.group, cast_ids.get(event.cast_id), event.followup, event.energy, event.application) for event in queued),
+        timeline.ailments.signature(now),
         tuple((key, buff.spec, buff.targets, buff.stacks, remaining(buff.until, now), buff.owner,
-               tuple(remaining(end, now) for end in buff.layer_expirations))
+               tuple(remaining(end, now) for end in buff.layer_expirations), buff.layer_values)
               for key, buff in timeline.buffs.items()),
         {(unit, key): (value, remaining(end, now)) for unit, states in timeline.states.items()
          for key, (value, end) in states.items() if end > now},
@@ -74,7 +73,9 @@ def _cycle_state(timeline):
         {unit: (remaining(_time(actor.busy_until, timeline.config.ai_gap_sec), now),
                 {key: remaining(end, now) for key, end in actor.cooldowns.items() if end > now},
                 _cast_phases(actor)) for unit, actor in timeline.actors.items() if unit[1]},
-        timeline.random.getstate() if random_effects else None,
+        # Random rolls reserved for inactive passives do not prevent a deterministic cycle.
+        timeline.proc_rolls,
+        timeline.random.getstate() if timeline.config.crit_mode == "random" else None,
         timeline.mark_random.getstate() if timeline.used_mark_rng else None,
     )
 
@@ -104,7 +105,8 @@ def _single_loop_metrics(new_timeline, prefix, repeat):
     opening_size = len(prefix) + sum(cmd.token.step == first_step and not cmd.inserted for cmd in repeat)
     commands = prefix + repeat * 2
     timeline.run(commands, before_step=lambda index, _: index <= opening_size, collect=False)
-    timeline._settle_impacts()
+    # Drain the closing frame, including due periodic damage and same-frame follow-ups.
+    timeline._advance(timeline.t, include_boundary=True, tail_only=True)
     opening = _dps((0, 0), _point(timeline))
 
     timeline = new_timeline(damage=True)

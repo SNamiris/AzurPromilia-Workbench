@@ -158,7 +158,7 @@
       - {t: 0.356666667, element: thunder, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 507082, element_id: 50708205},
         poise_mult: 0.004}
 
-# 第 7 次替换为 p[1]。12 个路径候选取文案 10 道的最早发射时点。
+# 第 7 次替换为 p[1]。客户端环射按总时长整除间隔，每路首发计入 5、3、2 轮，末两道同在 253f。
 508029:
   pet_ids: [500313, 500366, 500755]
   base:
@@ -187,8 +187,6 @@
         poise_mult: 0.009}
       - {t: 3.416666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
         poise_mult: 0.009}
-      - {t: 3.416666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
-        poise_mult: 0.009}
       - {t: 3.616666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
         poise_mult: 0.009}
       - {t: 3.816666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
@@ -197,8 +195,11 @@
         poise_mult: 0.009}
       - {t: 4.216666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
         poise_mult: 0.009}
+      - {t: 4.216666667, element: light, detached: true, launch_t: 0.166666667, skill_ref: {skill_id: 508029, element_id: 50802902},
+        poise_mult: 0.009}
 
-# 第 4 次追加 p[1]。509002142 的元素体缺失，当前仅结算有元素体的轨道。
+# 文案称额外发射，但 509002138 将第 4 次切到 p[1]，仅 520185 另行触发 509022，常规嗔怨坊未携带。
+# 509002142 缺元素体，着弹查表为空时跳过。只计 p[1] 的主弹和五枚碎星。
 509021:
   pet_ids: [500320]
   base:
@@ -209,7 +210,6 @@
     - {t: 0.5, element: dark, detached: true, launch_t: 0.1, skill_ref: {skill_id: 509021, element_id: 50902102}, poise_mult: 0.009}
   variants:
   - every: 4
-    additive: true
     action:
       full_duration: 1.183333333
       hits:
@@ -312,17 +312,22 @@
       - &id002
         at: hit_start
         buff_amount: 3
-        buff:
+        # 520174004 → 520174002。与小技能和合击共用层数，取施放奇波的一阶超限强度。
+        conversion:
           id: kibo_skill_520174_yuan
           name: 缘
           source: kibo_action
-          target_scope: team
-          stat_channel: elem_dmg_up:1
-          stage: stage3_flat
-          value: 0.003
+          source_owner: kibo
+          source_stat: mastery
+          source_stage: stage1_base
+          target_owner: team
+          target_stat: elem_dmg_up:1
+          target_stage: stage3_flat
+          slope: 0.000018
+          base_offset: 0.003
+          cap: 0.03
           max_stacks: 9
           duration_sec: 16
-          stack_rule: unique_team_source
           team_unique_key: kibo_skill_520174_yuan
     - {t: 1.533333333, element: fire, detached: true, launch_t: 1.533333333, skill_ref: {skill_id: 50060901, element_id: 500609000},
       poise_mult: 0.404}
@@ -433,17 +438,18 @@
       - {t: 3.666666667, element: fire, detached: true, launch_t: 1.266666667, skill_ref: {skill_id: 50061101, element_id: 500611002},
         poise_mult: 0.202}
 
-# 500748018–021 将持有者的特技替换为四档发射。分段发射采用 50074823 p[1–4]。
-# 50074811 p[1] 另有连续发射轨，四档替换按实表的「每次施放召来 1 只同伴」建模。
+# 500748007 → 003 → 018 将 PetUltra 切到 50074811 p[1]。该轨在 327f 清层，
+# 期间未注入 019–021。按首次成功追加施放消费发射权，防止重入后重复投射。
+# 文案描述分次施放，但 50074823 的四个单发轨未找到入口，实际按键次数待实测。
 50074801:
   pet_ids: [500748]
   variant_cooldown_sec: 1
   variants:
   - state_values: {kibo_50074801_candied_haws: 4}
-    action: &first_candy_bird
-      full_duration: 0.4
+    action:
+      full_duration: 5.5
       buff_ops:
-      - {at: cast, state_add: kibo_50074801_candied_haws, value: -1}
+      - {at: cast, state_clear: kibo_50074801_candied_haws}
       hits:
       - &candy_bird_projectile
         t: 0.016666667
@@ -453,12 +459,187 @@
         tags: [q, fire]
         skill_ref: {skill_id: 50074801, display_index: 2}
         poise_mult: 0.242
-  - state_values: {kibo_50074801_candied_haws: 3}
-    action: &remaining_candy_bird
-      <<: *first_candy_bird
+      - {<<: *candy_bird_projectile, t: 1.5, launch_t: 1.5}
+      - {<<: *candy_bird_projectile, t: 3, launch_t: 3}
+      - {<<: *candy_bird_projectile, t: 4.5, launch_t: 4.5}
+
+# 星光只替换成功起手的特技。条件按层数下限匹配，由低到高选择最高满足档。
+# 各档每轮在 42/97/152f 发射小弹，首个可接触时点为发射后 45f。只保留一枚末弹。
+50011701:
+  pet_ids: [500117]
+  variants:
+  - buff_stacks: {starlight: 1}
+    action:
+      full_duration: 5.533333333
       hits:
-      - {<<: *candy_bird_projectile, t: 0, launch_t: 0}
-  - state_values: {kibo_50074801_candied_haws: 2}
-    action: *remaining_candy_bird
-  - state_values: {kibo_50074801_candied_haws: 1}
-    action: {<<: *remaining_candy_bird, full_duration: 1}
+      - &starlight_117_0
+        t: 1.45
+        launch_t: 0.7
+        detached: true
+        element: light
+        tags: [q, light]
+        skill_ref: {skill_id: 50011701, element_id: 500117006}
+        poise_mult: 0.081
+      - *starlight_117_0
+      - *starlight_117_0
+      - &starlight_117_1
+        <<: *starlight_117_0
+        t: 2.366666667
+        launch_t: 1.616666667
+      - *starlight_117_1
+      - *starlight_117_1
+      - &starlight_117_last
+        t: 3.286666667
+        launch_t: 1.616666667
+        detached: true
+        element: light
+        tags: [q, light]
+        skill_ref: {skill_id: 50011701, element_id: 500117005}
+        poise_mult: 0.485
+        mark_consume: [{elements: [light], max_count: 1}]
+  - buff_stacks: {starlight: 2}
+    action:
+      full_duration: 6.466666667
+      hits:
+      - *starlight_117_0
+      - *starlight_117_0
+      - *starlight_117_0
+      - *starlight_117_1
+      - *starlight_117_1
+      - *starlight_117_1
+      - &starlight_117_2
+        <<: *starlight_117_0
+        t: 3.283333333
+        launch_t: 2.533333333
+      - *starlight_117_2
+      - *starlight_117_2
+      - {<<: *starlight_117_last, t: 4.203333333, launch_t: 2.533333333}
+
+50011801:
+  pet_ids: [500118]
+  variants:
+  - buff_stacks: {starlight: 1}
+    action:
+      full_duration: 6.166666667
+      hits:
+      - &starlight_118_0
+        t: 1.45
+        launch_t: 0.7
+        detached: true
+        element: light
+        tags: [q, light]
+        skill_ref: {skill_id: 50011801, element_id: 500118002}
+        poise_mult: 0.04
+      - *starlight_118_0
+      - *starlight_118_0
+      - *starlight_118_0
+      - *starlight_118_0
+      - *starlight_118_0
+      - &starlight_118_1
+        <<: *starlight_118_0
+        t: 2.366666667
+        launch_t: 1.616666667
+      - *starlight_118_1
+      - *starlight_118_1
+      - *starlight_118_1
+      - *starlight_118_1
+      - *starlight_118_1
+      - &starlight_118_last
+        t: 3.036666667
+        launch_t: 1.616666667
+        detached: true
+        element: light
+        tags: [q, light]
+        skill_ref: {skill_id: 50011801, element_id: 500118003}
+        poise_mult: 0.485
+        mark_consume: [{elements: [light], max_count: 1}]
+  - buff_stacks: {starlight: 2}
+    action:
+      full_duration: 7.083333333
+      hits:
+      - *starlight_118_0
+      - *starlight_118_0
+      - *starlight_118_0
+      - *starlight_118_0
+      - *starlight_118_0
+      - *starlight_118_0
+      - *starlight_118_1
+      - *starlight_118_1
+      - *starlight_118_1
+      - *starlight_118_1
+      - *starlight_118_1
+      - *starlight_118_1
+      - &starlight_118_2
+        <<: *starlight_118_0
+        t: 3.283333333
+        launch_t: 2.533333333
+      - *starlight_118_2
+      - *starlight_118_2
+      - *starlight_118_2
+      - *starlight_118_2
+      - *starlight_118_2
+      - {<<: *starlight_118_last, t: 3.953333333, launch_t: 2.533333333}
+
+50075301:
+  pet_ids: [500753]
+  variants:
+  - buff_stacks: {starlight: 1}
+    action:
+      full_duration: 6.166666667
+      hits:
+      - &starlight_753_0
+        t: 1.45
+        launch_t: 0.7
+        detached: true
+        element: dark
+        tags: [q, dark, starlight_bolt]
+        skill_ref: {skill_id: 50075301, element_id: 500753020}
+        poise_mult: 0.057
+      - *starlight_753_0
+      - *starlight_753_0
+      - *starlight_753_0
+      - *starlight_753_0
+      - *starlight_753_0
+      - &starlight_753_1
+        <<: *starlight_753_0
+        t: 2.366666667
+        launch_t: 1.616666667
+      - *starlight_753_1
+      - *starlight_753_1
+      - *starlight_753_1
+      - *starlight_753_1
+      - *starlight_753_1
+      - &starlight_753_last
+        t: 3.036666667
+        launch_t: 1.616666667
+        detached: true
+        element: dark
+        tags: [q, dark]
+        skill_ref: {skill_id: 50075301, element_id: 500753018}
+        poise_mult: 0.182
+  - buff_stacks: {starlight: 2}
+    action:
+      full_duration: 7.083333333
+      hits:
+      - *starlight_753_0
+      - *starlight_753_0
+      - *starlight_753_0
+      - *starlight_753_0
+      - *starlight_753_0
+      - *starlight_753_0
+      - *starlight_753_1
+      - *starlight_753_1
+      - *starlight_753_1
+      - *starlight_753_1
+      - *starlight_753_1
+      - *starlight_753_1
+      - &starlight_753_2
+        <<: *starlight_753_0
+        t: 3.283333333
+        launch_t: 2.533333333
+      - *starlight_753_2
+      - *starlight_753_2
+      - *starlight_753_2
+      - *starlight_753_2
+      - *starlight_753_2
+      - {<<: *starlight_753_last, t: 3.953333333, launch_t: 2.533333333}

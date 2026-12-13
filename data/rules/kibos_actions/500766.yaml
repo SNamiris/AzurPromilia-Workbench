@@ -4,151 +4,62 @@ pet_id: 500766
 q:
   skill_id: 50076601
   full_duration: 5.916666667
+  # 木桩按最早接触投影。落地的 100ms 连续判定仅覆盖 86–97f，保留两次 500766040。
   hits:
-    - t: 0.65
+    - &dragon_contact
+      t: 1.433333333
       detached: true
       element: fire
-      scaling_stat: atk
-      skill_ref: {skill_id: 50076601, display_index: 3, share: 0.125}
       tags: [q, fire]
-      poise_mult: 0.035294
-    - t: 0.76
-      detached: true
-      element: fire
-      scaling_stat: atk
-      skill_ref: {skill_id: 50076601, display_index: 3, share: 0.125}
-      tags: [q, fire]
-      poise_mult: 0.035294
-    - t: 0.87
-      detached: true
-      element: fire
-      scaling_stat: atk
-      skill_ref: {skill_id: 50076601, display_index: 3, share: 0.125}
-      tags: [q, fire]
-      poise_mult: 0.035294
-    - t: 0.98
-      detached: true
-      element: fire
-      scaling_stat: atk
-      skill_ref: {skill_id: 50076601, display_index: 3, share: 0.125}
-      tags: [q, fire]
-      poise_mult: 0.035294
-    - t: 1.15
-      detached: true
-      element: fire
-      scaling_stat: atk
-      skill_ref: {skill_id: 50076601, display_index: 3, share: 0.125}
-      tags: [q, fire]
-      poise_mult: 0.035294
-    - t: 1.26
-      detached: true
-      element: fire
-      scaling_stat: atk
-      skill_ref: {skill_id: 50076601, display_index: 3, share: 0.125}
-      tags: [q, fire]
-      poise_mult: 0.035294
-    - t: 1.37
-      detached: true
-      element: fire
-      scaling_stat: atk
-      skill_ref: {skill_id: 50076601, display_index: 3, share: 0.125}
-      tags: [q, fire]
-      poise_mult: 0.035294
-    - t: 1.433333333
-      detached: true
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref:
-        skill_id: 50076601
-        display_index: 2
-        share: 0.3331696538178247
-        level_shares: {2: 0.33346980552712385, 3: 0.3333333333333333, 4: 0.33324239530759786, 5: 0.3334152032420484}
+      skill_ref: {skill_id: 50076601, element_id: 500766032}
       poise_mult: 0.121
-    - t: 1.433333333
-      detached: true
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref:
-        skill_id: 50076601
-        display_index: 2
-        share: 0.16670758654554382
-        level_shares: {2: 0.16663254861821905, 3: 0.16666666666666666, 4: 0.16668940117310052, 5: 0.1666461991894879}
+    - &dragon_landing
+      <<: *dragon_contact
+      skill_ref: {skill_id: 50076601, element_id: 500766040}
       poise_mult: 0.061
-    - t: 1.48
-      detached: true
-      element: fire
-      scaling_stat: atk
-      skill_ref: {skill_id: 50076601, display_index: 3, share: 0.125}
-      tags: [q, fire]
-      poise_mult: 0.035294
-    - t: 1.533333333
-      detached: true
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref:
-        skill_id: 50076601
-        display_index: 2
-        share: 0.16670758654554382
-        level_shares: {2: 0.16663254861821905, 3: 0.16666666666666666, 4: 0.16668940117310052, 5: 0.1666461991894879}
+    - {<<: *dragon_landing, t: 1.533333333}
+    # 第一轮从扇形起始方位接触 112/130f。148f 已扫出该方向。
+    - <<: *dragon_contact
+      t: 1.866666667
+      skill_ref: {skill_id: 50076601, element_id: 500766014}
+    - &dragon_sweep
+      <<: *dragon_contact
+      t: 1.866666667
+      skill_ref: {skill_id: 50076601, element_id: 500766023}
+      poise_mult: 0.03
+    - &dragon_sweep_minor
+      <<: *dragon_contact
+      t: 1.866666667
+      skill_ref: {skill_id: 50076601, element_id: 500766042}
+      poise_mult: 0.024
+    - {<<: *dragon_sweep, t: 2.166666667}
+    - {<<: *dragon_sweep_minor, t: 2.166666667}
+    # 第二轮环形从 186f 开始，三份同帧同范围的 500766042 只取一次。
+    - &dragon_ring
+      <<: *dragon_contact
+      t: 3.1
+      skill_ref: {skill_id: 50076601, element_id: 500766021}
       poise_mult: 0.061
-    - t: 4.8
-      detached: true
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref:
-        skill_id: 50076601
-        display_index: 4
-        share: 0.16670758654554382
-        level_shares: {2: 0.1665984445354073, 3: 0.16669395775339774, 4: 0.16668940117310052, 5: 0.16662573673870335}
+    - {<<: *dragon_sweep, t: 3.1}
+    - {<<: *dragon_sweep_minor, t: 3.1}
+    - {<<: *dragon_sweep, t: 3.4}
+    - {<<: *dragon_sweep_minor, t: 3.4}
+    # 222f 优先保留 600ms 主击。续加 023 会超过五级上限，续加 042 也会超过 Lv1/3 上限。
+    - {<<: *dragon_ring, t: 3.7}
+    # 余烬 288/294/300f。2 × 500766024 + 3 × 500766041 五级均与展示值吻合。
+    - &dragon_ember
+      <<: *dragon_contact
+      t: 4.8
+      skill_ref: {skill_id: 50076601, element_id: 500766024}
       poise_mult: 0.061
-    - t: 4.8
-      detached: true
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref:
-        skill_id: 50076601
-        display_index: 4
-        share: 0.2221949423029708
-        level_shares: {2: 0.2222677036430618, 3: 0.22220402816440152, 4: 0.22220706588459965, 5: 0.22224950884086445}
+    - &dragon_explosion
+      <<: *dragon_contact
+      t: 4.8
+      skill_ref: {skill_id: 50076601, element_id: 500766041}
       poise_mult: 0.081
-    - t: 4.9
-      detached: true
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref:
-        skill_id: 50076601
-        display_index: 4
-        share: 0.2221949423029708
-        level_shares: {2: 0.2222677036430618, 3: 0.22220402816440152, 4: 0.22220706588459965, 5: 0.22224950884086445}
-      poise_mult: 0.081
-    - t: 5.0
-      detached: true
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref:
-        skill_id: 50076601
-        display_index: 4
-        share: 0.16670758654554382
-        level_shares: {2: 0.1665984445354073, 3: 0.16669395775339774, 4: 0.16668940117310052, 5: 0.16662573673870335}
-      poise_mult: 0.061
-    - t: 5.0
-      detached: true
-      element: fire
-      scaling_stat: atk
-      tags: [q, fire]
-      skill_ref:
-        skill_id: 50076601
-        display_index: 4
-        share: 0.2221949423029708
-        level_shares: {2: 0.2222677036430618, 3: 0.22220402816440152, 4: 0.22220706588459965, 5: 0.22224950884086445}
-      poise_mult: 0.081
+    - {<<: *dragon_explosion, t: 4.9}
+    - {<<: *dragon_ember, t: 5.0}
+    - {<<: *dragon_explosion, t: 5.0}
 small_skills:
   - skill_id: 501015
     full_duration: 4.433333333

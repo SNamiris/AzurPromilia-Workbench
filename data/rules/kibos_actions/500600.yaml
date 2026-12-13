@@ -3,6 +3,7 @@ pet_id: 500600
 # 50060003 p[0], 60 fps, max_frames=167, timestop_frames=0
 q:
   skill_id: 50060003
+  periodic_damage: {effect: bleed, applications: [0.383333333]}
   full_duration: 2.783333333
   hits:
     - t: 0.0
@@ -33,16 +34,13 @@ q:
       tags: [q, earth]
       skill_ref: {skill_id: 50060003, display_index: 0, share: 0.3333333333333333}
       poise_mult: 0.081
+    # 71f 的 500600001 是地属性直击，按元素取各级倍率。
     - t: 1.183333333
       detached: true
-      element: none
+      element: earth
       scaling_stat: atk
-      tags: [q, none, dot]
-      skill_ref:
-        skill_id: 50060003
-        display_index: 2
-        share: 122.15
-        level_shares: {2: 146.6, 3: 183.25, 4: 219.9, 5: 244.3}
+      tags: [q, earth]
+      skill_ref: {skill_id: 50060003, element_id: 500600001}
       poise_mult: 0.242
     - t: 1.266666667
       detached: true
@@ -66,6 +64,16 @@ q:
         share: 0.11765980498374864
         level_shares: {2: 0.11765059878437745, 3: 0.11762723289518032, 4: 0.11766122236044785}
       poise_mult: 0.162
+    # 23f 注入 14003，1 秒后首跳，每秒一次，共 30 跳。仅本轨结算裂伤。
+    - &bleed
+      t: 1.383333333
+      detached: true
+      launch_t: 0.383333333
+      element: none
+      scaling_stat: atk
+      tags: [q, none, dot]
+      skill_ref: {skill_id: 50060003, display_index: 2}
+      poise_mult: 0.0
     - t: 1.4
       detached: true
       element: earth
@@ -110,6 +118,7 @@ q:
         share: 0.09411339833875045
         level_shares: {2: 0.09412047902750195, 3: 0.09413067552602436, 4: 0.09410489987559693}
       poise_mult: 0.129
+    - {<<: *bleed, t: 2.383333333}
     - t: 2.466666667
       detached: true
       element: earth
@@ -132,6 +141,34 @@ q:
         share: 0.09411339833875045
         level_shares: {2: 0.09412047902750195, 3: 0.09413067552602436, 4: 0.09410489987559693}
       poise_mult: 0.129
+    - {<<: *bleed, t: 3.383333333}
+    - {<<: *bleed, t: 4.383333333}
+    - {<<: *bleed, t: 5.383333333}
+    - {<<: *bleed, t: 6.383333333}
+    - {<<: *bleed, t: 7.383333333}
+    - {<<: *bleed, t: 8.383333333}
+    - {<<: *bleed, t: 9.383333333}
+    - {<<: *bleed, t: 10.383333333}
+    - {<<: *bleed, t: 11.383333333}
+    - {<<: *bleed, t: 12.383333333}
+    - {<<: *bleed, t: 13.383333333}
+    - {<<: *bleed, t: 14.383333333}
+    - {<<: *bleed, t: 15.383333333}
+    - {<<: *bleed, t: 16.383333333}
+    - {<<: *bleed, t: 17.383333333}
+    - {<<: *bleed, t: 18.383333333}
+    - {<<: *bleed, t: 19.383333333}
+    - {<<: *bleed, t: 20.383333333}
+    - {<<: *bleed, t: 21.383333333}
+    - {<<: *bleed, t: 22.383333333}
+    - {<<: *bleed, t: 23.383333333}
+    - {<<: *bleed, t: 24.383333333}
+    - {<<: *bleed, t: 25.383333333}
+    - {<<: *bleed, t: 26.383333333}
+    - {<<: *bleed, t: 27.383333333}
+    - {<<: *bleed, t: 28.383333333}
+    - {<<: *bleed, t: 29.383333333}
+    - {<<: *bleed, t: 30.383333333}
 small_skills:
   - skill_id: 506082
     full_duration: 1.683333333

@@ -3,6 +3,7 @@ pet_id: 500575
 # 50057501 p[0], 60 fps, max_frames=340, timestop_frames=0
 q:
   skill_id: 50057501
+  periodic_damage: {effect: bleed, applications: [1.95]}
   full_duration: 5.666666667
   hits:
     - t: 0.75
@@ -99,6 +100,7 @@ q:
       element: dark
       scaling_stat: atk
       heal: true
+      heal_target: self
       tags: [q, dark]
       mult: 0
       poise_mult: 0
@@ -129,6 +131,7 @@ q:
       element: dark
       scaling_stat: atk
       heal: true
+      heal_target: self
       tags: [q, dark]
       mult: 0
       poise_mult: 0

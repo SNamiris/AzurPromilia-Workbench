@@ -429,6 +429,17 @@ actions:
         element: light
         skill_ref: {skill_id: 19900813, display_index: 0, share: 0.10714285714285714}
         poise_mult: 0.2261
+      - &field-pulse
+        t: 0.3
+        # 199008015 于有效 15f 发射，50ms 后启动区域 199008312。进入检测与每秒伤害分开。
+        detached: true
+        launch_t: 0.25
+        mult: 0
+        buff_ops:
+          - at: hit_last
+            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
+              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
+            duration_sec: 10
       - t: 0.316666667
         element: light
         skill_ref: {skill_id: 19900813, display_index: 0, share: 0.10714285714285714}
@@ -438,11 +449,6 @@ actions:
         skill_ref: {skill_id: 19900813, display_index: 0, share: 0.35714285714285715}
         poise_mult: 0.2261
         mark_add: {light: 2}
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
       # 喵喵连击在第 139 帧生效，扣除 116 帧时停。
       - t: 0.383333333
         mult: 0
@@ -460,110 +466,79 @@ actions:
         element: light
         skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
         poise_mult: 0.1583
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
+      - {<<: *field-pulse, t: 0.8}
+      - {<<: *field-pulse, t: 1.3}
       - t: 1.55
         detached: true
         launch_t: 0.25
         element: light
         skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
         poise_mult: 0.1583
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
+      - {<<: *field-pulse, t: 1.8}
+      - {<<: *field-pulse, t: 2.3}
       - t: 2.55
         detached: true
         launch_t: 0.25
         element: light
         skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
         poise_mult: 0.1583
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
+      - {<<: *field-pulse, t: 2.8}
+      - {<<: *field-pulse, t: 3.3}
       - t: 3.55
         detached: true
         launch_t: 0.25
         element: light
         skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
         poise_mult: 0.1583
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
+      - {<<: *field-pulse, t: 3.8}
+      - {<<: *field-pulse, t: 4.3}
       - t: 4.55
         detached: true
         launch_t: 0.25
         element: light
         skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
         poise_mult: 0.1583
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
+      - {<<: *field-pulse, t: 4.8}
+      - {<<: *field-pulse, t: 5.3}
       - t: 5.55
         detached: true
         launch_t: 0.25
         element: light
         skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
         poise_mult: 0.1583
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
+      - {<<: *field-pulse, t: 5.8}
+      - {<<: *field-pulse, t: 6.3}
       - t: 6.55
         detached: true
         launch_t: 0.25
         element: light
         skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
         poise_mult: 0.1583
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
+      - {<<: *field-pulse, t: 6.8}
+      - {<<: *field-pulse, t: 7.3}
       - t: 7.55
         detached: true
         launch_t: 0.25
         element: light
         skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
         poise_mult: 0.1583
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
+      - {<<: *field-pulse, t: 7.8}
+      - {<<: *field-pulse, t: 8.3}
       - t: 8.55
         detached: true
         launch_t: 0.25
         element: light
         skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
         poise_mult: 0.1583
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
+      - {<<: *field-pulse, t: 8.8}
+      - {<<: *field-pulse, t: 9.3}
       - t: 9.55
         detached: true
         launch_t: 0.25
         element: light
         skill_ref: {skill_id: 19900813, display_index: 1, share: 1.0}
         poise_mult: 0.1583
-        buff_ops:
-          - at: hit_last
-            conversion: {id: fengtang-field-mastery, name: 肉垫冲击·法阵, source: '枫糖:r', source_owner: self, source_stat: mastery,
-              base_offset: 0.06, slope: 0, target_owner: target_ally, target_stat: mastery, target_stage: stage3_pct}
-            duration_sec: 10
+      - {<<: *field-pulse, t: 9.8}
   # 19900822 p[0], 60 fps, max_frames=200, timestop_frames=0
   outro:
     skill_id: 19900822

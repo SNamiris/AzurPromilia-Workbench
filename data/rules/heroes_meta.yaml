@@ -504,8 +504,12 @@ grade_rules:
     1: # 共振分光
       triggers:
         - event: on_hit
-          condition: {actions: [e, z2]}
-          effects: [{channel: energy_restore, stage: special, value: 1, notes: 星鸣技或派生重击每击恢复1点星决蓄能。}]
+          condition: {action: e}
+          effects: &traveler_recovery [{channel: energy_restore, stage: special, value: 1, notes: 星鸣技或派生重击每击恢复1点星决蓄能。}]
+        - event: on_hit
+          # 199001262 仅在九次扫击注入，60f 衔接的普攻突刺只有命中本身的回能。
+          condition: {action: z2, hit_tag: resonance_recovery}
+          effects: *traveler_recovery
     2: # 寂海回澜
       triggers:
         - event: always_in_combat

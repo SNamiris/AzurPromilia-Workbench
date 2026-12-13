@@ -107,15 +107,16 @@ small_skills:
         tags: [qs1, dark]
         skill_ref: {skill_id: 509002, display_index: 0, share: 1.0}
         poise_mult: 0.035
+  # p[0] 45f 直击，70f 可动。Lv3 展示槽被日期污染，各级均取元素 50701355。
   - skill_id: 509003
     full_duration: 1.166666667
     hits:
-      - t: 0.46
+      - t: 0.75
         element: dark
         scaling_stat: atk
-        mult: 0.393
+        skill_ref: {skill_id: 509003, element_id: 50701355}
         tags: [qs2, dark]
-        poise_mult: 0.3
+        poise_mult: 0.052
 break_skill:
   skill_id: 50081503
   full_duration: 1.366666667

@@ -1,9 +1,10 @@
 """Compile and validate timed action blueprints."""
 
 import re
+from copy import deepcopy
 
 from ...domain.stats import ELEM_CHANNELS, STAGE3_ATTRS, PanelStats
-from ..action_schema import ELEMENT_NAMES, ActionEnergyEvent, CommonActions, HitEnergy
+from ..action_schema import ELEMENT_NAMES, ActionBlueprint, ActionEnergyEvent, CommonActions, HitEnergy
 from .inputs import require
 from .source_models import HeroActionSource, KiboActionSource, KiboBranchSource
 
@@ -77,6 +78,9 @@ def has_damage_multiplier(skill, index):
 
 def kibo_fallbacks(context, pets, skills, modeled):
     io = context.inputs
+    tracks = (io.rules("kibo_fallback_actions")
+              if (io.dirs["yaml"] / "kibo_fallback_actions.yaml").is_file() else {})
+    used = set()
     localized = io.text("skill_level")
     descriptions = {r["skillId"]: localized.get(r["skillDescribeDetail"], "") for r in io.table("skill_level")
                     if r["level"] == "1" and r["skillId"] in skills}
@@ -86,6 +90,24 @@ def kibo_fallbacks(context, pets, skills, modeled):
     def action(skill_id, tag, duration):
         key = str(skill_id)
         skill = skills[key]
+        if skill_id in tracks:
+            used.add(skill_id)
+            source = tracks[skill_id]
+            if "from_pet" in source:
+                require(len(source) == 1, f"{key}: 引用同技能蓝图时不能附加覆盖")
+                peer = modeled.get(str(source["from_pet"]))
+                require(peer is not None and key not in peer.get("branches", {}), f"{key}: 须引用无派生的同技能")
+                candidates = (peer["q"],) if tag == "q" else (peer["break_skill"],) if tag == "f" else peer["small_skills"]
+                matches = [item for item in candidates if item["skill_id"] == skill_id]
+                require(len(matches) == 1, f"{key}: 同类动作须有唯一的同技能来源")
+                result = deepcopy(matches[0])
+                for hit in result["hits"]:
+                    hit["tags"] = [tag if name.startswith("qs") else name for name in hit["tags"]]
+                return result
+            bp = ActionBlueprint.model_validate(source)
+            require(bp.skill_id == skill_id and not bp.startup_sec, f"{key}: 兜底技能 ID 或起手时长错误")
+            action_blueprint(context, bp, f"奇波兜底/{key}", (skill_id,), skills)
+            return bp.model_dump(mode="json")
         description = descriptions.get(key, "")
         refs = dict.fromkeys((int(index), scale_names[scale])
                              for index, scale in re.findall(damage_text, description))
@@ -109,7 +131,7 @@ def kibo_fallbacks(context, pets, skills, modeled):
                 })
         return {"skill_id": skill_id, "full_duration": duration, "hits": hits}
 
-    return {
+    result = {
         key: {
             "q": action(row["signature_skills"][0], "q", 0.85) if row["signature_skills"] else None,
             "small_skills": [
@@ -122,6 +144,8 @@ def kibo_fallbacks(context, pets, skills, modeled):
         }
         for key, row in pets.items() if key not in modeled and row["isBattle"] and row["species_ratio"] is not None
     }
+    require(used == tracks.keys(), f"兜底时序未绑定到可用技能: {tracks.keys() - used}")
+    return result
 
 
 def compile_kibo_branches(context, by_kibo, skills):

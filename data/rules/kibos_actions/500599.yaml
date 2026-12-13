@@ -3,6 +3,7 @@ pet_id: 500599
 # 50059903 p[0], 60 fps, max_frames=218, timestop_frames=0
 q:
   skill_id: 50059903
+  periodic_damage: {effect: bleed, applications: [0.283333333]}
   full_duration: 3.633333333
   hits:
     - t: 0.0

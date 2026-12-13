@@ -320,7 +320,7 @@ actions:
           - {at: hit_last, condition: {hero_grade_min: 4}, state_add: telala_energy_restore}
           - {at: hit_last, condition: {hero_grade_min: 4}, buff: {id: telala-spin-jab-energy, name: 山地之势,
               source: '忒拉拉:定弦4', target_scope: self, stat_channel: energy_restore, stage: special, value: 1}}
-      - &telala-spin-heal {t: 0.316666667, condition: {has_state: telala_spinning}, mult: 0, heal: true}
+      - &telala-spin-heal {t: 0.316666667, condition: {has_state: telala_spinning}, mult: 0, heal: true, heal_target: self}
       - {<<: *telala-spin-jab, t: 0.466666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:309762471'}}
       - {<<: *telala-spin-heal, t: 0.466666667}
       - {<<: *telala-spin-jab, t: 0.616666667, energy: {<<: *telala-spin-jab-energy, source: 'behavior:-905699716'}}

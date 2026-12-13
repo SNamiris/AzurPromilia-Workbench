@@ -29,6 +29,7 @@ q:
       detached: true
 small_skills:
   - skill_id: 505083
+    periodic_damage: {effect: bleed, applications: [1.283333333, 1.283333333, 1.283333333]}
     full_duration: 2.0
     hits:
       - t: 1.283333333

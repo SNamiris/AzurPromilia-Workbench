@@ -572,6 +572,11 @@ export interface components {
             duration_sec?: number | null;
             /** Id */
             id: string;
+            /**
+             * Max Stacks
+             * @default 1
+             */
+            max_stacks?: number;
             /** Name */
             name: string;
             /**
@@ -608,6 +613,8 @@ export interface components {
             target_stage: "stage3_base" | "stage3_pct" | "stage3_flat" | "special";
             /** Target Stat */
             target_stat: string;
+            /** Team Unique Key */
+            team_unique_key?: string | null;
         };
         /** CrownAptitude */
         CrownAptitude: {

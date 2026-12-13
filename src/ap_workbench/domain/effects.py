@@ -46,6 +46,8 @@ class ConversionSpec(Model):
     target_owner: Literal["self", "kibo", "partner", "target_ally", "team", "team_heroes", "enemy", "active_hero"]
     target_stat: str
     target_stage: BattleStage
+    team_unique_key: str | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
+    max_stacks: int = Field(default=1, ge=1, exclude_if=lambda value: value == 1)
     duration_sec: Float32 | None = Field(default=None, exclude_if=lambda value: value is None)
     condition: Condition = None
     notes: str = ""

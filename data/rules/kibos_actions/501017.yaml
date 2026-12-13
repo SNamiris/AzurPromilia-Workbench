@@ -37,7 +37,7 @@ q:
       detached: true
       element: ice
       scaling_stat: atk
-      tags: [q, ice]
+      tags: [q, ice, freezing_hit]
       skill_ref: {skill_id: 50007201, display_index: 2, share: 0.3333333333333333}
       poise_mult: 0.202
 small_skills:

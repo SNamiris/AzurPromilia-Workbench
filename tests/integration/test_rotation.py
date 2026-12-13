@@ -74,7 +74,7 @@ def run(registry, script, build=None, **settings):
     (500125, 2, [9, 9, 9, 9, 5, 9]),
     (500175, 1, [8, 8, 8, 8, 8, 13, 8]),
     (500313, 1, [4, 4, 4, 4, 4, 4, 10, 4]),
-    (500320, 1, [3, 3, 3, 9, 3]),
+    (500320, 1, [3, 3, 3, 6, 3]),
     (500220, 2, [4, 4, 13, 4, 4, 24, 4]),
 ])
 def test_kibo_cast_phases_repeat_with_the_skill(registry, pet_id, slot, counts):

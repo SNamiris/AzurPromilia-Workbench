@@ -90,7 +90,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 2.333333333
@@ -98,7 +98,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 2.433333333
@@ -106,7 +106,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 2.533333333
@@ -114,7 +114,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 2.633333333
@@ -122,7 +122,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 2.733333333
@@ -130,7 +130,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 2.833333333
@@ -138,7 +138,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 2.933333333
@@ -146,7 +146,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 3.033333333
@@ -154,7 +154,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 3.133333333
@@ -162,7 +162,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 3.233333333
@@ -170,7 +170,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 3.333333333
@@ -178,7 +178,7 @@ q:
       launch_t: 2.233333333
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, dark_vortex]
       skill_ref: {skill_id: 50022001, display_index: 1, share: 0.1111111111111111}
       poise_mult: 0.054
     - t: 3.733333333

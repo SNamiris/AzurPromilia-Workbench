@@ -77,11 +77,14 @@ def eval_conversion(
         source = source_stage1
     value = f32_add(spec.base_offset, f32_mul(getattr(source, spec.source_stat), spec.slope))
     if spec.cap is not None:
-        value = min(value, spec.cap)
+        # A negative cap limits the magnitude of a reduction (e.g. elemental vulnerability).
+        value = max(value, spec.cap) if spec.cap < 0 else min(value, spec.cap)
     target = {"kibo": "partner", "target_ally": "self"}.get(spec.target_owner, spec.target_owner)
     return BuffSpec(id=spec.id, name=spec.name, source=spec.source, target_scope=target,
                     stat_channel=spec.target_stat, stage=spec.target_stage, value=value,
-                    duration_sec=spec.duration_sec, notes=spec.notes)
+                    duration_sec=spec.duration_sec, notes=spec.notes, team_unique_key=spec.team_unique_key,
+                    max_stacks=spec.max_stacks,
+                    stack_rule="unique_team_source" if spec.team_unique_key else "stack" if spec.max_stacks > 1 else "refresh")
 
 
 def eval_stage3(

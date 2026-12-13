@@ -3,6 +3,7 @@ pet_id: 500574
 # 50057401 p[0], 60 fps, max_frames=303, timestop_frames=0
 q:
   skill_id: 50057401
+  periodic_damage: {effect: bleed, applications: [2.266666667]}
   full_duration: 5.05
   hits:
     - t: 1.0
@@ -10,6 +11,7 @@ q:
       element: dark
       scaling_stat: atk
       heal: true
+      heal_target: self
       tags: [q, dark]
       mult: 0
       poise_mult: 0
@@ -320,15 +322,16 @@ small_skills:
         tags: [qs1, wind]
         skill_ref: {skill_id: 504031, display_index: 0, share: 0.3333333333333333}
         poise_mult: 0.012
+  # p[0] 45f 直击，70f 可动。Lv3 展示槽被日期污染，各级均取元素 50701355。
   - skill_id: 509003
     full_duration: 1.166666667
     hits:
-      - t: 0.46
+      - t: 0.75
         element: dark
         scaling_stat: atk
-        mult: 0.472
+        skill_ref: {skill_id: 509003, element_id: 50701355}
         tags: [qs2, dark]
-        poise_mult: 0.3
+        poise_mult: 0.052
 break_skill:
   skill_id: 50057403
   full_duration: 1.666666667

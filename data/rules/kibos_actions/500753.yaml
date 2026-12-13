@@ -10,7 +10,7 @@ q:
       launch_t: 0.7
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, starlight_bolt]
       skill_ref: {skill_id: 50075301, display_index: 0, share: 1.0}
       poise_mult: 0.057
     - t: 1.45
@@ -18,7 +18,7 @@ q:
       launch_t: 0.7
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, starlight_bolt]
       skill_ref: {skill_id: 50075301, display_index: 0, share: 1.0}
       poise_mult: 0.057
     - t: 1.45
@@ -26,7 +26,7 @@ q:
       launch_t: 0.7
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, starlight_bolt]
       skill_ref: {skill_id: 50075301, display_index: 0, share: 1.0}
       poise_mult: 0.057
     - t: 1.45
@@ -34,7 +34,7 @@ q:
       launch_t: 0.7
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, starlight_bolt]
       skill_ref: {skill_id: 50075301, display_index: 0, share: 1.0}
       poise_mult: 0.057
     - t: 1.45
@@ -42,7 +42,7 @@ q:
       launch_t: 0.7
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, starlight_bolt]
       skill_ref: {skill_id: 50075301, display_index: 0, share: 1.0}
       poise_mult: 0.057
     - t: 1.45
@@ -50,7 +50,7 @@ q:
       launch_t: 0.7
       element: dark
       scaling_stat: atk
-      tags: [q, dark]
+      tags: [q, dark, starlight_bolt]
       skill_ref: {skill_id: 50075301, display_index: 0, share: 1.0}
       poise_mult: 0.057
     - t: 2.12

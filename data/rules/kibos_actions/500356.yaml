@@ -226,7 +226,7 @@ q:
       launch_t: 1.816666667
       element: ice
       scaling_stat: atk
-      tags: [q, ice]
+      tags: [q, ice, freezing_hit]
       skill_ref: {skill_id: 50035601, display_index: 2, share: 1.0}
       poise_mult: 0.162
     - t: 1.816666667

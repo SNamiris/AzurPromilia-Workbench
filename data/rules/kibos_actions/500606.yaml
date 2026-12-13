@@ -5,21 +5,14 @@ q:
   skill_id: 50060602
   full_duration: 3.25
   hits:
+    # 拾取投影只采用五次周期治疗，另一条同帧直注属于互斥的目标条件。
     - t: 0.733
       detached: true
       launch_t: 0.0
       element: wind
       scaling_stat: max_hp
       heal: true
-      tags: [q, wind]
-      mult: 0
-      poise_mult: 0.323
-    - t: 0.733
-      detached: true
-      launch_t: 0.0
-      element: wind
-      scaling_stat: max_hp
-      heal: true
+      heal_target: partner
       tags: [q, wind]
       mult: 0
       poise_mult: 0.323
@@ -29,6 +22,7 @@ q:
       element: wind
       scaling_stat: max_hp
       heal: true
+      heal_target: partner
       tags: [q, wind]
       mult: 0
       poise_mult: 0.323
@@ -38,6 +32,7 @@ q:
       element: wind
       scaling_stat: max_hp
       heal: true
+      heal_target: partner
       tags: [q, wind]
       mult: 0
       poise_mult: 0.323
@@ -47,6 +42,7 @@ q:
       element: wind
       scaling_stat: max_hp
       heal: true
+      heal_target: partner
       tags: [q, wind]
       mult: 0
       poise_mult: 0.323
@@ -56,6 +52,7 @@ q:
       element: wind
       scaling_stat: max_hp
       heal: true
+      heal_target: partner
       tags: [q, wind]
       mult: 0
       poise_mult: 0.323

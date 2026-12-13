@@ -42,13 +42,21 @@ actions:
               tags: [overlimit]
               value: 0.18
               duration_sec: 15
-      - t: 0.29
+      # 48005601 fires three separate 107001099 shots. The first target acquisition
+      # is projected at a normal attack, not a new volley on every arrow.
+      - &lumi-volley
+        t: 0.4
+        launch_t: 0
         detached: true
-        condition: {on_field: true, not_state: xifuliya_lumi_auto}
-        skill_ref: {skill_id: 10700101, display_index: 2}
-        poise_mult: 0.08
-        buff_ops:
-          - {at: hit_last, state_set: xifuliya_lumi_auto, value: 1, duration_sec: 1}
+        summon_tick: true
+        element: wind
+        skill_ref: {skill_id: 10700101, display_index: 2, share: 0.3333333333333333}
+        poise_mult: 0.1833
+      - {<<: *lumi-volley, t: 0.483333333}
+      - {<<: *lumi-volley, t: 0.566666667}
+    buff_ops:
+      - {at: cast, condition: &lumi-ready {on_field: true, not_state: xifuliya_lumi_auto}, summon_action: a1}
+      - &lumi-rearm {at: cast, condition: *lumi-ready, state_set: xifuliya_lumi_auto, duration_sec: 1.5}
   # 10700102 p[4], 60 fps, max_frames=220, timestop_frames=0
   a2:
     full_duration: 1.25
@@ -112,13 +120,12 @@ actions:
         condition: *id001
         mark_add: *id002
         buff_ops: *id003
-      - t: 0.38
-        detached: true
-        condition: {on_field: true, not_state: xifuliya_lumi_auto}
-        skill_ref: {skill_id: 10700101, display_index: 2}
-        poise_mult: 0.08
-        buff_ops:
-          - {at: hit_last, state_set: xifuliya_lumi_auto, value: 1, duration_sec: 1}
+      - *lumi-volley
+      - {<<: *lumi-volley, t: 0.483333333}
+      - {<<: *lumi-volley, t: 0.566666667}
+    buff_ops:
+      - {at: cast, condition: *lumi-ready, summon_action: a2}
+      - *lumi-rearm
   # 10700103 p[4], 60 fps, max_frames=230, timestop_frames=0
   a3:
     full_duration: 1.0
@@ -207,13 +214,12 @@ actions:
         condition: *id004
         mark_add: *id005
         buff_ops: *id006
-      - t: 0.55
-        detached: true
-        condition: {on_field: true, not_state: xifuliya_lumi_auto}
-        skill_ref: {skill_id: 10700101, display_index: 2}
-        poise_mult: 0.08
-        buff_ops:
-          - {at: hit_last, state_set: xifuliya_lumi_auto, value: 1, duration_sec: 1}
+      - *lumi-volley
+      - {<<: *lumi-volley, t: 0.483333333}
+      - {<<: *lumi-volley, t: 0.566666667}
+    buff_ops:
+      - {at: cast, condition: *lumi-ready, summon_action: a3}
+      - *lumi-rearm
   # 10700102 p[0], 60 fps, max_frames=270, timestop_frames=0
   a*:
     full_duration: 1.166666667
@@ -255,13 +261,12 @@ actions:
               tags: [overlimit]
               value: 0.18
               duration_sec: 15
-      - t: 0.38
-        detached: true
-        condition: {on_field: true, not_state: xifuliya_lumi_auto}
-        skill_ref: {skill_id: 10700101, display_index: 2}
-        poise_mult: 0.08
-        buff_ops:
-          - {at: hit_last, state_set: xifuliya_lumi_auto, value: 1, duration_sec: 1}
+      - *lumi-volley
+      - {<<: *lumi-volley, t: 0.483333333}
+      - {<<: *lumi-volley, t: 0.566666667}
+    buff_ops:
+      - {at: cast, condition: *lumi-ready, summon_action: a*}
+      - *lumi-rearm
   # 10700110 p[0], 60 fps, max_frames=165, timestop_frames=0
   z:
     full_duration: 1.0

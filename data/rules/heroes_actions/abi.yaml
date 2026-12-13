@@ -226,18 +226,42 @@ actions:
     full_duration: 4.25
     cancel_to: {a: 4.25, f: 4.25, r: 4.25, e: 4.25, z: 4.25, swap: 3.75}
     hits:
-      - t: 0.433333333
+      # 107003042 / 154 的持续碰撞窗为 98f / 74f，间隔 162ms / 205ms。
+      # InjectToTargets 每目标首击建零计时，未到间隔的帧累计 1/60 秒，命中帧只扣间隔并保留余量。
+      - &abi-first
+        t: 0.433333333
         detached: true
         element: water
         skill_ref: {skill_id: 10700301, display_index: 3, share: 0.1}
         poise_mult: 0.1062
         grade_multipliers: {4: 1.1}
-      - t: 2.133333333
+      - &abi-first-tick
+        <<: *abi-first
+        t: 0.616666667
+        energy: {hero_bp: 4300, kibo_bp: 16599, interval_ms: 0, source: 'behavior:-2085305786'}
+      - {<<: *abi-first-tick, t: 0.8}
+      - {<<: *abi-first-tick, t: 0.983333333}
+      - {<<: *abi-first-tick, t: 1.15}
+      - {<<: *abi-first-tick, t: 1.333333333}
+      - {<<: *abi-first-tick, t: 1.516666667}
+      - {<<: *abi-first-tick, t: 1.7}
+      - {<<: *abi-first-tick, t: 1.866666667}
+      - {<<: *abi-first-tick, t: 2.05}
+      - &abi-second
+        t: 2.133333333
         detached: true
         element: water
         skill_ref: {skill_id: 10700301, display_index: 4, share: 0.16666666666666666}
         poise_mult: 0.1062
         grade_multipliers: {4: 1.1}
+      - &abi-second-tick
+        <<: *abi-second
+        t: 2.366666667
+        energy: {hero_bp: 4300, kibo_bp: 16599, interval_ms: 0, source: 'behavior:1303201924'}
+      - {<<: *abi-second-tick, t: 2.583333333}
+      - {<<: *abi-second-tick, t: 2.8}
+      - {<<: *abi-second-tick, t: 3.033333333}
+      - {<<: *abi-second-tick, t: 3.25}
       # 107003190: the first hit of the release selects one same-element pair.
       - t: 3.45
         detached: true
@@ -245,6 +269,7 @@ actions:
         skill_ref: {skill_id: 10700301, display_index: 5, share: 0.25}
         poise_mult: 0.1062
         grade_multipliers: {4: 1.1}
+        energy: {hero_bp: 4300, kibo_bp: 16599, interval_ms: 9999, source: 'behavior:-1040735033'}
         branches: &abi-heavy-branch
           - condition: {any_element_marks: [water, wood], min_marks: 2}
             poise_mult: 1.2177
@@ -274,13 +299,19 @@ actions:
     full_duration: 2.35
     cancel_to: {swap: 2.033333333}
     hits:
-      - t: 0.433333333
+      - &abi-fast-stage
+        t: 0.433333333
         detached: true
         element: water
         skill_ref: {skill_id: 10700301, display_index: 4, share: 0.16666666666666666}
         poise_mult: 0.1062
         grade_multipliers: {4: 1.1}
         energy: {hero_bp: 4300, kibo_bp: 16599, interval_ms: 0, source: 'behavior:225390724'}
+      - {<<: *abi-fast-stage, t: 0.666666667}
+      - {<<: *abi-fast-stage, t: 0.883333333}
+      - {<<: *abi-fast-stage, t: 1.1}
+      - {<<: *abi-fast-stage, t: 1.333333333}
+      - {<<: *abi-fast-stage, t: 1.55}
       - t: 1.75
         detached: true
         element: water

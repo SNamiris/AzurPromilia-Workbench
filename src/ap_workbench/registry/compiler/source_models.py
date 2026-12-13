@@ -39,10 +39,15 @@ class StaticRule(Model):
     tags: tuple[str, ...] = ()
 
 
+class DisplayPercent(Model):
+    display_percent_index: int = Field(ge=0)
+    negate: bool = False
+
+
 class EffectRule(Model):
     channel: str
     stage: Literal["stage3_base", "stage3_pct", "stage3_flat", "special"] = "stage3_flat"
-    value: float | ValueRef
+    value: float | ValueRef | DisplayPercent
     target: TargetScope | CustomTarget = "self"
     duration: float | None = Field(default=None, gt=0)
     stacks: int = Field(default=1, ge=1)

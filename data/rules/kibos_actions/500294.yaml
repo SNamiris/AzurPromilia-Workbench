@@ -16,12 +16,27 @@ q:
       tags: [q, water]
       skill_ref: {skill_id: 50029401, display_index: 0, share: 1.0}
       poise_mult: 0.431
+    # 500294001 在 183f 检查 520168005。同次撞击全部接触共用选轨，升温不追溯。
+    - t: 3.05
+      detached: true
+      mult: 0
+      buff_ops:
+        - {at: hit_start, condition: {has_buff: high_heat_520168005}, state_set: kibo_hot_50029402, duration_sec: 1}
     - t: 3.133333333
+      condition: {not_state: kibo_hot_50029402}
       detached: true
       element: water
       scaling_stat: atk
       tags: [q, water]
       skill_ref: {skill_id: 50029401, display_index: 1, share: 0.3333333333333333}
+      poise_mult: 0.215
+    - t: 3.133333333
+      condition: {has_state: kibo_hot_50029402}
+      detached: true
+      element: fire
+      scaling_stat: atk
+      tags: [q, fire]
+      skill_ref: {skill_id: 50029401, display_index: 2, share: 0.3333333333333333}
       poise_mult: 0.215
 small_skills:
   - skill_id: 502012

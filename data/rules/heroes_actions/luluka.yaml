@@ -660,6 +660,7 @@ actions:
         launch_t: 0.866666667
         mult: 0
         heal: true
+        heal_target: team_heroes
         buff_ops:
           - at: hit_last
             conversion: {id: luluka-prayer, name: 萨满的祈愿, source: '璐璐卡:离场', source_owner: self, source_stat: max_hp, base_offset: 0.15,

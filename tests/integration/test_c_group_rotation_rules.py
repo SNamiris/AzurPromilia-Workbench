@@ -196,10 +196,10 @@ def test_lanxiangzi_coffin_uses_the_client_hits_for_each_form(registry, casts, f
     isolated = registry | {"heroes": heroes | {"skills": skills | {
         skill_id: skills[skill_id] | {"cool_down_sec": 0},
     }}}
-    result = simulate_rotation(party, _config("e " * casts + "w(3)"), isolated)
+    result = simulate_rotation(party, _config("e " * casts + "w(3.1)"), isolated)
     wait = result.steps[-1]
     assert [event.t for event in wait.parallel_events_settled if event.action == "e" and event.dmg] == pytest.approx(
-        [casts - 1 + 3 + frame / 60 for frame in frames],
+        [(5 + 180 + frame) / 60 for frame in frames],
     )
     hits = [hit for hit in wait.step_settlement.breakdown if hit.track == "normal" and "e" in hit.tags]
     attack = float(wait.active_hero_state.stage3_live.atk)
@@ -214,13 +214,68 @@ def test_lanxiangzi_coffin_latches_form_and_counts_third_form_shocks(registry):
     # An upgrade between launch and contact changes the next round.
     timeline.states[HERO]["coffin_level"] = (3, 18.1)
     timeline._advance(4)
-    assert [event.t for event in timeline.parallel if event.t > 3 and event.action == "e"] == pytest.approx(
-        [3 + frame / 60 for frame in (26, 30, 35)],
+    assert [event.t for event in timeline.parallel if event.t > 3.1 and event.action == "e"] == pytest.approx(
+        [(5 + 180 + frame) / 60 for frame in (26, 30, 35)],
     )
     timeline._advance(7)
     assert timeline.marks[Element.ICE] == 1
     timeline._advance(10)
     assert timeline.marks[Element.ICE] == 2
 
-    timeline._advance(19)
-    assert any(event.t == pytest.approx(18.95) for event in timeline.parallel)
+    timeline._advance(19.1)
+    assert any(event.t == pytest.approx((5 + 1080 + 57) / 60) for event in timeline.parallel)
+
+
+@pytest.mark.parametrize(("first", "second", "birth_frame"), [("e", "r", 5), ("r", "e", 65)])
+def test_coffin_both_summons_share_one_clock_across_upgrades(registry, first, second, birth_frame):
+    clock = _timeline(registry, 101014)
+    actions = registry["actions"]["heroes"]["101014"]["actions"]
+    clock._cast(first, HERO, actions[first], actions[first]["full_duration"])
+    clock._advance(1.6)
+    clock._cast(second, HERO, actions[second], actions[second]["full_duration"])
+    clock._advance(3)
+    assert clock.states[HERO]["coffin_level"] == pytest.approx((3, birth_frame / 60 + 21))
+    rounds = [item for item in clock.queue if item.hit and item.hit.get("summon_tick")
+              and item.hit.get("condition", {}).get("has_state") == "coffin_level"]
+    assert sorted(item.t for item in rounds) == pytest.approx([birth_frame / 60 + i * 3 for i in range(1, 7)])
+    beat = birth_frame / 60 + 3.6
+    clock._advance(beat)
+    assert clock._state(HERO, "coffin_attack_form") == 3
+    assert [e.t for e in clock.parallel if e.action == "e" and e.t > beat - 0.6] == pytest.approx([beat - 0.1])
+    clock._advance(24)
+    assert not clock._state(HERO, "coffin_level")
+    assert not any(item.hit and item.hit.get("summon_tick") for item in clock.queue)
+
+
+def test_coffin_r_alone_uses_e_multiplier_without_an_extra_cast(registry):
+    result = simulate_rotation(_party(101014), _config("r w(4)"), registry)
+    wait = result.steps[-1]
+    assert [e.t for e in wait.parallel_events_settled if e.action == "e" and e.dmg] == pytest.approx(
+        [(65 + 180 + f) / 60 for f in (26, 30, 35, 39, 42, 45)]
+    )
+    assert not any(e.action == "e" for e in result.steps)
+    assert not any(e.action == "e" for s in simulate_rotation(
+        _party(101014), _config("r w(4)").model_copy(update={"timing_mode": "step"}), registry,
+    ).steps for e in s.parallel_events_settled)
+
+
+@pytest.mark.parametrize("action", ["a1", "a2", "a3", "a*"])
+def test_lumi_volleys_share_a_clock_and_use_three_projectiles(registry, action):
+    clock = _timeline(registry, 107001)
+    actions = registry["actions"]["heroes"]["107001"]["actions"]
+    clock._cast(action, HERO, actions[action], 0.2)
+    clock._advance(0.2)
+    clock._cast("a1", HERO, actions["a1"], 0.2)
+    volley = sorted(item for item in clock.queue if item.hit and item.hit.get("summon_tick"))
+    assert [item.t for item in volley] == pytest.approx([frame / 60 for frame in (24, 29, 34)])
+    assert all(item.context.action == action and item.detached for item in volley)
+    assert [item.hit["poise_mult"] for item in volley] == pytest.approx([0.1833] * 3)
+    assert all(not item.hit.get("energy") for item in volley)
+    for level in range(1, 13):
+        clock.actors[HERO].skills[10700101] = level
+        assert [clock._mult(item.hit, item.context) for item in volley] == pytest.approx(
+            [(400 + (level - 1) * 40) / 10000] * 3
+        )
+    clock._advance(1.5)
+    clock._cast("a2", HERO, actions["a2"], 0.2)
+    assert sum(bool(item.hit and item.hit.get("summon_tick")) for item in clock.queue) == 3

@@ -548,10 +548,11 @@ intrinsic_skills:
     triggers:
       - event: always_in_combat
         condition: {interval_sec: 20, max_triggers: 1}
-        effects: [{channel: cri, value: {element_id: 520168003}}]
+        effects: [{channel: cri, value: {element_id: 520168003}, duration: 20}]
       - event: always_in_combat
         condition: {interval_sec: 40, max_triggers: 1}
-        effects: [{channel: cri, value: {element_id: 520168003}}]
+        # 520168004 同时派发高热 520168005 和移除低热的 520168006。
+        effects: [{channel: cri, value: {element_id: 520168005}, notes: high_heat_520168005}]
   520169: # 龙炎
     triggers:
       - event: always_in_combat
@@ -565,35 +566,39 @@ intrinsic_skills:
       - event: on_hit
         condition: {action: q}
         effects: [{channel: 'elem_dmg_down:8', target: enemy, value: {element_id: 520171002}, duration: 24, stacks: 10, unique: kibo_skill_520171_light_vuln}]
-  520173: # 落星猫·星光
+  # 每只奇波独立计层，特技先按层数选轨，施放成功后再清层。
+  520173: &starlight_charge # 落星猫·星光
     triggers:
       - event: always_in_combat
         condition: {interval_sec: 20}
-        active: false
-        notes: 每20秒蓄1层，最多2层。特技消耗全部层数，每层增加6枚星光弹。当前特技弹数固定。
+        effects: [{channel: starlight, stage: special, value: 1, stacks: 2}]
   520174: # 梦华九尾／涂山小玉·缘聚
     triggers:
-      - event: on_cast
-        condition: {actions: [q, qs1, qs2, f]}
-        # 转化无法逐层累加，先结算每层固定的0.3%。
-        effects: [{channel: 'elem_dmg_up:1', target: team, value: {element_id: 520174002, key: 8}, duration: 16, stacks: 9, unique: kibo_skill_520174_yuan}]
-      - &yuan_scaling
+      # 520174001 只收技能标签 13 / 15。特技为 14，由动作分支在指定帧注入三层。
+      - &yuan_cast
         event: on_cast
-        condition: {actions: [q, qs1, qs2, f]}
-        active: false
-        notes: 每层额外按赋予者每100基础超限强度增加0.2%，每层最多3%。9层时额外增加5%火伤。当前规则无法对指定转化层数求值。
-  520180: # 小星喵·星光
-    triggers:
-      - event: always_in_combat
-        condition: {interval_sec: 20}
-        active: false
-        notes: 每20秒蓄1层，最多2层。特技消耗全部层数，每层增加3枚星光弹。当前特技弹数固定。
-  520181: # 流光烬灭星喵·星光
-    triggers:
-      - event: always_in_combat
-        condition: {interval_sec: 20}
-        active: false
-        notes: 每20秒蓄1层，最多2层。特技消耗全部层数，每层增加6枚星光弹。当前特技弹数固定。
+        condition: {actions: [qs1, qs2, f]}
+        conversions:
+          - &yuan_layer
+            source_owner: kibo
+            source_stage: stage1_base
+            source_stat: mastery
+            slope: {element_id: 520174002, unit: bp_per_bp}
+            base_offset: {element_id: 520174002, key: 8}
+            cap: {element_id: 520174002, key: 2}
+            target_owner: team
+            target_stat: 'elem_dmg_up:1'
+            target_stage: stage3_flat
+            team_unique_key: kibo_skill_520174_yuan
+            duration_sec: 16
+            max_stacks: 9
+      - &yuan_full
+        event: always_in_combat
+        condition: {min_buff_stacks: {kibo_skill_520174_yuan: 9}}
+        effects:
+          - &yuan_bonus {channel: 'elem_dmg_up:1', target: team, value: {element_id: 520174003}, unique: kibo_skill_520174_full}
+  520180: *starlight_charge # 小星喵·星光
+  520181: *starlight_charge # 流光烬灭星喵·星光
   520184: # 黄金永恒
     triggers:
       - event: on_hit
@@ -602,20 +607,14 @@ intrinsic_skills:
         notes: 搭档被击败时复起。木桩不结算友方死亡。
         conversions:
           - {source_owner: self, source_stat: max_hp, slope: {element_id: 520184008}, target_owner: partner, target_stat: heal, target_stage: special}
-  520189: # 绮华灵狐·缘聚
+  # 两个技能均直接注入 520174001，沿用 520174002 / 003 的实值（每百点 0.18%）。
+  520189: &yuan_fox # 绮华灵狐·缘聚
     triggers:
-      - event: on_cast
-        condition: {actions: [q, qs1, qs2, f]}
-        # 实表缺参数，文案与梦华九尾相同。
-        effects: [{channel: 'elem_dmg_up:1', target: team, value: 0.003, duration: 16, stacks: 9, unique: kibo_skill_520174_yuan}]
-      - *yuan_scaling
-  520190: # 青华幼狐·缘聚
-    triggers:
-      - event: on_cast
-        condition: {actions: [q, qs1, qs2, f]}
-        # 实表缺参数，文案与梦华九尾相同。
-        effects: [{channel: 'elem_dmg_up:1', target: team, value: 0.003, duration: 16, stacks: 9, unique: kibo_skill_520174_yuan}]
-      - *yuan_scaling
+      - <<: *yuan_cast
+        conversions: [{<<: *yuan_layer, slope: 0.000018, base_offset: 0.003, cap: 0.03}]
+      - <<: *yuan_full
+        effects: [{<<: *yuan_bonus, value: 0.05}]
+  520190: *yuan_fox # 青华幼狐·缘聚
   520201: # 绒心布里尼·弹跳甜心
     triggers:
       - event: on_hit
@@ -665,14 +664,14 @@ intrinsic_skills:
   5101204: # 撕裂之爪
     triggers:
       - event: on_hit
-        condition: {chance: 0.20}
-        active: false
-        notes: 命中时额外造成46%攻击力的无属性伤害。当前规则无法派发额外伤害段。
+        condition: {chance: 0.20, direct_only: true, poise_mult: 0.20}
+        effects: [{channel: kibo_followup_atk_ratio, stage: special, value: {element_id: 510120402}}]
+        notes: 自身直接伤害逐击判定，追加段不递归。持续伤害能否触发待实测。
   5101206: # 钢尾
     triggers:
       - event: on_crit
-        active: false
-        notes: 暴击赋予裂伤，每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。
+        condition: {direct_only: true}
+        effects: [{channel: bleed, stage: special, target: enemy, value: 0.02}]
   5101208: # 锋芒毕露
     triggers:
       - event: always_in_combat
@@ -719,8 +718,7 @@ intrinsic_skills:
   5101222: # 绒心布里尼·辉瞳
     triggers:
       - event: always_in_combat
-        active: false
-        notes: 对暗属性敌方增伤14%。现有条件可查询本次伤害元素，无法查询敌方元素。
+        condition: {enemy_element: dark}
         effects: [{channel: dmg_up, value: {element_id: 510122201}}]
   5101225: # 蓄水喉
     triggers:
@@ -729,9 +727,8 @@ intrinsic_skills:
   5101226: # 引火体质
     triggers:
       - event: on_hit
-        condition: {chance: 0.10}
-        active: false
-        notes: 命中时赋予燃烧，每秒造成4%攻击力的火伤，持续16秒。当前规则无法派发燃烧跳伤。
+        condition: {direct_only: true, chance: 0.10}
+        effects: [{channel: burn, stage: special, target: enemy, value: 0.04}]
   5101302: # 能量体
     triggers:
       - event: always_in_combat
@@ -800,9 +797,8 @@ intrinsic_skills:
   5101319: # 强酸体液
     triggers:
       - event: on_hit
-        condition: {chance: 0.30}
-        active: false
-        notes: 诅咒仅同时存在1个，每2秒造成4%攻击力的无属性伤害，持续10秒，结束追加12%。当前规则无法派发诅咒跳伤。
+        condition: {direct_only: true, chance: 0.30}
+        effects: [{channel: curse, stage: special, target: enemy, value: 0.04}]
   5101322: # 摩空球／雪绒花／风翼狮鹫·风压
     triggers:
       - event: on_cast
@@ -869,9 +865,8 @@ intrinsic_skills:
   5101515: # 植物毒素
     triggers:
       - event: on_hit
-        condition: {element: wood, chance: 0.15}
-        active: false
-        notes: 中毒每秒造成0.4%攻击力的无视防御伤害，持续30秒，最多9层。当前规则无法派发中毒跳伤。
+        condition: {direct_only: true, element: wood, chance: 0.15, cooldown_sec: 0.5}
+        effects: [{channel: poison, stage: special, target: enemy, value: 0.004}]
   5101516: # 蓄变电芯
     triggers:
       - event: on_cast
@@ -892,9 +887,13 @@ intrinsic_skills:
   5101604: # 混沌星云
     triggers:
       - event: on_cast
-        condition: {action: q, chance: 0.20}
-        active: false
-        notes: 从中毒、裂伤、冰冻、麻痹中随机赋予敌方1种。当前规则无法派发这些异常。
+        condition: {action: q, chance: 0.20, random_one_effect: true, cooldown_sec: 5}
+        # 510160402 的四个等权分支依次引用 14003、14001、14005、600075。
+        effects:
+          - {channel: bleed, stage: special, target: enemy, value: 0.02}
+          - {channel: poison, stage: special, target: enemy, value: 0.004}
+          - {channel: freeze, stage: special, target: enemy, value: 2}
+          - {channel: paralysis, stage: special, target: enemy, value: 1, duration: 9.5, unique: paralysis_600075}
   5101609: # 暗焰侵蚀
     triggers:
       - event: on_hit
@@ -910,8 +909,7 @@ intrinsic_skills:
   5101615: # 影舞
     triggers:
       - event: always_in_combat
-        active: false
-        notes: 仅敌方具有裂伤时增伤。当前持续伤害条件只能识别超限燃烧。
+        condition: {target_has_ailment: bleed}
         effects: [{channel: cri_dmg, value: {element_id: 510161502}}]
   5101616: # 幽剑，每枚现存印记贡献一层，最多十层。
     triggers:
@@ -969,8 +967,7 @@ intrinsic_skills:
         effects: [{channel: 'elem_dmg_down:5', target: enemy, value: {element_id: 520201028, key: 8}, duration: 16, unique: kibo_skill_5101643_ice_vuln_2, notes: 寒冰威压·2}]
       - event: on_hit
         effects: [{channel: 'elem_dmg_down:5', target: enemy, value: {element_id: 520201028, key: 8}, duration: 16, unique: kibo_skill_5101643_ice_vuln_1, notes: 寒冰威压·1}]
-      # 伤害公式以攻击方冰增伤减敌方冰抗。转化不能向上截断负值，
-      # 因此各层冰易伤的可变部分作为等价的正值在攻击方封顶。
+      # 各层的可变部分沿用攻击方正值封顶，逐层与目标冰抗合并。
       - &ice_pressure_scaling
         event: always_in_combat
         condition: {has_buff: 寒冰威压·1}
@@ -982,9 +979,8 @@ intrinsic_skills:
       - {<<: *ice_pressure_scaling, condition: {has_buff: 寒冰威压·4}}
       - {<<: *ice_pressure_scaling, condition: {has_buff: 寒冰威压·5}}
       - event: on_hit
-        condition: {has_buff: 寒冰威压·5, cooldown_sec: 30}
-        active: false
-        notes: 叠满5层时冰冻2秒，同一目标冷却30秒，现有规则无法派发冰冻。
+        condition: {has_buff: 寒冰威压·5, cooldown_sec: 30, shared_cooldown: ice_pressure_freeze}
+        effects: [{channel: freeze, target: enemy, stage: special, value: 2}]
 
   # 特技附加效果。治疗事件时序归动作蓝图，下面保留对应的治疗转化参数。
   50000202: # 水灵仔·水灵涟漪，受治疗提高缺参数或残留旧值，取各级显示的4%
@@ -1170,9 +1166,8 @@ intrinsic_skills:
         condition: {action: q}
         effects: [{channel: def_pen_pct, value: 0.04, duration: 16}]
       - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "冲刺命中施加冰冻，持续4秒，木桩无移动或行动过程。"
+        condition: {action: q, hit_tag: freezing_hit}
+        effects: [{channel: freeze, target: enemy, stage: special, value: 4}]
   50007903: # 雪球·雪言，破韧参数缺行或与文案不符，各级取显示值。
     triggers:
       - event: on_cast
@@ -1224,24 +1219,18 @@ intrinsic_skills:
     triggers:
       - event: on_hit
         condition: {action: q}
-        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500095005, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50009501_elem_dmg_down_9}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
         conversions:
-          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500095005, unit: bp_per_bp}, base_offset: {element_id: 500095005, key: 8}, cap: {element_id: 500095005, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16}
+          - {source_owner: kibo, source_stat: atk, source_stage: stage1_base, slope: {element_id: 500095005, unit: bp_per_bp},
+             base_offset: {element_id: 500095005, key: 8}, cap: {element_id: 500095005, key: 2}, target_owner: enemy,
+             target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16, team_unique_key: kibo_skill_50009501_elem_dmg_down_9}
   50009601: # 雾球蛙·雾球毒舌
     triggers:
       - event: on_hit
         condition: {action: q}
-        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500096006, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50009601_elem_dmg_down_9}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
         conversions:
-          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500096006, unit: bp_per_bp}, base_offset: {element_id: 500096006, key: 8}, cap: {element_id: 500096006, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16}
+          - {source_owner: kibo, source_stat: atk, source_stage: stage1_base, slope: {element_id: 500096006, unit: bp_per_bp},
+             base_offset: {element_id: 500096006, key: 8}, cap: {element_id: 500096006, key: 2}, target_owner: enemy,
+             target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16, team_unique_key: kibo_skill_50009601_elem_dmg_down_9}
   50009701: # 水岩灵·水波冲击
     triggers:
       - event: on_cast
@@ -1291,41 +1280,34 @@ intrinsic_skills:
   50011701: # 小星喵·星光迸发
     triggers:
       - event: on_cast
-        condition: {action: q}
-        active: false
-        notes: "消耗全部星光，每层额外发射3枚星光弹。当前规则无法改变动作蓝图弹数。"
+        condition: {action: q, reset_interval: starlight, reset_frames: [153, 194, 250], frames_per_sec: 60}
   50011801: # 落星猫·星光璀璨
     triggers:
-      - event: on_cast
-        condition: {action: q}
-        active: false
-        notes: "消耗全部星光，每层额外发射6枚星光弹。当前规则无法改变动作蓝图弹数。"
+      - &spend_starlight
+        event: on_cast
+        condition: {action: q, reset_interval: starlight, reset_frames: [139, 194, 249], frames_per_sec: 60}
   50012302: # 风灵苞·飞绒风苞
     triggers:
       - event: on_cast
         condition: {action: q}
         conversions:
           - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500123001, unit: bp_per_bp}, base_offset: {element_id: 500123001, key: 8}, cap: {element_id: 500123001, key: 2}, target_owner: team, target_stat: "elem_dmg_up:2", target_stage: stage3_flat, duration_sec: 10}
-  50012402: # 风灵朵·飞绒风域，风场范围按木桩中在场友方处理
+  50012402: # 风灵朵·飞绒风域，以全队持续处于风场内投影。
     triggers:
       - event: on_cast
-        condition: {action: q}
+        condition: {action: q, pulse_frames: [10, 130, 250, 370], frames_per_sec: 60}
         conversions:
-          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500124001, unit: bp_per_bp}, base_offset: {element_id: 500124001, key: 8}, cap: {element_id: 500124001, key: 2}, target_owner: team, target_stat: "elem_dmg_up:2", target_stage: stage3_flat, duration_sec: 8}
-      - event: on_cast
-        condition: {action: q}
-        active: false
-        notes: "风场每2秒赋予一层、单层持续4秒、最多3层。现有规则不能定时补层，活动规则保留风场期间的一层数值。"
-  50012502: # 岚音花·飞绒漫舞，风场范围按木桩中在场友方处理
+          - {source_owner: kibo, source_stat: mastery, source_stage: stage1_base, slope: {element_id: 500124001, unit: bp_per_bp},
+             base_offset: {element_id: 500124001, key: 8}, cap: {element_id: 500124001, key: 2}, target_owner: team,
+             target_stat: "elem_dmg_up:2", target_stage: stage3_flat, duration_sec: 4, max_stacks: 3, team_unique_key: wind_field_500124001}
+  50012502: # 岚音花·飞绒漫舞，以全队持续处于风场内投影。
     triggers:
       - event: on_cast
-        condition: {action: q}
+        condition: {action: q, pulse_frames: [10, 130, 250, 370], frames_per_sec: 60}
         conversions:
-          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500125001, unit: bp_per_bp}, base_offset: {element_id: 500125001, key: 8}, cap: {element_id: 500125001, key: 2}, target_owner: team, target_stat: "elem_dmg_up:2", target_stage: stage3_flat, duration_sec: 8}
-      - event: on_cast
-        condition: {action: q}
-        active: false
-        notes: "风场每2秒赋予一层、单层持续4秒、最多3层。现有规则不能定时补层，活动规则保留风场期间的一层数值。"
+          - {source_owner: kibo, source_stat: mastery, source_stage: stage1_base, slope: {element_id: 500125001, unit: bp_per_bp},
+             base_offset: {element_id: 500125001, key: 8}, cap: {element_id: 500125001, key: 2}, target_owner: team,
+             target_stat: "elem_dmg_up:2", target_stage: stage3_flat, duration_sec: 4, max_stacks: 3, team_unique_key: wind_field_500125001}
   50012602: # 风灵仔·烈风
     triggers:
       - &gale_pull
@@ -1543,13 +1525,10 @@ intrinsic_skills:
     triggers:
       - event: on_hit
         condition: {action: q}
-        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500213017, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50021301_elem_dmg_down_9}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
         conversions:
-          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500213017, unit: bp_per_bp}, base_offset: {element_id: 500213017, key: 8}, cap: {element_id: 500213017, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16}
+          - {source_owner: kibo, source_stat: atk, source_stage: stage1_base, slope: {element_id: 500213017, unit: bp_per_bp},
+             base_offset: {element_id: 500213017, key: 8}, cap: {element_id: 500213017, key: 2}, target_owner: enemy,
+             target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16, team_unique_key: kibo_skill_50021301_elem_dmg_down_9}
       - event: on_hit
         condition: {action: q}
         active: false
@@ -1564,12 +1543,8 @@ intrinsic_skills:
         conversions:
           - {source_owner: kibo, source_stat: atk, slope: {element_id: 500220029, unit: bp_per_bp}, base_offset: {element_id: 500220029, key: 8}, cap: {element_id: 500220029, key: 2}, target_owner: target_ally, target_stat: atk, target_stage: stage3_pct}
       - event: on_hit
-        condition: {action: q}
-        effects: [{channel: "elem_dmg_down:9", value: -0.008, duration: 12, target: enemy, unique: kibo_skill_50022001_elem_dmg_down_9, stacks: 10}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "黑暗星云由黑暗漩涡施加，现有规则无法按特技子段或等级选择字面量。暂以Lv1数值按特技命中叠层。"
+        condition: {action: q, hit_tag: dark_vortex}
+        effects: [{channel: "elem_dmg_down:9", value: {display_percent_index: 6, negate: true}, duration: 12, target: enemy, unique: kibo_skill_50022001_elem_dmg_down_9, stacks: 10}]
   50023101: # 断牙铁鬃霸主／铁鬃霸主·霸主奔袭
     triggers:
       - event: on_cast
@@ -1639,24 +1614,7 @@ intrinsic_skills:
       - event: on_cast
         condition: {action: q}
         effects: [{channel: break_eff, value: 0.25, duration: 16}]
-  50029301: # 爆爆鲨·潜行爆鲨
-    triggers:
-      - event: on_cast
-        condition: {action: q}
-        active: false
-        notes: "高热时将撞击替换成火属性伤害，爆爆鲨替换跳击，烈猛鲨与猎燃狂鲨替换最后一段。暴击由520168结算，动作条件无法替换本段元素。"
-  50029401: # 烈猛鲨·潜行烈鲨
-    triggers:
-      - event: on_cast
-        condition: {action: q}
-        active: false
-        notes: "高热时将撞击替换成火属性伤害，爆爆鲨替换跳击，烈猛鲨与猎燃狂鲨替换最后一段。暴击由520168结算，动作条件无法替换本段元素。"
-  50029501: # 猎燃狂鲨·潜行狂鲨
-    triggers:
-      - event: on_cast
-        condition: {action: q}
-        active: false
-        notes: "高热时将撞击替换成火属性伤害，爆爆鲨替换跳击，烈猛鲨与猎燃狂鲨替换最后一段。暴击由520168结算，动作条件无法替换本段元素。"
+  # 50029301 / 50029401 / 50029501 由动作在跳转帧检查 520168005，水火撞击互斥。
   50029601: # 帕莫拉·雷霆穿梭，破韧参数缺行或与文案不符，各级取显示值。
     triggers:
       - event: on_cast
@@ -1705,24 +1663,18 @@ intrinsic_skills:
     triggers:
       - event: on_hit
         condition: {action: q}
-        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500354003, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50035401_elem_dmg_down_9}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "每100点基础超限强度额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
         conversions:
-          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500354003, unit: bp_per_bp}, base_offset: {element_id: 500354003, key: 8}, cap: {element_id: 500354003, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16}
+          - {source_owner: kibo, source_stat: mastery, source_stage: stage1_base, slope: {element_id: 500354003, unit: bp_per_bp},
+             base_offset: {element_id: 500354003, key: 8}, cap: {element_id: 500354003, key: 2}, target_owner: enemy,
+             target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16, team_unique_key: kibo_skill_50035401_elem_dmg_down_9}
   50035501: # 夜猫鸮·暗影下压
     triggers:
       - event: on_hit
         condition: {action: q}
-        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500355012, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50035501_elem_dmg_down_9}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "每100点基础超限强度额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
         conversions:
-          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500355012, unit: bp_per_bp}, base_offset: {element_id: 500355012, key: 8}, cap: {element_id: 500355012, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16}
+          - {source_owner: kibo, source_stat: mastery, source_stage: stage1_base, slope: {element_id: 500355012, unit: bp_per_bp},
+             base_offset: {element_id: 500355012, key: 8}, cap: {element_id: 500355012, key: 2}, target_owner: enemy,
+             target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 16, team_unique_key: kibo_skill_50035501_elem_dmg_down_9}
   50035601: # 乌尔·狼神降临·冰锥风暴，冰伤参数缺行，取显示4.5%，按同级增益取16秒
     triggers:
       - event: on_cast
@@ -1731,9 +1683,8 @@ intrinsic_skills:
           - {channel: "elem_dmg_up:5", value: 0.045, duration: 16}
           - {channel: "elem_dmg_up:5", value: 0.045, duration: 16, target: partner}
       - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "大冰锥命中施加冰冻，持续5秒，木桩无移动或行动过程。"
+        condition: {action: q, hit_tag: freezing_hit}
+        effects: [{channel: freeze, target: enemy, stage: special, value: 5}]
   50035701: # 啵啵丁·迅愈之风
     triggers:
       - event: on_heal
@@ -1777,7 +1728,7 @@ intrinsic_skills:
       - event: on_hit
         condition: {action: q}
         active: false
-        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+        notes: "动作蓝图已派发 14003 裂伤，每秒 2% 攻击力共 30 跳。避免重复派发，跨来源三层上限待核。"
   50036503: # 萤萤·萤萤之舞
     triggers:
       - event: on_cast
@@ -1839,11 +1790,11 @@ intrinsic_skills:
         notes: "演奏治疗七次，动作蓝图派发治疗事件。"
         conversions:
           - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500369007}, target_owner: team, target_stat: heal, target_stage: special}
-  50037001: # 音霸蛙·风暴音域，回能的 Lv2 实表1000误录，显示每跳0.8／1／1.2／1.4／1.6，字面量取Lv1
+  50037001: # 音霸蛙·风暴音域，Lv2 元素值 1000 与文案不符，按各级显示的能量百分比换算
     triggers:
       - event: on_heal
-        condition: {action: q, cooldown_sec: 0.9}
-        effects: [{channel: energy_restore, value: 0.8, target: elem_allies, stage: special, tags: [wind]}]
+        condition: {action: q, hit_tag: periodic_heal}
+        effects: [{channel: energy_restore_ratio, value: {display_percent_index: 1}, target: elem_allies, stage: special, tags: [wind]}]
       - event: on_heal
         condition: {action: q}
         active: false
@@ -1967,7 +1918,7 @@ intrinsic_skills:
       - event: on_hit
         condition: {action: q}
         active: false
-        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+        notes: "动作蓝图已派发 14003 裂伤，每秒 2% 攻击力共 30 跳。避免重复派发，跨来源三层上限待核。"
   50057501: # 影蝠·暗影袭
     triggers:
       - event: on_heal
@@ -1979,40 +1930,37 @@ intrinsic_skills:
       - event: on_hit
         condition: {action: q}
         active: false
-        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+        notes: "动作蓝图已派发 14003 裂伤，每秒 2% 攻击力共 30 跳。避免重复派发，跨来源三层上限待核。"
   50059903: # 咩嗷仔·十字爪击
     triggers:
       - event: on_hit
         condition: {action: q}
         active: false
-        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+        notes: "动作蓝图已派发 14003 裂伤，每秒 2% 攻击力共 30 跳。避免重复派发，跨来源三层上限待核。"
   50060003: # 咩呜狼·十字利刃
     triggers:
       - event: on_hit
         condition: {action: q}
         active: false
-        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+        notes: "动作蓝图已派发 14003 裂伤，每秒 2% 攻击力共 30 跳。避免重复派发，跨来源三层上限待核。"
   50060103: # 羊面悍狼·十字强袭
     triggers:
       - event: on_hit
         condition: {action: q}
         active: false
-        notes: "裂伤每秒造成2%攻击力的无属性伤害，持续30秒，最多3层。当前规则无法派发裂伤跳伤。"
+        notes: "动作蓝图已派发 14003 裂伤，每秒 2% 攻击力共 30 跳。避免重复派发，跨来源三层上限待核。"
   50060201: # 宝箱怪·幽幽雾气
     triggers:
       - event: on_hit
-        condition: {action: q}
-        effects: [{channel: "elem_dmg_down:9", value: {element_id: 500602018, key: 8}, duration: 5, target: enemy, unique: kibo_skill_50060201_elem_dmg_down_9}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
+        condition: {action: q, direct_only: true}
         conversions:
-          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500602018, unit: bp_per_bp}, base_offset: {element_id: 500602018, key: 8}, cap: {element_id: 500602018, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 5}
+          - {source_owner: kibo, source_stat: atk, source_stage: stage1_base, slope: {element_id: 500602018, unit: bp_per_bp},
+             base_offset: {element_id: 500602018, key: 8}, cap: {element_id: 500602018, key: 2}, target_owner: enemy,
+             target_stat: "elem_dmg_down:9", target_stage: stage3_flat, duration_sec: 5, team_unique_key: kibo_skill_50060201_elem_dmg_down_9}
       - event: on_hit
         condition: {action: q}
         active: false
-        notes: "雾气赋予中毒，每秒造成0.4%攻击力的无视防御伤害，持续30秒，最多9层。当前规则无法派发中毒跳伤。"
+        notes: "500602035 每秒按当前层数结算一次，最多 9 层，刷新持续时间。与通用毒 14001 分开计层，避免触发器重复派发。"
   50060502: # 长尾啾·治愈粉尘
     triggers:
       - event: on_heal
@@ -2038,7 +1986,7 @@ intrinsic_skills:
       - event: on_hit
         condition: {action: q}
         active: false
-        notes: "只有冰刺命中赋予蓝结晶，且每100点基础攻击额外降低敌方攻击。当前规则无法选择命中子段，负向转化无法正确封顶。"
+        notes: "只有冰刺命中赋予蓝结晶，每100点基础攻击额外降低敌方攻击。冰刺和旋转段的生效时点待核，木桩不主动攻击。"
   50071501: # 蓝晶刺·蓝晶旋转
     triggers:
       - event: on_hit
@@ -2047,7 +1995,7 @@ intrinsic_skills:
       - event: on_hit
         condition: {action: q}
         active: false
-        notes: "只有冰刺命中赋予蓝结晶，且每100点基础攻击额外降低敌方攻击。当前规则无法选择命中子段，负向转化无法正确封顶。"
+        notes: "只有冰刺命中赋予蓝结晶，每100点基础攻击额外降低敌方攻击。冰刺和旋转段的生效时点待核，木桩不主动攻击。"
   50074702: # 小火球·啾啾火球，参数缺行或与文案不符，各级取显示值。
     triggers:
       - event: on_cast
@@ -2079,8 +2027,9 @@ intrinsic_skills:
   50075301: # 流光烬灭星喵·流光烬灭，参数缺行或与文案不符，各级取显示值。
     triggers:
       - event: on_hit
-        condition: {action: q}
-        effects: [{channel: def_, value: -0.016, duration: 16, target: enemy, stage: stage3_pct, stacks: 10, notes: "当前规则按全部特技命中叠层，技能文案仅限星光弹命中。", unique: kibo_skill_50075301_def_down}]
+        condition: {action: q, hit_tag: starlight_bolt}
+        effects: [{channel: def_, value: {display_percent_index: 2, negate: true}, duration: 16, target: enemy, stage: stage3_pct, stacks: 10, unique: kibo_skill_50075301_def_down}]
+      - *spend_starlight
   50075401: # 木钉·木钉援护
     triggers:
       - event: on_cast
@@ -2120,46 +2069,34 @@ intrinsic_skills:
     triggers:
       - event: on_hit
         condition: {action: q}
-        effects: [{channel: "elem_dmg_down:1", value: {element_id: 500817005, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50081701_elem_dmg_down_1}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "每100点基础超限强度额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
         conversions:
-          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500817005, unit: bp_per_bp}, base_offset: {element_id: 500817005, key: 8}, cap: {element_id: 500817005, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:1", target_stage: stage3_flat, duration_sec: 16}
+          - {source_owner: kibo, source_stat: mastery, source_stage: stage1_base, slope: {element_id: 500817005, unit: bp_per_bp},
+             base_offset: {element_id: 500817005, key: 8}, cap: {element_id: 500817005, key: 2}, target_owner: enemy,
+             target_stat: "elem_dmg_down:1", target_stage: stage3_flat, duration_sec: 16, team_unique_key: kibo_skill_50081701_elem_dmg_down_1}
   50081801: # 辣鸡·燃尽了
     triggers:
       - event: on_hit
         condition: {action: q}
-        effects: [{channel: "elem_dmg_down:1", value: {element_id: 500818014, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50081801_elem_dmg_down_1}]
-      - event: on_hit
-        condition: {action: q}
-        active: false
-        notes: "每100点基础超限强度额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
         conversions:
-          - {source_owner: kibo, source_stat: mastery, slope: {element_id: 500818014, unit: bp_per_bp}, base_offset: {element_id: 500818014, key: 8}, cap: {element_id: 500818014, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:1", target_stage: stage3_flat, duration_sec: 16}
+          - {source_owner: kibo, source_stat: mastery, source_stage: stage1_base, slope: {element_id: 500818014, unit: bp_per_bp},
+             base_offset: {element_id: 500818014, key: 8}, cap: {element_id: 500818014, key: 2}, target_owner: enemy,
+             target_stat: "elem_dmg_down:1", target_stage: stage3_flat, duration_sec: 16, team_unique_key: kibo_skill_50081801_elem_dmg_down_1}
   50081901: # 噼啪丁·噼啪种子
     triggers:
       - event: on_cast
         condition: {action: q}
-        effects: [{channel: "elem_dmg_down:7", value: {element_id: 500819003, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50081901_elem_dmg_down_7}]
-      - event: on_cast
-        condition: {action: q}
-        active: false
-        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
         conversions:
-          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500819003, unit: bp_per_bp}, base_offset: {element_id: 500819003, key: 8}, cap: {element_id: 500819003, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:7", target_stage: stage3_flat, duration_sec: 16}
+          - {source_owner: kibo, source_stat: atk, source_stage: stage1_base, slope: {element_id: 500819003, unit: bp_per_bp},
+             base_offset: {element_id: 500819003, key: 8}, cap: {element_id: 500819003, key: 2}, target_owner: enemy,
+             target_stat: "elem_dmg_down:7", target_stage: stage3_flat, duration_sec: 16, team_unique_key: kibo_skill_50081901_elem_dmg_down_7}
   50082001: # 雷雷云·雷云种子
     triggers:
       - event: on_cast
         condition: {action: q}
-        effects: [{channel: "elem_dmg_down:7", value: {element_id: 500820008, key: 8}, duration: 16, target: enemy, unique: kibo_skill_50082001_elem_dmg_down_7}]
-      - event: on_cast
-        condition: {action: q}
-        active: false
-        notes: "每100点基础攻击额外提高易伤。现有转化上限只能向下截断，负向增益保留文案基础值。"
         conversions:
-          - {source_owner: kibo, source_stat: atk, slope: {element_id: 500820008, unit: bp_per_bp}, base_offset: {element_id: 500820008, key: 8}, cap: {element_id: 500820008, key: 2}, target_owner: enemy, target_stat: "elem_dmg_down:7", target_stage: stage3_flat, duration_sec: 16}
+          - {source_owner: kibo, source_stat: atk, source_stage: stage1_base, slope: {element_id: 500820008, unit: bp_per_bp},
+             base_offset: {element_id: 500820008, key: 8}, cap: {element_id: 500820008, key: 2}, target_owner: enemy,
+             target_stat: "elem_dmg_down:7", target_stage: stage3_flat, duration_sec: 16, team_unique_key: kibo_skill_50082001_elem_dmg_down_7}
   50089601: # 蒜绒·蒜香四溢，烟雾范围按木桩中在场双方处理
     triggers:
       - event: on_hit

@@ -82,10 +82,25 @@ actions:
     full_duration: 1.733333333
     cancel_to: {a: 1.45, f: 1.066666667, r: 1.066666667, e: 1.066666667, z: 1.066666667}
     hits:
-      - t: 0.62
+      - t: 0.666666667
         detached: true
+        launch_t: 0.55
+        element: wood
+        skill_ref:
+          skill_id: 10700201
+          display_index: 0
+          share: 0.028169014084507043
+          level_shares: {2: 0.028132992327365727, 4: 0.02813852813852814, 6: 0.028142589118198873, 8: 0.028145695364238412,
+            10: 0.028148148148148148, 12: 0.028150134048257374}
+        poise_mult: 0.0659
+      # 首次命中在 40f 生成 480042，独立技能 48004201 从 2f 开始检查拾取。
+      # 40f 召出首颗蝶生之种。按一颗处于拾取范围估算，MiShaRecoverBall 每 0.1s 检查一次。
+      - t: 0.766666667
+        detached: true
+        launch_t: 0.666666667
         mult: 0
         heal: true
+        heal_target: team_heroes
         buff_ops:
           - at: hit_last
             conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
@@ -99,17 +114,6 @@ actions:
               slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 4
-      - t: 0.666666667
-        detached: true
-        launch_t: 0.55
-        element: wood
-        skill_ref:
-          skill_id: 10700201
-          display_index: 0
-          share: 0.028169014084507043
-          level_shares: {2: 0.028132992327365727, 4: 0.02813852813852814, 6: 0.028142589118198873, 8: 0.028145695364238412,
-            10: 0.028148148148148148, 12: 0.028150134048257374}
-        poise_mult: 0.0659
       - t: 0.766666667
         detached: true
         launch_t: 0.55
@@ -598,6 +602,7 @@ actions:
     skill_id: 10700213
     full_duration: 1.916666667
     cancel_to: {a: 1.916666667, f: 1.916666667, r: 1.916666667, e: 1.916666667, z: 1.916666667, swap: 1.9}
+    # 34f 生成两组三颗种子。MiShaRecoverBall 要求角色接触，原地木桩无走位或吸附时不预支拾取收益。
     hits:
       - t: 0.016666667
         mult: 0
@@ -641,6 +646,7 @@ actions:
       - t: 0.7
         detached: true
         heal: true
+        heal_target: team_heroes
         skill_ref:
           skill_id: 10700213
           display_index: 0
@@ -663,6 +669,7 @@ actions:
       - t: 0.9
         detached: true
         heal: true
+        heal_target: team_heroes
         skill_ref:
           skill_id: 10700213
           display_index: 0
@@ -670,26 +677,6 @@ actions:
           level_shares: {2: 0.009593023255813954, 4: 0.00959409594095941, 6: 0.009594882729211088, 8: 0.009595484477892756,
             10: 0.009595959595959595, 12: 0.009596344249809596}
         poise_mult: 0.0
-      - t: 0.95
-        detached: true
-        mult: 0
-        buff_ops: &id002
-          - at: hit_last
-            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
-              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
-            duration_sec: 24
-            max_stacks: 4
-          - at: hit_last
-            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
-              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
-            duration_sec: 24
-            max_stacks: 4
-      - t: 1.09
-        detached: true
-        mult: 0
-        buff_ops: *id002
       - t: 1.1
         detached: true
         element: wood
@@ -705,6 +692,7 @@ actions:
       - t: 1.1
         detached: true
         heal: true
+        heal_target: team_heroes
         skill_ref:
           skill_id: 10700213
           display_index: 0
@@ -712,10 +700,6 @@ actions:
           level_shares: {2: 0.009593023255813954, 4: 0.00959409594095941, 6: 0.009594882729211088, 8: 0.009595484477892756,
             10: 0.009595959595959595, 12: 0.009596344249809596}
         poise_mult: 0.0
-      - t: 1.23
-        detached: true
-        mult: 0
-        buff_ops: *id002
       - t: 1.333333333
         detached: true
         element: wood
@@ -731,6 +715,7 @@ actions:
       - t: 1.333333333
         detached: true
         heal: true
+        heal_target: team_heroes
         skill_ref:
           skill_id: 10700213
           display_index: 0
@@ -738,31 +723,6 @@ actions:
           level_shares: {2: 0.009593023255813954, 4: 0.00959409594095941, 6: 0.009594882729211088, 8: 0.009595484477892756,
             10: 0.009595959595959595, 12: 0.009596344249809596}
         poise_mult: 0.0
-        buff_ops:
-          - at: hit_last
-            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
-              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
-            duration_sec: 24
-            max_stacks: 4
-          - at: hit_last
-            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
-              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
-            duration_sec: 24
-            max_stacks: 4
-          - at: hit_last
-            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
-              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
-            duration_sec: 24
-            max_stacks: 4
-          - at: hit_last
-            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
-              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
-            duration_sec: 24
-            max_stacks: 4
       - t: 1.533333333
         detached: true
         element: wood
@@ -778,6 +738,7 @@ actions:
       - t: 1.533333333
         detached: true
         heal: true
+        heal_target: team_heroes
         skill_ref:
           skill_id: 10700213
           display_index: 0
@@ -785,29 +746,16 @@ actions:
           level_shares: {2: 0.009593023255813954, 4: 0.00959409594095941, 6: 0.009594882729211088, 8: 0.009595484477892756,
             10: 0.009595959595959595, 12: 0.009596344249809596}
         poise_mult: 0.0
-        buff_ops:
-          - at: hit_last
-            conversion: {id: misha-seed-wood, name: 育树之风, source: 育树之风, source_owner: self,
-              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:4', target_stage: stage3_flat}
-            duration_sec: 24
-            max_stacks: 4
-          - at: hit_last
-            conversion: {id: misha-seed-wind, name: 育树之风, source: 育树之风, source_owner: self,
-              source_stat: max_hp, source_stage: stage1_base, base_offset: 0.04,
-              slope: 2.5e-06, cap: 0.08, target_owner: team_heroes, target_stat: 'elem_dmg_up:2', target_stage: stage3_flat}
-            duration_sec: 24
-            max_stacks: 4
   # 10700222 p[0], 60 fps, max_frames=150, timestop_frames=0
   outro:
     buff_ops: [{at: cast, state_clear: misha-fast-heavy}]
     skill_id: 10700222
     full_duration: 2.5
     hits:
-      - {t: 0.766666667, detached: true, heal: true, mult: 0, poise_mult: 0.0}
-      - {t: 1.016666667, detached: true, heal: true, mult: 0, poise_mult: 0.0}
-      - {t: 1.316666667, detached: true, heal: true, mult: 0, poise_mult: 0.0}
-      - {t: 1.633333333, detached: true, heal: true, mult: 0, poise_mult: 0.0}
+      - {t: 0.766666667, detached: true, heal: true, heal_target: team_heroes, mult: 0, poise_mult: 0.0}
+      - {t: 1.016666667, detached: true, heal: true, heal_target: team_heroes, mult: 0, poise_mult: 0.0}
+      - {t: 1.316666667, detached: true, heal: true, heal_target: team_heroes, mult: 0, poise_mult: 0.0}
+      - {t: 1.633333333, detached: true, heal: true, heal_target: team_heroes, mult: 0, poise_mult: 0.0}
   # 10700226 p[0], 60 fps, max_frames=218, timestop_frames=0
   f:
     full_duration: 1.416666667

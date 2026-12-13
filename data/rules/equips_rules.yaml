@@ -118,8 +118,8 @@ sets:
   15:
     triggers:
       - event: on_heal
-        condition: {target: healed_ally}
-        effects: [{channel: atk, stage: stage3_pct, value: 0.15, duration: 30, target: team, unique: set_15_heal_atk}]
+        condition: {recipient: healed_heroes}
+        effects: [{channel: atk, stage: stage3_pct, value: 0.15, duration: 30, target: team_heroes, unique: set_15_heal_atk}]
   16:
     triggers:
       - event: on_cast

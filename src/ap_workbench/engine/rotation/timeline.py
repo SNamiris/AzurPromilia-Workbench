@@ -30,6 +30,7 @@ from ...precision import bankers_round, bp_to_f32, f32, f32_add, f32_div, f32_mu
 from ..combat import enemy, reactions, settlement
 from ..stats import stage3
 from .actions import action_category, action_duration
+from .ailments import DOTS, Ailments
 from .legality import LegalityCheck, cooldown_duration
 
 ELEMENTS = tuple(element for element in Element if element != Element.NONE)
@@ -55,6 +56,7 @@ class _Context:
     element: Element = Element.NONE
     count: int = 0
     starlink: str | None = None
+    hit_tags: tuple[str, ...] = ()
 
 
 @dataclass
@@ -65,6 +67,15 @@ class _Buff:
     until: float
     owner: tuple
     layer_expirations: tuple[float, ...] = ()
+    layer_values: tuple[float, ...] = ()
+
+    def total_value(self):
+        if not self.layer_values:
+            return f32_mul(self.spec.value, self.stacks)
+        total = f32(0)
+        for value in self.layer_values:
+            total = f32_add(total, value)
+        return total
 
 
 @dataclass
@@ -96,6 +107,7 @@ class _Impact:
     cast_id: int | None = field(compare=False, default=None)
     followup: dict | None = field(compare=False, default=None)
     energy: dict | None = field(compare=False, default=None)
+    application: tuple[str, dict] | None = field(compare=False, default=None)
 
 
 class _Timeline:
@@ -118,6 +130,7 @@ class _Timeline:
         self.pursuit = 0
         self.freeze_until = 0.0
         self.freeze_history = []
+        self.ailments = Ailments()
         self.marks = dict.fromkeys(ELEMENTS, 0)
         self.last_mark = Element.NONE
         self.mark_history = {}
@@ -137,6 +150,7 @@ class _Timeline:
         self.queue = []
         self.order = 0
         self.random = Random(0)
+        self.proc_rolls = 0
         self.mark_random = Random(0)
         self.last_cast = {}
         self.total = 0
@@ -287,8 +301,10 @@ class _Timeline:
     def _buff_view(self, active, op):
         spec = active.spec
         expires = active.layer_expirations[0] if active.layer_expirations else active.until
+        # The UI displays a per-stack value. Shared stacks can have different grantors.
+        value = f32_div(active.total_value(), active.stacks) if active.layer_values else spec.value
         return ActiveBuffView(id=spec.team_unique_key or spec.id, name=spec.name, source=spec.source,
-                              stat_channel=spec.stat_channel, stage=spec.stage, value=spec.value, stacks=active.stacks,
+                              stat_channel=spec.stat_channel, stage=spec.stage, value=value, stacks=active.stacks,
                               remaining_sec=max(0.0, _time(expires, -self.t))
                               if self.timed and isfinite(expires) else None, op=op)
 
@@ -331,7 +347,14 @@ class _Timeline:
             new_layers = (end,) * min(amount, spec.max_stacks)
             layers = tuple(sorted(previous_layers + new_layers)[-spec.max_stacks:])
             count, end = len(layers), layers[-1]
-        active = _Buff(spec, targets, count, end, owner, layers)
+        values = ()
+        if stacked and spec.team_unique_key and spec.max_stacks > 1 and not spec.independent_duration:
+            # Reset the shared timer, keep previously resolved values, and replace oldest stacks first.
+            prior = old.layer_values or (old.spec.value,) * stacked
+            snapshot = (prior + (spec.value,) * min(amount, count))[-count:]
+            if any(value != spec.value for value in snapshot):
+                values = snapshot
+        active = _Buff(spec, targets, count, end, owner, layers, values)
         self.buffs[key] = active
         op = "STACK" if old and count > old.stacks else "REFRESH" if old else "APPLY"
         view = self._buff_view(active, op)
@@ -384,9 +407,17 @@ class _Timeline:
                 return False
             if key == "enemy_type" and value != self.enemy.enemy_type:
                 return False
+            if key == "enemy_element" and ELEM_TAG_MAP[value] not in self.enemy.elements:
+                return False
+            if key == "hit_tag" and value not in ctx.hit_tags:
+                return False
             if key == "target_is_frozen" and value != (self.freeze_until > (self.t if self.timed else 0)):
                 return False
-            if key == "target_has_dot" and value != any(item.kind == "fire_burn" for item in self.queue):
+            if key == "target_has_ailment" and not self.ailments.has(value):
+                return False
+            if key == "target_has_dot" and value != (
+                bool(self.ailments.layers) or any(item.kind == "fire_burn" for item in self.queue)
+            ):
                 return False
             if key == "hp_full" and not value:
                 return False
@@ -413,6 +444,11 @@ class _Timeline:
             if key == "has_mark" and not self.marks[ELEM_TAG_MAP[value]]:
                 return False
             if key == "has_buff" and not self._named_buffs(value, owner):
+                return False
+            if key == "min_buff_stacks" and any(
+                not any(buff.stacks >= minimum for _, buff in self._named_buffs(name, owner))
+                for name, minimum in value.items()
+            ):
                 return False
             if key == "ally_element" and (target is None or ELEM_TAG_MAP[value] not in self._target_elements(target)):
                 return False
@@ -453,17 +489,21 @@ class _Timeline:
                                            "slot_index": (target or self.hero)[0]})
         return buff
 
-    def _trigger(self, trigger, owner, ctx, *, target=None):
+    def _trigger(self, trigger, owner, ctx, *, target=None, healed=()):
         condition = trigger.condition or {}
         if not self._conditions(condition, ctx, owner, target=target):
             return
-        if self.t < self.trigger_ready[trigger.id]:
+        cooldown_key = condition.get("shared_cooldown", trigger.id)
+        if self.t < self.trigger_ready[cooldown_key]:
             return
         limit = condition.get("max_triggers")
         if limit is not None and self.trigger_activations[trigger.id] >= limit:
             return
         if (chance := condition.get("chance")) is not None:
-            if self.random.randrange(10_000) >= bankers_round(f32_mul(chance, 10_000)):
+            threshold = bankers_round(f32_mul(chance, 10_000))
+            if 0 < threshold < 10_000:
+                self.proc_rolls += 1
+            if self.random.randrange(10_000) >= threshold:
                 return
         for key, increment in (("every_hits", 1), ("every_marks_consumed", ctx.count)):
             if size := condition.get(key):
@@ -485,6 +525,13 @@ class _Timeline:
                 return
             if condition.get("reset_on_complete"):
                 seen.clear()
+        if name := condition.get("reset_interval"):
+            # The chosen cast track determines the frame that clears and rearms the owner's charge.
+            if self.timed:
+                stacks = max((buff.stacks for _, buff in self._named_buffs(name, owner)), default=0)
+                delay = condition["reset_frames"][stacks] / condition["frames_per_sec"]
+                self._enqueue(_time(self.t, delay), ctx, ops=({"at": "end", "reset_interval": name},), detached=True)
+            return
         scale = 1
         if name := condition.get("consume_buff"):
             candidates = self._named_buffs(name, owner)
@@ -495,20 +542,32 @@ class _Timeline:
             scale = needed if condition.get("scale_by_consumed_stacks") else 1
             for key, active in candidates:
                 spent = min(needed, active.stacks)
-                self.transient.append(self._buff_view(replace(active, stacks=spent), "CONSUME"))
+                consumed = replace(active, stacks=spent, layer_values=active.layer_values[:spent])
+                self.transient.append(self._buff_view(consumed, "CONSUME"))
                 active.stacks -= spent
                 active.layer_expirations = active.layer_expirations[spent:]
+                active.layer_values = active.layer_values[spent:]
                 needed -= spent
                 if not active.stacks:
                     del self.buffs[key]
                 if not needed:
                     break
         if self.timed and (cooldown := condition.get("cooldown_sec")):
-            self.trigger_ready[trigger.id] = _time(self.t, cooldown)
+            self.trigger_ready[cooldown_key] = _time(self.t, cooldown)
         if limit is not None:
             self.trigger_activations[trigger.id] += 1
-        effects = (self.random.choice(trigger.effects),) if condition.get("random_one_effect") else trigger.effects
+        effects = trigger.effects
+        if condition.get("random_one_effect"):
+            self.proc_rolls += 1
+            effects = (self.random.choice(effects),)
         for spec in effects:
+            if isinstance(spec, ConversionSpec) and (frames := condition.get("pulse_frames")):
+                # The field continues after switching. Step mode observes its first application only.
+                op = {"at": "end", "conversion": spec}
+                for frame in frames if self.timed else (0,):
+                    due = _time(self.t, frame / condition["frames_per_sec"])
+                    self._enqueue(due, replace(ctx, unit=owner), ops=(op,), detached=True)
+                continue
             buff = self._conversion(spec, owner, ctx, target) if isinstance(spec, ConversionSpec) else spec
             if buff is None:
                 continue
@@ -516,10 +575,28 @@ class _Timeline:
                 buff = buff.model_copy(update={"target_scope": "slot_hero", "slot_index": self.slot})
             if scale != 1:
                 buff = buff.model_copy(update={"value": f32_mul(buff.value, scale)})
+            if condition.get("recipient") == "healed_heroes":
+                # One heal event, with a separate expiry for each recipient even across different wearers.
+                for unit in healed:
+                    if not unit[1]:
+                        effect = buff.model_copy(update={"target_scope": "slot_hero", "slot_index": unit[0]})
+                        self._apply_buff(effect, owner, amount=amount, suffix=unit)
+                continue
+            if buff.stage == "special" and buff.stat_channel == "freeze":
+                self._freeze(buff.value)
+                continue
+            if buff.stage == "special" and buff.stat_channel in DOTS:
+                self._apply_dot(buff.stat_channel, _Context(owner, buff.name), "kibo_dot", buff.value)
+                continue
+            if buff.stage == "special" and buff.stat_channel == "kibo_followup_atk_ratio":
+                # Queue a distinct, element-neutral strike at the same time. It has no cast or energy cost.
+                hit = {"mult": buff.value, "poise_mult": condition["poise_mult"], "tags": ("kibo_followup",)}
+                self._enqueue(self.t, _Context(owner, buff.name), hit=hit, kind="kibo_followup", detached=True)
+                continue
             suffix = ctx.element if condition.get("independent_by") == "mark_element" else None
             self._apply_buff(buff, owner, amount=amount, suffix=suffix)
             if buff.stage == "special" and buff.stat_channel == "heal":
-                self._event("on_heal", replace(ctx, unit=owner), target=self.hero)
+                self._event("on_heal", replace(ctx, unit=owner), target=self.hero, healed=self._targets(buff, owner))
             elif buff.stage == "special" and buff.stat_channel == "shield":
                 for recipient in self._targets(buff, owner):
                     self._event("on_shield", replace(ctx, unit=owner), target=recipient)
@@ -528,9 +605,11 @@ class _Timeline:
                     if element := ELEM_TAG_MAP.get(tag):
                         self._gain(element, int(buff.value), ctx, emit_apply=trigger.event != "on_apply_mark")
 
-    def _event(self, event, ctx, *, target=None):
+    def _event(self, event, ctx, *, target=None, direct=False, healed=()):
         for owner, trigger in self.triggers[event]:
             condition = trigger.condition or {}
+            if condition.get("direct_only") and not direct:
+                continue
             owners = (None, ctx.unit)
             if event == "on_shield":
                 owners = (target,)
@@ -541,7 +620,7 @@ class _Timeline:
             if (owner not in owners and event not in ("combat_start", "on_break")
                     and condition.get("observe") != "mark_acquired"):
                 continue
-            self._trigger(trigger, owner or self.hero, ctx, target=target)
+            self._trigger(trigger, owner or self.hero, ctx, target=target, healed=healed)
 
     def _persistent(self, target, ctx, *, active_hero=None):
         seen = set()
@@ -563,7 +642,7 @@ class _Timeline:
         for active in self.buffs.values():
             if self._is_buff_target(active, unit) and self._alive(active.until):
                 spec = active.spec
-                yield spec if active.stacks == 1 else spec.model_copy(update={"value": f32_mul(spec.value, active.stacks)})
+                yield spec if active.stacks == 1 else spec.model_copy(update={"value": active.total_value()})
         if unit != ENEMY:
             for element, count in self.marks.items():
                 if count:
@@ -610,6 +689,17 @@ class _Timeline:
                     for tag in buff.tags:
                         if element := ELEM_TAG_MAP.get(tag):
                             self._gain(element, int(buff.value), ctx)
+            elif source := op.get("summon_action"):
+                self._summon_hits(unit, source)
+            elif name := op.get("reset_interval"):
+                for key, active in self._named_buffs(name, unit):
+                    if active.owner == unit:
+                        self.transient.append(self._buff_view(active, "CONSUME"))
+                        del self.buffs[key]
+                for key, (_, interval, owner, trigger) in self.intervals.items():
+                    if owner == unit and any(isinstance(effect, BuffSpec) and effect.stat_channel == name
+                                             for effect in trigger.effects):
+                        self.intervals[key] = _time(self.t, interval), interval, owner, trigger
             elif buff_id := op.get("buff_clear"):
                 for key, active in self._named_buffs(buff_id, unit):
                     if active.owner == unit and active.spec.id == buff_id:
@@ -619,10 +709,13 @@ class _Timeline:
                 spec = ConversionSpec.model_validate(data)
                 buff = self._conversion(spec, unit, ctx)
                 if buff is not None:
-                    stacks = op.get("max_stacks", 1)
-                    self._apply_buff(buff.model_copy(update={"duration_sec": op.get("duration_sec") or buff.duration_sec,
-                                                            "max_stacks": stacks,
-                                                            "stack_rule": "stack" if stacks > 1 else "refresh"}), unit)
+                    if op.get("max_stacks", 1) > 1:
+                        buff = buff.model_copy(update={"max_stacks": op["max_stacks"], "stack_rule": "stack"})
+                    if op.get("duration_sec") is not None:
+                        buff = buff.model_copy(update={"duration_sec": op["duration_sec"]})
+                    # A field refreshes the current recipient without taking the previous ally's remaining time.
+                    recipient = self.hero if spec.target_owner == "target_ally" and not buff.team_unique_key else None
+                    self._apply_buff(buff, unit, amount=op.get("buff_amount", 1), suffix=recipient)
             elif key := op.get("state_clear"):
                 self.states[unit].pop(key, None)
             else:
@@ -766,11 +859,36 @@ class _Timeline:
         spec = DamageSpec(track="true", skill_mult=ratio, tags=(action,))
         return self._record(ctx, settlement.settle_damage(attacker, defender, spec, self.registry))
 
-    def _hit(self, hit, ctx):
+    def _apply_dot(self, effect, ctx, event_kind, mult, poise=0, track="normal"):
+        rule = DOTS[effect]
+        ctx = replace(ctx, element=rule.element)
+        tags = self._tags(ctx, {"tags": ("dot", effect)})
+        attacker = self._combatant(ctx.unit, ctx, tags)
+        if effect == "poison" and track == "normal":
+            # Full defense penetration retains elemental, general and level modifiers.
+            stats = attacker.stats.model_copy(update={"def_pen_pct": f32(1)})
+            attacker = attacker.model_copy(update={"stats": stats})
+        self.ailments.apply(self.t, effect, ctx, event_kind, attacker, mult, poise, track)
+        self.log.append(f"{self.actors[ctx.unit].name} 施加{rule.name}")
+
+    def _periodic_damage(self):
+        for layer, mult, terminal in self.ailments.pulses(self.t):
+            ctx = layer.context
+            tags = ("dot", layer.effect, "terminal") if terminal else ("dot", layer.effect)
+            hit = {"tags": tags, "mult": mult, "poise_mult": layer.poise, "track": layer.track}
+            damage = self._hit(hit, ctx, snapshot=layer.attacker)
+            self.parallel.append(ParallelEventRecord(
+                t=self.t, source=self.actors[ctx.unit].name, type=layer.event_kind,
+                slot=ctx.unit[0], action=ctx.action, dmg=damage,
+            ))
+
+    def _hit(self, hit, ctx, *, snapshot=None):
         branch = self._hit_branch(hit, ctx)
         mult = self._mult(hit, ctx, branch)
         if hit.get("heal"):
-            self._event("on_heal", ctx, target=self.hero)
+            target = {"self": ctx.unit, "partner": (ctx.unit[0], not ctx.unit[1])}.get(hit.get("heal_target"), self.hero)
+            healed = tuple(u for u in self.actors if not u[1]) if hit.get("heal_target") == "team_heroes" else (target,)
+            self._event("on_heal", replace(ctx, hit_tags=tuple(hit.get("tags", ()))), target=target, healed=healed)
             return 0
         poise_mult = branch.get("poise_mult", hit.get("poise_mult", 0))
         if not mult and not poise_mult:
@@ -778,7 +896,7 @@ class _Timeline:
         tags = self._tags(ctx, hit)
         track = hit.get("track", "normal")
         # Hit-triggered effects take effect after this hit. Mark auras were applied earlier.
-        attacker = self._combatant(ctx.unit, ctx, tags)
+        attacker = snapshot if snapshot is not None else self._combatant(ctx.unit, ctx, tags)
         defender = self._defender(ctx, tags)
         self.action_live.setdefault((ctx.unit, ctx.action), (attacker.stats, defender.stats))
         roll = self.random.randrange(10000)
@@ -794,14 +912,25 @@ class _Timeline:
             ).poise_damage
             if poise:
                 self._poise_hit(poise, ctx)
-        self._event("on_hit", ctx)
+        # An intrinsic strike settles damage and poise, without starting a new hit/crit/reaction chain.
+        if snapshot is not None or "kibo_followup" in tags:
+            return damage
+        self._event("on_hit", replace(ctx, hit_tags=tags), direct=track == "normal" and bool(mult) and "dot" not in tags)
         if track == "normal" and mult:
             if self.damage and not ctx.unit[1]:
                 self._miaomiao_followups(ctx, attacker)
             mode = "random" if self.config.crit_mode == "expected" else self.config.crit_mode
-            if settlement.calc_crit_mult(attacker.stats.cri, attacker.stats.cri_dmg, defender.stats.cri_def,
-                                   defender.stats.cri_dmg_down, mode, roll)[3]:
-                self._event("on_crit", ctx)
+            rate, _, _, critical = settlement.calc_crit_mult(
+                attacker.stats.cri, attacker.stats.cri_dmg, defender.stats.cri_def, defender.stats.cri_dmg_down, mode, roll,
+            )
+            # Expected damage still samples critical passives. Failed draws matter too.
+            if self.config.crit_mode == "expected" and 0 < rate < 1 and any(
+                owner in (None, ctx.unit) and self._conditions(trigger.condition, ctx, owner or self.hero)
+                for owner, trigger in self.triggers["on_crit"]
+            ):
+                self.proc_rolls += 1
+            if critical:
+                self._event("on_crit", ctx, direct="dot" not in tags)
         if self.timed and self.t >= self.light_ready and self.marks[Element.LIGHT]:
             self.light_ready = _time(self.t, 5)
             light = replace(ctx, element=Element.LIGHT)
@@ -852,6 +981,14 @@ class _Timeline:
                     break
         return replace(ctx, count=total), damage
 
+    def _freeze(self, duration):
+        scale = 1
+        if self.enemy.diminishing_returns:
+            self.freeze_history = [t for t in self.freeze_history if not self.timed or self.t - t < 20]
+            scale = max(0, 1 - 0.5 * len(self.freeze_history))
+            self.freeze_history.append(self.t)
+        self.freeze_until = max(self.freeze_until, _time(self.t, f32_mul(duration, scale)))
+
     def _secondary(self, ctx):
         element, count = ctx.element, ctx.count
         rule = reactions.OVERLIMIT_SECONDARY[element]
@@ -862,13 +999,7 @@ class _Timeline:
                 for index in range(1, rule["ticks"] + 1):
                     self._enqueue(_time(self.t, index * rule["tick_interval_sec"]), ctx, kind="fire_burn", detached=True)
         elif element == Element.ICE:
-            scale = 1
-            if self.enemy.diminishing_returns:
-                self.freeze_history = [t for t in self.freeze_history if not self.timed or self.t - t < 20]
-                scale = max(0, 1 - 0.5 * len(self.freeze_history))
-                self.freeze_history.append(self.t)
-            self.freeze_until = max(self.freeze_until,
-                                    _time(self.t, f32_mul(f32_mul(count, rule["duration_sec_per_mark"]), scale)))
+            self._freeze(f32_mul(count, rule["duration_sec_per_mark"]))
         elif element == Element.LIGHT:
             return self._reaction_damage(reactions.calc_light_overlimit_true_followup, ctx, count, ())
         elif element == Element.WIND:
@@ -995,6 +1126,23 @@ class _Timeline:
         self.last_cast[unit, category] = self.t
         self._queue_action(ctx, bp, duration, kind=kind, on_hit=on_hit)
 
+    def _summon_hits(self, unit, source):
+        # The summoning action and the source of the summon damage can differ.
+        # Replay only the detached subtrack, without another cast or cooldown.
+        blueprint = self._actor_blueprint(unit, source)
+        hits = [h for h in (blueprint or {}).get("hits", ()) if h.get("summon_tick")]
+        if not hits:
+            raise ValueError(f"召唤物动作 {source} 缺少攻击段")
+        cast_id = self.order
+        for hit in hits:
+            if not self.timed and hit["t"] > blueprint["full_duration"]:
+                continue
+            element = hit.get("element")
+            ctx = _Context(unit, source, self.actors[unit].elements[0] if element is None else Element(element))
+            delay = hit["t"] - hit["launch_t"] if self.timed else 0
+            self._enqueue(_time(self.t, delay), ctx, hit=hit, detached=True,
+                          kind="detached_hit", cast_id=cast_id)
+
     def _queue_action(self, ctx, bp, duration, *, kind, on_hit=None):
         unit = ctx.unit
         ops = bp.get("buff_ops", ())
@@ -1003,10 +1151,22 @@ class _Timeline:
             self.queue[:] = [item for item in self.queue if not (item.group == group and item.context.unit == unit)]
             heapify(self.queue)
         hits = [(i, hit) for i, hit in enumerate(bp.get("hits", ())) if
-                (hit.get("launch_t") or 0) <= duration and (hit.get("detached") or hit["t"] <= duration)]
+                not hit.get("summon_tick") and (hit.get("launch_t") or 0) <= duration
+                and (hit.get("detached") or hit["t"] <= duration)]
         if not self.timed and not unit[1]:
             hits = [(i, hit) for i, hit in hits if hit["t"] <= bp["full_duration"]]
         hits.sort(key=lambda item: item[1]["t"])
+        # The expanded blueprint is the single-cast projection for inspection and step
+        # mode. On the battle clock each application joins the shared target stack once.
+        if self.timed and (schedule := bp.get("periodic_damage")):
+            tick = next(hit for _, hit in hits if "dot" in hit.get("tags", ()))
+            if schedule["effect"] == "fog_poison":
+                # Only the step-mode projection has the layer count baked into the ratio.
+                tick = {**tick, "skill_ref": {**tick["skill_ref"], "share": 1.0}}
+            hits = [(i, hit) for i, hit in hits if "dot" not in hit.get("tags", ())]
+            for start in schedule["applications"]:
+                self._enqueue(_time(self.t, start), ctx, application=(schedule["effect"], tick),
+                              kind=kind, group=group, detached=True)
         last_ops = tuple(op for op in ops if op["at"] == "hit_last")
         cast_id = self.order if on_hit or self.legality else None
         for index, (source_index, hit) in enumerate(hits):
@@ -1051,6 +1211,11 @@ class _Timeline:
                 self._mark_add(event.hit, event.context)
         impacts, energy_events, hit_casts = [], [], set()
         for event in events:
+            if event.application:
+                effect, tick = event.application
+                self._apply_dot(effect, event.context, event.kind, self._mult(tick, event.context),
+                                tick["poise_mult"], tick["track"])
+                continue
             if event.energy is not None:
                 energy_events.append(event)
                 continue
@@ -1181,6 +1346,14 @@ class _Timeline:
         when, index, bp = min(ready)
         return when, f"qs{index + 1}", bp
 
+    def _run_intervals(self):
+        if not self.timed:
+            return
+        for key, (due, interval, owner, trigger) in self.intervals.items():
+            if due == self.t:
+                self.intervals[key] = _time(due, interval), interval, owner, trigger
+                self._trigger(trigger, owner or self.hero, _Context(owner or self.hero, "interval"))
+
     def _advance(self, end, *, include_boundary=False, tail_only=False, stop_new_casts=False):
         while True:
             hit_time = self.queue[0].t if self.queue else inf
@@ -1190,26 +1363,24 @@ class _Timeline:
             interval_time = (min((item[0] for item in self.intervals.values()), default=inf)
                              if self.timed and not tail_only else inf)
             charge_time = self.legality.next_charge_at() if self.legality else inf
-            when = min(hit_time, auto_time, interval_time, charge_time)
+            dot_time = self.ailments.next_time() if self.timed else inf
+            when = min(hit_time, auto_time, interval_time, charge_time, dot_time)
             if when > end or when == end and not include_boundary:
                 break
-            if auto_time == when:
-                previous = self.t
-                self.t = when
-                self._cast_kibo(self.kibo, auto_bp, auto_name, "kibo_auto_hit")
-                self.t = previous
             self._expire(when)
             if interval_time == when:
-                for key, (due, interval, owner, trigger) in self.intervals.items():
-                    if due == when:
-                        self._trigger(trigger, owner or self.hero, _Context(owner or self.hero, "interval"))
-                        self.intervals[key] = _time(when, interval), interval, owner, trigger
+                self._run_intervals()
+            if dot_time == when:
+                self._periodic_damage()
+            if auto_time == when:
+                self._cast_kibo(self.kibo, auto_bp, auto_name, "kibo_auto_hit")
             self._settle_impacts()
         self._expire(end)
 
     def finish_damage(self):
-        while self.queue:
-            self._advance(self.queue[0].t, include_boundary=True, tail_only=True)
+        while self.queue or (self.timed and self.ailments.layers):
+            end = self.queue[0].t if self.queue else self.ailments.next_time()
+            self._advance(end, include_boundary=True, tail_only=True)
 
     def _transition(self, unit, previous, following):
         if following is None:
@@ -1405,7 +1576,8 @@ class _Timeline:
         enemy = EnemyStepView(
             name=self.enemy.name, hp_damage_taken_total=self.total, poise=annotated.enemy_poise_after,
             effective_def=effective_def, pursuit_stacks=self.pursuit,
-            active_debuffs=[self._buff_view(item, "CARRIED") for item in self.buffs.values() if ENEMY in item.targets],
+            active_debuffs=[self._buff_view(item, "CARRIED") for item in self.buffs.values() if ENEMY in item.targets]
+            + list(self.ailments.views(self.t, self.timed)),
             freeze_remaining_sec=max(0.0, self.freeze_until - self.t) if self.timed else None,
             pending_burn_ticks=sum(item.kind == "fire_burn" for item in self.queue),
         )
@@ -1431,6 +1603,9 @@ class _Timeline:
             carried = self._carried(target)
             self.transient, self.log, self.parallel, self.settlement = [], [], [], StepSettlement()
             self.action_live.clear()
+            # The previous step used a half-open window. Apply charges due exactly at
+            # this boundary before resolving a manually selected skill variant.
+            self._run_intervals()
             if self.first_battle_step:
                 ctx = _Context(self.hero, "intro", starlink="entry")
                 self._event("combat_start", ctx)

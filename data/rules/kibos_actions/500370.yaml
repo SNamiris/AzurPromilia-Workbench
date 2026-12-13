@@ -10,7 +10,7 @@ q:
       element: wind
       scaling_stat: max_hp
       heal: true
-      tags: [q, wind]
+      tags: [q, wind, periodic_heal]
       mult: 0
       poise_mult: 0.2
     - t: 0.233333333
@@ -25,7 +25,7 @@ q:
       element: wind
       scaling_stat: max_hp
       heal: true
-      tags: [q, wind]
+      tags: [q, wind, periodic_heal]
       mult: 0
       poise_mult: 0.2
     - t: 2.233333333
@@ -33,7 +33,7 @@ q:
       element: wind
       scaling_stat: max_hp
       heal: true
-      tags: [q, wind]
+      tags: [q, wind, periodic_heal]
       mult: 0
       poise_mult: 0.2
     - t: 3.233333333
@@ -41,7 +41,7 @@ q:
       element: wind
       scaling_stat: max_hp
       heal: true
-      tags: [q, wind]
+      tags: [q, wind, periodic_heal]
       mult: 0
       poise_mult: 0.2
     - t: 4.233333333
@@ -49,7 +49,7 @@ q:
       element: wind
       scaling_stat: max_hp
       heal: true
-      tags: [q, wind]
+      tags: [q, wind, periodic_heal]
       mult: 0
       poise_mult: 0.2
     - t: 5.6

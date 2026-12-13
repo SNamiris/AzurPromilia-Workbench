@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 
-from ...domain.effects import BuffSpec, ConversionSpec
+from ...domain.effects import ConversionSpec
 from ...domain.stats import BASE_ATTRS, PanelStats, Stage2Modifiers, add_table_attrs
 from ...domain.team import FactorComparisonReport, TeamBuildConfig, TeamStaticSnapshot, UnitBuildSnapshot
 from ...precision import f32_add, f32_mul, f32_sub, trunc_zero
@@ -107,7 +107,7 @@ def build_team(config: TeamBuildConfig, registry=None) -> TeamStaticSnapshot:
         for effect in trigger.effects:
             if isinstance(effect, ConversionSpec):
                 conversions.append(effect)
-            elif isinstance(effect, BuffSpec) and effect.team_unique_key and effect.source.startswith("slot:"):
+            if effect.team_unique_key and effect.source.startswith("slot:"):
                 parts = effect.source.split(":")
                 owners[effect.team_unique_key].add(int(parts[1]))
                 conflict_names.setdefault(effect.team_unique_key, effect.name)
