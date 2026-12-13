@@ -50,6 +50,7 @@ def _damage(timeline, action):
 @pytest.mark.parametrize(("hero_id", "grade", "axis", "marks", "soulessence", "names"), [
     (101014, 2, "e r w(1)", {}, None, {"鼓起勇气", "百毒不侵", "深窟幽兰"}),
     (101014, 6, "e r w(1)", {}, None, {"鼓起勇气", "百毒不侵", "深窟幽兰"}),
+    (108002, 0, "e w(1)", {}, None, {"洑流之源"}),
     (108002, 1, "e w(2) r w(1)", {Element.WATER: 1}, None, {"洑流之源", "祖灵啊，请回应我", "万灵的誓约"}),
     (107002, 6, "z r e w(1)", {Element.WOOD: 1}, None, {"森之祈愿", "育树之风", "树冠于风语中延展", "果实于岁月中酝酿"}),
     (199008, 0, "e w(2)", {}, 10200, {"未来之星"}),

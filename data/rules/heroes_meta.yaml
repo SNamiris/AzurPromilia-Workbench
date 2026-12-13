@@ -48,7 +48,7 @@ skill_rules:
               base_offset: {element_id: 108002158, key: 8}
               slope: {element_id: 108002158, unit: bp_per_bp}
               cap: {element_id: 108002158, key: 2}
-              target_owner: team
+              target_owner: team_heroes
               target_stat: cri
               target_stage: stage3_flat
               duration_sec: 10
