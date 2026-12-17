@@ -39,7 +39,7 @@ function SpeciesConfig({ catalog, pet, build, unit, update, openPresets }: {
     </div>}>
     <SearchSelect label="选择奇波物种" placeholder="挂载奇波" selected={pet && option(pet)}
       options={catalog.kibos.filter(item => showAll || item.playable).map(option)}
-      filters={<Switch label="显示全部 258 条物种记录" checked={showAll} onChange={setShowAll}/>}
+      filters={<Switch label={`显示全部 ${catalog.kibos.length} 条物种记录`} checked={showAll} onChange={setShowAll}/>}
       onSelect={id => {
         const picked = named(catalog.kibos, id)
         if (picked && id !== pet?.id) update(newKibo(picked))
