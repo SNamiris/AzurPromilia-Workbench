@@ -458,7 +458,6 @@ actions:
           - {elements: [water, wood], max_count: 2, min_element_count: 1, apply_pursuit: true}
         buff_ops:
           - at: hit_start
-            condition: {any_element_marks: [water, wood], min_marks: 1}
             buff: {id: abi-dragon-breath-vulnerability, name: 饿龙吐息, source: '阿比:r', target_scope: enemy, stat_channel: dmg_down,
               stage: stage3_flat, value: -1, duration_sec: 20}
             buff_value_ref: {skill_id: 10700313, display_index: 1, level_shares: {2: 0.9705882352941176, 4: 0.975, 6: 0.9782608695652174, 8: 0.9807692307692307, 10: 0.9827586206896551, 12: 0.984375}}

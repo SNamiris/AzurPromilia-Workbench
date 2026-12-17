@@ -21,13 +21,13 @@ def preset(name):
 
 def test_catalog_and_health(client):
     assert client.get("/api/health").json() == {
-        "status": "ok", "data_version": "3292500", "schema_version": "4.0.0",
+        "status": "ok", "data_version": "35102511", "schema_version": "4.0.0",
         "registry_ready": True, "frontend_built": False,
     }
     response = client.get("/api/catalog")
     assert response.status_code == 200
     catalog = response.json()
-    assert [len(catalog[key]) for key in ("heroes", "equips", "soulessence", "kibos", "factors")] == [23, 147, 77, 258, 234]
+    assert [len(catalog[key]) for key in ("heroes", "equips", "soulessence", "kibos", "factors")] == [24, 147, 80, 259, 234]
     enemies = {item["id"]: item for item in catalog["enemies"]}
     assert len(catalog["enemies"]) == len(enemies) == 387
     assert not {320001, 320002, 320003} & enemies.keys()
@@ -53,7 +53,7 @@ def test_catalog_and_health(client):
     assert len(catalog["bond_levels"]) == 10
     bonuses = catalog["globals"]
     assert (len(bonuses["totems"]), len(bonuses["iconography"]["species"]),
-            len(bonuses["iconography"]["elements"]), len(bonuses["abyss_buffs"])) == (10, 215, 9, 26)
+            len(bonuses["iconography"]["elements"]), len(bonuses["abyss_buffs"])) == (10, 216, 9, 26)
     assert all("<color" not in item["description"] for item in bonuses["abyss_buffs"])
     stat = next(item for item in bonuses["custom_stats"] if item["stat"] == "elem_dmg_up:1")
     assert stat["is_ratio"] and stat["stages"] == ["stage2_flat", "stage3_flat"]
@@ -324,7 +324,7 @@ def test_kibo_preset_engine_validation(client):
 @pytest.mark.parametrize(("kind", "valid", "invalid", "detail"), [
     ("heroes", "hero: {hero_id: 101003}", "hero: {hero_id: 0}", "未知角色"),
     ("kibos", "pet_id: 500001", "pet_id: 500001\nfactors: {2: 533818, 3: 533818}", "相同因子"),
-    ("globals", "totems: {140010: 15}", "kibo_iconography: {pet_overrides: {500639: 10}}", "未知图鉴物种"),
+    ("globals", "totems: {140010: 15}", "kibo_iconography: {pet_overrides: {599999: 10}}", "未知图鉴物种"),
 ])
 def test_preset_list_isolates_invalid_files(client, tmp_path, kind, valid, invalid, detail):
     presets = tmp_path / kind
@@ -373,7 +373,7 @@ def test_globals_preset_crud_and_yaml(client, tmp_path):
     assert summary == {"name": name, "source": "user", "protected": False, "conflict": False, "enabled": True, "totem_count": 2, "abyss_count": 2, "custom_count": 2,
                        "iconography_summary": {"mode": "by_species", "default_level": 0, "element_count": 1,
                                                "element_total_count": 0, "pet_override_count": 1}}
-    assert client.put(path, json={"yaml_text": "kibo_iconography: {pet_overrides: {500639: 10}}\nenabled: false"}).status_code == 422
+    assert client.put(path, json={"yaml_text": "kibo_iconography: {pet_overrides: {599999: 10}}\nenabled: false"}).status_code == 422
     assert client.get(path).json() == payload
     dumped["enabled"] = False
     assert client.put(path, json={"yaml_text": yaml.safe_dump(dumped)}).json()["config"]["enabled"] is False

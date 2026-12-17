@@ -457,7 +457,7 @@ def test_enemy_packs_coop_and_dynamic_poise(registry):
 
 def test_kibo_skill_and_unlock_compilation(registry):
     kibos = registry["kibos"]
-    assert len(kibos["skills"]) == 608
+    assert len(kibos["skills"]) == 610
     assert len(kibos["skill_unlocks"]) == 218 and sum(map(len, kibos["skill_unlocks"].values())) == 872
     assert kibos["skill_unlocks"]["500001"] == [
         {"pet_level": lv, "skill_level": skill} for lv, skill in ((21, 2), (41, 3), (61, 4), (81, 5))

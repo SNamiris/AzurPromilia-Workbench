@@ -91,6 +91,86 @@ def test_misha_new_life_targets_heroes_while_thorns_reduces_defense_for_kibo(reg
     assert [hit.effective_def for hit in kibo_hits] == [800] * 3
 
 
+def test_xiaoyu_bond_starts_on_cast_then_continues_from_frame_271(registry):
+    trace, (ult,) = _run(registry, 101010, "r", grade=1, marks={Element.WIND: 3})
+    times = [t for key, t, _ in trace.applied if key == "tushanxiaoyu-bond"]
+    assert times == pytest.approx([0, (271 - 134) / 60])
+    assert trace.states[1, False]["yujun_jieyuan"][1] == pytest.approx(10 + 137 / 60)
+    assert [t for element, t, _ in trace.consumed if element == Element.WIND] == pytest.approx(
+        [(frame - 134) / 60 for frame in (219, 225, 231)]
+    )
+    assert ult.team_marks_after["wind"] == 2
+
+
+def test_chiyo_child_skills_use_parent_level_and_only_one_ghost_per_charge(registry):
+    normal, _ = _run(registry, 104001, "a a a a a")
+    assert sum(mult for _, _, mult in normal.hits) == pytest.approx(11.82)
+    assert len(_damage(normal, "a3")) == 13
+    charged, (heavy, third) = _run(registry, 104001, "z2 a", grade=2)
+    assert heavy.team_marks_after["dark"] == 1
+    assert heavy.active_hero_state.states["hellfire"] == 4
+    assert third.action == "a3" and "hellfire" not in third.active_hero_state.states
+    assert sum(mult for _, mult in _damage(charged, "z2")) == pytest.approx(10.6)
+    assert sum(mult for _, mult in _damage(charged, "a3")) == pytest.approx(6.1 + 4 * 1.8)
+    fast, (_, heavy, third) = _run(registry, 104001, "e z a", grade=2)
+    assert heavy.action == "z_fast" and heavy.team_marks_after["dark"] == 2
+    assert third.active_hero_state.states["hellfire"] == 2
+    assert sum(mult for _, mult in _damage(fast, "a3")) == pytest.approx(6.1 + 4 * 2.7)
+
+
+def test_chiyo_grade_six_refills_only_after_spending_remaining_fire(registry):
+    trace, steps = _run(registry, 104001, "r a a a", grade=6)
+    assert [step.action for step in steps] == ["r", "a3", "a4", "a5"]
+    assert [step.active_hero_state.states["hellfire"] for step in steps] == [4, 6, 5, 6]
+    assert "chiyo_refill" not in steps[1].active_hero_state.states
+    assert sum(key == "chiyo-dark" for key, _, _ in trace.applied) == 6
+
+
+def test_xiaer_skill_talent_and_ultimate_follow_elements(registry):
+    trace, _ = _run(registry, 109002, "e z2 r")
+    assert [(when, value) for key, when, value in trace.applied if key == "xiaer-pegasus"] == [
+        (pytest.approx(70 / 60), pytest.approx(0.2))
+    ]
+    assert sum(mult for _, mult in _damage(trace, "r")) == pytest.approx(30.8)
+
+
+def test_moyin_pursuit_uses_skill_damage_from_e_or_entry(registry):
+    for axis in ("e a", "2! 1 a"):
+        trace, steps = _run(registry, 109001, axis, allies=(109002,))
+        assert steps[-1].action == "a*"
+        assert [mult for _, mult in _damage(trace, "a*")] == pytest.approx([0.84] * 3)
+        hits = [h for h in steps[-1].step_settlement.breakdown if h.track == "normal"]
+        assert len(hits) == 3 and all("e" in h.tags and "a" not in h.tags for h in hits)
+
+
+def test_ruby_seventh_shot_after_dry_entry_or_only_early_thunder_consumption(registry):
+    for axis, marks in (("2! 1 a", {}), ("r a", {Element.THUNDER: 1})):
+        _, steps = _run(registry, 103002, axis, grade=1, allies=(109002,), marks=marks)
+        assert steps[-1].action == "a*"
+        assert steps[-1].active_hero_state.states["ruby_shot_8"] == 1
+        crit = [b for b in steps[-1].active_hero_state.carried_buffs if b.name == "火焰在黎明前低语"]
+        assert len(crit) == 1 and crit[0].value == pytest.approx(0.2)
+
+
+def test_falanta_pursuit_stacks_follow_new_active_hero(registry):
+    _, steps = _run(registry, 111001, "e a 2 a", grade=1, allies=(109002,))
+    flight, = [b for b in steps[-1].active_hero_state.carried_buffs if b.name == "扬翼"]
+    assert flight.stacks == 3 and flight.value == pytest.approx(0.08)
+
+
+def test_full_coffin_can_still_grant_courage_once_per_upgrade(registry):
+    trace, (skill, burst, attack) = _run(registry, 101014, "e r a4")
+    assert [s.active_hero_state.states["coffin_level"] for s in (skill, burst, attack)] == [1, 3, 3]
+    assert [t for key, t, _ in trace.applied if key == "lanxiangzi-courage"] == pytest.approx([
+        5 / 60, burst.time_range[0] + 65 / 60, attack.time_range[0] + 28 / 60,
+    ])
+
+
+def test_luluka_grade_one_long_summon_scales_with_skill(registry):
+    trace, _ = _run(registry, 108002, "e w(24)", grade=1)
+    assert [mult for _, mult in _damage(trace, "e")] == pytest.approx([0.08] * 80)
+
+
 def test_misha_fast_heavy_is_spent_once_and_applies_thorns_on_the_real_hit(registry):
     trace, (_, swift, normal) = _run(registry, 107002, "r z z", grade=2)
     assert (swift.action, normal.action) == ("z_fast", "z")
@@ -99,7 +179,7 @@ def test_misha_fast_heavy_is_spent_once_and_applies_thorns_on_the_real_hit(regis
         assert end - start == pytest.approx(frames / 60)
         assert len(_damage(trace, step.action)) == 7
     thorns = [t for label, t, _ in trace.applied if label == "misha-thorns"]
-    assert thorns == pytest.approx([swift.time_range[0] + 45 / 60, normal.time_range[0] + 63 / 60])
+    assert thorns == pytest.approx([swift.time_range[0] + 32 / 60, normal.time_range[0] + 63 / 60])
 
 
 def test_abi_ultimate_finisher_has_damage_in_both_branches_and_consumes_one_attribute(registry):
@@ -111,9 +191,10 @@ def test_abi_ultimate_finisher_has_damage_in_both_branches_and_consumes_one_attr
         assert hits[-1][0] == pytest.approx(76 / 60)
     assert marked.marks[Element.WOOD] == 2
     assert [element for element, _, _ in marked.consumed] == [Element.WATER]
-    assert not any(key == "abi-dragon-breath-vulnerability" for key, _, _ in dry.applied)
-    [(applied_at, value)] = [(t, value) for key, t, value in marked.applied if key == "abi-dragon-breath-vulnerability"]
-    assert (applied_at, value) == pytest.approx((76 / 60, -0.30))
+    assert not dry.consumed
+    for trace in (dry, marked):
+        [(when, value)] = [(t, v) for key, t, v in trace.applied if key == "abi-dragon-breath-vulnerability"]
+        assert (when, value) == pytest.approx((76 / 60, -0.30))
 
 
 def test_abi_third_heavy_requires_a_same_element_pair(registry):

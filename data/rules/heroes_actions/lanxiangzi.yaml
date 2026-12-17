@@ -170,7 +170,7 @@ actions:
         mult: 0
         buff_ops: &lanxiangzi-coffin-upgrade
           - at: hit_last
-            condition: {has_state: coffin_level, state_below: {coffin_level: 3}, hero_grade_max: 5}
+            condition: {has_state: coffin_level, hero_grade_max: 5}
             conversion: &lanxiangzi-courage
               {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery,
                source_stage: stage1_base, base_offset: 0.05, slope: 0.00004167, cap: 0.1, target_owner: team_heroes,
@@ -178,7 +178,7 @@ actions:
             duration_sec: 24
             max_stacks: 3
           - at: hit_last
-            condition: {has_state: coffin_level, state_below: {coffin_level: 3}, hero_grade_min: 6}
+            condition: {has_state: coffin_level, hero_grade_min: 6}
             conversion: &lanxiangzi-courage-grade-6
               {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery,
                source_stage: stage1_base, base_offset: 0.15, slope: 0.00004167, cap: 0.2, target_owner: team_heroes,
@@ -238,18 +238,6 @@ actions:
             6: 0.09554140127388536, 7: 0.09580838323353294, 8: 0.09577464788732394, 9: 0.09574468085106383, 10: 0.09571788413098237,
             12: 0.09567198177676538}
         poise_mult: 0.1333
-    buff_ops:
-      - at: hit_last
-        condition: {has_state: coffin_level}
-        state_add: coffin_level
-        value: 1
-        cap: 3
-      - at: hit_last
-        condition: {has_state: coffin_level}
-        conversion: {id: lanxiangzi-courage, name: 鼓起勇气, source: 兰香子, source_owner: self, source_stat: mastery, base_offset: 0.05,
-          slope: 4.166666666666667e-05, cap: 0.1, target_owner: team_heroes, target_stat: all_elem_dmg_up, target_stage: stage3_flat}
-        duration_sec: 24
-        max_stacks: 3
   # 10101410 p[0], 60 fps, max_frames=200, timestop_frames=0
   z:
     full_duration: 1.0
@@ -315,12 +303,12 @@ actions:
           - {at: hit_last, condition: {has_state: coffin_e_birth}, state_clear: coffin_shock_count}
           - {at: hit_last, condition: {has_state: coffin_e_birth}, summon_action: e}
           - at: hit_last
-            condition: {state_below: {coffin_level: 3}, hero_grade_max: 5}
+            condition: {hero_grade_max: 5}
             conversion: *lanxiangzi-courage
             duration_sec: 24
             max_stacks: 3
           - at: hit_last
-            condition: {state_below: {coffin_level: 3}, hero_grade_min: 6}
+            condition: {hero_grade_min: 6}
             conversion: *lanxiangzi-courage-grade-6
             duration_sec: 24
             max_stacks: 3
@@ -653,7 +641,7 @@ actions:
   r:
     skill_id: 10101413
     full_duration: 1.516666667
-    cancel_to: {f: 1.433333333, r: 1.433333333, e: 1.433333333, a: 1.516666667, z: 1.516666667, swap: 0.0}
+    cancel_to: {f: 1.433333333, r: 1.433333333, e: 1.433333333, a: 1.516666667, z: 1.516666667, swap: 1.433333333}
     hits:
       # 101014123 and dark marks at client frame 191.
       - t: 0.066666667
@@ -761,12 +749,12 @@ actions:
           - {at: hit_last, condition: {has_state: coffin_r_birth}, state_clear: coffin_shock_count}
           - {at: hit_last, condition: {has_state: coffin_r_birth}, summon_action: e}
           - at: hit_last
-            condition: {state_below: {coffin_level: 3}, hero_grade_max: 5}
+            condition: {hero_grade_max: 5}
             conversion: *lanxiangzi-courage
             duration_sec: 24
             max_stacks: 3
           - at: hit_last
-            condition: {state_below: {coffin_level: 3}, hero_grade_min: 6}
+            condition: {hero_grade_min: 6}
             conversion: *lanxiangzi-courage-grade-6
             duration_sec: 24
             max_stacks: 3

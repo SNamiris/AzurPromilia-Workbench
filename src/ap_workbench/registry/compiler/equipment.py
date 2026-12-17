@@ -87,9 +87,9 @@ def soulessence(context):
                               "rarity": int(r["rarity"]), "validProfession": int(r["validProfession"]),
                               "attribute": int(r["attribute"])}
         require(len(values[r["attribute"]]) == 100, f"灵子 {r['id']}: 等级曲线不完整")
-    require(len(soulessence) == 77 and sum(map(len, values.values())) == 9900, "灵子主表或等级表数量不符")
+    require(len(soulessence) == 80 and sum(map(len, values.values())) == 9900, "灵子主表或等级表数量不符")
     require(set(rules) == soulessence.keys(),
-            "灵子规则须覆盖全部 77 枚灵子，且引用须存在")
+            "灵子规则须覆盖全部灵子，且引用须存在")
     for r in io.table("soulessence_rank"):
         require(r["relatedId"] in soulessence, f"灵子突破 {r['id']}: 灵子断链")
         ranks[r["relatedId"]][r["rank"]] = int(r["rankLevelLimit"])

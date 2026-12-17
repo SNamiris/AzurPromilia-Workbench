@@ -595,9 +595,65 @@ def test_xiaer_sample_factor_comparison(registry, name, script):
     assert summary.kibo_dmg > off.summary.kibo_dmg
 
 
+def test_abi_overlimit_reduces_a_teammates_skill_cooldown(registry):
+    party = team(109002, 107003)
+    remaining = []
+    for grade in (1, 2):
+        party.slots[1].hero.grade = grade
+        result = run(registry, "e 2 e r 1! e", party)
+        warning, = result.legality.warnings
+        assert warning.action == "e" and warning.code == "cooldown" and warning.original_step == 6
+        remaining.append(warning.remaining_cd_sec)
+    assert remaining[0] - remaining[1] == pytest.approx(3)
+
+
+def test_sudden_inspiration_resets_auto_skills_without_refreshing_signature(registry):
+    build = team(104001, kibo=500364)
+    build.slots[0].kibo.factors = {2: 533810}
+    result = run(registry, "w(1.75) q w(4) q", build, kibo_auto_skill_mode="AUTO_CD")
+    assert max(result.steps[0].kibo_state.auto_skill_cds.values()) > 0
+    assert max(result.steps[1].kibo_state.auto_skill_cds.values()) == 0
+    assert any(w.action == "q" and w.code == "cooldown" for w in result.legality.warnings)
+
+
+@pytest.mark.parametrize("pet_id, name", [(500557, "恶灵吸取"), (500558, "摄灵领域")])
+def test_spirit_crit_damage_uses_base_rate(registry, pet_id, name):
+    build = team(104001, kibo=pet_id)
+    slot = build_team(build, registry).slots[0]
+    step, = run(registry, "q", build).steps
+    buff, = [b for b in step.active_hero_state.triggered_buffs if b.name == name]
+    assert buff.value == pytest.approx(min(0.075, 0.015 + 0.0857 * slot.kibo.stage1.cri))
+
+
+def test_bojingui_signature_hits_and_vulnerability(registry):
+    build = team(104001, kibo=500639)
+    _, wait = run(registry, "q w(4)", build).steps
+    times = [e.t for e in wait.parallel_events_settled if e.action == "q"]
+    assert times == pytest.approx([f / 60 for f in (24, 29, 34, 105, 126, 172, 183, 186, 189)])
+    debuff, = wait.enemy_state.active_debuffs
+    assert debuff.name == "狱火连斩" and debuff.value == pytest.approx(-0.04)
+
+
+@pytest.mark.parametrize("soul, axis, expected", [
+    (10086, "e", [[(1, 0.15)]]),
+    (10148, "a a a", [[(1, 0.021)], [(2, 0.021)], [(3, 0.021)]]),
+    (10164, "e", [[]]),
+    (10164, "r e", [[(3, 0.05), (3, 0.14)], [(4, 0.05), (4, 0.14)]]),
+])
+def test_chiyo_soulessence_passives(registry, soul, axis, expected):
+    build = team(104001)
+    build.slots[0].soulessence = SoulessenceBuildConfig(soulessence_id=soul)
+    result = run(registry, axis, build)
+    name = registry["soulessence"]["soulessence"][str(soul)]["name"]
+    for step, effects in zip(result.steps, expected, strict=True):
+        buffs = [b for b in step.active_hero_state.triggered_buffs if b.name == name]
+        assert [b.stacks for b in buffs] == [count for count, _ in effects]
+        assert [b.value for b in buffs] == pytest.approx([value for _, value in effects])
+
+
 def test_completed_rule_coverage_and_factor_variants(registry):
     souls = registry["soulessence"]
-    for rarity, count in ((3, 33), (4, 21)):
+    for rarity, count in ((3, 35), (4, 22)):
         ids = [key for key, row in souls["soulessence"].items() if row["rarity"] == rarity]
         assert len(ids) == count
         assert all(grade["rule"] for key in ids for grade in souls["grades"][key].values())
@@ -946,12 +1002,12 @@ def test_xiaoyu_yuanjie_gauge_and_fan_open_special_heavy(registry):
     assert any(b.track == "overlimit" for b in ult.steps[-1].step_settlement.breakdown)
     assert "yujun_bound_heavy" not in ult.steps[2].active_hero_state.states
 
-    # 结缘内长按 z* 同样经 z3.cancel_to.a1 走 60f 窗口；结缘后两轮 aaaz 零卡肉总计可在 10s 内起手末次 z3
+    # 起手增益在 271f 接续为完整的 10 秒结缘，第二轮末次 z3 仍在窗口内。
     hold_ult = run(registry, "r a z* a2 a3 a a a a a", party)
     assert [step.action for step in hold_ult.steps] == ["r", "z3", "a1", "a2", "a3", "z3", "a1", "a2", "a3", "z3"]
     assert hold_ult.steps[1].duration_reason == "z3.cancel_to.a1"
     assert hold_ult.steps[5].duration_reason == "z3.cancel_to.a1"
-    assert hold_ult.steps[9].time_range[0] - (272 - 134) / 60 == pytest.approx(517 / 60)
+    assert hold_ult.steps[9].time_range[0] - (271 - 134) / 60 == pytest.approx(518 / 60)
 
     # 结缘态显式接非 a1 普攻（如 a2）回退至通用 99f 窗口；非结缘态 z3->a 路由指向常态 a3（60f）
     explicit_a2 = run(registry, "r a a2", party)

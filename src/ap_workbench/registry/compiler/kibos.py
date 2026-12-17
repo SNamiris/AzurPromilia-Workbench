@@ -111,7 +111,7 @@ def kibos(context):
             "signature_skills": signature, "property_skills": fixed,
             "small_skills": small, "break_skills": breaks,
         }
-    require(len(kibos) == 258, "奇波主表应有 258 只")
+    require(len(kibos) == 259, "奇波主表应有 259 只")
     require(set(rules.intrinsic_skills) <= referenced_intrinsic, "奇波固有技能无物种引用")
     unlocks = {
         key: [{"pet_level": int(r["petLevel"]), "skill_level": int(r["skillLevel"])}

@@ -50,7 +50,6 @@ small_skills:
           skill_id: 508052
           display_index: 0
           share: 1.0
-          level_shares: {4: 1.0038281582305402}
         poise_mult: 0.035
   - skill_id: 508011
     full_duration: 1.5

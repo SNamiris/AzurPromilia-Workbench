@@ -219,7 +219,7 @@ actions:
             condition: {marks_consumed: 1}
             state_set: ammo
             value: 12
-          - &ruby-advance-combo {at: hit_last, condition: {hero_grade_min: 1, marks_consumed: 1},
+          - {at: hit_last, condition: {hero_grade_min: 1, marks_consumed: 1},
               state_set: ruby_combo_seventh, duration_sec: 1}
     buff_ops:
       - *ruby-clear-shot-2
@@ -316,7 +316,6 @@ actions:
             max_count: 1
         buff_ops:
           - {at: hit_last, condition: {marks_consumed: 1}, state_add: ruby_r_consumed, cap: 2}
-          - *ruby-advance-combo
       - t: 1.116666667
         element: fire
         skill_ref:
@@ -439,7 +438,6 @@ actions:
             max_count: 1
         buff_ops:
           - {at: hit_last, condition: {marks_consumed: 1}, state_add: ruby_r_consumed, cap: 2}
-          - *ruby-advance-combo
           # 103002420 is applied on the finisher at client frame 300.
           - at: hit_last
             condition: {hero_grade_min: 2}
@@ -451,6 +449,8 @@ actions:
         condition: {has_state: ruby_r_consumed}
         buff_ops:
           - {at: hit_last, state_set: ammo, value: 12}
+          # 303f 的 103002462 在结尾统一判断，开头单独消耗雷印也保留第七枪。
+          - {at: hit_last, condition: {hero_grade_min: 1}, state_set: ruby_combo_seventh, duration_sec: 1}
           - at: hit_last
             condition: {hero_grade_max: 1, state_below: {ruby_r_consumed: 2}}
             state_set: infinite_ammo
@@ -600,9 +600,9 @@ actions:
             condition: {marks_consumed: 1}
             state_set: ammo
             value: 12
-          - *ruby-advance-combo
     cancel_to: {a: 0.466666667, f: 0.683333333, r: 0.683333333, e: 0.683333333, z: 0.683333333, swap: 0.283333333}
     buff_ops:
+      - {at: cast, condition: {hero_grade_min: 1}, state_set: ruby_combo_seventh, duration_sec: 1}
       - *ruby-clear-shot-2
       - *ruby-clear-shot-3
       - *ruby-clear-shot-4

@@ -297,7 +297,7 @@ actions:
         buff_ops:
           - at: hit_last
             conversion: {id: falanta-flight, name: 扬翼, source: '法兰塔:追击', source_owner: self, source_stat: atk, base_offset: 0.08,
-              slope: 0, target_owner: target_ally, target_stat: cri_dmg, target_stage: stage3_flat}
+              slope: 0, target_owner: active_hero, target_stat: cri_dmg, target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 6
       - t: 3.083333334
@@ -378,7 +378,7 @@ actions:
         buff_ops:
           - at: hit_last
             conversion: {id: falanta-flight, name: 扬翼, source: '法兰塔:追击', source_owner: self, source_stat: atk, base_offset: 0.08,
-              slope: 0, target_owner: target_ally, target_stat: cri_dmg, target_stage: stage3_flat}
+              slope: 0, target_owner: active_hero, target_stat: cri_dmg, target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 6
       # 111001504 selects pursuit 3 hit1 and the remaining three hit variants.
@@ -431,7 +431,7 @@ actions:
         buff_ops:
           - at: hit_last
             conversion: {id: falanta-flight, name: 扬翼, source: '法兰塔:追击', source_owner: self, source_stat: atk, base_offset: 0.08,
-              slope: 0, target_owner: target_ally, target_stat: cri_dmg, target_stage: stage3_flat}
+              slope: 0, target_owner: active_hero, target_stat: cri_dmg, target_stage: stage3_flat}
             duration_sec: 24
             max_stacks: 6
   # 11100112 p[0], 60 fps, max_frames=234, timestop_frames=0

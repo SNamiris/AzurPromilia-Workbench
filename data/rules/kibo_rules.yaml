@@ -468,6 +468,12 @@ intrinsic_skills:
     triggers:
       - event: always_in_combat
         effects: [{channel: cri, target: team, value: {element_id: 510131701}}]
+  50063901: # 薄金鬼·特技，命中刷新易伤
+    triggers:
+      - event: on_hit
+        condition: {action: q}
+        effects:
+          - {channel: dmg_down, target: enemy, value: -0.04, duration: 16, unique: enemy:dmg_taken:large}
   50055801: # 黑白无安·摄灵领域
     triggers:
       - event: on_cast
@@ -475,6 +481,7 @@ intrinsic_skills:
         conversions:
           - source_owner: kibo
             source_stat: cri
+            source_stage: stage1_base
             slope: {element_id: 500558019}
             base_offset: {element_id: 500558019, key: 8}
             cap: {element_id: 500558019, key: 2}
@@ -1790,7 +1797,7 @@ intrinsic_skills:
         notes: "演奏治疗七次，动作蓝图派发治疗事件。"
         conversions:
           - {source_owner: kibo, source_stat: max_hp, slope: {element_id: 500369007}, target_owner: team, target_stat: heal, target_stage: special}
-  50037001: # 音霸蛙·风暴音域，Lv2 元素值 1000 与文案不符，按各级显示的能量百分比换算
+  50037001: # 音霸蛙·风暴音域，35102511 已修复 Lv2 元素值，按各级显示的能量百分比换算
     triggers:
       - event: on_heal
         condition: {action: q, hit_tag: periodic_heal}
@@ -1906,7 +1913,7 @@ intrinsic_skills:
       - event: on_cast
         condition: {action: q}
         conversions:
-          - {source_owner: kibo, source_stat: cri, slope: {element_id: 500557008}, base_offset: {element_id: 500557008, key: 8}, cap: {element_id: 500557008, key: 2}, target_owner: team, target_stat: cri_dmg, target_stage: stage3_flat, duration_sec: 12}
+          - {source_owner: kibo, source_stat: cri, source_stage: stage1_base, slope: {element_id: 500557008}, base_offset: {element_id: 500557008, key: 8}, cap: {element_id: 500557008, key: 2}, target_owner: team, target_stat: cri_dmg, target_stage: stage3_flat, duration_sec: 12}
   50057401: # 夜蝠·暗夜袭
     triggers:
       - event: on_heal

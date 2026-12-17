@@ -36,7 +36,7 @@ def heroes(context):
             rarities["199001"].add(int(row["rarity"]) + 1)
     rarities["199002"] = rarities["199001"].copy()
     profession_ed["199002"] = profession_ed["199001"].copy()
-    require(len(meta) == 23 and {str(i) for i in meta} == set(grades), "角色 YAML 须与 hero_grade 的 23 名角色一致")
+    require(len(meta) == 24 and {str(i) for i in meta} == set(grades), "角色 YAML 须与 hero_grade 的 24 名角色一致")
     expected_gifts = cfg.star_gift_templates
     require(set(expected_gifts) == {"A1", "A2", "A3", "A4", "B1", "B2", "B3"}, "星赐须覆盖七类模板")
     require((cfg.skill_rules.keys() | cfg.grade_rules.keys()) <= meta.keys(), "角色规则引用未知角色")

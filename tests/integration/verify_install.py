@@ -46,7 +46,7 @@ def verify_service(cli, work, env):
 
             health = request(base, "/api/health")
             assert health["status"] == "ok" and health["frontend_built"]
-            assert len(request(base, "/api/catalog")["soulessence"]) == 77
+            assert len(request(base, "/api/catalog")["soulessence"]) == 80
             teams = "/api/presets/teams"
             summary = next(row for row in request(base, teams) if row["name"] == "han_youyou_pdf_case4")
             assert summary["protected"] and summary["source"] == "builtin"

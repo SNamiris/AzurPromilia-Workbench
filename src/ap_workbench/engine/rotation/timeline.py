@@ -313,6 +313,15 @@ class _Timeline:
             self._grant_miaomiao(owner, spec.duration_sec)
             return
         targets = self._targets(spec, owner)
+        if spec.stage == "special" and spec.stat_channel == "skill_cooldown_delta" and owner[1]:
+            # 突发奇想只影响两个自动小技能，保留特技、共用冷却和正在播放的动作。
+            actor = self.actors[owner]
+            for skill in self._small(actor):
+                key = skill["skill_id"]
+                remaining = actor.cooldowns.get(key, 0) - self.t
+                if remaining > 0:
+                    actor.cooldowns[key] = _time(self.t, remaining * max(0, 1 + float(spec.value)))
+            return
         if spec.stage == "special" and spec.stat_channel == "skill_cd_reset":
             if self.legality:
                 for unit in targets:
@@ -779,9 +788,12 @@ class _Timeline:
         return damage
 
     def _tags(self, ctx, hit):
-        action = "q" if ctx.action == "q" else action_category(ctx.action)
+        action = action_category(ctx.action)
         element = ctx.element.name.lower()
         tags = hit.get("tags", ())
+        # A follow-up can use a different damage type from the command which launched it.
+        if not ctx.unit[1]:
+            action = next((tag for tag in tags if tag in ("a", "z", "e", "r", "f", "intro")), action)
         return tuple(dict.fromkeys((action, element, *(tag for tag in tags if tag not in ELEM_TAG_MAP))))
 
     def _skill_mult(self, unit, ref):
@@ -789,7 +801,9 @@ class _Timeline:
         skill_id = ref["skill_id"]
         book = self.registry["kibos" if unit[1] else "heroes"]["skills"][str(skill_id)]
         levels = book["levels"]
-        level = min(actor.skills.get(skill_id, 1), max(map(int, levels)))
+        # 子技能的元素参数随母技能成长，直接指定的技能等级优先。
+        level = actor.skills.get(skill_id, actor.skills.get(book.get("parent_skill"), 1))
+        level = min(level, max(map(int, levels)))
         data = levels[str(level)]
         if element := ref.get("element_id"):
             value = next(p["values"]["1"] for p in data["parameters"] if p["element_id"] == element)
@@ -915,6 +929,8 @@ class _Timeline:
         # An intrinsic strike settles damage and poise, without starting a new hit/crit/reaction chain.
         if snapshot is not None or "kibo_followup" in tags:
             return damage
+        if tags[0] != action_category(ctx.action):
+            ctx = replace(ctx, action=tags[0])
         self._event("on_hit", replace(ctx, hit_tags=tags), direct=track == "normal" and bool(mult) and "dot" not in tags)
         if track == "normal" and mult:
             if self.damage and not ctx.unit[1]:

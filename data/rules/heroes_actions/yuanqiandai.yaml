@@ -1,0 +1,806 @@
+# 35102511，60 fps。a3 连按四次，z 为一段蓄力，z2 为满蓄力，有加速时均接快速满蓄力。鬼手的两套倍率按暗印数量互斥。
+hero_ids: [104001]
+actions:
+  # 10400101 p[0]
+  a1:
+    full_duration: 0.466666667
+    cancel_to: {a: 0.25}
+    hits:
+      - t: 0.133333333
+        element: dark
+        skill_ref: {skill_id: 10400101, element_id: 104001101}
+        poise_mult: 0.1666
+        energy: {hero_bp: 6700, kibo_bp: 25999, interval_ms: 9999, source: 'behavior:-1063033664'}
+  # 10400102 p[0]
+  a2:
+    full_duration: 1.716666667
+    cancel_to: {a: 0.683333333}
+    hits:
+      - t: 0.166666667
+        element: dark
+        skill_ref: {skill_id: 10400102, element_id: 104001330}
+        poise_mult: 0.1055
+        energy: {hero_bp: 4199, kibo_bp: 16499, interval_ms: 9999, source: 'behavior:1247350982'}
+      - t: 0.45
+        element: dark
+        skill_ref: {skill_id: 10400102, element_id: 104001331}
+        poise_mult: 0.1055
+        energy: {hero_bp: 4199, kibo_bp: 16499, interval_ms: 9999, source: 'behavior:934613251'}
+      - t: 0.55
+        element: dark
+        skill_ref: {skill_id: 10400102, element_id: 104001102}
+        poise_mult: 0.1055
+        energy: {hero_bp: 4199, kibo_bp: 16499, interval_ms: 9999, source: 'behavior:455143271'}
+  # 10400103 p[0..3]
+  a3:
+    full_duration: 2.45
+    cancel_to: {a: 1.95}
+    hits:
+      # 104001631 在鬼手启动帧扣一层，余下协同攻击不再检查余额。
+      - t: 0.266666667
+        mult: 0
+        condition: {has_state: hellfire}
+        buff_ops:
+          - {at: hit_last, state_set: oni_a3_0, duration_sec: 2}
+          - {at: hit_last, state_add: hellfire, value: -1}
+          - {at: hit_last, condition: {hero_grade_min: 4}, buff_amount: 1, buff: &consume {id: chiyo-dark, name: 吵闹相遇, source: 源千代, stat_channel: 'elem_dmg_up:9', stage: stage3_flat, value: 0.08, duration_sec: 15, max_stacks: 6, stack_rule: stack}}
+          - &refill-cri {at: hit_last, condition: {has_state: chiyo_refill, not_state: hellfire}, buff_amount: 6, buff: &gain {id: chiyo-cri, name: 下定决心, source: 源千代, stat_channel: cri, stage: stage3_flat, value: 0.05, duration_sec: 15, max_stacks: 6, stack_rule: stack}}
+          - &refill {at: hit_last, condition: {has_state: chiyo_refill, not_state: hellfire}, state_set: hellfire, value: 6}
+          - &end-refill {at: hit_last, condition: {state_min: {hellfire: 6}}, state_clear: chiyo_refill}
+      - t: 0.116666667
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001106}
+        poise_mult: 0.0777
+        energy: {hero_bp: 3100, kibo_bp: 12100, interval_ms: 9999, source: 'behavior:1727847199'}
+        grade_multipliers: {6: 2}
+      - t: 0.316666667
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001584}
+        poise_mult: 0.0777
+        energy: {hero_bp: 3100, kibo_bp: 12100, interval_ms: 9999, source: 'behavior:-1551430322'}
+        grade_multipliers: {6: 2}
+      - t: 0.45
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001585}
+        poise_mult: 0.0777
+        energy: {hero_bp: 3100, kibo_bp: 12100, interval_ms: 9999, source: 'behavior:-1456222611'}
+        grade_multipliers: {6: 2}
+      - t: 0.583333333
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001608}
+        poise_mult: 0.2916
+        detached: true
+        launch_t: 0.266666667
+        condition: {has_state: oni_a3_0}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400103, element_id: 104001586}
+        buff_ops:
+          - {at: hit_last, state_clear: oni_a3_0}
+      # 104001631 在鬼手启动帧扣一层，余下协同攻击不再检查余额。
+      - t: 0.716666667
+        mult: 0
+        condition: {has_state: hellfire}
+        buff_ops:
+          - {at: hit_last, state_set: oni_a3_1, duration_sec: 2}
+          - {at: hit_last, state_add: hellfire, value: -1}
+          - {at: hit_last, condition: {hero_grade_min: 4}, buff_amount: 1, buff: *consume}
+          - *refill-cri
+          - *refill
+          - *end-refill
+      - t: 0.633333333
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001098}
+        poise_mult: 0.0777
+        energy: {hero_bp: 3100, kibo_bp: 12100, interval_ms: 9999, source: 'behavior:44223901'}
+        grade_multipliers: {6: 2}
+      - t: 0.7
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001308}
+        poise_mult: 0.0777
+        energy: {hero_bp: 3100, kibo_bp: 12100, interval_ms: 9999, source: 'behavior:1735634706'}
+        grade_multipliers: {6: 2}
+      - t: 0.866666667
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001105}
+        poise_mult: 0.0777
+        energy: {hero_bp: 3100, kibo_bp: 12100, interval_ms: 9999, source: 'behavior:-1373050564'}
+        grade_multipliers: {6: 2}
+      - t: 1.133333333
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001587}
+        poise_mult: 0.3
+        detached: true
+        launch_t: 0.716666667
+        condition: {has_state: oni_a3_1}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400103, element_id: 104001609}
+        buff_ops:
+          - {at: hit_last, state_clear: oni_a3_1}
+      # 104001631 在鬼手启动帧扣一层，余下协同攻击不再检查余额。
+      - t: 1.15
+        mult: 0
+        condition: {has_state: hellfire}
+        buff_ops:
+          - {at: hit_last, state_set: oni_a3_2, duration_sec: 2}
+          - {at: hit_last, state_add: hellfire, value: -1}
+          - {at: hit_last, condition: {hero_grade_min: 4}, buff_amount: 1, buff: *consume}
+          - *refill-cri
+          - *refill
+          - *end-refill
+      - t: 1.1
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001319}
+        poise_mult: 0.0833
+        energy: {hero_bp: 3300, kibo_bp: 12999, interval_ms: 9999, source: 'behavior:2017251805'}
+        grade_multipliers: {6: 2}
+      - t: 1.25
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001325}
+        poise_mult: 0.0833
+        energy: {hero_bp: 3300, kibo_bp: 12999, interval_ms: 9999, source: 'behavior:-990499980'}
+        grade_multipliers: {6: 2}
+      - t: 1.416666667
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001588}
+        poise_mult: 0.2083
+        detached: true
+        launch_t: 1.15
+        condition: {has_state: oni_a3_2}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400103, element_id: 104001610}
+        buff_ops:
+          - {at: hit_last, state_clear: oni_a3_2}
+      # 104001631 在鬼手启动帧扣一层，余下协同攻击不再检查余额。
+      - t: 1.516666667
+        mult: 0
+        condition: {has_state: hellfire}
+        buff_ops:
+          - {at: hit_last, state_set: oni_a3_3, duration_sec: 2}
+          - {at: hit_last, state_add: hellfire, value: -1}
+          - {at: hit_last, condition: {hero_grade_min: 4}, buff_amount: 1, buff: *consume}
+          - *refill-cri
+          - *refill
+          - *end-refill
+      - t: 1.466666667
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001111}
+        poise_mult: 0.0616
+        energy: {hero_bp: 2500, kibo_bp: 9599, interval_ms: 9999, source: 'behavior:-250936786'}
+        grade_multipliers: {6: 2}
+      - t: 1.683333333
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001290}
+        poise_mult: 0.0616
+        energy: {hero_bp: 2500, kibo_bp: 9599, interval_ms: 9999, source: 'behavior:104214407'}
+        grade_multipliers: {6: 2}
+      - t: 1.766666667
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001374}
+        poise_mult: 0.0616
+        energy: {hero_bp: 2500, kibo_bp: 9599, interval_ms: 9999, source: 'behavior:228164144'}
+        grade_multipliers: {6: 2}
+      - t: 1.833333333
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001374}
+        poise_mult: 0.0616
+        energy: {hero_bp: 2500, kibo_bp: 9599, interval_ms: 9999, source: 'behavior:523575028'}
+        grade_multipliers: {6: 2}
+      - t: 1.9
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001374}
+        poise_mult: 0.0616
+        energy: {hero_bp: 2500, kibo_bp: 9599, interval_ms: 9999, source: 'behavior:-1478835541'}
+        grade_multipliers: {6: 2}
+      - t: 1.95
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001611}
+        poise_mult: 0.1194
+        detached: true
+        launch_t: 1.516666667
+        condition: {has_state: oni_a3_3}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400103, element_id: 104001589}
+      - t: 2
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001590}
+        poise_mult: 0.1194
+        detached: true
+        launch_t: 1.516666667
+        condition: {has_state: oni_a3_3}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400103, element_id: 104001622}
+      - t: 2.05
+        element: dark
+        skill_ref: {skill_id: 10400103, element_id: 104001590}
+        poise_mult: 0.1194
+        detached: true
+        launch_t: 1.516666667
+        condition: {has_state: oni_a3_3}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400103, element_id: 104001622}
+        buff_ops:
+          - {at: hit_last, state_clear: oni_a3_3}
+  # 10400104 p[0]
+  a4:
+    full_duration: 1.516666667
+    cancel_to: {a: 0.816666667, e: 0.966666667, r: 0.966666667, z: 0.966666667}
+    hits:
+      # 104001631 在鬼手启动帧扣一层，余下协同攻击不再检查余额。
+      - t: 0.1
+        mult: 0
+        condition: {has_state: hellfire}
+        buff_ops:
+          - {at: hit_last, state_set: oni_a4_0, duration_sec: 2}
+          - {at: hit_last, state_add: hellfire, value: -1}
+          - {at: hit_last, condition: {hero_grade_min: 4}, buff_amount: 1, buff: *consume}
+          - *refill-cri
+          - *refill
+          - *end-refill
+      - t: 0.15
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001071}
+        poise_mult: 0.051
+        detached: true
+        launch_t: 0.083333333
+        energy: {hero_bp: 2000, kibo_bp: 8000, interval_ms: 9999, source: 'behavior:-1047458397'}
+        grade_multipliers: {6: 2}
+      - t: 0.216666667
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001071}
+        poise_mult: 0.051
+        detached: true
+        launch_t: 0.083333333
+        energy: {hero_bp: 2000, kibo_bp: 8000, interval_ms: 9999, source: 'behavior:431193745'}
+        grade_multipliers: {6: 2}
+      - t: 0.283333333
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001071}
+        poise_mult: 0.051
+        detached: true
+        launch_t: 0.083333333
+        energy: {hero_bp: 2000, kibo_bp: 8000, interval_ms: 9999, source: 'behavior:1369367044'}
+        grade_multipliers: {6: 2}
+      - t: 0.35
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001071}
+        poise_mult: 0.051
+        detached: true
+        launch_t: 0.083333333
+        energy: {hero_bp: 2000, kibo_bp: 8000, interval_ms: 9999, source: 'behavior:-1183000404'}
+        grade_multipliers: {6: 2}
+      - t: 0.416666667
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001071}
+        poise_mult: 0.051
+        detached: true
+        launch_t: 0.083333333
+        energy: {hero_bp: 2000, kibo_bp: 8000, interval_ms: 9999, source: 'behavior:1102460652'}
+        grade_multipliers: {6: 2}
+      - t: 0.483333333
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001071}
+        poise_mult: 0.051
+        detached: true
+        launch_t: 0.083333333
+        energy: {hero_bp: 2000, kibo_bp: 8000, interval_ms: 9999, source: 'behavior:-352029427'}
+        grade_multipliers: {6: 2}
+      - t: 0.55
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001071}
+        poise_mult: 0.051
+        detached: true
+        launch_t: 0.083333333
+        energy: {hero_bp: 2000, kibo_bp: 8000, interval_ms: 9999, source: 'behavior:1685616558'}
+        grade_multipliers: {6: 2}
+      - t: 0.65
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001071}
+        poise_mult: 0.051
+        detached: true
+        launch_t: 0.083333333
+        energy: {hero_bp: 2000, kibo_bp: 8000, interval_ms: 9999, source: 'behavior:-669823137'}
+        grade_multipliers: {6: 2}
+      - t: 0.716666667
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001612}
+        poise_mult: 0.1361
+        detached: true
+        launch_t: 0.1
+        condition: {has_state: oni_a4_0}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400104, element_id: 104001591}
+      - t: 0.766666667
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001613}
+        poise_mult: 0.1361
+        detached: true
+        launch_t: 0.1
+        condition: {has_state: oni_a4_0}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400104, element_id: 104001561}
+      - t: 0.816666667
+        element: dark
+        skill_ref: {skill_id: 10400104, element_id: 104001613}
+        poise_mult: 0.1361
+        detached: true
+        launch_t: 0.1
+        condition: {has_state: oni_a4_0}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400104, element_id: 104001561}
+        buff_ops:
+          - {at: hit_last, state_clear: oni_a4_0}
+  # 10400105 p[0]
+  a5:
+    full_duration: 1.716666667
+    cancel_to: {a: 1.416666667, z: 1.183333333, z_fast: 1.183333333, e: 1.183333333, r: 1.183333333, swap: 1.716666667}
+    hits:
+      # 104001631 在鬼手启动帧扣一层，余下协同攻击不再检查余额。
+      - t: 0.383333333
+        mult: 0
+        condition: {has_state: hellfire}
+        buff_ops:
+          - {at: hit_last, state_set: oni_a5_0, duration_sec: 2}
+          - {at: hit_last, state_add: hellfire, value: -1}
+          - {at: hit_last, condition: {hero_grade_min: 4}, buff_amount: 1, buff: *consume}
+          - *refill-cri
+          - *refill
+          - *end-refill
+      - t: 0.216666667
+        element: dark
+        skill_ref: {skill_id: 10400105, element_id: 104001470}
+        poise_mult: 0.1152
+        energy: {hero_bp: 4600, kibo_bp: 17999, interval_ms: 9999, source: 'behavior:1601973220'}
+        grade_multipliers: {6: 2}
+        buff_ops:
+          - {at: hit_last, state_set: chiyo_fast}
+      - t: 0.3
+        element: dark
+        skill_ref: {skill_id: 10400105, element_id: 104001123}
+        poise_mult: 0.1152
+        energy: {hero_bp: 4600, kibo_bp: 17999, interval_ms: 9999, source: 'behavior:1632498893'}
+        grade_multipliers: {6: 2}
+      - t: 0.916666667
+        element: dark
+        skill_ref: {skill_id: 10400105, element_id: 104001003}
+        poise_mult: 0.1152
+        detached: true
+        launch_t: 0.733333333
+        energy: {hero_bp: 4600, kibo_bp: 17999, interval_ms: 9999, source: 'behavior:1220190126'}
+        grade_multipliers: {6: 2}
+      - t: 1.033333333
+        element: dark
+        skill_ref: {skill_id: 10400105, element_id: 104001003}
+        poise_mult: 0.1152
+        detached: true
+        launch_t: 0.733333333
+        energy: {hero_bp: 4600, kibo_bp: 17999, interval_ms: 9999, source: 'behavior:618942546'}
+        grade_multipliers: {6: 2}
+      - t: 1.133333333
+        element: dark
+        skill_ref: {skill_id: 10400105, element_id: 104001003}
+        poise_mult: 0.1152
+        detached: true
+        launch_t: 0.733333333
+        energy: {hero_bp: 4600, kibo_bp: 17999, interval_ms: 9999, source: 'behavior:537204276'}
+        grade_multipliers: {6: 2}
+      - t: 1.233333333
+        element: dark
+        skill_ref: {skill_id: 10400105, element_id: 104001003}
+        poise_mult: 0.1152
+        detached: true
+        launch_t: 0.733333333
+        energy: {hero_bp: 4600, kibo_bp: 17999, interval_ms: 9999, source: 'behavior:-1976287139'}
+        grade_multipliers: {6: 2}
+      - t: 1.4
+        element: dark
+        skill_ref: {skill_id: 10400105, element_id: 104001592}
+        poise_mult: 0.2555
+        detached: true
+        launch_t: 0.383333333
+        condition: {has_state: oni_a5_0}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400105, element_id: 104001614}
+        buff_ops:
+          - {at: hit_last, state_add: hellfire, value: 2, cap: 6, condition: {hero_grade_min: 2}}
+          - {at: hit_last, condition: {hero_grade_min: 2}, buff_amount: 2, buff: *gain}
+      - t: 1.55
+        element: dark
+        skill_ref: {skill_id: 10400105, element_id: 104001559}
+        poise_mult: 0.2555
+        detached: true
+        launch_t: 0.383333333
+        condition: {has_state: oni_a5_0}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400105, element_id: 104001615}
+      - t: 1.683333333
+        element: dark
+        skill_ref: {skill_id: 10400105, element_id: 104001559}
+        poise_mult: 0.2555
+        detached: true
+        launch_t: 0.383333333
+        condition: {has_state: oni_a5_0}
+        branches:
+          - condition: {any_element_marks: [dark], min_marks: 2}
+            skill_ref: {skill_id: 10400105, element_id: 104001615}
+        buff_ops:
+          - {at: hit_last, state_clear: oni_a5_0}
+  # 10400110 p[0]
+  z2:
+    full_duration: 3.716666667
+    cancel_to: {a: 3.1, z: 3.1, e: 3.1, r: 3.1}
+    buff_ops: [{at: cast, state_clear: chiyo_fast}, {at: cast, state_clear: chiyo_charged}]
+    hits:
+      - t: 2
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001115}
+        poise_mult: 0.1731
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:1747090231'}
+        grade_multipliers: {2: 2}
+        buff_ops:
+          - {at: hit_last, condition: {hero_grade_min: 2}, state_set: chiyo_charged, duration_sec: 5}
+          - {at: hit_last, state_add: hellfire, value: 3, cap: 6}
+          - {at: hit_last, condition: {hero_grade_min: 1}, buff_amount: 3, buff: *gain}
+          - {at: hit_last, state_add: hellfire, value: 1, cap: 6, condition: {hero_grade_min: 2}}
+          - {at: hit_last, condition: {hero_grade_min: 2}, buff_amount: 1, buff: *gain}
+          - {at: hit_last, condition: {hero_grade_min: 2}, buff: {id: chiyo-dark-mark, name: 踏上旅途, source: 源千代, stat_channel: mark_add, stage: special, tags: [dark], value: 1}}
+      - t: 2.1
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001317}
+        poise_mult: 0.1731
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-1304812706'}
+        grade_multipliers: {2: 2}
+      - t: 2.2
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001317}
+        poise_mult: 0.1731
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-1184656610'}
+        grade_multipliers: {2: 2}
+      - t: 3
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 2.25
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-1787170923'}
+        grade_multipliers: {2: 2}
+      - t: 3.116666667
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 2.25
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:1295769395'}
+        grade_multipliers: {2: 2}
+      - t: 3.233333333
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 2.25
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-236823156'}
+        grade_multipliers: {2: 2}
+      - t: 3.35
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 2.25
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-2051277873'}
+        grade_multipliers: {2: 2}
+      - t: 3.466666667
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 2.25
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:79356473'}
+        grade_multipliers: {2: 2}
+      - t: 3.583333333
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 2.25
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-1906931204'}
+        grade_multipliers: {2: 2}
+  # 10400110 p[3]
+  z_fast:
+    full_duration: 2.833333333
+    cancel_to: {a: 2.1, swap: 2.683333333}
+    buff_ops: [{at: cast, state_clear: chiyo_fast}, {at: cast, state_clear: chiyo_charged}]
+    hits:
+      - t: 0.966666667
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001115}
+        poise_mult: 0.1731
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:99578741'}
+        grade_multipliers: {2: 2}
+        buff_ops:
+          - {at: hit_last, condition: {hero_grade_min: 2}, state_set: chiyo_charged, duration_sec: 5}
+          - {at: hit_last, state_add: hellfire, value: 3, cap: 6}
+          - {at: hit_last, condition: {hero_grade_min: 1}, buff_amount: 3, buff: *gain}
+          - {at: hit_last, state_add: hellfire, value: 1, cap: 6, condition: {hero_grade_min: 2}}
+          - {at: hit_last, condition: {hero_grade_min: 2}, buff_amount: 1, buff: *gain}
+          - {at: hit_last, condition: {hero_grade_min: 2}, buff: {id: chiyo-dark-mark, name: 踏上旅途, source: 源千代, stat_channel: mark_add, stage: special, tags: [dark], value: 1}}
+      - t: 1.066666667
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001317}
+        poise_mult: 0.1731
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-1053168328'}
+        grade_multipliers: {2: 2}
+      - t: 1.166666667
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001317}
+        poise_mult: 0.1731
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:1956973212'}
+        grade_multipliers: {2: 2}
+      - t: 1.966666667
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 1.3
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-77297780'}
+        grade_multipliers: {2: 2}
+      - t: 2.083333333
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 1.3
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-63264303'}
+        grade_multipliers: {2: 2}
+      - t: 2.2
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 1.3
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-1562353494'}
+        grade_multipliers: {2: 2}
+      - t: 2.316666667
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 1.3
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-919201627'}
+        grade_multipliers: {2: 2}
+      - t: 2.433333333
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 1.3
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:1870032613'}
+        grade_multipliers: {2: 2}
+      - t: 2.55
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001113}
+        poise_mult: 0.1731
+        detached: true
+        launch_t: 1.3
+        energy: {hero_bp: 6899, kibo_bp: 27000, interval_ms: 9999, source: 'behavior:-1149216625'}
+        grade_multipliers: {2: 2}
+  # 10400110 p[1]
+  z:
+    full_duration: 1
+    buff_ops: [{at: cast, state_clear: chiyo_fast}, {at: cast, state_clear: chiyo_charged}]
+    hits:
+      - t: 0.133333333
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001116}
+        poise_mult: 0.1666
+        energy: {hero_bp: 6700, kibo_bp: 25999, interval_ms: 9999, source: 'behavior:-221270067'}
+        grade_multipliers: {2: 2}
+      - t: 0.233333333
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001116}
+        poise_mult: 0.1666
+        energy: {hero_bp: 6700, kibo_bp: 25999, interval_ms: 9999, source: 'behavior:-344891263'}
+        grade_multipliers: {2: 2}
+      - t: 0.383333333
+        element: dark
+        skill_ref: {skill_id: 10400110, element_id: 104001116}
+        poise_mult: 0.1666
+        energy: {hero_bp: 6700, kibo_bp: 25999, interval_ms: 9999, source: 'behavior:-1256002922'}
+        grade_multipliers: {2: 2}
+  # 10400112 p[0]
+  e:
+    skill_id: 10400112
+    full_duration: 1.5
+    cancel_to: {a: 1.316666667, z: 1.333333333, z_fast: 1.333333333, e: 1.333333333, r: 1.333333333, swap: 1.5}
+    hits:
+      - t: 0.333333333
+        element: dark
+        skill_ref: {skill_id: 10400112, element_id: 104001168}
+        poise_mult: 0.0952
+        energy: {hero_bp: 3799, kibo_bp: 14900, interval_ms: 9999, source: 'behavior:-356349209'}
+        mark_add: {dark: 1}
+        buff_ops:
+          - {at: hit_last, state_add: hellfire, value: 3, cap: 6}
+          - {at: hit_last, condition: {hero_grade_min: 1}, buff_amount: 3, buff: *gain}
+          - {at: hit_last, state_set: chiyo_fast}
+      - t: 1.183333333
+        element: dark
+        skill_ref: {skill_id: 10400112, element_id: 104001117}
+        poise_mult: 0.0952
+        detached: true
+        launch_t: 0.383333333
+        energy: {hero_bp: 3799, kibo_bp: 14900, interval_ms: 9999, source: 'behavior:-800122600'}
+      - t: 1.233333333
+        element: dark
+        skill_ref: {skill_id: 10400112, element_id: 104001117}
+        poise_mult: 0.0952
+        detached: true
+        launch_t: 0.383333333
+        energy: {hero_bp: 3799, kibo_bp: 14900, interval_ms: 9999, source: 'behavior:787899453'}
+      - t: 1.283333333
+        element: dark
+        skill_ref: {skill_id: 10400112, element_id: 104001117}
+        poise_mult: 0.0952
+        detached: true
+        launch_t: 0.383333333
+        energy: {hero_bp: 3799, kibo_bp: 14900, interval_ms: 9999, source: 'behavior:-1502664917'}
+      - t: 1.333333333
+        element: dark
+        skill_ref: {skill_id: 10400112, element_id: 104001117}
+        poise_mult: 0.0952
+        detached: true
+        launch_t: 0.383333333
+        energy: {hero_bp: 3799, kibo_bp: 14900, interval_ms: 9999, source: 'behavior:127493378'}
+      - t: 1.383333333
+        element: dark
+        skill_ref: {skill_id: 10400112, element_id: 104001117}
+        poise_mult: 0.0952
+        detached: true
+        launch_t: 0.383333333
+        energy: {hero_bp: 3799, kibo_bp: 14900, interval_ms: 9999, source: 'behavior:1050315506'}
+      - t: 1.416666667
+        element: dark
+        skill_ref: {skill_id: 10400112, element_id: 104001117}
+        poise_mult: 0.0952
+        detached: true
+        launch_t: 0.383333333
+        energy: {hero_bp: 3799, kibo_bp: 14900, interval_ms: 9999, source: 'behavior:-813254370'}
+  # 10400113 p[0]，时停 95 帧
+  r:
+    skill_id: 10400113
+    full_duration: 3.35
+    cancel_to: {a: 3.316666667}
+    hits:
+      - t: 0.083333333
+        element: dark
+        skill_ref: {skill_id: 10400113, element_id: 104001095}
+        poise_mult: 0.3702
+        mark_add: {dark: 1}
+        # 105f 的 104001601 监听业火耗尽，104001602 补满后 104001603 移除监听。
+        buff_ops:
+          - {at: hit_last, state_add: hellfire, value: 4, cap: 6}
+          - {at: hit_last, condition: {hero_grade_min: 1}, buff_amount: 4, buff: *gain}
+          - {at: hit_last, state_set: chiyo_fast}
+      - t: 0.166666667
+        mult: 0
+        buff_ops: [{at: hit_last, condition: {hero_grade_min: 6}, state_set: chiyo_refill, duration_sec: 10}]
+      - t: 0.25
+        element: dark
+        skill_ref: {skill_id: 10400113, element_id: 104001095}
+        poise_mult: 0.3702
+        mark_add: {dark: 1}
+      - t: 0.433333333
+        element: dark
+        skill_ref: {skill_id: 10400113, element_id: 104001095}
+        poise_mult: 0.3702
+      - t: 0.616666667
+        element: dark
+        skill_ref: {skill_id: 10400113, element_id: 104001095}
+        poise_mult: 0.3702
+      - t: 0.816666667
+        element: dark
+        skill_ref: {skill_id: 10400113, element_id: 104001014}
+        poise_mult: 0.3702
+      - t: 1.95
+        element: dark
+        skill_ref: {skill_id: 10400113, element_id: 104001572}
+        poise_mult: 0.3702
+      - t: 3.083333333
+        element: dark
+        skill_ref: {skill_id: 10400113, element_id: 104001011}
+        poise_mult: 0.3702
+  # 10400121 p[0]，时停 60 帧
+  intro:
+    skill_id: 10400121
+    full_duration: 1.35
+    hits:
+      - t: 0.016666667
+        element: dark
+        skill_ref: {skill_id: 10400121, element_id: 104001446}
+        poise_mult: 0.1185
+        energy: {hero_bp: 4699, kibo_bp: 18500, interval_ms: 9999, source: 'behavior:113823351'}
+        buff_ops:
+          - {at: hit_last, state_add: hellfire, value: 2, cap: 6}
+          - {at: hit_last, condition: {hero_grade_min: 1}, buff_amount: 2, buff: *gain}
+          - {at: hit_last, condition: {hero_grade_min: 1}, state_add: hellfire, cap: 6}
+          - {at: hit_last, condition: {hero_grade_min: 1}, buff: *gain}
+      - t: 0.083333333
+        element: dark
+        skill_ref: {skill_id: 10400121, element_id: 104001452}
+        poise_mult: 0.1185
+        energy: {hero_bp: 4699, kibo_bp: 18500, interval_ms: 9999, source: 'behavior:-807047687'}
+      - t: 0.15
+        element: dark
+        skill_ref: {skill_id: 10400121, element_id: 104001452}
+        poise_mult: 0.1185
+        energy: {hero_bp: 4699, kibo_bp: 18500, interval_ms: 9999, source: 'behavior:-377042933'}
+      - t: 1.05
+        element: dark
+        skill_ref: {skill_id: 10400121, element_id: 104001452}
+        poise_mult: 0.1185
+        detached: true
+        launch_t: 0.75
+        energy: {hero_bp: 4699, kibo_bp: 18500, interval_ms: 9999, source: 'behavior:1569359236'}
+      - t: 1.166666667
+        element: dark
+        skill_ref: {skill_id: 10400121, element_id: 104001452}
+        poise_mult: 0.1185
+        detached: true
+        launch_t: 0.75
+        energy: {hero_bp: 4699, kibo_bp: 18500, interval_ms: 9999, source: 'behavior:-51074024'}
+      - t: 1.316666667
+        element: dark
+        skill_ref: {skill_id: 10400121, element_id: 104001452}
+        poise_mult: 0.1185
+        detached: true
+        launch_t: 0.75
+        energy: {hero_bp: 4699, kibo_bp: 18500, interval_ms: 9999, source: 'behavior:1942934588'}
+      - t: 1.416666667
+        element: dark
+        skill_ref: {skill_id: 10400121, element_id: 104001452}
+        poise_mult: 0.1185
+        detached: true
+        launch_t: 0.75
+        energy: {hero_bp: 4699, kibo_bp: 18500, interval_ms: 9999, source: 'behavior:875357206'}
+      - t: 1.533333333
+        element: dark
+        skill_ref: {skill_id: 10400121, element_id: 104001452}
+        poise_mult: 0.1185
+        detached: true
+        launch_t: 0.75
+        energy: {hero_bp: 4699, kibo_bp: 18500, interval_ms: 9999, source: 'behavior:50055756'}
+      - t: 1.633333333
+        element: dark
+        skill_ref: {skill_id: 10400121, element_id: 104001452}
+        poise_mult: 0.1185
+        detached: true
+        launch_t: 0.75
+        energy: {hero_bp: 4699, kibo_bp: 18500, interval_ms: 9999, source: 'behavior:1214712447'}
+  # 10400126 p[0]
+  f:
+    skill_id: 10400126
+    full_duration: 0.833333333
+    hits:
+      - t: 0.666666667
+        element: dark
+        skill_ref: {skill_id: 10400126, element_id: 104001172}
+        poise_mult: 0.4166
+        energy: {hero_bp: 16699, kibo_bp: 65000, interval_ms: 9999, source: 'behavior:628354350'}
+transitions:
+  - {next: a*, override_action: a3}
+  - {next: z, override_action: z_fast, require_state: chiyo_fast}
+  - {next: z2, override_action: z_fast, require_state: chiyo_fast}
+  - {next: z*, override_action: z_fast, require_state: chiyo_fast}
+  - {next: z*, override_action: z2}
+  - {prev: e, next: a, override_action: a3, hero_grade_min: 1}
+  - {prev: z, next: a, override_action: a3, hero_grade_min: 2, require_state: chiyo_charged}
+  - {prev: r, next: a, override_action: a3, hero_grade_min: 6}

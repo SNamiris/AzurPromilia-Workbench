@@ -49,7 +49,7 @@ def test_naked_hero_panels(registry, hero_id, white, total, break_value):
 
 
 def test_character_lookup_growth_and_skill_rows(registry):
-    assert len(list_heroes(registry)) == 23
+    assert len(list_heroes(registry)) == 24
     result = build_hero(HeroBuildConfig(hero_id="寒悠悠", rank=1, rank_star_gifts=[2]), registry)
     assert result.stage1.atk == 635
     assert result.stage1.def_ == 150
@@ -442,11 +442,11 @@ def test_all_totems_and_vitality_use_the_hero_base_and_bond(registry):
 @pytest.mark.parametrize("in_party", [True, False])
 def test_iconography_first_row_priority_flat_channels_and_decay(registry, in_party):
     data = registry["globals"]["iconography"]
-    assert len(data["species"]) == 215
+    assert len(data["species"]) == 216
     assert data["level_labels"] == [
         "未解锁", "新星Ⅰ", "新星Ⅱ", "新星Ⅲ", "合星Ⅰ", "合星Ⅱ", "合星Ⅲ", "伴星Ⅰ", "伴星Ⅱ", "伴星Ⅲ", "结星",
     ]
-    assert "500639" not in data["species"]
+    assert data["species"]["500639"]["name"] == "薄金鬼"
     assert data["elements"]["1"]["max_element_attrs"] == {"2001": 144, "2003": 144, "2005": 840}
     assert data["elements"]["2"]["max_element_attrs"] == {"2001": 168, "2003": 108, "2005": 720}
     config = preset("swift_wolf_bond_case")
@@ -602,6 +602,6 @@ def test_global_config_validation_while_paused(fields):
 
 def test_invalid_iconography_pet_is_rejected_even_when_paused(registry):
     config = preset("swift_wolf_bond_case")
-    config.global_bonuses = GlobalBonusConfig(enabled=False, kibo_iconography={"pet_overrides": {500639: 0}})
+    config.global_bonuses = GlobalBonusConfig(enabled=False, kibo_iconography={"pet_overrides": {599999: 0}})
     with pytest.raises(ValueError, match="未知图鉴物种"):
         build_team(config, registry)

@@ -9,7 +9,7 @@ from ..domain.common import Model
 from .action_schema import CommonActions, HeroActions, KiboActions, KiboFallbackActions
 
 SCHEMA_VERSION = "4.0.0"
-DATA_VERSION = "3292500"
+DATA_VERSION = "35102511"
 REGISTRIES = ("core_dict", "heroes", "equips", "soulessence", "kibos", "globals", "enemies", "actions")
 
 class CoreRecords(Model):

@@ -9,6 +9,7 @@ heroes:
   - {hero_id: 101014, name: 兰香子, rarity: 5, profession_id: 4, elements: [5, 9], break_base: 375, parry_ratio: 0.07, star_gift_template: A1, has_favorability: true}
   - {hero_id: 102001, name: 莉莉, rarity: 4, profession_id: 4, elements: [2], break_base: 375, parry_ratio: 0.07, star_gift_template: A1, has_favorability: true}
   - {hero_id: 103002, name: 红宝石, rarity: 5, profession_id: 3, elements: [1], break_base: 560, parry_ratio: 0.07, star_gift_template: B2, has_favorability: true}
+  - {hero_id: 104001, name: 源千代, rarity: 5, profession_id: 1, elements: [9], break_base: 560, parry_ratio: 0.07, star_gift_template: B1, has_favorability: true}
   - {hero_id: 107001, name: 西芙莉雅, rarity: 4, profession_id: 3, elements: [2, 4], break_base: 375, parry_ratio: 0.07, star_gift_template: A2, has_favorability: true}
   - {hero_id: 107002, name: 米砂, rarity: 5, profession_id: 5, elements: [4, 2], break_base: 375, parry_ratio: 0.07, star_gift_template: B3, has_favorability: true}
   - {hero_id: 107003, name: 阿比, rarity: 5, profession_id: 2, elements: [6], break_base: 770, parry_ratio: 0.07, star_gift_template: B2, has_favorability: true}
@@ -199,7 +200,10 @@ grade_rules:
     1: # 火焰在黎明前低语
       triggers:
         - event: on_consume_mark
-          effects: [{channel: cri_dmg, value: 0.20, duration: 15}]
+          effects: &ruby-grade1 [{channel: cri_dmg, value: 0.20, duration: 15, unique: ruby-grade1}]
+        - event: on_cast
+          condition: {action: intro}
+          effects: *ruby-grade1
     2: {triggers: []} # 光与影交错的誓言，星决主击和弹药分支由动作结算。
     4: # 与夜色共饮
       triggers:
@@ -211,6 +215,12 @@ grade_rules:
         - event: on_cast
           condition: {action: 'a*'}
           effects: [{channel: def_pen_pct, value: 0.006, stacks: 50}]
+
+  104001: # 源千代，业火的产耗、定弦增益与普攻派生由动作逐段结算。
+    1: {}
+    2: {}
+    4: {}
+    6: {}
 
   107001: # 西芙莉雅
     1: # 嫩芽初露
@@ -279,7 +289,7 @@ grade_rules:
         - event: on_overlimit
           condition: {cooldown_sec: 15}
           effects:
-            - {channel: skill_cd_reduction_sec, stage: special, value: 3, tags: [e], notes: 需扣除星鸣技剩余冷却时间。}
+            - {channel: skill_cd_reduction_sec, stage: special, target: team_heroes, value: 3, tags: [e]}
             - {channel: dmg_up, value: 0.12, duration: 10}
     4: # 阿比肚肚圆滚滚
       triggers:

@@ -1264,6 +1264,15 @@ actions:
         element: wind
         skill_ref: {skill_id: 10101013, display_index: 0, share: 0.10526315789473684}
         poise_mult: 0.1909
+      # 101010129 于 271f 接续起手增益，扣去 134f 时停。此时三次风印消耗已结束。
+      - t: 2.283333333
+        mult: 0
+        mark_add: {wind: 2}
+        buff_ops:
+          - {at: hit_last, state_set: yujun_jieyuan, duration_sec: 10}
+          - at: hit_last
+            buff: &xiaoyu-r-bond {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央,
+              stat_channel: mastery, stage: stage3_pct, value: 0.25, duration_sec: 10}
       - t: 2.3
         element: wind
         skill_ref: {skill_id: 10101013, display_index: 0, share: 0.10526315789473684}
@@ -1271,15 +1280,6 @@ actions:
         mark_consume:
           - elements: [light]
             max_count: 1
-      - t: 2.3
-        mult: 0
-        mark_add: {wind: 2}
-        buff_ops:
-          - {at: hit_last, state_set: yujun_jieyuan, duration_sec: 10}
-          - at: hit_last
-            buff: {id: tushanxiaoyu-bond, name: 与君结缘, source: 玉未央, stat_channel: mastery, stage: stage3_pct, value: 0.25,
-              duration_sec: 10}
-          - {at: hit_last, state_clear: yuanjie}
       - t: 2.4
         element: wind
         skill_ref: {skill_id: 10101013, display_index: 0, share: 0.10526315789473684}
@@ -1295,6 +1295,11 @@ actions:
           - elements: [light]
             max_count: 1
     buff_ops:
+      # 0–271f 的 InjectElement 依次覆盖 101010225、213、224、216，接续时同源刷新。
+      - {at: cast, state_set: yujun_jieyuan, duration_sec: 2.283333333}
+      - {at: cast, state_clear: yuanjie}
+      - at: cast
+        buff: {<<: *xiaoyu-r-bond, duration_sec: 2.283333333}
       - *tushanxiaoyu-jade-base
       - *tushanxiaoyu-jade-c2
   # 10101021 p[0], 60 fps, max_frames=295, timestop_frames=60

@@ -187,7 +187,6 @@ small_skills:
           skill_id: 508026
           display_index: 1
           share: 1.0
-          level_shares: {3: 0.9888888888888889}
         poise_mult: 0.004
       - t: 1.466666667
         detached: true
@@ -199,7 +198,6 @@ small_skills:
           skill_id: 508026
           display_index: 1
           share: 1.0
-          level_shares: {3: 0.9888888888888889}
         poise_mult: 0.004
       - t: 1.766666667
         detached: true
@@ -211,7 +209,6 @@ small_skills:
           skill_id: 508026
           display_index: 1
           share: 1.0
-          level_shares: {3: 0.9888888888888889}
         poise_mult: 0.004
       - t: 2.066666667
         detached: true
@@ -223,7 +220,6 @@ small_skills:
           skill_id: 508026
           display_index: 1
           share: 1.0
-          level_shares: {3: 0.9888888888888889}
         poise_mult: 0.004
       - t: 2.366666667
         detached: true
@@ -235,7 +231,6 @@ small_skills:
           skill_id: 508026
           display_index: 1
           share: 1.0
-          level_shares: {3: 0.9888888888888889}
         poise_mult: 0.004
       - t: 2.666666667
         detached: true
@@ -247,7 +242,6 @@ small_skills:
           skill_id: 508026
           display_index: 1
           share: 1.0
-          level_shares: {3: 0.9888888888888889}
         poise_mult: 0.004
       - t: 2.966666667
         detached: true
@@ -259,7 +253,6 @@ small_skills:
           skill_id: 508026
           display_index: 1
           share: 1.0
-          level_shares: {3: 0.9888888888888889}
         poise_mult: 0.004
       - t: 3.266666667
         detached: true
@@ -271,7 +264,6 @@ small_skills:
           skill_id: 508026
           display_index: 1
           share: 1.0
-          level_shares: {3: 0.9888888888888889}
         poise_mult: 0.004
       - t: 3.566666667
         detached: true
@@ -283,7 +275,6 @@ small_skills:
           skill_id: 508026
           display_index: 1
           share: 1.0
-          level_shares: {3: 0.9888888888888889}
         poise_mult: 0.004
       - t: 3.866666667
         detached: true
@@ -295,7 +286,6 @@ small_skills:
           skill_id: 508026
           display_index: 1
           share: 1.0
-          level_shares: {3: 0.9888888888888889}
         poise_mult: 0.004
 break_skill:
   skill_id: 50075505

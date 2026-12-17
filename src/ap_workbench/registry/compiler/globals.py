@@ -77,7 +77,7 @@ def global_iconography(context):
         entry["pet_count"] += 1
         for attr, value in shared["4"].items():
             entry["max_element_attrs"][attr] += value
-    require(len(species) == 215, "有效图鉴物种应有 215 只")
+    require(len(species) == 216, "有效图鉴物种应有 216 只")
     for key, count, values in (("1", 37, (144, 144, 840)), ("2", 31, (168, 108, 720))):
         require(elements[key]["pet_count"] == count
                 and tuple(elements[key]["max_element_attrs"].values()) == values, f"图鉴元素 {key} 汇总错误")

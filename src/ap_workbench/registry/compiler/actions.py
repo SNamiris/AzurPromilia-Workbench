@@ -288,7 +288,7 @@ def actions(context, heroes, kibos, *, include_energy=True):
                 for name, action in group.items():
                     action_blueprint(context, action, f"{hero_id}/{state}/{name}", owned, hero_skills)
             by_hero[key] = effective.model_dump(mode="json", exclude={"hero_ids", "hero_overrides"})
-    require(set(by_hero) == hero_rows.keys(), "全部 23 名角色须配置动作蓝图")
+    require(set(by_hero) == hero_rows.keys(), "全部角色须配置动作蓝图")
 
     for path in sorted((io.dirs["yaml"] / "kibos_actions").glob("*.yaml")):
         source = KiboActionSource.model_validate(io.rules(f"kibos_actions/{path.stem}"))

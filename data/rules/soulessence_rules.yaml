@@ -34,6 +34,29 @@
     - event: on_consume_mark
       condition: {element: wind, consume_buff: 威势, stacks: 2}
       effects: [{channel: atk, stage: stage3_pct, target: team, value: {element_id: 19001902}, duration: 24}]
+10086: # 庭有时雨
+  triggers:
+    - event: on_cast
+      condition: {action: e}
+      effects: [{channel: cri, value: {element_id: 19006902}, duration: 12}]
+10148: # 不思议集市
+  triggers:
+    - event: on_cast
+      condition: {action: a}
+      effects: [{channel: cri, value: {element_id: 19007002}, duration: 3, stacks: 5}]
+10164: # 斩尽妖影。各动作独立冷却，共享携带者的四层上限。
+  triggers:
+    - event: on_hit
+      condition: {action: z, any_element_marks: [dark], min_marks: 2, cooldown_sec: 3}
+      effects: &blade
+        - {channel: cri, value: {element_id: 19010202}, duration: 12, stacks: 4, unique: blade-cri}
+        - {channel: cri_dmg, value: {element_id: 19010213}, duration: 12, stacks: 4, unique: blade-cri-dmg}
+    - event: on_hit
+      condition: {action: e, any_element_marks: [dark], min_marks: 2, cooldown_sec: 3, stacks_by_action: {e: 2}}
+      effects: *blade
+    - event: on_hit
+      condition: {action: r, any_element_marks: [dark], min_marks: 2, cooldown_sec: 3, stacks_by_action: {r: 3}}
+      effects: *blade
 10083: # 一梦千约
   triggers:
     - event: on_hit

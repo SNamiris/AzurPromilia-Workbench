@@ -426,11 +426,11 @@ actions:
           source: 'behavior:-1336228407'}
       - {<<: *misha-fast-heavy-hit, t: 0.333333333,
          energy: {<<: *misha-fast-heavy-energy, source: 'behavior:-1299020521'}}
-      - {<<: *misha-fast-heavy-hit, t: 0.533333333,
+      - {<<: *misha-fast-heavy-hit, t: 0.533333333, buff_ops: *misha-heavy-debuffs,
          energy: {<<: *misha-fast-heavy-energy, source: 'behavior:-1840619351'}}
       - {<<: *misha-fast-heavy-hit, t: 0.633333333,
          energy: {<<: *misha-fast-heavy-energy, source: 'behavior:-440192513'}}
-      - {<<: *misha-fast-heavy-hit, t: 0.75, buff_ops: *misha-heavy-debuffs,
+      - {<<: *misha-fast-heavy-hit, t: 0.75,
          energy: {<<: *misha-fast-heavy-energy, source: 'behavior:1958483382'}}
       - {<<: *misha-fast-heavy-hit, t: 0.866666667,
          energy: {<<: *misha-fast-heavy-energy, source: 'behavior:-1193032540'}}
